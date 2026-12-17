@@ -107,8 +107,11 @@ void run(sycl::queue &q, const void *a, const uint8_t *w, const uint8_t *s,
   int mt = (m + Rows - 1) / Rows;
   // At 64 rows the old 32-column tile needed 128 GRFs just for the
   // output. Use one 16-column tile per subgroup and share cached A
-  // across eight subgroups. Small tiles keep at most 64 local columns.
-  int cols = Rows != 32 && nt % 8 == 0 ? 8 : nt % 4 == 0 ? 4 : nt % 2 == 0 ? 2 : 1;
+  // across up to eight BF16 or sixteen FP16 subgroups. The split-K
+  // scratch layout of the 32-row kernel allows only 64 local columns.
+  constexpr bool fast_half = !BF && Rows == 64;
+  int cols = fast_half && nt % 16 == 0 ? 16 : Rows == 64 && nt % 8 == 0 ? 8 :
+             nt % 4 == 0 ? 4 : nt % 2 == 0 ? 2 : 1;
   // Give underfilled launches extra parallelism. Split only within the
   // workgroup, reducing in shared memory once after the entire K loop.
   int split = Rows == 64 ? 1 : m <= 32 ? 4 : m <= 64 ? 2 : 1;
@@ -135,8 +138,10 @@ void run(sycl::queue &q, const void *a, const uint8_t *w, const uint8_t *s,
       for (int t = part; t < groups; t += (Rows == 32 ? split : 1)) {
         Words word = weights[base + t * 16];
         unsigned e = s[base + t * 16];
-        // Each column subgroup prefetches a different panel of A.
-        prefetch_a(a, m, k, t + 2 * split, row + (lx / 16) * 8);
+        // Eight subgroups cover all 64 rows. A second set of eight
+        // reuses those panels. Limit FP16 lookahead to one K block.
+        const int slice = fast_half ? (lx / 16) % 8 : lx / 16;
+        prefetch_a(a, m, k, t + (fast_half ? 1 : 2) * split, row + slice * 8);
         const uint32_t bias = e <= 246 ? 0x3b003b00u : 0x3f003f00u;
         Pairs b[2];
 #pragma unroll
