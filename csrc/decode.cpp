@@ -1,5 +1,4 @@
 #include <sycl/sycl.hpp>
-#include <sycl/ext/oneapi/experimental/enqueue_functions.hpp>
 #include <sycl/ext/intel/experimental/grf_size_properties.hpp>
 #include <cstdint>
 
@@ -44,15 +43,15 @@ inline Vec<uint16_t, 2 * Rows> load_a(const uint16_t *a, int m, int k,
 }
 
 // The offline permutation places consecutive k values in matching
-// nibbles of a word's two halves. Treat all eight magnitude nibbles
+// nibbles of a word's two halves. BF16 treats all eight magnitude nibbles
 // independently. Adding six raises bit 3 iff x >= 2, adding seven
 // tests x != 0. The reconstructed (exponent:mantissa) is
 //     x + [x>=2] + (2*bias-3)*[x!=0].
 // Adding [x>=2] never overflows a nibble (7 -> 8).
 template<bool BF>
 inline void unpack(Pairs &b, int start, uint32_t word) {
-  // The FP16 DPAS path can consume unmodified E2M1 exponent/fraction
-  // bits at 2^-14 scale. Restore this power of two after the 32-way dot.
+  // FP16 DPAS on Xe2 accepts the unmodified E2M1 exponent/fraction at
+  // 2^-14 scale, including 0.5 * 2^-14. Undo this after the 32-way dot.
   if constexpr (!BF) {
 #pragma unroll
     for (int i = 0; i < 4; ++i) {
@@ -104,6 +103,7 @@ inline Vec<float, R> dpas(Vec<float, R> c, Vec<uint16_t, R> a, Pairs b) {
   return c;
 }
 
+// At 128 GRFs Xe2 admits twice as many resident threads as at 256.
 template<class F>
 struct SmallGRF {
   F body;
@@ -126,7 +126,7 @@ void launch(sycl::queue &q, const uint16_t *a, const Words *w, const uint8_t *s,
   constexpr int Threads = 16 * Groups;
   const int blocks = k / 32;
   const size_t tiles = size_t(n / 16) * ((m + Rows - 1) / Rows);
-  sycl::ext::oneapi::experimental::submit(q, [&](sycl::handler &h) {
+  q.submit([&](sycl::handler &h) {
     sycl::local_accessor<float, 1> partials(Rows * Threads, h);
     h.parallel_for<DecodeKernel<BF, Rows, Groups>>(
         sycl::nd_range<1>(tiles * Threads, Threads),
@@ -191,21 +191,14 @@ void dispatch(sycl::queue &q, const void *a, const uint8_t *w, const uint8_t *s,
   const auto *x = static_cast<const uint16_t *>(a);
   const auto *packed = reinterpret_cast<const Words *>(w);
   auto *y = static_cast<uint16_t *>(out);
-  const auto run = [&]<int Groups>() {
-    if (m == 1)
-      launch<BF, 1, Groups>(q, x, packed, s, y, m, n, k);
-    else if (m <= 4)
-      launch<BF, 4, Groups>(q, x, packed, s, y, m, n, k);
-    else if (m <= 8)
-      launch<BF, 8, Groups>(q, x, packed, s, y, m, n, k);
-    else
-      launch<BF, 16, Groups>(q, x, packed, s, y, m, n, k);
-  };
-  // For short rows, use fewer subgroups to amortize the reduction.
-  if (k / 32 < 16 * 16)
-    run.template operator()<8>();
+  if (m == 1)
+    launch<BF, 1, 16>(q, x, packed, s, y, m, n, k);
+  else if (m <= 4)
+    launch<BF, 4, 16>(q, x, packed, s, y, m, n, k);
+  else if (m <= 8)
+    launch<BF, 8, 16>(q, x, packed, s, y, m, n, k);
   else
-    run.template operator()<16>();
+    launch<BF, 16, 16>(q, x, packed, s, y, m, n, k);
 }
 }  // namespace
 
