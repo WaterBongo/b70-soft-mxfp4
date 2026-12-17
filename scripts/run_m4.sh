@@ -17,17 +17,17 @@ mkdir -p "$r"
 echo "Evidence in $r"
 if [[ $# -eq 0 ]]; then
     set -- reference resident offload math-reference math-resident math-offload parity parity-offload \
-        tests probe probe-offload spec audit bandwidth demo
+        tests probe probe-offload spec audit bandwidth live demo
 fi
 lock=3692b63bac1c68becc6221aec015f62c3473a45b
-supplement=7cd2cdf37a980fdd1fece08473c5603bca132feb
+supplement=9b04059104305966a0bbf63defdc46d50403ad9f
 commit=$(git rev-parse HEAD)
 verify() {
     test "$(git rev-parse HEAD)" = "$commit"
     git merge-base --is-ancestor "$lock" HEAD
     git merge-base --is-ancestor "$supplement" HEAD
     git diff --exit-code --quiet "$lock" -- verifier/ scripts/m3_diagnostics.py scripts/m4_corpus.sh
-    git diff --exit-code --quiet "$supplement" -- scripts/{M4_*.sha256,m4_math.py,m4_bandwidth.py}
+    git diff --exit-code --quiet "$supplement" -- scripts/{M4_*.sha256,m4_math.py,m4_bandwidth.py,m4_live.py}
     test -z "$(git log --format=%H "$lock"..HEAD -- verifier/)"
     test -z "$(git status --porcelain --untracked-files=all -- verifier/ mxfp4_* csrc scripts tests)"
     test -z "$(git ls-files --others --ignored --exclude-standard -- verifier/ | grep -vE '^verifier/__pycache__/[^/]+[.]pyc$')"
@@ -71,6 +71,8 @@ run() {
             python -m pytest -qs tests/test_speculate.py tests/test_infer.py tests/test_moe.py tests/test_offload.py ;;
         bandwidth)
             python -u -m scripts.m4_bandwidth "$model" "$r/spec.json" --output "$output" ;;
+        live)
+            python -u -m scripts.m4_live "$model" "$r/spec.json" --output "$output" ;;
         demo)
             python -u -m mxfp4_infer.demo --model "$model" --output "$output" ;;
         *) echo "Unknown M4 gate $mode"; exit 2 ;;

@@ -1,0 +1,14 @@
+verifier/m4_eval_verifier.py: OK
+verifier/m4_reference.py: OK
+verifier/m4_spec_eval.py: OK
+verifier/m4_tasks.py: OK
+verifier/M3_VERIFIER.sha256: OK
+scripts/m3_diagnostics.py: OK
+scripts/m4_corpus.sh: OK
+scripts/m4_live.py: OK
+0 code 49 False
+1 code 49 False
+2 rag 49 False
+3 rag 29 True
+4 general 49 False
+5 general 49 False

@@ -1,0 +1,74 @@
+verifier/m4_eval_verifier.py: OK
+verifier/m4_reference.py: OK
+verifier/m4_spec_eval.py: OK
+verifier/m4_tasks.py: OK
+verifier/M3_VERIFIER.sha256: OK
+scripts/m3_diagnostics.py: OK
+scripts/m4_corpus.sh: OK
+verifier/m3_model_verifier.py: OK
+verifier/m3_timing.py: OK
+verifier/M3_MODEL.sha256: OK
+verifier/M2B_VERIFIER.sha256: OK
+verifier/m2b_offload.py: OK
+verifier/m2b_trace.cpp: OK
+verifier/m2b_pcie.py: OK
+verifier/m2_moe_verifier.py: OK
+verifier/m2_baselines.py: OK
+verifier/mxfp4_verifier.py: OK
+verifier/m2_moe_verifier.py: OK
+verifier/m2_baselines.py: OK
+verifier/mxfp4_verifier.py: OK
+verifier/mxfp4_verifier.py: OK
+teacher forced 512
+teacher forced 1024
+teacher forced 1536
+teacher forced 2048
+teacher forced 2560
+teacher forced 3072
+teacher forced 3584
+teacher forced 4096
+teacher forced 4608
+teacher forced 5120
+teacher forced 5632
+teacher forced 6144
+teacher forced 6656
+teacher forced 7168
+teacher forced 7680
+teacher forced 8192
+{'nll': 2.342090516696677, 'perplexity': 10.402961411265748}
+BF16 step 0 remaining 24
+BF16 step 8 remaining 24
+BF16 step 16 remaining 24
+BF16 step 24 remaining 24
+BF16 step 32 remaining 20
+BF16 step 40 remaining 17
+BF16 step 48 remaining 16
+BF16 step 56 remaining 15
+BF16 step 64 remaining 9
+BF16 step 72 remaining 9
+BF16 step 80 remaining 8
+BF16 step 88 remaining 7
+code-01 {'passed': False, 'correct': 2, 'total': 4}
+code-02 {'passed': True, 'correct': 4, 'total': 4}
+code-03 {'passed': True, 'correct': 4, 'total': 4}
+code-04 {'passed': True, 'correct': 4, 'total': 4}
+code-05 {'passed': True, 'correct': 5, 'total': 5}
+code-06 {'passed': True, 'correct': 4, 'total': 4}
+code-07 {'passed': True, 'correct': 4, 'total': 4}
+code-08 {'passed': True, 'correct': 4, 'total': 4}
+math-01 {'passed': False, 'integer': False}
+math-02 {'passed': False, 'integer': False}
+math-03 {'passed': False, 'integer': False}
+math-04 {'passed': False, 'integer': False}
+math-05 {'passed': False, 'integer': False}
+math-06 {'passed': False, 'integer': False}
+math-07 {'passed': False, 'integer': False}
+math-08 {'passed': False, 'integer': False}
+tool-01 {'passed': True, 'calls': 1, 'schema_valid': True}
+tool-02 {'passed': True, 'calls': 1, 'schema_valid': True}
+tool-03 {'passed': True, 'calls': 1, 'schema_valid': True}
+tool-04 {'passed': True, 'calls': 1, 'schema_valid': True}
+tool-05 {'passed': True, 'calls': 1, 'schema_valid': True}
+tool-06 {'passed': True, 'calls': 1, 'schema_valid': True}
+tool-07 {'passed': True, 'calls': 2, 'schema_valid': True}
+tool-08 {'passed': True, 'calls': 2, 'schema_valid': True}

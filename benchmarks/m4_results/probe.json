@@ -1,0 +1,102 @@
+{
+ "mode": "probe",
+ "seed": 1976526711,
+ "complete": true,
+ "passed": true,
+ "torch": "2.16.0+xpu",
+ "device": "Intel(R) Arc(TM) Pro B70 Graphics",
+ "probes": [
+  {
+   "length": 512,
+   "kernels": 1595,
+   "max_spill": 0,
+   "spilled": [],
+   "copy_commands": 0,
+   "payload_bytes": 0,
+   "fetched_per_layer": []
+  },
+  {
+   "length": 1,
+   "kernels": 971,
+   "max_spill": 0,
+   "spilled": [],
+   "copy_commands": 0,
+   "payload_bytes": 0,
+   "fetched_per_layer": []
+  },
+  {
+   "length": 2,
+   "kernels": 1211,
+   "max_spill": 0,
+   "spilled": [],
+   "copy_commands": 0,
+   "payload_bytes": 0,
+   "fetched_per_layer": []
+  },
+  {
+   "length": 3,
+   "kernels": 1259,
+   "max_spill": 0,
+   "spilled": [],
+   "copy_commands": 0,
+   "payload_bytes": 0,
+   "fetched_per_layer": []
+  },
+  {
+   "length": 4,
+   "kernels": 1307,
+   "max_spill": 0,
+   "spilled": [],
+   "copy_commands": 0,
+   "payload_bytes": 0,
+   "fetched_per_layer": []
+  },
+  {
+   "length": 5,
+   "kernels": 1355,
+   "max_spill": 0,
+   "spilled": [],
+   "copy_commands": 0,
+   "payload_bytes": 0,
+   "fetched_per_layer": []
+  },
+  {
+   "length": 6,
+   "kernels": 1403,
+   "max_spill": 0,
+   "spilled": [],
+   "copy_commands": 0,
+   "payload_bytes": 0,
+   "fetched_per_layer": []
+  },
+  {
+   "length": 7,
+   "kernels": 1451,
+   "max_spill": 0,
+   "spilled": [],
+   "copy_commands": 0,
+   "payload_bytes": 0,
+   "fetched_per_layer": []
+  },
+  {
+   "length": 8,
+   "kernels": 1499,
+   "max_spill": 0,
+   "spilled": [],
+   "copy_commands": 0,
+   "payload_bytes": 0,
+   "fetched_per_layer": []
+  },
+  {
+   "length": 9,
+   "kernels": 1547,
+   "max_spill": 0,
+   "spilled": [],
+   "copy_commands": 0,
+   "payload_bytes": 0,
+   "fetched_per_layer": []
+  }
+ ],
+ "peak_allocated": 19441639424,
+ "peak_reserved": 19675480064
+}

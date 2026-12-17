@@ -1,0 +1,57 @@
+One live request per mode. Rates include synchronization, token transfer, detokenization and printing. They exclude model load and KV allocation. EOS stops generation and does not count as visible text.
+
+User
+Edit this Python function to count only words longer than two letters.
+Keep the function name and return only the revised code.
+
+def count_words(lines):
+    counts = {}
+    for line in lines:
+        for word in line.lower().split():
+            counts[word] = counts.get(word, 0) + 1
+    return counts
+
+Resident greedy
+Loading checkpoint…
+Assistant
+def count_words(lines):
+    counts = {}
+    for line in lines:
+        for word in line.lower().split():
+            if len(word) > 2:
+                counts[word] = counts.get(word, 0) + 1
+    return counts
+52 visible tokens, eos stop, 356.5 ms to first token
+50.86 tok/s including prefill, 76.58 tok/s after first token
+Peak XPU memory during generation 17.24 GiB allocated, 17.41 GiB reserved
+
+Offloaded greedy with 16 expert slots per layer
+Loading checkpoint…
+Assistant
+def count_words(lines):
+    counts = {}
+    for line in lines:
+        for word in line.lower().split():
+            if len(word) > 2:
+                counts[word] = counts.get(word, 0) + 1
+    return counts
+52 visible tokens, eos stop, 795.2 ms to first token
+25.64 tok/s including prefill, 41.36 tok/s after first token
+Peak XPU memory during generation 5.62 GiB allocated, 6.17 GiB reserved
+Token IDs match resident greedy.
+
+Resident speculative with four-token drafts
+Loading checkpoint…
+Assistant
+def count_words(lines):
+    counts = {}
+    for line in lines:
+        for word in line.lower().split():
+            if len(word) > 2:
+                counts[word] = counts.get(word, 0) + 1
+    return counts
+52 visible tokens, eos stop, 384.1 ms to first token
+62.40 tok/s including prefill, 113.54 tok/s after first token
+Peak XPU memory during generation 17.24 GiB allocated, 17.41 GiB reserved
+Accepted 33 of 42 draft tokens (78.6%), 5 single-token target calls
+Token IDs match resident greedy.

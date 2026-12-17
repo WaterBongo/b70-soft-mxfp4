@@ -1,0 +1,26 @@
+verifier/m4_eval_verifier.py: OK
+verifier/m4_reference.py: OK
+verifier/m4_spec_eval.py: OK
+verifier/m4_tasks.py: OK
+verifier/M3_VERIFIER.sha256: OK
+scripts/m3_diagnostics.py: OK
+scripts/m4_corpus.sh: OK
+scripts/m4_bandwidth.py: OK
+code 0 0 48 368.382 logical GB/s
+code 0 4 17 357.140 logical GB/s
+code 0 8 15 355.832 logical GB/s
+code 1 0 48 369.695 logical GB/s
+code 1 4 19 351.706 logical GB/s
+code 1 8 16 346.270 logical GB/s
+rag 2 0 48 369.963 logical GB/s
+rag 2 4 37 357.070 logical GB/s
+rag 2 8 37 356.141 logical GB/s
+rag 3 0 48 369.858 logical GB/s
+rag 3 4 24 359.454 logical GB/s
+rag 3 8 22 356.758 logical GB/s
+general 4 0 48 371.681 logical GB/s
+general 4 4 46 359.402 logical GB/s
+general 4 8 46 357.742 logical GB/s
+general 5 0 48 369.554 logical GB/s
+general 5 4 40 358.496 logical GB/s
+general 5 8 40 357.965 logical GB/s

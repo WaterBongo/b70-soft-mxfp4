@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="898" viewBox="0 0 1560 898" role="img" aria-labelledby="title desc">
+<title id="title">MXFP4 throughput on dense and routed layers</title><desc id="desc">W4A16 dense GEMM and prepared top-eight MoE. Each point uses the measured latency of one shape. Concentric symbols show nearly equal BF16 and FP16 rates.</desc>
+<style>text{font-family:"Liberation Sans",Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text transform="translate(46.00 40.00) rotate(0)" font-size="16" font-weight="700" text-anchor="start" fill="#008273">FIGURE 01    /    INTEL ARC PRO B70</text>
+<text transform="translate(46.00 89.00) rotate(0)" font-size="37" font-weight="700" text-anchor="start" fill="#132C43">MXFP4 throughput on dense and routed layers</text>
+<text transform="translate(46.00 125.00) rotate(0)" font-size="21" font-weight="400" text-anchor="start" fill="#455C70">Both axes use logarithmic scales. The dashed guide combines the GDDR6 specification with the fastest measured oneMKL BF16 result.</text>
+<line x1="46.00" y1="148.00" x2="1514.00" y2="148.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<line x1="780.00" y1="173.00" x2="780.00" y2="756.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<line x1="46.00" y1="784.00" x2="1514.00" y2="784.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(46.00 193.00) rotate(0)" font-size="25" font-weight="700" text-anchor="start" fill="#132C43">M1    Dense GEMM</text>
+<circle cx="550.00" cy="185.00" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>BF16</title></circle>
+<text transform="translate(566.00 191.00) rotate(0)" font-size="17" font-weight="700" text-anchor="start" fill="#132C43">BF16</text>
+<circle cx="654.00" cy="185.00" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>FP16</title></circle>
+<text transform="translate(670.00 191.00) rotate(0)" font-size="17" font-weight="700" text-anchor="start" fill="#132C43">FP16</text>
+<text transform="translate(46.00 228.00) rotate(0)" font-size="16" font-weight="700" text-anchor="start" fill="#455C70">TFLOPS</text>
+<line x1="106.00" y1="671.00" x2="734.00" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(94.00 677.00) rotate(0)" font-size="16" font-weight="400" text-anchor="end" fill="#455C70">1</text>
+<line x1="106.00" y1="618.88" x2="734.00" y2="618.88" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(94.00 624.88) rotate(0)" font-size="16" font-weight="400" text-anchor="end" fill="#455C70">2</text>
+<line x1="106.00" y1="566.75" x2="734.00" y2="566.75" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(94.00 572.75) rotate(0)" font-size="16" font-weight="400" text-anchor="end" fill="#455C70">4</text>
+<line x1="106.00" y1="514.62" x2="734.00" y2="514.62" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(94.00 520.62) rotate(0)" font-size="16" font-weight="400" text-anchor="end" fill="#455C70">8</text>
+<line x1="106.00" y1="462.50" x2="734.00" y2="462.50" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(94.00 468.50) rotate(0)" font-size="16" font-weight="400" text-anchor="end" fill="#455C70">16</text>
+<line x1="106.00" y1="410.38" x2="734.00" y2="410.38" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(94.00 416.38) rotate(0)" font-size="16" font-weight="400" text-anchor="end" fill="#455C70">32</text>
+<line x1="106.00" y1="358.25" x2="734.00" y2="358.25" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(94.00 364.25) rotate(0)" font-size="16" font-weight="400" text-anchor="end" fill="#455C70">64</text>
+<line x1="106.00" y1="306.12" x2="734.00" y2="306.12" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(94.00 312.12) rotate(0)" font-size="16" font-weight="400" text-anchor="end" fill="#455C70">128</text>
+<line x1="106.00" y1="254.00" x2="734.00" y2="254.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(94.00 260.00) rotate(0)" font-size="16" font-weight="400" text-anchor="end" fill="#455C70">256</text>
+<line x1="106.00" y1="254.00" x2="106.00" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(106.00 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">2</text>
+<line x1="168.80" y1="254.00" x2="168.80" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(168.80 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">4</text>
+<line x1="231.60" y1="254.00" x2="231.60" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(231.60 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">8</text>
+<line x1="294.40" y1="254.00" x2="294.40" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(294.40 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">16</text>
+<line x1="357.20" y1="254.00" x2="357.20" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(357.20 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">32</text>
+<line x1="420.00" y1="254.00" x2="420.00" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(420.00 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">64</text>
+<line x1="482.80" y1="254.00" x2="482.80" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(482.80 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">128</text>
+<line x1="545.60" y1="254.00" x2="545.60" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(545.60 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">256</text>
+<line x1="608.40" y1="254.00" x2="608.40" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(608.40 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">512</text>
+<line x1="671.20" y1="254.00" x2="671.20" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(671.20 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">1024</text>
+<line x1="734.00" y1="254.00" x2="734.00" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(734.00 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">2048</text>
+<text transform="translate(420.00 731.00) rotate(0)" font-size="19" font-weight="700" text-anchor="middle" fill="#132C43">Arithmetic intensity (FLOP per byte)</text>
+<line x1="106.00" y1="656.29" x2="553.24" y2="285.08" stroke="#455C70" stroke-width="2.4" stroke-dasharray="8 5"/>
+<line x1="553.24" y1="285.08" x2="734.00" y2="285.08" stroke="#455C70" stroke-width="2.4" stroke-dasharray="8 5"/>
+<text transform="translate(734.00 275.08) rotate(0)" font-size="17" font-weight="700" text-anchor="end" fill="#455C70">169.3 TFLOPS</text>
+<text transform="translate(148.80 590.17) rotate(-39.69321335200539)" font-size="17" font-weight="700" text-anchor="start" fill="#455C70">608 GB/s</text>
+<circle cx="163.14" cy="640.76" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>1 × 4096 × 4096, FP16  ·  3.758 FLOP/B  ·  1.495 TFLOPS</title></circle>
+<circle cx="163.20" cy="622.47" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>1 × 4096 × 14336, FP16  ·  3.760 FLOP/B  ·  1.907 TFLOPS</title></circle>
+<circle cx="163.25" cy="616.42" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>1 × 8192 × 28672, FP16  ·  3.762 FLOP/B  ·  2.067 TFLOPS</title></circle>
+<circle cx="350.38" cy="485.35" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>8 × 4096 × 4096, FP16  ·  29.681 FLOP/B  ·  11.808 TFLOPS</title></circle>
+<circle cx="351.28" cy="459.24" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>8 × 8192 × 28672, FP16  ·  29.976 FLOP/B  ·  16.708 TFLOPS</title></circle>
+<circle cx="412.81" cy="419.43" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>16 × 4096 × 14336, FP16  ·  59.118 FLOP/B  ·  28.372 TFLOPS</title></circle>
+<circle cx="413.65" cy="409.33" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>16 × 8192 × 28672, FP16  ·  59.671 FLOP/B  ·  32.448 TFLOPS</title></circle>
+<circle cx="473.94" cy="388.15" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>32 × 4096 × 14336, FP16  ·  116.081 FLOP/B  ·  43.003 TFLOPS</title></circle>
+<circle cx="534.93" cy="339.20" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>64 × 8192 × 8192, FP16  ·  227.556 FLOP/B  ·  82.456 TFLOPS</title></circle>
+<circle cx="641.76" cy="338.95" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>256 × 4096 × 14336, FP16  ·  739.923 FLOP/B  ·  82.731 TFLOPS</title></circle>
+<circle cx="693.57" cy="307.69" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>512 × 8192 × 8192, FP16  ·  1310.720 FLOP/B  ·  125.363 TFLOPS</title></circle>
+<circle cx="712.66" cy="306.22" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>2048 × 4096 × 4096, FP16  ·  1618.173 FLOP/B  ·  127.846 TFLOPS</title></circle>
+<circle cx="163.14" cy="648.77" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>1 × 4096 × 4096, BF16  ·  3.758 FLOP/B  ·  1.344 TFLOPS</title></circle>
+<circle cx="163.20" cy="625.09" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>1 × 4096 × 14336, BF16  ·  3.760 FLOP/B  ·  1.841 TFLOPS</title></circle>
+<circle cx="163.25" cy="617.30" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>1 × 8192 × 28672, BF16  ·  3.762 FLOP/B  ·  2.042 TFLOPS</title></circle>
+<circle cx="350.38" cy="487.95" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>8 × 4096 × 4096, BF16  ·  29.681 FLOP/B  ·  11.406 TFLOPS</title></circle>
+<circle cx="351.28" cy="460.59" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>8 × 8192 × 28672, BF16  ·  29.976 FLOP/B  ·  16.411 TFLOPS</title></circle>
+<circle cx="412.81" cy="421.10" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>16 × 4096 × 14336, BF16  ·  59.118 FLOP/B  ·  27.746 TFLOPS</title></circle>
+<circle cx="413.65" cy="409.16" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>16 × 8192 × 28672, BF16  ·  59.671 FLOP/B  ·  32.521 TFLOPS</title></circle>
+<circle cx="473.94" cy="393.30" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>32 × 4096 × 14336, BF16  ·  116.081 FLOP/B  ·  40.154 TFLOPS</title></circle>
+<circle cx="534.93" cy="352.40" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>64 × 8192 × 8192, BF16  ·  227.556 FLOP/B  ·  69.175 TFLOPS</title></circle>
+<circle cx="641.76" cy="348.00" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>256 × 4096 × 14336, BF16  ·  739.923 FLOP/B  ·  73.349 TFLOPS</title></circle>
+<circle cx="693.57" cy="325.09" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>512 × 8192 × 8192, BF16  ·  1310.720 FLOP/B  ·  99.467 TFLOPS</title></circle>
+<circle cx="712.66" cy="325.81" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>2048 × 4096 × 4096, BF16  ·  1618.173 FLOP/B  ·  98.523 TFLOPS</title></circle>
+<line x1="173.14" y1="648.77" x2="179.14" y2="648.77" stroke="#455C70" stroke-width="1" stroke-dasharray="none"/>
+<text transform="translate(199.14 654.77) rotate(0)" font-size="16" font-weight="700" text-anchor="middle" fill="#132C43">M=1</text>
+<text transform="translate(350.38 516.95) rotate(0)" font-size="16" font-weight="700" text-anchor="middle" fill="#132C43">8</text>
+<line x1="412.81" y1="430.10" x2="416.81" y2="436.10" stroke="#455C70" stroke-width="1" stroke-dasharray="none"/>
+<text transform="translate(416.81 452.10) rotate(0)" font-size="16" font-weight="700" text-anchor="middle" fill="#132C43">16</text>
+<text transform="translate(473.94 422.30) rotate(0)" font-size="16" font-weight="700" text-anchor="middle" fill="#132C43">32</text>
+<text transform="translate(534.93 381.40) rotate(0)" font-size="16" font-weight="700" text-anchor="middle" fill="#132C43">64</text>
+<line x1="641.76" y1="357.00" x2="632.76" y2="375.00" stroke="#455C70" stroke-width="1" stroke-dasharray="none"/>
+<text transform="translate(632.76 391.00) rotate(0)" font-size="16" font-weight="700" text-anchor="middle" fill="#132C43">256</text>
+<line x1="693.57" y1="334.09" x2="689.57" y2="341.09" stroke="#455C70" stroke-width="1" stroke-dasharray="none"/>
+<text transform="translate(689.57 357.09) rotate(0)" font-size="16" font-weight="700" text-anchor="middle" fill="#132C43">512</text>
+<line x1="712.66" y1="334.81" x2="732.66" y2="364.81" stroke="#455C70" stroke-width="1" stroke-dasharray="none"/>
+<text transform="translate(732.66 380.81) rotate(0)" font-size="16" font-weight="700" text-anchor="middle" fill="#132C43">2048</text>
+<text transform="translate(816.00 193.00) rotate(0)" font-size="25" font-weight="700" text-anchor="start" fill="#132C43">M2-A    Prepared top-8 MoE</text>
+<circle cx="1320.00" cy="185.00" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>BF16</title></circle>
+<text transform="translate(1336.00 191.00) rotate(0)" font-size="17" font-weight="700" text-anchor="start" fill="#132C43">BF16</text>
+<circle cx="1424.00" cy="185.00" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>FP16</title></circle>
+<text transform="translate(1440.00 191.00) rotate(0)" font-size="17" font-weight="700" text-anchor="start" fill="#132C43">FP16</text>
+<text transform="translate(816.00 228.00) rotate(0)" font-size="16" font-weight="700" text-anchor="start" fill="#455C70">TFLOPS</text>
+<line x1="876.00" y1="671.00" x2="1504.00" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(864.00 677.00) rotate(0)" font-size="16" font-weight="400" text-anchor="end" fill="#455C70">1</text>
+<line x1="876.00" y1="618.88" x2="1504.00" y2="618.88" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(864.00 624.88) rotate(0)" font-size="16" font-weight="400" text-anchor="end" fill="#455C70">2</text>
+<line x1="876.00" y1="566.75" x2="1504.00" y2="566.75" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(864.00 572.75) rotate(0)" font-size="16" font-weight="400" text-anchor="end" fill="#455C70">4</text>
+<line x1="876.00" y1="514.62" x2="1504.00" y2="514.62" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(864.00 520.62) rotate(0)" font-size="16" font-weight="400" text-anchor="end" fill="#455C70">8</text>
+<line x1="876.00" y1="462.50" x2="1504.00" y2="462.50" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(864.00 468.50) rotate(0)" font-size="16" font-weight="400" text-anchor="end" fill="#455C70">16</text>
+<line x1="876.00" y1="410.38" x2="1504.00" y2="410.38" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(864.00 416.38) rotate(0)" font-size="16" font-weight="400" text-anchor="end" fill="#455C70">32</text>
+<line x1="876.00" y1="358.25" x2="1504.00" y2="358.25" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(864.00 364.25) rotate(0)" font-size="16" font-weight="400" text-anchor="end" fill="#455C70">64</text>
+<line x1="876.00" y1="306.12" x2="1504.00" y2="306.12" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(864.00 312.12) rotate(0)" font-size="16" font-weight="400" text-anchor="end" fill="#455C70">128</text>
+<line x1="876.00" y1="254.00" x2="1504.00" y2="254.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(864.00 260.00) rotate(0)" font-size="16" font-weight="400" text-anchor="end" fill="#455C70">256</text>
+<line x1="876.00" y1="254.00" x2="876.00" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(876.00 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">2</text>
+<line x1="954.50" y1="254.00" x2="954.50" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(954.50 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">4</text>
+<line x1="1033.00" y1="254.00" x2="1033.00" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(1033.00 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">8</text>
+<line x1="1111.50" y1="254.00" x2="1111.50" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(1111.50 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">16</text>
+<line x1="1190.00" y1="254.00" x2="1190.00" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(1190.00 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">32</text>
+<line x1="1268.50" y1="254.00" x2="1268.50" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(1268.50 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">64</text>
+<line x1="1347.00" y1="254.00" x2="1347.00" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(1347.00 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">128</text>
+<line x1="1425.50" y1="254.00" x2="1425.50" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(1425.50 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">256</text>
+<line x1="1504.00" y1="254.00" x2="1504.00" y2="671.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(1504.00 698.00) rotate(0)" font-size="16" font-weight="400" text-anchor="middle" fill="#455C70">512</text>
+<text transform="translate(1190.00 731.00) rotate(0)" font-size="19" font-weight="700" text-anchor="middle" fill="#132C43">Arithmetic intensity (FLOP per byte)</text>
+<line x1="876.00" y1="656.29" x2="1435.05" y2="285.08" stroke="#455C70" stroke-width="2.4" stroke-dasharray="8 5"/>
+<line x1="1435.05" y1="285.08" x2="1504.00" y2="285.08" stroke="#455C70" stroke-width="2.4" stroke-dasharray="8 5"/>
+<text transform="translate(1504.00 275.08) rotate(0)" font-size="17" font-weight="700" text-anchor="end" fill="#455C70">169.3 TFLOPS</text>
+<text transform="translate(934.50 590.17) rotate(-33.58466702031023)" font-size="17" font-weight="700" text-anchor="start" fill="#455C70">608 GB/s</text>
+<circle cx="947.63" cy="627.68" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>Decode 1, 8 experts, FP16  ·  3.765 FLOP/B  ·  1.779 TFLOPS</title></circle>
+<circle cx="973.35" cy="599.99" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>Decode 8, 51 experts, FP16  ·  4.724 FLOP/B  ·  2.571 TFLOPS</title></circle>
+<circle cx="1041.26" cy="559.13" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>Verify 4, 14 experts, FP16  ·  8.605 FLOP/B  ·  4.427 TFLOPS</title></circle>
+<circle cx="1068.57" cy="540.32" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>Verify 8, 22 experts, FP16  ·  10.952 FLOP/B  ·  5.684 TFLOPS</title></circle>
+<circle cx="1101.15" cy="515.28" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>Verify 16, 33 experts, FP16  ·  14.602 FLOP/B  ·  7.931 TFLOPS</title></circle>
+<circle cx="1188.57" cy="470.59" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>Prefill 256, 244 experts, FP16  ·  31.599 FLOP/B  ·  14.368 TFLOPS</title></circle>
+<circle cx="1340.13" cy="397.22" r="7.3" fill="none" stroke="#C05417" stroke-width="2.3"><title>Prefill 1024, 256 experts, FP16  ·  120.471 FLOP/B  ·  38.119 TFLOPS</title></circle>
+<circle cx="947.63" cy="629.22" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>Decode 1, 8 experts, BF16  ·  3.765 FLOP/B  ·  1.743 TFLOPS</title></circle>
+<circle cx="973.35" cy="598.28" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>Decode 8, 51 experts, BF16  ·  4.724 FLOP/B  ·  2.630 TFLOPS</title></circle>
+<circle cx="1041.26" cy="559.35" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>Verify 4, 14 experts, BF16  ·  8.605 FLOP/B  ·  4.414 TFLOPS</title></circle>
+<circle cx="1068.57" cy="541.70" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>Verify 8, 22 experts, BF16  ·  10.952 FLOP/B  ·  5.581 TFLOPS</title></circle>
+<circle cx="1101.15" cy="518.31" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>Verify 16, 33 experts, BF16  ·  14.602 FLOP/B  ·  7.618 TFLOPS</title></circle>
+<circle cx="1188.57" cy="468.31" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>Prefill 256, 244 experts, BF16  ·  31.599 FLOP/B  ·  14.811 TFLOPS</title></circle>
+<circle cx="1340.13" cy="408.36" r="4.4" fill="#1267A8" stroke="white" stroke-width="1"><title>Prefill 1024, 256 experts, BF16  ·  120.471 FLOP/B  ·  32.870 TFLOPS</title></circle>
+<text transform="translate(964.63 646.22) rotate(0)" font-size="16" font-weight="700" text-anchor="start" fill="#132C43">Decode 1</text>
+<text transform="translate(989.35 610.28) rotate(0)" font-size="16" font-weight="700" text-anchor="start" fill="#132C43">Decode 8</text>
+<text transform="translate(1055.26 584.35) rotate(0)" font-size="16" font-weight="700" text-anchor="start" fill="#132C43">Verify 4</text>
+<line x1="1078.57" y1="541.70" x2="1094.57" y2="554.70" stroke="#455C70" stroke-width="1" stroke-dasharray="none"/>
+<text transform="translate(1098.57 560.70) rotate(0)" font-size="16" font-weight="700" text-anchor="start" fill="#132C43">Verify 8</text>
+<line x1="1111.15" y1="518.31" x2="1125.15" y2="522.31" stroke="#455C70" stroke-width="1" stroke-dasharray="none"/>
+<text transform="translate(1129.15 528.31) rotate(0)" font-size="16" font-weight="700" text-anchor="start" fill="#132C43">Verify 16</text>
+<text transform="translate(1203.57 488.31) rotate(0)" font-size="16" font-weight="700" text-anchor="start" fill="#132C43">Prefill 256</text>
+<text transform="translate(1355.13 428.36) rotate(0)" font-size="16" font-weight="700" text-anchor="start" fill="#132C43">Prefill 1024</text>
+<text transform="translate(46.00 819.00) rotate(0)" font-size="17" font-weight="700" text-anchor="start" fill="#1267A8">M1</text>
+<text transform="translate(129.00 819.00) rotate(0)" font-size="17" font-weight="400" text-anchor="start" fill="#132C43">Labels show M. Bytes include packed weights, scales, input and output. The 24 points cover 12 matrix shapes in two precisions.</text>
+<text transform="translate(46.00 848.00) rotate(0)" font-size="17" font-weight="700" text-anchor="start" fill="#008273">M2-A</text>
+<text transform="translate(129.00 848.00) rotate(0)" font-size="17" font-weight="400" text-anchor="start" fill="#132C43">Labels show batch size. Bytes count each active expert’s packed weights and scales once. H = 4,096 and I = 1,536.</text>
+<text transform="translate(129.00 877.00) rotate(0)" font-size="17" font-weight="400" text-anchor="start" fill="#455C70">Both panels count two FLOPs per multiply-add. The byte counts estimate logical payloads. Physical DRAM traffic was not measured.</text>
+</svg>

@@ -1,0 +1,30 @@
+verifier/m4_eval_verifier.py: OK
+verifier/m4_reference.py: OK
+verifier/m4_spec_eval.py: OK
+verifier/m4_tasks.py: OK
+verifier/M3_VERIFIER.sha256: OK
+scripts/m3_diagnostics.py: OK
+scripts/m4_corpus.sh: OK
+verifier/m3_model_verifier.py: OK
+verifier/m3_timing.py: OK
+verifier/M3_MODEL.sha256: OK
+verifier/M2B_VERIFIER.sha256: OK
+verifier/m2b_offload.py: OK
+verifier/m2b_trace.cpp: OK
+verifier/m2b_pcie.py: OK
+verifier/m2_moe_verifier.py: OK
+verifier/m2_baselines.py: OK
+verifier/mxfp4_verifier.py: OK
+verifier/m2_moe_verifier.py: OK
+verifier/m2_baselines.py: OK
+verifier/mxfp4_verifier.py: OK
+verifier/mxfp4_verifier.py: OK
+code 0 novel {} mismatches 0
+rag 1 novel {} mismatches 0
+general 2 novel {} mismatches 0
+code 0 fixed {'0': {'median_s': 0.445888845, 'tokens_per_s': 107.65014765058767, 'speedup_vs_greedy': 1.0}, '4': {'median_s': 0.220922744, 'tokens_per_s': 217.27052240488194, 'speedup_vs_greedy': 2.018302130992905}, '8': {'median_s': 0.20972845, 'tokens_per_s': 228.86737588534126, 'speedup_vs_greedy': 2.1260293727436594}} mismatches 0
+code 1 fixed {'0': {'median_s': 0.444305346, 'tokens_per_s': 108.03381150403713, 'speedup_vs_greedy': 1.0}, '4': {'median_s': 0.232420034, 'tokens_per_s': 206.52264425707813, 'speedup_vs_greedy': 1.9116482273640834}, '8': {'median_s': 0.206146416, 'tokens_per_s': 232.84421301799398, 'speedup_vs_greedy': 2.1552901797720314}} mismatches 0
+rag 2 fixed {'0': {'median_s': 0.443982731, 'tokens_per_s': 108.1123130439954, 'speedup_vs_greedy': 1.0}, '4': {'median_s': 0.430715861, 'tokens_per_s': 111.4423784825514, 'speedup_vs_greedy': 1.0308019072462253}, '8': {'median_s': 0.455714583, 'tokens_per_s': 105.32908489347157, 'speedup_vs_greedy': 0.9742561409319658}} mismatches 0
+rag 3 fixed {'0': {'median_s': 0.444109752, 'tokens_per_s': 108.08139155656279, 'speedup_vs_greedy': 1.0}, '4': {'median_s': 0.283518733, 'tokens_per_s': 169.30098230934178, 'speedup_vs_greedy': 1.5664211930574619}, '8': {'median_s': 0.273033203, 'tokens_per_s': 175.80279421180873, 'speedup_vs_greedy': 1.6265778195481961}} mismatches 0
+general 4 fixed {'0': {'median_s': 0.441930406, 'tokens_per_s': 108.61438667336232, 'speedup_vs_greedy': 1.0}, '4': {'median_s': 0.476648345, 'tokens_per_s': 100.70317143343905, 'speedup_vs_greedy': 0.9271623632722359}, '8': {'median_s': 0.49047779, 'tokens_per_s': 97.8637585200341, 'speedup_vs_greedy': 0.9010202194884298}} mismatches 0
+general 5 fixed {'0': {'median_s': 0.444474029, 'tokens_per_s': 107.99281143150885, 'speedup_vs_greedy': 1.0}, '4': {'median_s': 0.426062047, 'tokens_per_s': 112.65964743393349, 'speedup_vs_greedy': 1.0432143208474984}, '8': {'median_s': 0.438339359, 'tokens_per_s': 109.50419809324036, 'speedup_vs_greedy': 1.0139952524774305}} mismatches 0

@@ -4,6 +4,16 @@ This is an inference-only PyTorch XPU extension for a single Xe2 B70. It compute
 
 **M1 dense tuning closed at `m1-done` with open follow-ups.** See the [selection and numerical audit](benchmarks/m1_audit.md). W4A16 passed the full-output checks. Native INT8 is experimental and missed the FP32 elementwise tolerance on some large matrices. INT8 performance figures are provisional.
 
+## Accuracy, speculative decoding and live demo (M4)
+
+See the [M4 results and roofline](benchmarks/m4_report.md) and [verification record](benchmarks/m4_audit.md). On the prepared B70 checkout, run the three-mode streaming demo with one command.
+
+```bash
+~/b70-mxfp4/scripts/demo_b70.sh
+```
+
+If updating an existing M3 installation, rebuild the native extension once with `scripts/build_dynamic.sh`. To change the prompt, pass `--prompt '...'` to the demo. For a single resident request, use the original CLI with `--spec-decode --draft-length 8`. Draft lengths 4 and 8 use exact greedy prompt lookup. Speculation currently requires batch one, fused Qwen3 and resident weights. Keep the default greedy mode for general prompts or use `--offload` to cap memory. The [audit](benchmarks/m4_audit.md) includes reproducible commands for the complete evaluation.
+
 ## Real model inference (M3)
 
 [Measurements](benchmarks/m3_report.md) and [verification notes](benchmarks/m3_audit.md) cover the 48-layer Intel AutoRound Qwen3-30B-A3B-Instruct-2507 mixed checkpoint. Run on the B70 from `~/b70-mxfp4` with the M2-B native extensions and the vendor reference already built. The Mac checkout holds source and reports. The ignored `models/` directory stays on the B70.

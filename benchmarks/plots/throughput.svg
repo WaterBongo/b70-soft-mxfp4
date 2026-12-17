@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="898" viewBox="0 0 1560 898" role="img" aria-labelledby="title desc">
+<title id="title">Qwen3-30B-A3B decode throughput</title><desc id="desc">M3 compares resident and host-backed experts at different batch and prompt sizes. M4 compares independent greedy decoding and speculative decoding with two draft lengths on six fixed prompts.</desc>
+<style>text{font-family:"Liberation Sans",Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text transform="translate(46.00 40.00) rotate(0)" font-size="16" font-weight="700" text-anchor="start" fill="#008273">FIGURE 02    /    INTEL ARC PRO B70</text>
+<text transform="translate(46.00 89.00) rotate(0)" font-size="37" font-weight="700" text-anchor="start" fill="#132C43">Qwen3-30B-A3B decode throughput</text>
+<text transform="translate(46.00 125.00) rotate(0)" font-size="21" font-weight="400" text-anchor="start" fill="#455C70">Measured tokens per second after prefill. Rates include all batch rows. Each panel has its own scale and prompt set.</text>
+<line x1="46.00" y1="148.00" x2="1514.00" y2="148.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<line x1="780.00" y1="173.00" x2="780.00" y2="756.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<line x1="46.00" y1="784.00" x2="1514.00" y2="784.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(46.00 192.00) rotate(0)" font-size="25" font-weight="700" text-anchor="start" fill="#132C43">M3    Expert placement</text>
+<text transform="translate(46.00 225.00) rotate(0)" font-size="19" font-weight="400" text-anchor="start" fill="#455C70">Batch × prompt tokens per row</text>
+<line x1="46.00" y1="264.00" x2="72.00" y2="264.00" stroke="#1267A8" stroke-width="13" stroke-dasharray="none"/>
+<text transform="translate(82.00 270.00) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">Resident</text>
+<line x1="225.00" y1="264.00" x2="251.00" y2="264.00" stroke="#C05417" stroke-width="13" stroke-dasharray="none"/>
+<text transform="translate(261.00 270.00) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">Host-backed</text>
+<line x1="201.00" y1="299.00" x2="201.00" y2="669.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(201.00 697.00) rotate(0)" font-size="17" font-weight="400" text-anchor="middle" fill="#455C70">0</text>
+<line x1="280.33" y1="299.00" x2="280.33" y2="669.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(280.33 697.00) rotate(0)" font-size="17" font-weight="400" text-anchor="middle" fill="#455C70">100</text>
+<line x1="359.67" y1="299.00" x2="359.67" y2="669.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(359.67 697.00) rotate(0)" font-size="17" font-weight="400" text-anchor="middle" fill="#455C70">200</text>
+<line x1="439.00" y1="299.00" x2="439.00" y2="669.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(439.00 697.00) rotate(0)" font-size="17" font-weight="400" text-anchor="middle" fill="#455C70">300</text>
+<line x1="518.33" y1="299.00" x2="518.33" y2="669.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(518.33 697.00) rotate(0)" font-size="17" font-weight="400" text-anchor="middle" fill="#455C70">400</text>
+<line x1="597.67" y1="299.00" x2="597.67" y2="669.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(597.67 697.00) rotate(0)" font-size="17" font-weight="400" text-anchor="middle" fill="#455C70">500</text>
+<line x1="677.00" y1="299.00" x2="677.00" y2="669.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(677.00 697.00) rotate(0)" font-size="17" font-weight="400" text-anchor="middle" fill="#455C70">600</text>
+<text transform="translate(186.00 351.25) rotate(0)" font-size="18" font-weight="700" text-anchor="end" fill="#132C43">1 × 128</text>
+<rect x="201" y="316.75" width="85.95" height="25" fill="#1267A8"><title>1 × 128  ·  Resident  ·  108.345 tokens/s</title></rect>
+<text transform="translate(295.95 335.25) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">108.3</text>
+<rect x="201" y="348.75" width="35.25" height="25" fill="#C05417"><title>1 × 128  ·  Host-backed  ·  44.433 tokens/s</title></rect>
+<text transform="translate(245.25 367.25) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">44.4</text>
+<text transform="translate(186.00 443.75) rotate(0)" font-size="18" font-weight="700" text-anchor="end" fill="#132C43">1 × 512</text>
+<rect x="201" y="425.25" width="82.68" height="25" fill="#1267A8"><title>1 × 512  ·  Resident  ·  104.221 tokens/s</title></rect>
+<text transform="translate(292.68 443.75) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">104.2</text>
+<text transform="translate(186.00 536.25) rotate(0)" font-size="18" font-weight="700" text-anchor="end" fill="#132C43">1 × 2,048</text>
+<rect x="201" y="517.75" width="73.69" height="25" fill="#1267A8"><title>1 × 2,048  ·  Resident  ·  92.882 tokens/s</title></rect>
+<text transform="translate(283.69 536.25) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">92.9</text>
+<text transform="translate(186.00 628.75) rotate(0)" font-size="18" font-weight="700" text-anchor="end" fill="#132C43">8 × 128</text>
+<rect x="201" y="594.25" width="401.51" height="25" fill="#1267A8"><title>8 × 128  ·  Resident  ·  506.101 tokens/s</title></rect>
+<text transform="translate(611.51 612.75) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">506.1</text>
+<rect x="201" y="626.25" width="94.66" height="25" fill="#C05417"><title>8 × 128  ·  Host-backed  ·  119.319 tokens/s</title></rect>
+<text transform="translate(304.66 644.75) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">119.3</text>
+<text transform="translate(439.00 733.00) rotate(0)" font-size="19" font-weight="700" text-anchor="middle" fill="#132C43">Tokens per second</text>
+<text transform="translate(816.00 192.00) rotate(0)" font-size="25" font-weight="700" text-anchor="start" fill="#132C43">M4    Speculative decoding</text>
+<text transform="translate(816.00 225.00) rotate(0)" font-size="19" font-weight="400" text-anchor="start" fill="#455C70">Batch 1, two prompts per category</text>
+<line x1="816.00" y1="264.00" x2="842.00" y2="264.00" stroke="#1267A8" stroke-width="13" stroke-dasharray="none"/>
+<text transform="translate(852.00 270.00) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">Greedy</text>
+<line x1="995.00" y1="264.00" x2="1021.00" y2="264.00" stroke="#008273" stroke-width="13" stroke-dasharray="none"/>
+<text transform="translate(1031.00 270.00) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">Draft k = 4</text>
+<line x1="1174.00" y1="264.00" x2="1200.00" y2="264.00" stroke="#C05417" stroke-width="13" stroke-dasharray="none"/>
+<text transform="translate(1210.00 270.00) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">Draft k = 8</text>
+<line x1="971.00" y1="299.00" x2="971.00" y2="669.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(971.00 697.00) rotate(0)" font-size="17" font-weight="400" text-anchor="middle" fill="#455C70">0</text>
+<line x1="1066.20" y1="299.00" x2="1066.20" y2="669.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(1066.20 697.00) rotate(0)" font-size="17" font-weight="400" text-anchor="middle" fill="#455C70">50</text>
+<line x1="1161.40" y1="299.00" x2="1161.40" y2="669.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(1161.40 697.00) rotate(0)" font-size="17" font-weight="400" text-anchor="middle" fill="#455C70">100</text>
+<line x1="1256.60" y1="299.00" x2="1256.60" y2="669.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(1256.60 697.00) rotate(0)" font-size="17" font-weight="400" text-anchor="middle" fill="#455C70">150</text>
+<line x1="1351.80" y1="299.00" x2="1351.80" y2="669.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(1351.80 697.00) rotate(0)" font-size="17" font-weight="400" text-anchor="middle" fill="#455C70">200</text>
+<line x1="1447.00" y1="299.00" x2="1447.00" y2="669.00" stroke="#DFE6EC" stroke-width="1.4" stroke-dasharray="none"/>
+<text transform="translate(1447.00 697.00) rotate(0)" font-size="17" font-weight="400" text-anchor="middle" fill="#455C70">250</text>
+<text transform="translate(956.00 366.67) rotate(0)" font-size="18" font-weight="700" text-anchor="end" fill="#132C43">Code edits</text>
+<rect x="971" y="316.1666666666667" width="205.33" height="25" fill="#1267A8"><title>Code edits  ·  Greedy  ·  107.842 tokens/s</title></rect>
+<text transform="translate(1185.33 334.67) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">107.8</text>
+<rect x="971" y="348.1666666666667" width="403.19" height="25" fill="#008273"><title>Code edits  ·  Draft k = 4  ·  211.760 tokens/s</title></rect>
+<text transform="translate(1383.19 366.67) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">211.8</text>
+<rect x="971" y="380.1666666666667" width="439.52" height="25" fill="#C05417"><title>Code edits  ·  Draft k = 8  ·  230.839 tokens/s</title></rect>
+<text transform="translate(1419.52 398.67) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">230.8</text>
+<text transform="translate(956.00 490.00) rotate(0)" font-size="18" font-weight="700" text-anchor="end" fill="#132C43">RAG answers</text>
+<rect x="971" y="439.5" width="205.82" height="25" fill="#1267A8"><title>RAG answers  ·  Greedy  ·  108.097 tokens/s</title></rect>
+<text transform="translate(1185.82 458.00) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">108.1</text>
+<rect x="971" y="471.5" width="255.92" height="25" fill="#008273"><title>RAG answers  ·  Draft k = 4  ·  134.410 tokens/s</title></rect>
+<text transform="translate(1235.92 490.00) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">134.4</text>
+<rect x="971" y="503.5" width="250.82" height="25" fill="#C05417"><title>RAG answers  ·  Draft k = 8  ·  131.733 tokens/s</title></rect>
+<text transform="translate(1230.82 522.00) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">131.7</text>
+<text transform="translate(956.00 613.33) rotate(0)" font-size="18" font-weight="700" text-anchor="end" fill="#132C43">General</text>
+<rect x="971" y="562.8333333333333" width="206.21" height="25" fill="#1267A8"><title>General  ·  Greedy  ·  108.303 tokens/s</title></rect>
+<text transform="translate(1186.21 581.33) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">108.3</text>
+<rect x="971" y="594.8333333333333" width="202.48" height="25" fill="#008273"><title>General  ·  Draft k = 4  ·  106.346 tokens/s</title></rect>
+<text transform="translate(1182.48 613.33) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">106.3</text>
+<rect x="971" y="626.8333333333333" width="196.79" height="25" fill="#C05417"><title>General  ·  Draft k = 8  ·  103.357 tokens/s</title></rect>
+<text transform="translate(1176.79 645.33) rotate(0)" font-size="18" font-weight="700" text-anchor="start" fill="#132C43">103.4</text>
+<text transform="translate(1209.00 733.00) rotate(0)" font-size="19" font-weight="700" text-anchor="middle" fill="#132C43">Tokens per second</text>
+<text transform="translate(46.00 819.00) rotate(0)" font-size="17" font-weight="700" text-anchor="start" fill="#1267A8">M3</text>
+<text transform="translate(129.00 819.00) rotate(0)" font-size="17" font-weight="400" text-anchor="start" fill="#132C43">Each timed replay includes 16 decode steps. Host-backed inference was measured only at a prompt length of 128.</text>
+<text transform="translate(46.00 848.00) rotate(0)" font-size="17" font-weight="700" text-anchor="start" fill="#008273">M4</text>
+<text transform="translate(129.00 848.00) rotate(0)" font-size="17" font-weight="400" text-anchor="start" fill="#132C43">Each rate divides 96 tokens by the sum of two prompt times. Each prompt time is the median of three 48-token decodes.</text>
+<text transform="translate(129.00 877.00) rotate(0)" font-size="17" font-weight="400" text-anchor="start" fill="#455C70">Speculative timings include proposal, verification and any single-token replay. Both protocols exclude prefill and the first selected token.</text>
+</svg>
