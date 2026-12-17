@@ -1,10 +1,34 @@
+# Local environments, model weights and native build products
 .venv/
 deps/
-__pycache__/
-*.pyc
+models/
 build/
+dist/
 scripts/gate0_dpas_smoke
 *.so
-.pytest_cache/
+*.so.*
+*.o
+*.a
+*.dylib
+*.safetensors
+*.gguf
+*.pt
+*.pth
 
-/models/
+# Interpreter and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Keep benchmark evidence versioned. Put scratch runs in build/ or tmp/.
+/tmp/
+*.tmp
+*.partial
+*.swp
+*~
+.DS_Store
+.env
+.env.*
+!.env.example

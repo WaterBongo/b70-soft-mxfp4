@@ -1,6 +1,6 @@
 # Intel Arc Pro B70 — Soft MXFP4 Development Environment
 
-## Verified Hardware (`192.168.1.201`, hostname `gato`)
+## Verified hardware on a single B70
 - **GPU:** 1× Intel Arc Pro B70 (`BMG-G31` / Xe2-HPG, PCI ID `8086:e223`, IP `20.2.0`)
   - **VRAM:** 32,656 MB GDDR6, 256-bit bus, **608 GB/s** peak, **32 GB Resizable BAR enabled**
   - **Compute:** 32 Xe-cores, 256 XVEs / 256 XMX engines, **128 KB SLM**, **24 MB LLC**, Subgroup sizes `[16, 32]`
@@ -14,7 +14,7 @@
   - Compiler: `icpx 2026.2.0` (`libsycl.so.9.0.0`), `oneMKL 2026.2`, `oneCCL 2022.2`, `intel-pti 1.2`
 - **Python Env (`~/b70-mxfp4/.venv`):** Python `3.12.16` (managed by `uv 0.13.17`)
   - `torch==2.16.0+xpu`, `triton-xpu==3.9.1`, `pytest`, `numpy`, `pybind11`
-- **Cloned Dependencies (`~/b70-mxfp4/deps/`):**
+- **Optional reference checkouts (`~/b70-mxfp4/deps/`):**
   - `causalflow-ai/petit-kernel` (reference FP4/MXFP4 packing + `tal/` layout library)
   - `intel/sycl-tla` (Intel CUTLASS Xe2 / DPAS templates)
 
@@ -26,9 +26,13 @@ Sets `ONEAPI_DEVICE_SELECTOR=level_zero:gpu` and `TRITON_INTEL_DEVICE_ARCH=20.2.
 
 ## AOT Compile Flags for B70 (`bmg_g31`)
 ```bash
+cd ~/b70-mxfp4
+source ./env.sh
+mkdir -p build
 icpx -O3 -fsycl -fsycl-targets=spir64_gen \
   -Xs "-device bmg_g31 -options -ze-opt-large-register-file" \
-  <source.cpp> -o <out>
+  scripts/gate0_dpas_smoke.cpp -o build/gate0_dpas_smoke
+flock /tmp/b70-mxfp4-gpu.lock build/gate0_dpas_smoke
 ```
 
 ## Gate 0 Verification Results (All PASS)

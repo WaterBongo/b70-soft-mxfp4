@@ -1,225 +1,134 @@
 # Soft MXFP4 on Intel Arc Pro B70
 
-This is an inference-only PyTorch XPU extension for a single Xe2 B70. It computes A times the transpose of the compressed weight matrix. The [contender table](benchmarks/m1_scoreboard.md) and [integrated dispatcher results](benchmarks/m1_combined.md) report synchronized, cache-flushed timings. A pass means the gates ran successfully. Performance targets are tracked separately.
+**One Intel Arc Pro B70 · Xe2 BMG-G31 · 32 GB GDDR6 · oneAPI 2026.2 · PyTorch 2.16.0+xpu**
 
-**M1 dense tuning closed at `m1-done` with open follow-ups.** See the [selection and numerical audit](benchmarks/m1_audit.md). W4A16 passed the full-output checks. Native INT8 is experimental and missed the FP32 elementwise tolerance on some large matrices. INT8 performance figures are provisional.
+Run a 30B mixture-of-experts model on a single B70. The SYCL kernels unpack OCP MXFP4 weights in registers and feed Intel XMX through DPAS. Each block stores 32 E2M1 weights and one E8M0 scale in 17 bytes. The inference path keeps activations in BF16.
 
-## Accuracy, speculative decoding and live demo (M4)
+| Milestone | Measured result | Workload |
+| :--- | ---: | :--- |
+| [M1 · Dense decode](benchmarks/m1_combined.md) | **557.38 GB/s** | FP16, M×N×K = 8×8192×28672 |
+| [M1 · Dense prefill](benchmarks/m1_audit.md) | **127.85 TFLOPS** | FP16, 2048×4096×4096 |
+| [M2-A · Grouped MoE](benchmarks/m2_dispatch.md) | **556.73 GB/s** | BF16, 8 tokens, top 8, 51 active experts, prepared routes |
+| [M2-B · PCIe Gen 5 ×16](benchmarks/m2b_scoreboard.md) | **56.35 GB/s** | 256 MiB pinned host-to-device transfer |
+| [M3 · Resident Qwen3](benchmarks/m3_report.md) | **108.34 / 506.10 tok/s** | Batch 1 / 8 aggregate, 128-token prompt, 17.31 / 17.61 GiB peak |
+| [M3 · Capped Qwen3](benchmarks/m3_report.md) | **44.43 tok/s** | Batch 1, 16 expert slots per layer, 5.69 GiB peak |
+| [M4 · Code edits](benchmarks/m4_report.md) | **230.84 tok/s · 2.14×** | Eight-token drafts vs 107.84 tok/s greedy, two fixed prompts |
+| [M4 · Accuracy](benchmarks/m4_audit.md) | **10.4023 vs 10.4030 PPL** | Resident vs same-checkpoint BF16, 8,192 WikiText-2 predictions |
 
-See the [M4 results and roofline](benchmarks/m4_report.md) and [verification record](benchmarks/m4_audit.md). On the prepared B70 checkout, run the three-mode streaming demo with one command.
+Dense and MoE bandwidth count logical bytes. MoE counts each active expert's packed weights and scales once per call. The PCIe measurement uses actual payload bytes and synchronized wall time. Token rates above exclude prefill. [Hardware and software](ENVIRONMENT.md) · [Kernel API](USAGE.md) · [Release and PDF reports](https://github.com/WaterBongo/b70-soft-mxfp4/releases/tag/v1.0-m4-verified)
+
+![Dense GEMM and grouped top-eight MoE rooflines against 608 GB/s GDDR6 and the measured oneMKL compute ceiling](benchmarks/plots/roofline.svg)
+
+![Qwen3 decode throughput by expert placement, batch size, prompt length and drafting strategy](benchmarks/plots/throughput.svg)
+
+## Real model inference (M3)
+
+On a provisioned B70, stream the same code-edit request with resident weights, CPU expert offload and speculative decoding. The demo prints time to first token, wall-clock throughput, peak allocation, draft acceptance and token agreement. Each mode runs in a fresh process.
 
 ```bash
 ~/b70-mxfp4/scripts/demo_b70.sh
 ```
 
-If updating an existing M3 installation, rebuild the native extension once with `scripts/build_dynamic.sh`. To change the prompt, pass `--prompt '...'` to the demo. For a single resident request, use the original CLI with `--spec-decode --draft-length 8`. Draft lengths 4 and 8 use exact greedy prompt lookup. Speculation currently requires batch one, fused Qwen3 and resident weights. Keep the default greedy mode for general prompts or use `--offload` to cap memory. The [audit](benchmarks/m4_audit.md) includes reproducible commands for the complete evaluation.
-
-## Real model inference (M3)
-
-[Measurements](benchmarks/m3_report.md) and [verification notes](benchmarks/m3_audit.md) cover the 48-layer Intel AutoRound Qwen3-30B-A3B-Instruct-2507 mixed checkpoint. Run on the B70 from `~/b70-mxfp4` with the M2-B native extensions and the vendor reference already built. The Mac checkout holds source and reports. The ignored `models/` directory stays on the B70.
+For individual requests, choose one mode. Prompt lookup supports batch-one resident Qwen3 with draft lengths 4 and 8. The fixed-length benchmark found a 2.14× win on code edits at k=8 and a 4.6% slowdown on general prompts. The [EOS-aware measurements](benchmarks/m4_report.md#request-time-with-eos-stopping) also include tokenization, KV allocation, prefill and final detokenization.
 
 ```bash
 cd ~/b70-mxfp4
 source ./env.sh
-scripts/m3_setup.sh
-scripts/build_infer.sh
-python -m mxfp4_infer --prompt "Write a Python function that finds the largest odd integer in a list."
+python -m mxfp4_infer --prompt "Explain how a prefix sum works in two sentences."
 python -m mxfp4_infer --offload --cache-slots 16 --prompt "What is 37 minus 12 plus 3 times 8?"
-python -m mxfp4_infer --examples --max-new-tokens 128 --output build/examples.json
+python -m mxfp4_infer --spec-decode --draft-length 8 \
+  --prompt "Change only the factor from 3 to 4 in this function. Return code only. def total(price, fee): return price * 3 + fee"
 ```
 
-The setup script pins only the added dependencies and checks the exact checkpoint revision against the frozen file hashes. A custom `--model` takes a local checkpoint directory. Use `--tools functions.json` with a prompt to supply an array of function schemas. The CLI prints the generated call without executing it. Generation is greedy. A fixed token budget avoids host reads during resident decode. Output is trimmed at the first EOS after the device completes. Saved JSON includes the raw token trace.
+## Seven systems findings
 
-```python
-from pathlib import Path
-import torch
-from mxfp4_infer import Model
+| Finding on this Xe2 stack | Implementation and evidence |
+| :--- | :--- |
+| **1. FP16 unpack can use subnormals.** E2M1 magnitude bits map to binary16 at a scale of 2⁻¹⁴. Restoring the scale after accumulation avoids a lookup table and preserves the 0.5 code. | [DPAS unpack](csrc/dpas.hpp) · [Prefill](csrc/prefill.cpp) · [Gate log](benchmarks/results/score-20261217T092331Z/combined/gates.log) |
+| **2. Queue selection matters for DMA.** Ordinary secondary streams showed no overlap in the probe. A dedicated asynchronous Level Zero copy queue overlapped transfers with 89.3% of measured compute time. This fraction describes event spans. | [Copy queue](csrc/copy_queue.cpp) · [Overlap audit](benchmarks/m2b_audit.md) · [PCIe samples](benchmarks/m2b_results/score-20261217T102118Z/pcie/results.json) |
+| **3. Trace the whole router.** PyTorch XPU top-k spilled 640 B per layer in batch-eight prefill. Splitting independent rows into groups of at most 128 retained every expert and removed the spill. | [Router](mxfp4_infer/model.py) · [Level Zero tracer](verifier/m2b_trace.cpp) · [Before](benchmarks/m3_results/main-20261217T110217Z/diagnostics.json) · [After](benchmarks/m3_results/main-20261217T110627Z/diagnostics.json) |
+| **4. Tune GRFs by tile.** The 128-GRF SYCL decode path combines subgroup-16 DPAS and 2D reads. At 16×8192×28672 FP16 it reached 540.18 GB/s versus 144.29 for Triton-XPU. Wider prefill tiles also use 256 GRFs. | [Decode](csrc/decode.cpp) · [ISA](benchmarks/results/score-20261217T092720Z/decode-esimd/isa.txt) · [Matched shapes](benchmarks/m1_scoreboard.md) |
+| **5. Host work limits decode.** Live device routing removed the resident ID round trip. Combining QKV, folding grouped-query attention and fusing normalization, rotary and KV writes raised batch-one throughput from 47.47 to 108.34 tok/s. | [Device routes](csrc/dynamic.cpp) · [Fused operations](mxfp4_infer/fused.cpp) · [Ablations](benchmarks/m3_report.md#optimization-results) |
+| **6. Exact integer dots still face FP32 cancellation.** Replaying the actual stripe order reproduced all 165 INT8 discrepancies. The kernel was closer to FP64 on 162, yet six values missed the combined FP64 tolerance. W4A8 remains experimental. | [INT8](csrc/int8.cpp) · [Replay](scripts/replay_int8.py) · [All coordinates](benchmarks/results/int8_replay.csv) |
+| **7. Greedy equivalence depends on reduction order.** Matching single-token split-K partitions and each query's live attention prefix restored identical layer outputs for chunks of 2–9 tokens. All 3,456 tested post-first speculative IDs matched greedy, including repeats. | [Split-K](csrc/dynamic.cpp) · [Verification loop](mxfp4_infer/speculate.py) · [Layer checks](benchmarks/m4_results/tests.log) · [Fresh audit](benchmarks/m4_results/audit.json) |
 
-root = Path.home() / "b70-mxfp4/models/Qwen3-30B-A3B-Instruct-2507-MXFP4-Mixed-CT-AutoRound"
-model = Model(root)  # or Model(root, offload=True, cache_slots=16)
-model.allocate(batch=1, capacity=256)
-ids = torch.tensor([[151644, 872, 198, 9707, 151645, 198, 151644, 77091, 198]], device="xpu")
-for step in range(16):
-    logits = model.forward(ids)
-    ids = logits.argmax(dim=-1, keepdim=True)
-torch.xpu.synchronize()
-model.reset()
-```
+## Build on Linux
 
-Use one stream on XPU 0 from construction through inference. Input IDs are lockstep, equal-length rows of int64 tokens with no padding mask. A forward call accepts an initial prompt, one decode token or a contiguous suffix, and returns independent FP32 last-token logits. Allocate once before the first call. Reset rewinds the position for an unrelated batch and retains the expert cache. A new allocation changes capacity. Disable autocast. The runner implements BF16 activations and weight-only inference. MXFP8 attention weights expand to BF16 once. The reusable compressed-tensors loader also recognizes packed MXFP4 dense projections, although this checkpoint has none. New architectures and activation-quantized execution require separate validation.
-
-To reproduce from main, use the provisioned environment and native libraries. The following modes also run the independent streaming BF16 reference and require the vendor extension for verifier imports. The harness verifies checkpoint and source hashes, serializes GPU runs and records results in a new timestamped directory.
+Use a B70 host with the [tested Intel stack](ENVIRONMENT.md), a working Xe driver, oneAPI 2026.2 including oneMKL and oneDNN, Level Zero development headers, Bash, Git, `uv`, `curl`, `flock` and `libseccomp.so.2`. The scripts expect `~/b70-mxfp4` and XPU 0. Clone the full history with an account that has access to this private repository. The following commands create a fresh environment. On an existing installation, keep its environment and start at the native builds.
 
 ```bash
-scripts/run_m3.sh main parity timing parity-offload timing-offload examples
-scripts/run_m3.sh main audit audit-offload context context-offload diagnostics diagnostics-offload
-flock /tmp/b70-mxfp4-gpu.lock python -m pytest -q tests
+set -eo pipefail
+git clone https://github.com/WaterBongo/b70-soft-mxfp4.git "$HOME/b70-mxfp4"
+cd ~/b70-mxfp4
+export PATH="$HOME/.local/bin:$PATH"
+uv venv --python 3.12.16 .venv
+source ./env.sh
+mkdir -p build
+grep -E '^(torch|triton-xpu)' benchmarks/m3_results/before.txt > build/xpu.txt
+grep -vE '^(torch|triton-xpu)' benchmarks/m3_results/before.txt > build/base.txt
+uv pip install --no-deps --default-index https://pypi.org/simple -r build/base.txt
+uv pip install --no-deps --default-index https://download.pytorch.org/whl/xpu -r build/xpu.txt
 ```
 
-## GPU-resident MoE (M2-A)
-
-See the [four-strategy scoreboard](benchmarks/m2_scoreboard.md), [integration audit](benchmarks/m2_audit.md) and [routed timings](benchmarks/m2_dispatch.md). The inference API takes MXFP4 weights and preselected top-k expert IDs and coefficients. It runs entirely GPU-resident experts. Planning reads the IDs back to the host when they arrive on the GPU. For live IDs or host-resident experts, see M2-B below.
-
-Build the dense modules as described below first, then run `scripts/build_moe.sh`. The following example runs a small synthetic layer.
-
-```python
-import torch
-from mxfp4_moe.routed import pack_experts, Route
-
-E, H, I, B = 64, 2048, 512, 8
-
-def matrix(n, k):
-    q = torch.randint(256, (E, n, k // 2), dtype=torch.uint8, device="xpu")
-    s = torch.randint(116, 121, (E, n, k // 32), dtype=torch.uint8, device="xpu")
-    return q, s
-
-# The first matrix concatenates gate and up along the output dimension.
-bank = pack_experts(matrix(2 * I, H), matrix(H, I))
-x = torch.randn((B, H), dtype=torch.bfloat16, device="xpu")
-values, ids = torch.randn(B, E, device="xpu").topk(8)
-route = Route(ids, E, x.device)
-y = route(x, bank, values.softmax(-1))  # [B,H] FP32
-torch.xpu.synchronize()
-```
-
-Use H and I divisible by 32. The route stores a snapshot of the expert IDs. Reuse it across changed activations and coefficients only while the IDs stay the same. Construct another route for a different assignment. Prepare and call on the same PyTorch XPU stream. As with other asynchronous calls, keep inputs and packed weights live through completion and set up producer stream dependencies before consuming them.
-
-The default `Route` uses fused Gate + Up + SwiGLU, followed by grouped down projection. When any expert receives more than 16 rows, BF16 switches to the bucketed schedule with up to 64 rows per tile. Pass `backend="fused"` or `backend="bucketed"` to force one strategy. Expert-major callers can use `mxfp4_moe.prepare(counts, device, backend="fused")`, `plan.gate(x, bank.gate_up)` and `plan.linear(z, bank.down)`. The low-level linear API always returns FP32.
-
-To reproduce on the B70, use the four remote `~/b70-mxfp4-wt/moe-*` checkouts. Both baseline and candidate runs use the same lock. Each included script checks the verifier before scoring.
+Build the vendor baseline, dense kernels, MoE, transfer and inference extensions. The setup script adds pinned model dependencies, downloads the [Intel AutoRound Qwen3 checkpoint](https://huggingface.co/intel-ai/Qwen3-30B-A3B-Instruct-2507-MXFP4-Mixed-CT-AutoRound/tree/c4b3dbe18eeff69eebc02b243b190ab44cbcb3fd) and verifies its 28 files. The checkpoint occupies about 16.4 GiB.
 
 ```bash
+set -eo pipefail
 cd ~/b70-mxfp4
 source ./env.sh
-sha256sum -c verifier/M2_VERIFIER.sha256
 benchmarks/build_vendor.sh
-scripts/run_m2.sh
-scripts/run_m2.sh --main-audit moe-fused-swiglu
-scripts/run_m2.sh --main-audit moe-bucketed
-scripts/run_m2_route.sh
-flock /tmp/b70-mxfp4-gpu.lock python -m pytest -q tests
+for op in decode prefill int8; do scripts/build_kernel.sh "$op"; done
+scripts/build_moe.sh
+scripts/build_dynamic.sh
+scripts/build_offload.sh
+scripts/build_infer.sh
+scripts/m3_setup.sh
 ```
 
-## Changing expert IDs and host offload (M2-B)
+## Verify and reproduce
 
-The [M2-B scoreboard](benchmarks/m2b_scoreboard.md) compares the resident routes and transfer schedules. The [audit](benchmarks/m2b_audit.md) covers cache behavior, transfer accounting and limitations.
-
-After building M2-A, run `scripts/build_dynamic.sh` and `scripts/build_offload.sh` on the B70. Both use the existing PyTorch XPU context. The offload extension requires a Level Zero copy-only engine and PyTorch support for importing an external SYCL queue.
-
-**All weights fit on the GPU.** Use `resident` with the M2-A bank and live router outputs from the example above. A new set of eight IDs per token can occupy the same tensor on every call. No CPU plan or ID readback is needed.
-
-```python
-from mxfp4_dynamic import resident
-
-y = resident(x, ids, values.softmax(-1), bank)
-```
-
-Give it contiguous tensors on one XPU. Activations are 64-byte-aligned BF16 or FP16, IDs are int64 and coefficients are FP32. The supported batch and expert counts are both 1 through 1024. Hidden and intermediate widths are multiples of 32. An invalid expert ID yields a NaN row for the affected token. The result is an independent FP32 tensor. Respect current-stream ordering and keep inputs alive through GPU use.
-
-**Weights live on the host.** The following example replaces the GPU bank with a streaming source of raw CPU tensors. In a loader, yield one expert at a time in router order. Concatenate gate and up along the output dimension. Each pair contains low-nibble-first E2M1 bytes and one E8M0 byte per 32 inputs. The packer writes directly to pinned CPU memory.
-
-```python
-from mxfp4_offload import Engine, pack_host_bank
-
-def cpu_matrix(n, k):
-    return (torch.randint(256, (n, k // 2), dtype=torch.uint8, device="cpu"),
-            torch.randint(116, 121, (n, k // 32), dtype=torch.uint8, device="cpu"))
-
-experts = ((cpu_matrix(2 * I, H), cpu_matrix(H, I)) for _ in range(E))
-host = pack_host_bank(experts, E, H, I)
-engine = Engine(host, H, I, cache_slots=16, chunk=4)
-y = engine(x, ids, values.softmax(-1))
-torch.xpu.synchronize()
-print(engine.misses)  # distinct experts fetched on the last call
-```
-
-Keep the engine across calls. One caller may switch streams on the same device after ordering producer work. The engine reads IDs on the CPU for cache scheduling. Out-of-range indices raise `ValueError`. Call `engine.invalidate()` before replacing any pinned bytes and drain other readers of the same bank. Concurrent calls on one engine are unsupported. There is no next-token prediction or cross-layer preloading.
-
-For each layer, pinned bytes are `E * 3 * H * I * 17 // 32`. GPU weights occupy `(cache_slots + 2 * chunk) * 3 * H * I * 17 // 32` bytes plus allocator rounding. Activations, route descriptors, outputs and framework allocations are extra. Set `cache_slots=0` for pure streaming. The defaults favor a changing hot set. Long prefills that visit most experts are transfer-bound.
-
-Run from the B70 main checkout with the contender worktrees present. The runner serializes all GPU work. The optional capacity check needs a large amount of free host memory.
+The five verifier manifests use paths relative to the repository root. The extra `M3_MODEL.sha256` uses filenames relative to the checkpoint, so a single `sha256sum -c verifier/*.sha256` from the root would look in the wrong directory. Run these checks after setup.
 
 ```bash
+set -eo pipefail
+cd ~/b70-mxfp4
 source ./env.sh
-sha256sum -c verifier/M2B_VERIFIER.sha256
-scripts/run_m2b.sh
-scripts/run_m2b.sh --main-audit route-device offload-meta
-scripts/run_m2b.sh --main route-device offload-meta
+sha256sum -c verifier/*VERIFIER.sha256
+sha256sum -c scripts/*.sha256
+model=models/Qwen3-30B-A3B-Instruct-2507-MXFP4-Mixed-CT-AutoRound
+manifest="$PWD/verifier/M3_MODEL.sha256"
+(cd "$model" && sha256sum -c "$manifest")
+python scripts/check_m4_results.py benchmarks/m4_results
 flock /tmp/b70-mxfp4-gpu.lock python -m pytest -q tests
-flock /tmp/b70-mxfp4-gpu.lock python scripts/m2b_capacity.py
 ```
 
-## Dense builds and usage
-
-Use the provisioned [oneAPI 2026.2 environment](ENVIRONMENT.md). All builds target bmg_g31. From the server checkout, run
+For a fresh M4 evaluation, use a non-root account with sufficient pinned memory. The reference holds 40.5 GiB of BF16 experts on the host. The test machine had 122 GiB of RAM. The runner checks GT0 idle residency, takes the shared GPU lock, rebuilds native code and checks hashes before and after each mode. Keep other GPU workloads idle.
 
 ```bash
 cd ~/b70-mxfp4
 source ./env.sh
-sha256sum -c verifier/VERIFIER.sha256
-for path in decode prefill int8; do scripts/build_kernel.sh "$path"; done
-python -m pytest -q tests
+export M4_OUTPUT="$(mktemp -d "$PWD/build/m4-replay.XXXXXXXX")"
+M4_MATH_SEED=518245501 scripts/run_m4.sh
+python scripts/check_m4_results.py "$M4_OUTPUT"
 ```
 
-The extension is imported from the repository root. Repack each immutable weight matrix once at load time. Use a fresh pack after changing the source weights.
+### Changing expert IDs and host offload (M2-B)
 
-```python
-import torch
-import mxfp4_xpu as mx
+Use [resident routing](mxfp4_dynamic/__init__.py) for changing top-eight IDs when weights fit. The [offload engine](mxfp4_offload/__init__.py) keeps 16 hot slots and two four-expert staging windows per layer by default. It reads IDs back for host scheduling even on a warm cache. See the [API examples and replay commands](USAGE.md#changing-expert-ids-and-host-offload-m2-b).
 
-n, k = 4096, 4096
-qw = torch.randint(256, (n, k // 2), device="xpu", dtype=torch.uint8)
-sc = torch.full((n, k // 32), 127, device="xpu", dtype=torch.uint8)
-packed = mx.repack_mxfp4(qw, sc)
-a = torch.randn((8, k), device="xpu", dtype=torch.bfloat16)
-y = mx.gemm_w4a16(a, packed)
-out = torch.empty((8, n), device=a.device, dtype=a.dtype)
-mx.gemm_w4a16(a, packed, out=out)  # Reuse a disjoint contiguous [M,N] buffer.
-a8 = torch.randint(-128, 128, (256, k), device="xpu", dtype=torch.int8)
-z = mx.gemm_w4a8(a8, packed)
-torch.xpu.synchronize()
-```
+## Results and limits
 
-- A is a contiguous, 64-byte-aligned XPU tensor of shape [M, K]. Use positive dimensions, N divisible by 16 and K divisible by 32. The tested workloads use M up to 2048 and K up to 28672.
-- Each byte of qw encodes two OCP E2M1 values with even K in the low nibble. Each byte of sc gives one E8M0 scale for 32 consecutive weights in the same output column. The original bytes, including both signs of zero, can be recovered from the packed representation. The pack stores exactly 17 bytes per block.
-- `mx.gemm(a, packed)` selects W4A8 for signed INT8. W4A16 uses the SYCL decode winner through M=16 and tiled prefill above it. FP16 and BF16 return the input dtype. Native INT8 returns FP32 with unit activation scale. The caller supplies integer activations directly. No implicit quantization or model-specific activation scaling is performed.
-- Calls use PyTorch's current in-order XPU queue. The caller can enqueue dependent operations immediately on that stream. Synchronize before measuring wall time or reading results from a different stream without an event dependency.
-- Losslessness applies to the weight representation. FP32 accumulation order and final downcasts still affect rounding. As with a dense GEMM, values outside the output type's range can overflow.
+| Snapshot | Reports and raw evidence |
+| :--- | :--- |
+| `m1-done` | [Dense audit](benchmarks/m1_audit.md) · [Tournament](benchmarks/m1_scoreboard.md) · [Integrated dispatcher](benchmarks/m1_combined.md) |
+| `m2a-verified` | [MoE audit](benchmarks/m2_audit.md) · [Tournament](benchmarks/m2_scoreboard.md) · [Dispatch](benchmarks/m2_dispatch.md) |
+| `m2b-verified` | [Offload audit](benchmarks/m2b_audit.md) · [Transfer and layer timings](benchmarks/m2b_scoreboard.md) |
+| `m3-verified` | [Qwen3 performance](benchmarks/m3_report.md) · [Parity and memory audit](benchmarks/m3_audit.md) |
+| `m4-verified` | [Accuracy and speculation](benchmarks/m4_report.md) · [Verification audit](benchmarks/m4_audit.md) · [Per-token results](benchmarks/m4_results/) |
+| Post-M4 inspection | [Qwen4 feasibility](benchmarks/m4_qwen4.md) · [33-shard header inventory](benchmarks/m4_qwen4_inventory.json) |
 
-## Reproduce the comparisons
+The accuracy reference dequantizes the same checkpoint. It does not measure loss against the original unquantized model. All three modes scored 7/8 on coding and 8/8 on tools. The strict 96-token math test scored 0/8 in every mode. A separately locked 512-token final-answer test scored 16/16. These are small local tests. Qwen4 requires a separate text decoder. Two-GPU scaling awaits a second B70.
 
-```bash
-source ~/b70-mxfp4/env.sh
-cd ~/b70-mxfp4
-sha256sum -c verifier/VERIFIER.sha256
-benchmarks/build_vendor.sh
-flock /tmp/b70-mxfp4-gpu.lock python verifier/mxfp4_verifier.py --self-test --vendor-baselines --csv build/new_baselines.csv
-scripts/run_tournament.sh
-scripts/run_tournament.sh --audit decode-esimd
-scripts/run_tournament.sh --audit prefill-w4a16
-scripts/run_tournament.sh --audit prefill-w4a8
-scripts/run_tournament.sh --combined
-# Includes all output elements. Returns nonzero on the recorded INT8 discrepancy.
-scripts/run_tournament.sh --audit combined
-```
+## License
 
-The runner on main checks the locked manifest and verifier history, builds from clean candidate sources, waits for GPU idle residency, and holds a single lock across the sequential runs. It scores all 12 baseline shapes in their applicable precision and batch regimes. Each candidate exposes the same entry points. Calling an unsupported precision in an isolated worktree raises an error. Run the merged checkout to use all precisions.
-
-| Worktree under ~/b70-mxfp4-wt | Git branch | Candidate |
-| --- | --- | --- |
-| decode-esimd | m1/decode-esimd | subgroup-16 SYCL with inline Xe DPAS |
-| decode-triton | m1/decode-triton | Triton-XPU |
-| prefill-w4a8 | m1/prefill-w4a8-int8 | signed byte DPAS |
-| prefill-w4a16 | m1/prefill-w4a16-dpas | FP16 and BF16 DPAS |
-
-The Python entry points, compiler bridge and benchmark harness are shared. Each branch has its own kernel source and build artifacts. The runner archives each attempt under [benchmarks/results](benchmarks/results), including failed gates. It measures speedup against the fixed [direct oneMKL medians](benchmarks/results/baselines.csv) to keep comparisons across rounds consistent. The separate CSV in the command above lets you check baseline drift without changing past scores.
-
-## Measurement details
-
-The locked verifier supplies the FP32 oracle, deterministic cases and the timer. All scored calls include output allocation and synchronization. Offline repacking is excluded. Each median uses 30 samples after eight warmups with a 64 MiB flush before every sample. Direct vendor calls reuse their output and primitive handles. Stock PyTorch allocates an output. See the [dispatch trace](benchmarks/results/dispatch.log) for the distinction between PyTorch's bundled oneDNN and the explicit oneDNN and oneMKL calls.
-
-W4A8 receives floating inputs only in the locked gate adapter. It decomposes each input exactly into signed base-128 planes, evaluates each plane with the actual INT8 kernel, and reconstructs the output in FP32. Separate native INT8 tests compare against the oracle before a single native call is timed. The two activation formats are different workloads.
-
-The supplementary tests check reused buffers, signed zero, the BF16 range limit and the endpoints of [OCP E8M0, Table 7](https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf#page=14). The locked oracle's bit shift covers exponents 1–254. The independent endpoint checks require 2^-127 at code 0 and NaN at 255. Audit runs repeat the original dimensions with fresh seeds on a non-default stream.
-
-Effective bandwidth counts one logical read of the activations, weights and scales and one write of the result. Hardware traffic can differ because many subgroups reuse the same inputs. GRF allocation comes from the IGC build dumps. Level Zero reports the loaded kernel's spill allocation separately from timing. A zero spill allocation does not measure cache traffic.
+[MIT](LICENSE) covers this project's code and documentation. External models, datasets and dependencies retain their own licenses. Model weights and corpus files are excluded from Git.
