@@ -4,7 +4,7 @@ from functools import lru_cache
 
 import torch
 
-import mxfp4_moe as moe
+from mxfp4_moe.base import Base
 from mxfp4_dynamic import resident
 from mxfp4_moe.routed import Experts
 from mxfp4_xpu import Packed
@@ -18,6 +18,26 @@ def _copy_engine(device):
     queue = CopyQueue(torch.xpu.current_stream(device).sycl_queue)
     stream = torch.xpu.get_stream_from_external(queue.ptr, device=device)
     return queue, stream
+
+
+class _Batch(Base):
+    """Address sparse arena slots directly with the installed fused M2 kernels."""
+    fused = True
+
+    def __init__(self, device, capacity, entries, rows, order, descriptors):
+        counts = [0] * capacity
+        for expert, slot in entries:
+            counts[slot] = len(rows[expert])
+        super().__init__(tuple(counts), device)
+        self.mode = next((r for r in (1, 4, 8) if max(counts) <= r), 16)
+        self.start = len(order)
+        self.offset = len(descriptors)
+        for expert, slot in entries:
+            first = len(order) - self.start
+            order.extend(rows[expert])
+            for i in range(0, counts[slot], self.mode):
+                descriptors.append((slot, first + i, min(self.mode, counts[slot] - i)))
+        self.tiles = len(descriptors) - self.offset
 
 
 class _Bank:
@@ -67,6 +87,7 @@ class Engine:
         self._memory.record_stream(self._copy)
         # Also orders potential reuse of a cached allocator block on first use.
         self._done = torch.xpu.current_stream(self.device).record_event()
+        self._failed = False
         self._lru = OrderedDict()
         self.misses = 0
         self.profile = False
@@ -157,6 +178,26 @@ class Engine:
         if not batches:
             return x.new_empty(x.shape, dtype=torch.float32)
 
+        # An interrupted submission may already have overwritten a cache
+        # slot. Invalidate before reuse, even if the failure was a host OOM.
+        if self._failed:
+            raise RuntimeError("previous upload failed, recreate this engine")
+        self._failed = True
+        try:
+            result = self._run(x.resolve_neg(), ids, coeff.resolve_neg(), stream,
+                               live, assignments, batches, updated)
+        except BaseException:
+            self._lru.clear()
+            self.misses = 0
+            stream.synchronize()
+            self._copy.synchronize()
+            self._failed = False
+            raise
+        self._lru = updated
+        self._failed = False
+        return result
+
+    def _run(self, x, ids, coeff, stream, live, assignments, batches, updated):
         # Host scheduling still needs the live IDs. A hit-only top-8 call
         # needs just one small slot map, no new grouped plans or scatter.
         if (not self.misses and ids.size(1) == 8 and len(x) <= 1024
@@ -167,7 +208,6 @@ class Engine:
             start = self._begin(stream)
             result = resident(x, slots, coeff.float().contiguous(), self._resident)
             self._done = self._finish("compute", stream, start)
-            self._lru = updated
             return result
 
         # The synchronous ID read already waited for the previous reader.
@@ -175,21 +215,19 @@ class Engine:
         # hits lead the list, they can run during the first cache fill.
         released = [None, None, None]
         ready = [self._transfer(batch, released) for batch in batches[:2]]
-        positions, jobs = [], []
-        for index, entries, _ in batches:
-            bank = self._banks[index]
-            counts = [0] * bank.slots
-            first = len(positions)
-            for expert, slot in sorted(entries, key=lambda pair: pair[1]):
-                rows = assignments[expert]
-                counts[slot] = len(rows)
-                positions.extend(rows)
-            jobs.append((moe.prepare(counts, self.device, backend="fused"), first, len(positions)))
-
-        order = torch.tensor(positions, dtype=torch.long, device=self.device)
+        positions, descriptors = [], []
+        jobs = [_Batch(self.device, self._banks[index].slots, entries,
+                       assignments, positions, descriptors)
+                for index, entries, _ in batches]
+        order = torch.tensor(positions, dtype=torch.long, pin_memory=True).to(
+            self.device, non_blocking=True)
+        table = torch.tensor(descriptors, dtype=torch.int32, pin_memory=True).to(
+            self.device, non_blocking=True)
         a = x.index_select(0, order // ids.shape[1])
         output = torch.empty(a.shape, device=self.device, dtype=torch.float32)
-        for i, (plan, first, end) in enumerate(jobs):
+        for i, plan in enumerate(jobs):
+            first, end = plan.start, plan.start + plan.m
+            plan.meta = table.narrow(0, plan.offset, plan.tiles)
             if ready[i] is not None:
                 stream.wait_event(ready[i])
             index = batches[i][0]
@@ -202,5 +240,4 @@ class Engine:
             if i + 2 < len(batches):
                 ready.append(self._transfer(batches[i+2], released))
         self._done = released[batches[-1][0]]
-        self._lru = updated
         return (output.view(*ids.shape, self.h) * coeff.float().unsqueeze(-1)).sum(1)
