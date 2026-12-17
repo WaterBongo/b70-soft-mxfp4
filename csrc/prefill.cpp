@@ -11,13 +11,10 @@ using i32x8 = int __attribute__((ext_vector_type(8)));
 using f32x8 = float __attribute__((ext_vector_type(8)));
 using bf16 = sycl::ext::oneapi::bfloat16;
 using u32x4 = unsigned int __attribute__((ext_vector_type(4)));
-using u16x16 = unsigned short __attribute__((ext_vector_type(16)));
 using u16x32 = unsigned short __attribute__((ext_vector_type(32)));
 }  // namespace
 
 #ifdef __SYCL_DEVICE_ONLY__
-SYCL_EXTERNAL extern "C" u16x16 __builtin_IB_subgroup_block_read_flat_u16_m8k16v2(
-    intptr_t, int, int, int, coord);
 SYCL_EXTERNAL extern "C" u16x32 __builtin_IB_subgroup_block_read_flat_u16_m16k16v2(
     intptr_t, int, int, int, coord);
 SYCL_EXTERNAL extern "C" void __builtin_IB_subgroup_block_read_prefetch_u16_m8k16v2(
@@ -159,23 +156,37 @@ inline void wide_mad(const void *a, int m, int k, int t, int row, f32x8 (&left)[
                      const i32x8 &r0, const i32x8 &r1, float sl, float sr) {
 #ifdef __SYCL_DEVICE_ONLY__
 #pragma unroll
-  for (int i = 0; i < 8; ++i) {
-    auto block = __builtin_IB_subgroup_block_read_flat_u16_m8k16v2(
+  for (int i = 0; i < 4; ++i) {
+    auto block = __builtin_IB_subgroup_block_read_flat_u16_m16k16v2(
         reinterpret_cast<intptr_t>(a), 2 * k - 1, m - 1, 2 * k - 1,
-        coord{t * 32, row + i * 8});
-    auto a0 = sycl::bit_cast<i16x8>(block.lo);
-    auto a1 = sycl::bit_cast<i16x8>(block.hi);
-    f32x8 lo, hi;
-    mul<BF>(lo, a0, l0);
-    mul<BF>(hi, a0, r0);
-    mad<BF>(lo, a1, l1);
-    mad<BF>(hi, a1, r1);
-    left[i] += lo * sl;
-    right[i] += hi * sr;
+        coord{t * 32, row + i * 16});
+    auto a00 = sycl::bit_cast<i16x8>(block.lo.lo);
+    auto a01 = sycl::bit_cast<i16x8>(block.lo.hi);
+    auto a10 = sycl::bit_cast<i16x8>(block.hi.lo);
+    auto a11 = sycl::bit_cast<i16x8>(block.hi.hi);
+    f32x8 lo, hi, lo2, hi2;
+    mul<BF>(lo, a00, l0);
+    mul<BF>(hi, a00, r0);
+    mul<BF>(lo2, a01, l0);
+    mul<BF>(hi2, a01, r0);
+    mad<BF>(lo, a10, l1);
+    mad<BF>(hi, a10, r1);
+    mad<BF>(lo2, a11, l1);
+    mad<BF>(hi2, a11, r1);
+    left[i*2] += lo * sl;
+    right[i*2] += hi * sr;
+    left[i*2+1] += lo2 * sl;
+    right[i*2+1] += hi2 * sr;
   }
 #else
   std::abort();
 #endif
+}
+
+template <bool BF>
+inline void expand_panel(u32x4 v, unsigned e, i32x8 &lo, i32x8 &hi) {
+  lo = join(expand<BF>(v[0], e), expand<BF>(v[1], e));
+  hi = join(expand<BF>(v[2], e), expand<BF>(v[3], e));
 }
 
 template <bool BF>
@@ -201,14 +212,20 @@ void run_wide(sycl::queue &q, const void *a, const uint8_t *w, const uint8_t *s,
     f32x8 left[8] = {}, right[8] = {};
     for (int t = 0; t < groups; ++t) {
       int li = base + t * 16, ri = li + groups * 16;
-      u32x4 l = weights[li], r = weights[ri];
       unsigned le = s[li], re = s[ri];
+      u32x4 l = weights[li], r = weights[ri];
       float sl = block_scale<BF>(le), sr = block_scale<BF>(re);
       prefetch_a<64>(a, m, k, t + 3, row + (col % 4) * 16);
-      i32x8 l0 = join(expand<BF>(l[0], le), expand<BF>(l[1], le));
-      i32x8 l1 = join(expand<BF>(l[2], le), expand<BF>(l[3], le));
-      i32x8 r0 = join(expand<BF>(r[0], re), expand<BF>(r[1], re));
-      i32x8 r1 = join(expand<BF>(r[2], re), expand<BF>(r[3], re));
+      i32x8 l0, l1, r0, r1;
+      // For normal BF16 panels both unpack biases are immediate constants.
+      // If any column needs a high E8M0 code, retain each lane's own bias.
+      if (!BF || sycl::all_of_group(it.get_sub_group(), le <= 246 && re <= 246)) {
+        expand_panel<BF>(l, 0, l0, l1);
+        expand_panel<BF>(r, 0, r0, r1);
+      } else {
+        expand_panel<BF>(l, le, l0, l1);
+        expand_panel<BF>(r, re, r0, r1);
+      }
       wide_mad<BF>(a, m, k, t, row, left, right, l0, l1, r0, r1, sl, sr);
     }
 #pragma unroll
