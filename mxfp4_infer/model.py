@@ -68,7 +68,14 @@ class Layer:
     def moe(self, x):
         # Match the BF16 router rounding before the FP32 M2 reduction.
         p = F.linear(x, self.router).float().softmax(-1)
-        c, ids = p.topk(8, dim=-1)
+        # Large row counts select a spilling PyTorch subgroup sort on Xe2.
+        # Partition the independent tokens, never the expert dimension.
+        if p.shape[0] <= 128:
+            c, ids = p.topk(8, dim=-1)
+        else:
+            selected = [part.topk(8, dim=-1) for part in p.split(128)]
+            c = torch.cat([part.values for part in selected])
+            ids = torch.cat([part.indices for part in selected])
         coeff = (c / c.sum(-1, keepdim=True)).bfloat16().float()
         if self.engine is not None:
             return self.engine(x, ids, coeff)
