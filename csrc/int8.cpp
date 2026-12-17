@@ -93,7 +93,13 @@ void launch(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
             for (int t = stripe; t < groups; t += stripes) {
                 int8v b = expand(raw);
                 float factor = half_scale(e);
-                if (t + stripes < groups) {
+                if constexpr (grf == 128 && rows == 64) {
+                    // Keep the next panel read independent of loop control.
+                    // The final iteration can safely reread its own panel.
+                    idx += (t + stripes < groups) ? 16 * stripes : 0;
+                    raw = weights[idx];
+                    e = s[idx];
+                } else if (t + stripes < groups) {
                     idx += 16 * stripes;
                     raw = weights[idx];
                     e = s[idx];
