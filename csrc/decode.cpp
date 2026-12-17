@@ -1,4 +1,5 @@
 #include <sycl/sycl.hpp>
+#include <sycl/ext/oneapi/experimental/enqueue_functions.hpp>
 #include <sycl/ext/intel/experimental/grf_size_properties.hpp>
 #include <cstdint>
 
@@ -108,9 +109,9 @@ struct SmallGRF {
   F body;
   auto get(sycl::ext::oneapi::experimental::properties_tag) const {
     return sycl::ext::oneapi::experimental::properties{
-        sycl::ext::intel::experimental::grf_size<128>};
+        sycl::ext::intel::experimental::grf_size<128>,
+        sycl::ext::oneapi::experimental::sub_group_size<16>};
   }
-  [[sycl::reqd_sub_group_size(16)]]
   void operator()(sycl::nd_item<1> item) const { body(item); }
 };
 
@@ -125,7 +126,7 @@ void launch(sycl::queue &q, const uint16_t *a, const Words *w, const uint8_t *s,
   constexpr int Threads = 16 * Groups;
   const int blocks = k / 32;
   const size_t tiles = size_t(n / 16) * ((m + Rows - 1) / Rows);
-  q.submit([&](sycl::handler &h) {
+  sycl::ext::oneapi::experimental::submit(q, [&](sycl::handler &h) {
     sycl::local_accessor<float, 1> partials(Rows * Threads, h);
     h.parallel_for<DecodeKernel<BF, Rows, Groups>>(
         sycl::nd_range<1>(tiles * Threads, Threads),
@@ -190,14 +191,21 @@ void dispatch(sycl::queue &q, const void *a, const uint8_t *w, const uint8_t *s,
   const auto *x = static_cast<const uint16_t *>(a);
   const auto *packed = reinterpret_cast<const Words *>(w);
   auto *y = static_cast<uint16_t *>(out);
-  if (m == 1)
-    launch<BF, 1, 16>(q, x, packed, s, y, m, n, k);
-  else if (m <= 4)
-    launch<BF, 4, 16>(q, x, packed, s, y, m, n, k);
-  else if (m <= 8)
-    launch<BF, 8, 16>(q, x, packed, s, y, m, n, k);
+  const auto run = [&]<int Groups>() {
+    if (m == 1)
+      launch<BF, 1, Groups>(q, x, packed, s, y, m, n, k);
+    else if (m <= 4)
+      launch<BF, 4, Groups>(q, x, packed, s, y, m, n, k);
+    else if (m <= 8)
+      launch<BF, 8, Groups>(q, x, packed, s, y, m, n, k);
+    else
+      launch<BF, 16, Groups>(q, x, packed, s, y, m, n, k);
+  };
+  // For short rows, use fewer subgroups to amortize the reduction.
+  if (k / 32 < 16 * 16)
+    run.template operator()<8>();
   else
-    launch<BF, 16, 16>(q, x, packed, s, y, m, n, k);
+    run.template operator()<16>();
 }
 }  // namespace
 
