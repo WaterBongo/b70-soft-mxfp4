@@ -21,6 +21,7 @@ SYCL_EXTERNAL extern "C" ushort32 __builtin_IB_subgroup_block_read_flat_u8_m32k3
 #endif
 
 namespace {
+template<bool late_shuffle>
 inline int8v expand(words4 raw) {
     // Compute four doubled E2M1 values at once in independent byte fields.
     // No arithmetic operation carries into the adjacent byte. For magnitude
@@ -29,9 +30,15 @@ inline int8v expand(words4 raw) {
 #pragma unroll
     for (int i = 0; i < 8; ++i) {
         unsigned word = raw[i / 2] >> (8 * (i % 2));
-        // [k0,k2,k1,k3] -> [k0,0,k1,0,k2,0,k3,0] in nibble order.
-        unsigned pairs = (word & 255u) | ((word >> 8) & 0xff00u);
-        unsigned x = (pairs | (pairs << 12)) & 0x0f0f0f0fu;
+        // Interleave now or after expansion. The latter helps IGC
+        // schedule full 64-row tiles in the 128-GRF variant.
+        unsigned x;
+        if constexpr (late_shuffle) {
+            x = (word & 0x000f000fu) | ((word << 4) & 0x0f000f00u);
+        } else {
+            unsigned pairs = (word & 255u) | ((word >> 8) & 0xff00u);
+            x = (pairs | (pairs << 12)) & 0x0f0f0f0fu;
+        }
         unsigned mag = x & 0x07070707u;
         unsigned hi = (mag >> 2) & 0x01010101u;
         unsigned seven = (mag + 0x01010101u) & 0x08080808u;
@@ -39,7 +46,13 @@ inline int8v expand(words4 raw) {
         // The 7-bit xor followed by +1 and a sign flip maps -0 to 0.
         unsigned sign = (x >> 3) & 0x01010101u;
         unsigned y = ((twice ^ (sign * 127u)) + sign) ^ (sign << 7);
-        b[i] = sycl::bit_cast<int>(y);
+        if constexpr (late_shuffle) {
+            using bytes4 = unsigned char __attribute__((ext_vector_type(4)));
+            auto z = sycl::bit_cast<bytes4>(y);
+            b[i] = sycl::bit_cast<int>(__builtin_shufflevector(z, z, 0, 2, 1, 3));
+        } else {
+            b[i] = sycl::bit_cast<int>(y);
+        }
     }
     return b;
 }
@@ -91,7 +104,7 @@ void launch(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
             auto raw = weights[idx];
             auto e = s[idx];
             for (int t = stripe; t < groups; t += stripes) {
-                int8v b = expand(raw);
+                int8v b = expand<(rows == 64 && grf == 128)>(raw);
                 float factor = half_scale(e);
                 if constexpr (grf == 128 && rows == 64) {
                     // Keep the next panel read independent of loop control.
