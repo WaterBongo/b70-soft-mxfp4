@@ -1,4 +1,5 @@
 #include <sycl/sycl.hpp>
+#include <sycl/ext/intel/experimental/grf_size_properties.hpp>
 #include <cstdint>
 
 // One workgroup owns [Rows,16] outputs. Its SIMD16 subgroups stripe the
@@ -102,6 +103,17 @@ inline Vec<float, R> dpas(Vec<float, R> c, Vec<uint16_t, R> a, Pairs b) {
   return c;
 }
 
+template<class F>
+struct SmallGRF {
+  F body;
+  auto get(sycl::ext::oneapi::experimental::properties_tag) const {
+    return sycl::ext::oneapi::experimental::properties{
+        sycl::ext::intel::experimental::grf_size<128>};
+  }
+  [[sycl::reqd_sub_group_size(16)]]
+  void operator()(sycl::nd_item<1> item) const { body(item); }
+};
+
 template<bool BF, int Rows, int Groups>
 class DecodeKernel;
 
@@ -117,7 +129,7 @@ void launch(sycl::queue &q, const uint16_t *a, const Words *w, const uint8_t *s,
     sycl::local_accessor<float, 1> partials(Rows * Threads, h);
     h.parallel_for<DecodeKernel<BF, Rows, Groups>>(
         sycl::nd_range<1>(tiles * Threads, Threads),
-        [=](sycl::nd_item<1> item) [[sycl::reqd_sub_group_size(16)]] {
+        SmallGRF{[=](sycl::nd_item<1> item) {
           auto sg = item.get_sub_group();
           const int lane = sg.get_local_linear_id();
           const int group = sg.get_group_linear_id();
@@ -168,7 +180,7 @@ void launch(sycl::queue &q, const uint16_t *a, const Words *w, const uint8_t *s,
             using Output = std::conditional_t<BF, BF16, sycl::half>;
             out[(first + r) * n + col] = sycl::bit_cast<uint16_t>(Output(value));
           }
-        });
+        }});
   });
 }
 
