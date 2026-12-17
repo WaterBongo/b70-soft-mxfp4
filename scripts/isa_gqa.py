@@ -2,6 +2,8 @@
 
 Supply the original _native.so first, followed by test shared objects. Build
 standalone gqa.cpp variants with the same device flags as build_native.sh.
+Give both kernel classes unique names in every variant, including the
+finalizer, to prevent collisions in the SYCL program registry.
 The first argument supplies the bitwise reference. Each timing streams 48
 different KV buffers, sharing one scratch allocation as in the model.
 """
@@ -35,7 +37,6 @@ def run(paths, trace, seed):
         tracer = ct.CDLL("build/spills.so")
     print(json.dumps(dict(seed=seed, device=torch.xpu.get_device_name(),
                           libs={p.name: sha256(p.read_bytes()).hexdigest() for p in paths})))
-    results = []
     for b, seq in [(1, 1), (8, 1), (16, 1), (1, 5), (1, 9)]:
         for pos in (128, 512, 2048):
             cap = pos + seq + 13
@@ -77,7 +78,6 @@ def run(paths, trace, seed):
                             samples[i].append(dt)
             row = dict(batch=b, seq=seq, prefix=pos, identical=True, ns_48=samples,
                        us=[round(median(s)/48000, 3) for s in samples if s])
-            results.append(row)
             print(json.dumps(row), flush=True)
             del kv, q, out, args, partial
 
