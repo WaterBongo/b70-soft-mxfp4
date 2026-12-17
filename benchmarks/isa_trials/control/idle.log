@@ -1,0 +1,14 @@
+GT0 idle residency before run 100.0%
+build/m2b_trace.so: OK
+mxfp4_dynamic/_dynamic.cpython-312-x86_64-linux-gnu.so: OK
+mxfp4_infer/_fused.cpython-312-x86_64-linux-gnu.so: OK
+mxfp4_infer/_mxfp8.cpython-312-x86_64-linux-gnu.so: OK
+mxfp4_infer/_native.cpython-312-x86_64-linux-gnu.so: OK
+mxfp4_moe/_native.cpython-312-x86_64-linux-gnu.so: OK
+mxfp4_offload/_copy_queue.cpython-312-x86_64-linux-gnu.so: OK
+mxfp4_xpu/_decode.cpython-312-x86_64-linux-gnu.so: OK
+mxfp4_xpu/_int8.cpython-312-x86_64-linux-gnu.so: OK
+mxfp4_xpu/_prefill.cpython-312-x86_64-linux-gnu.so: OK
+2048x4096x4096 torch.bfloat16 697.689 us 60.869 GB/s 98.496 T/s 0.582x
+2048x4096x4096 torch.float16 541.815 us 78.380 GB/s 126.832 T/s 0.749x
+2048x4096x4096 torch.int8 695.847 us 73.085 GB/s 98.757 T/s 0.583x

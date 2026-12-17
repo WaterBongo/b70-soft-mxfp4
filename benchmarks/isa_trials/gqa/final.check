@@ -1,0 +1,16 @@
+{"seed": 281154539, "device": "Intel(R) Arc(TM) Pro B70 Graphics", "libs": {"_native.cpython-312-x86_64-linux-gnu.so": "3462de2e663a098893ab9c666a3e8ced80706f938651bc355b49aa883c311373", "selected.so": "54466db5c03f8ce0b75ee6af8798ea810fddfa427b0b57aa3cb4816b0e9e0d0d"}}
+{"batch": 1, "seq": 1, "prefix": 128, "identical": true, "ns_48": [[], []], "us": []}
+{"batch": 1, "seq": 1, "prefix": 512, "identical": true, "ns_48": [[], []], "us": []}
+{"batch": 1, "seq": 1, "prefix": 2048, "identical": true, "ns_48": [[], []], "us": []}
+{"batch": 8, "seq": 1, "prefix": 128, "identical": true, "ns_48": [[], []], "us": []}
+{"batch": 8, "seq": 1, "prefix": 512, "identical": true, "ns_48": [[], []], "us": []}
+{"batch": 8, "seq": 1, "prefix": 2048, "identical": true, "ns_48": [[], []], "us": []}
+{"batch": 16, "seq": 1, "prefix": 128, "identical": true, "ns_48": [[], []], "us": []}
+{"batch": 16, "seq": 1, "prefix": 512, "identical": true, "ns_48": [[], []], "us": []}
+{"batch": 16, "seq": 1, "prefix": 2048, "identical": true, "ns_48": [[], []], "us": []}
+{"batch": 1, "seq": 5, "prefix": 128, "identical": true, "ns_48": [[], []], "us": []}
+{"batch": 1, "seq": 5, "prefix": 512, "identical": true, "ns_48": [[], []], "us": []}
+{"batch": 1, "seq": 5, "prefix": 2048, "identical": true, "ns_48": [[], []], "us": []}
+{"batch": 1, "seq": 9, "prefix": 128, "identical": true, "ns_48": [[], []], "us": []}
+{"batch": 1, "seq": 9, "prefix": 512, "identical": true, "ns_48": [[], []], "us": []}
+{"batch": 1, "seq": 9, "prefix": 2048, "identical": true, "ns_48": [[], []], "us": []}

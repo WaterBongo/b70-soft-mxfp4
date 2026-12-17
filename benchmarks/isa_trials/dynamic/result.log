@@ -1,0 +1,8 @@
+seed 465978203
+_dynamic.cpython-312-x86_64-linux-gnu asr stream fixed fixedst localst
+1 mean routes 8.0
+1 ms 2.127 2.1589 2.1461 2.0999 2.0887 2.0819
+8 mean routes 34.598958333333336
+8 ms 7.9182 7.8512 7.572 7.7214 7.4098 7.402
+16 mean routes 40.770833333333336
+16 ms 9.4622 9.3674 9.1932 9.199 8.9899 8.9736

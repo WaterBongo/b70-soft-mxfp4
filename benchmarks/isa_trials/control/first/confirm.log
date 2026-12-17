@@ -1,0 +1,20 @@
+GT0 idle residency before run 99.9%
+p1w16 1543321478
+512x8192x8192 torch.float16 512.331 us 102.334 GB/s 134.131 T/s 0.980x
+2048x4096x4096 torch.float16 522.917 us 81.212 GB/s 131.416 T/s 0.776x
+GT0 idle residency before run 99.9%
+p1p9 2025691119
+512x8192x8192 torch.float16 533.022 us 98.361 GB/s 128.924 T/s 0.942x
+2048x4096x4096 torch.float16 554.224 us 76.625 GB/s 123.992 T/s 0.732x
+GT0 idle residency before run 100.0%
+p1w16 1168312486
+512x8192x8192 torch.float16 517.839 us 101.245 GB/s 132.704 T/s 0.969x
+2048x4096x4096 torch.float16 527.153 us 80.560 GB/s 130.360 T/s 0.770x
+GT0 idle residency before run 99.9%
+p1p7 1784393196
+512x8192x8192 torch.float16 536.397 us 97.743 GB/s 128.113 T/s 0.936x
+2048x4096x4096 torch.float16 612.983 us 69.280 GB/s 112.107 T/s 0.662x
+GT0 idle residency before run 99.8%
+p1w16 753993934
+512x8192x8192 torch.float16 516.227 us 101.562 GB/s 133.119 T/s 0.972x
+2048x4096x4096 torch.float16 523.959 us 81.051 GB/s 131.154 T/s 0.775x

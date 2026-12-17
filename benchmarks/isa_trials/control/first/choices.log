@@ -1,0 +1,44 @@
+GT0 idle residency before run 99.8%
+base 82477581
+512x8192x8192 torch.float16 543.648 us 96.439 GB/s 126.404 T/s 0.923x
+2048x4096x4096 torch.float16 602.036 us 70.540 GB/s 114.145 T/s 0.674x
+GT0 idle residency before run 99.8%
+p1 569163171
+512x8192x8192 torch.float16 535.766 us 97.858 GB/s 128.264 T/s 0.937x
+2048x4096x4096 torch.float16 551.220 us 77.042 GB/s 124.668 T/s 0.736x
+GT0 idle residency before run 99.9%
+p1p7 1747762191
+512x8192x8192 torch.float16 533.784 us 98.221 GB/s 128.740 T/s 0.940x
+2048x4096x4096 torch.float16 533.283 us 79.634 GB/s 128.861 T/s 0.761x
+GT0 idle residency before run 99.9%
+p1p9 1540738882
+512x8192x8192 torch.float16 542.727 us 96.603 GB/s 126.619 T/s 0.925x
+2048x4096x4096 torch.float16 524.870 us 80.910 GB/s 130.927 T/s 0.773x
+GT0 idle residency before run 99.8%
+p1step 1139197324
+512x8192x8192 torch.float16 530.899 us 98.755 GB/s 129.440 T/s 0.945x
+2048x4096x4096 torch.float16 549.738 us 77.250 GB/s 125.004 T/s 0.738x
+GT0 idle residency before run 99.4%
+p1w16 1781231113
+512x8192x8192 torch.float16 513.162 us 102.168 GB/s 133.914 T/s 0.978x
+2048x4096x4096 torch.float16 523.738 us 81.085 GB/s 131.210 T/s 0.775x
+GT0 idle residency before run 99.8%
+p1cache 573563745
+512x8192x8192 torch.float16 572.842 us 91.524 GB/s 119.962 T/s 0.876x
+2048x4096x4096 torch.float16 562.777 us 75.460 GB/s 122.108 T/s 0.721x
+GT0 idle residency before run 99.8%
+p1r8 31153051
+512x8192x8192 torch.float16 608.406 us 86.174 GB/s 112.950 T/s 0.825x
+2048x4096x4096 torch.float16 635.086 us 66.869 GB/s 108.205 T/s 0.639x
+GT0 idle residency before run 100.0%
+p1l1 1242802308
+512x8192x8192 torch.float16 575.957 us 91.029 GB/s 119.314 T/s 0.872x
+2048x4096x4096 torch.float16 587.514 us 72.283 GB/s 116.967 T/s 0.691x
+GT0 idle residency before run 99.8%
+p1plain 1456529829
+512x8192x8192 torch.float16 556.046 us 94.289 GB/s 123.586 T/s 0.903x
+2048x4096x4096 torch.float16 558.941 us 75.978 GB/s 122.946 T/s 0.726x
+GT0 idle residency before run 99.9%
+p1z 1209085790
+512x8192x8192 torch.float16 610.820 us 85.833 GB/s 112.504 T/s 0.822x
+2048x4096x4096 torch.float16 546.303 us 77.736 GB/s 125.790 T/s 0.743x

@@ -1,0 +1,25 @@
+Pair 1 m5 433dc17650839d3630dbb0c7565f2932d3e2a1ba seed=1630231442
+GT0 idle residency before run 99.8%
+Pair 1 isa fba3d77ff8709c5161e23b65f7e3cb8b836b027b seed=1630231442
+GT0 idle residency before run 99.7%
+Pair 2 isa fba3d77ff8709c5161e23b65f7e3cb8b836b027b seed=1831538390
+GT0 idle residency before run 99.8%
+Pair 2 m5 433dc17650839d3630dbb0c7565f2932d3e2a1ba seed=1831538390
+GT0 idle residency before run 99.8%
+Pair 3 m5 433dc17650839d3630dbb0c7565f2932d3e2a1ba seed=962623417
+GT0 idle residency before run 100.0%
+Pair 3 isa fba3d77ff8709c5161e23b65f7e3cb8b836b027b seed=962623417
+GT0 idle residency before run 99.8%
+Pair 4 isa fba3d77ff8709c5161e23b65f7e3cb8b836b027b seed=805916144
+GT0 idle residency before run 99.8%
+Pair 4 m5 433dc17650839d3630dbb0c7565f2932d3e2a1ba seed=805916144
+GT0 idle residency before run 100.0%
+Pair 5 m5 433dc17650839d3630dbb0c7565f2932d3e2a1ba seed=1212124540
+GT0 idle residency before run 100.0%
+Pair 5 isa fba3d77ff8709c5161e23b65f7e3cb8b836b027b seed=1212124540
+GT0 idle residency before run 99.7%
+Pair 6 isa fba3d77ff8709c5161e23b65f7e3cb8b836b027b seed=63140704
+GT0 idle residency before run 99.8%
+Pair 6 m5 433dc17650839d3630dbb0c7565f2932d3e2a1ba seed=63140704
+GT0 idle residency before run 100.0%
+PASS
