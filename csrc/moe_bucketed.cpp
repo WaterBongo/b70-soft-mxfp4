@@ -27,7 +27,7 @@ inline void project(sycl::nd_item<1> it, const uint16_t *x, const Words *w,
     // Keep large finite BF16 activations in range during the K=32 dot.
     const uint32_t rebias = BF && e <= 246 ? 8u : 0u;
     const float scale = e8m0(e + rebias);
-    const uint16_t bias = (2 * (127 - rebias) - 3) << 3;
+    const uint32_t bias = rebias ? 0x3b003b00u : 0x3f003f00u;
     Pairs b[2];
 #pragma unroll
     for (int t = 0; t < 2; ++t) {

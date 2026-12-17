@@ -35,7 +35,7 @@ void launch(sycl::queue &q, const uint16_t *a, const Words *w, const uint8_t *s,
             const uint32_t e = s[idx];
             const uint32_t rebias = BF && e <= 246 ? 8u : 0u;
             const float scale = e8m0(e + rebias);
-            const uint16_t biased_exp = (2 * (127 - rebias) - 3) << 3;
+            const uint32_t biased_exp = rebias ? 0x3b003b00u : 0x3f003f00u;
 
             Pairs b[2];
 #pragma unroll

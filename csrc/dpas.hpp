@@ -44,13 +44,12 @@ inline Vec<uint16_t, 2 * Rows> load_a(const uint16_t *a, int m, int k,
 }
 
 // The offline permutation places consecutive k values in matching
-// nibbles of a word's two halves. BF16 treats all eight magnitude nibbles
-// independently. Adding six raises bit 3 iff x >= 2, adding seven
-// tests x != 0. The reconstructed (exponent:mantissa) is
-//     x + [x>=2] + (2*bias-3)*[x!=0].
-// Adding [x>=2] never overflows a nibble (7 -> 8).
+// nibbles of a word's two halves. BF16 uses either 0x3b00 or 0x3f00
+// in each half. Magnitude 1 (0.5) lands exactly on this bias. Keep
+// the low three bits for 2..7, suppress the bias entirely for either
+// signed zero. All packed adds are carry-free across their fields.
 template<bool BF>
-inline void unpack(Pairs &b, int start, uint32_t word, uint16_t biased_exp) {
+inline void unpack(Pairs &b, int start, uint32_t word, uint32_t bias) {
   // FP16 DPAS on Xe2 accepts the unmodified E2M1 exponent/fraction at
   // 2^-14 scale, including 0.5 * 2^-14. Undo this after the 32-way dot.
   if constexpr (!BF) {
@@ -61,18 +60,26 @@ inline void unpack(Pairs &b, int start, uint32_t word, uint16_t biased_exp) {
     }
     return;
   }
-  constexpr int shift = 6;
   const uint32_t x = word & 0x77777777u;
-  const uint32_t mant = x + (((x + 0x66666666u) >> 3) & 0x11111111u);
   const uint32_t nz = x + 0x77777777u;
+  const uint32_t mag = x & (0x66666666u | (x >> 1) | (x >> 2));
 #pragma unroll
   for (int i = 0; i < 4; ++i) {
     const int offset = 4 * i;
     const uint32_t sign = (word << (12 - offset)) & 0x80008000u;
-    const uint32_t bits = offset <= shift ? mant << (shift - offset)
-                                         : mant >> (offset - shift);
-    const uint32_t exp = ((nz >> offset) & 0x00080008u) * biased_exp;
-    b[start + i] = sign | (exp + (bits & (0x000f000fu << shift)));
+    const uint32_t bits = ((mag >> offset) & 0x00070007u) << 6;
+    // Shift the nonzero test (x + 7 sets nibble bit 3 iff x != 0)
+    // into each signed halfword's MSB. A single packed ASR broadcasts
+    // both bits, avoiding SIMD16 mul acc0 + macl and cross-lane borrows.
+    uint32_t mask = 0;
+#ifdef __SYCL_DEVICE_ONLY__
+    asm("{\n"
+        ".decl flags v_type=G type=W num_elts=32 alias=<%1,0>\n"
+        ".decl ms v_type=G type=W num_elts=32 alias=<%0,0>\n"
+        "asr (M1_NM,32) ms(0,0)<1> flags(0,0)<1;1,0> 15:w\n"
+        "}\n" : "=rw"(mask) : "rw"(nz << (12 - offset)));
+#endif
+    b[start + i] = sign | ((mask & bias) + bits);
   }
 }
 

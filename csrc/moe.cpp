@@ -12,7 +12,7 @@ inline void accumulate(Vec<float, Rows> &sum, Vec<uint16_t, 2 * Rows> a,
   // Leave room for 32 products with maximum magnitude 6 * max_bf16.
   const unsigned shift = BF && exponent <= 246 ? 8 : 0;
   const float scale = e8m0(exponent + shift);
-  const uint16_t bias = (2 * (127 - shift) - 3) << 3;
+  const uint32_t bias = shift ? 0x3b003b00u : 0x3f003f00u;
   Pairs b[2];
 #pragma unroll
   for (int t = 0; t < 2; ++t) {
