@@ -1,0 +1,57 @@
+device=Intel(R) Arc(TM) Pro B70 Graphics torch=2.16.0+xpu direct oneDNN=3.13.2
+Gate 1 dense adapter: onemkl_bf16
+[Gate 1 VERIFIER] ALL 9 MXFP4 (torch.bfloat16) cases PASSED (rel_l2 <= 0.001)
+Gate 1 dense adapter: torch_bf16
+[Gate 1 VERIFIER] ALL 9 MXFP4 (torch.bfloat16) cases PASSED (rel_l2 <= 0.001)
+Gate 1 dense adapter: onednn_bf16
+[Gate 1 VERIFIER] ALL 9 MXFP4 (torch.bfloat16) cases PASSED (rel_l2 <= 0.001)
+Gate 1 dense adapter: onednn_int8
+[Gate 1 VERIFIER] ALL 9 MXFP4 (torch.bfloat16) cases PASSED (rel_l2 <= 0.001)
+   1 4096  4096 onemkl_bf16     69.204 us    0.485 TFLOPS  485.099 GB/s  1.000x vs oneMKL BF16
+   1 4096  4096 torch_bf16      74.342 us    0.451 TFLOPS  451.573 GB/s  0.931x vs oneMKL BF16
+   1 4096  4096 onednn_bf16     70.096 us    0.479 TFLOPS  478.926 GB/s  0.987x vs oneMKL BF16
+   1 4096  4096 onednn_int8     38.768 us    0.866 TOPS    433.288 GB/s  1.785x vs oneMKL BF16
+   1 4096 14336 onemkl_bf16    209.334 us    0.561 TFLOPS  561.196 GB/s  1.000x vs oneMKL BF16
+   1 4096 14336 torch_bf16     213.861 us    0.549 TFLOPS  549.317 GB/s  0.979x vs oneMKL BF16
+   1 4096 14336 onednn_bf16    209.294 us    0.561 TFLOPS  561.303 GB/s  1.000x vs oneMKL BF16
+   1 4096 14336 onednn_int8    109.154 us    1.076 TOPS    538.239 GB/s  1.918x vs oneMKL BF16
+   1 8192 28672 onemkl_bf16    793.743 us    0.592 TFLOPS  591.924 GB/s  1.000x vs oneMKL BF16
+   1 8192 28672 torch_bf16     794.604 us    0.591 TFLOPS  591.283 GB/s  0.999x vs oneMKL BF16
+   1 8192 28672 onednn_bf16    789.766 us    0.595 TFLOPS  594.905 GB/s  1.005x vs oneMKL BF16
+   1 8192 28672 onednn_int8    400.862 us    1.172 TOPS    586.093 GB/s  1.980x vs oneMKL BF16
+   8 4096  4096 onemkl_bf16     69.424 us    3.867 TFLOPS  485.214 GB/s  1.000x vs oneMKL BF16
+   8 4096  4096 torch_bf16      74.141 us    3.621 TFLOPS  454.344 GB/s  0.936x vs oneMKL BF16
+   8 4096  4096 onednn_bf16     69.995 us    3.835 TFLOPS  481.256 GB/s  0.992x vs oneMKL BF16
+   8 4096  4096 onednn_int8     38.618 us    6.951 TOPS    438.683 GB/s  1.798x vs oneMKL BF16
+   8 8192 28672 onemkl_bf16    795.706 us    4.723 TFLOPS  591.113 GB/s  1.000x vs oneMKL BF16
+   8 8192 28672 torch_bf16     796.046 us    4.721 TFLOPS  590.860 GB/s  1.000x vs oneMKL BF16
+   8 8192 28672 onednn_bf16    791.559 us    4.748 TFLOPS  594.209 GB/s  1.005x vs oneMKL BF16
+   8 8192 28672 onednn_int8    401.353 us    9.364 TOPS    586.448 GB/s  1.983x vs oneMKL BF16
+  16 4096 14336 onemkl_bf16    210.156 us    8.941 TFLOPS  561.632 GB/s  1.000x vs oneMKL BF16
+  16 4096 14336 torch_bf16     213.932 us    8.783 TFLOPS  551.719 GB/s  0.982x vs oneMKL BF16
+  16 4096 14336 onednn_bf16    207.983 us    9.035 TFLOPS  567.500 GB/s  1.010x vs oneMKL BF16
+  16 4096 14336 onednn_int8    115.844 us   16.221 TOPS    511.134 GB/s  1.814x vs oneMKL BF16
+  16 8192 28672 onemkl_bf16    797.739 us    9.422 TFLOPS  590.346 GB/s  1.000x vs oneMKL BF16
+  16 8192 28672 torch_bf16     806.281 us    9.322 TFLOPS  584.091 GB/s  0.989x vs oneMKL BF16
+  16 8192 28672 onednn_bf16    797.047 us    9.430 TFLOPS  590.858 GB/s  1.001x vs oneMKL BF16
+  16 8192 28672 onednn_int8    404.338 us   18.589 TOPS    583.334 GB/s  1.973x vs oneMKL BF16
+  32 4096 14336 onemkl_bf16    210.807 us   17.827 TFLOPS  562.696 GB/s  1.000x vs oneMKL BF16
+  32 4096 14336 torch_bf16     214.532 us   17.518 TFLOPS  552.925 GB/s  0.983x vs oneMKL BF16
+  32 4096 14336 onednn_bf16    208.604 us   18.015 TFLOPS  568.638 GB/s  1.011x vs oneMKL BF16
+  32 4096 14336 onednn_int8    116.786 us   32.179 TOPS    511.220 GB/s  1.805x vs oneMKL BF16
+  64 8192  8192 onemkl_bf16    244.668 us   35.109 TFLOPS  557.142 GB/s  1.000x vs oneMKL BF16
+  64 8192  8192 torch_bf16     253.211 us   33.924 TFLOPS  538.345 GB/s  0.966x vs oneMKL BF16
+  64 8192  8192 onednn_bf16    243.125 us   35.331 TFLOPS  560.678 GB/s  1.006x vs oneMKL BF16
+  64 8192  8192 onednn_int8    126.490 us   67.910 TOPS    551.271 GB/s  1.934x vs oneMKL BF16
+ 256 4096 14336 onemkl_bf16    276.115 us  108.885 TFLOPS  459.510 GB/s  1.000x vs oneMKL BF16
+ 256 4096 14336 torch_bf16     279.300 us  107.643 TFLOPS  454.270 GB/s  0.989x vs oneMKL BF16
+ 256 4096 14336 onednn_bf16    273.691 us  109.849 TFLOPS  463.580 GB/s  1.009x vs oneMKL BF16
+ 256 4096 14336 onednn_int8    141.112 us  213.056 TOPS    471.856 GB/s  1.957x vs oneMKL BF16
+ 512 8192  8192 onemkl_bf16    501.954 us  136.904 TFLOPS  300.814 GB/s  1.000x vs oneMKL BF16
+ 512 8192  8192 torch_bf16     431.508 us  159.254 TFLOPS  349.924 GB/s  1.163x vs oneMKL BF16
+ 512 8192  8192 onednn_bf16    424.688 us  161.812 TFLOPS  355.543 GB/s  1.182x vs oneMKL BF16
+ 512 8192  8192 onednn_int8    220.592 us  311.523 TOPS    399.291 GB/s  2.275x vs oneMKL BF16
+2048 4096  4096 onemkl_bf16    405.810 us  169.339 TFLOPS  165.370 GB/s  1.000x vs oneMKL BF16
+2048 4096  4096 torch_bf16     437.207 us  157.178 TFLOPS  153.494 GB/s  0.928x vs oneMKL BF16
+2048 4096  4096 onednn_bf16    420.742 us  163.329 TFLOPS  159.501 GB/s  0.965x vs oneMKL BF16
+2048 4096  4096 onednn_int8    236.165 us  290.981 TOPS    248.641 GB/s  1.718x vs oneMKL BF16

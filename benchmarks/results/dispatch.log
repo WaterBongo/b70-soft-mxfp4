@@ -1,0 +1,142 @@
+device=Intel(R) Arc(TM) Pro B70 Graphics torch=2.16.0+xpu direct oneDNN=3.13.2
+dispatch onemkl_bf16 m=1 n=4096 k=4096
+MKL_VERBOSE oneMKL 2026 Update 2 Product build 20260915 for Intel(R) 64 architecture Intel(R) Architecture processors, Lnx 1.22GHz ilp64 gnu_thread
+MKL_VERBOSE Detected GPU0 Intel(R)_Xe2 Backend:Level_Zero VE:256 Stack:1 maxWGsize:1024
+
+MKL_VERBOSE oneapi::mkl::blas::row_major::gemm[bfloat16](<ptr>,NonTranspose,NonTranspose,1,4096,4096,1,<ptr>,4096,<ptr>,4096,0,<ptr>,4096,unset,Vector<sycl::event>OfSize:0) mode:standard host:N/A device:N/A GPU0
+dispatch torch_bf16 m=1 n=4096 k=4096
+onednn_verbose,v1,info,oneDNN v3.14.1 (commit 4db284662a37cf46401655b5ee99391d9de52c00)
+onednn_verbose,v1,info,gpu,runtime:SYCL
+onednn_verbose,v1,info,gpu,engine,sycl gpu device count:1
+onednn_verbose,v1,info,gpu,engine,0,backend:Level Zero,name:Intel(R) Arc(TM) Pro B70 Graphics,driver_version:1.17.39758,binary_kernels:enabled
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:117
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,attr-scratchpad:user,,1x4096:4096x4096,0
+dispatch onednn_bf16 m=1 n=4096 k=4096
+onednn_verbose,v1,info,oneDNN v3.13.2 (commit c852e73ef73b861f95d3b96fbe7518b330bc24d5)
+onednn_verbose,v1,info,cpu,runtime:SYCL,nthr:48
+onednn_verbose,v1,info,cpu,isa:Intel AVX-512 with Intel DL Boost and bfloat16 support
+onednn_verbose,v1,info,gpu,runtime:SYCL
+onednn_verbose,v1,info,cpu,engine,sycl cpu device count:0 - no devices available.
+onednn_verbose,v1,info,gpu,engine,sycl gpu device count:1
+onednn_verbose,v1,info,gpu,engine,0,backend:Level Zero,name:Intel(R) Arc(TM) Pro B70 Graphics,driver_version:1.17.39758,binary_kernels:enabled
+onednn_verbose,v1,info,graph,backend,0:dnnl_backend
+onednn_verbose,v1,primitive,info,template:operation,engine,primitive,implementation,prop_kind,memory_descriptors,attributes,auxiliary,problem_desc,exec_time
+onednn_verbose,v1,graph,info,template:operation,engine,partition_id,partition_kind,op_names,data_formats,logical_tensors,fpmath_mode,implementation,backend,exec_time
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,,,1x4096:4096x4096,0
+dispatch onednn_int8 m=1 n=4096 k=4096
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:s8::blocked:ab::f0 wei:s8::blocked:ab::f0 dst:s32::blocked:ab::f0,,,1x4096:4096x4096,0
+dispatch onemkl_bf16 m=1 n=4096 k=14336
+MKL_VERBOSE oneapi::mkl::blas::row_major::gemm[bfloat16](<ptr>,NonTranspose,NonTranspose,1,4096,14336,1,<ptr>,14336,<ptr>,4096,0,<ptr>,4096,unset,Vector<sycl::event>OfSize:0) mode:standard host:N/A device:N/A GPU0
+dispatch torch_bf16 m=1 n=4096 k=14336
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,attr-scratchpad:user,,1x14336:14336x4096,0
+dispatch onednn_bf16 m=1 n=4096 k=14336
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,,,1x14336:14336x4096,0
+dispatch onednn_int8 m=1 n=4096 k=14336
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:s8::blocked:ab::f0 wei:s8::blocked:ab::f0 dst:s32::blocked:ab::f0,,,1x14336:14336x4096,0
+dispatch onemkl_bf16 m=1 n=8192 k=28672
+MKL_VERBOSE oneapi::mkl::blas::row_major::gemm[bfloat16](<ptr>,NonTranspose,NonTranspose,1,8192,28672,1,<ptr>,28672,<ptr>,8192,0,<ptr>,8192,unset,Vector<sycl::event>OfSize:0) mode:standard host:N/A device:N/A GPU0
+dispatch torch_bf16 m=1 n=8192 k=28672
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,attr-scratchpad:user,,1x28672:28672x8192,0
+dispatch onednn_bf16 m=1 n=8192 k=28672
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,,,1x28672:28672x8192,0
+dispatch onednn_int8 m=1 n=8192 k=28672
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:s8::blocked:ab::f0 wei:s8::blocked:ab::f0 dst:s32::blocked:ab::f0,,,1x28672:28672x8192,0
+dispatch onemkl_bf16 m=8 n=4096 k=4096
+MKL_VERBOSE oneapi::mkl::blas::row_major::gemm[bfloat16](<ptr>,NonTranspose,NonTranspose,8,4096,4096,1,<ptr>,4096,<ptr>,4096,0,<ptr>,4096,unset,Vector<sycl::event>OfSize:0) mode:standard host:N/A device:N/A GPU0
+dispatch torch_bf16 m=8 n=4096 k=4096
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,attr-scratchpad:user,,8x4096:4096x4096,0
+dispatch onednn_bf16 m=8 n=4096 k=4096
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,,,8x4096:4096x4096,0
+dispatch onednn_int8 m=8 n=4096 k=4096
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:s8::blocked:ab::f0 wei:s8::blocked:ab::f0 dst:s32::blocked:ab::f0,,,8x4096:4096x4096,0
+dispatch onemkl_bf16 m=8 n=8192 k=28672
+MKL_VERBOSE oneapi::mkl::blas::row_major::gemm[bfloat16](<ptr>,NonTranspose,NonTranspose,8,8192,28672,1,<ptr>,28672,<ptr>,8192,0,<ptr>,8192,unset,Vector<sycl::event>OfSize:0) mode:standard host:N/A device:N/A GPU0
+dispatch torch_bf16 m=8 n=8192 k=28672
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,attr-scratchpad:user,,8x28672:28672x8192,0
+dispatch onednn_bf16 m=8 n=8192 k=28672
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,,,8x28672:28672x8192,0
+dispatch onednn_int8 m=8 n=8192 k=28672
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:s8::blocked:ab::f0 wei:s8::blocked:ab::f0 dst:s32::blocked:ab::f0,,,8x28672:28672x8192,0
+dispatch onemkl_bf16 m=16 n=4096 k=14336
+MKL_VERBOSE oneapi::mkl::blas::row_major::gemm[bfloat16](<ptr>,NonTranspose,NonTranspose,16,4096,14336,1,<ptr>,14336,<ptr>,4096,0,<ptr>,4096,unset,Vector<sycl::event>OfSize:0) mode:standard host:N/A device:N/A GPU0
+dispatch torch_bf16 m=16 n=4096 k=14336
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,attr-scratchpad:user,,16x14336:14336x4096,0
+dispatch onednn_bf16 m=16 n=4096 k=14336
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,,,16x14336:14336x4096,0
+dispatch onednn_int8 m=16 n=4096 k=14336
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:s8::blocked:ab::f0 wei:s8::blocked:ab::f0 dst:s32::blocked:ab::f0,,,16x14336:14336x4096,0
+dispatch onemkl_bf16 m=16 n=8192 k=28672
+MKL_VERBOSE oneapi::mkl::blas::row_major::gemm[bfloat16](<ptr>,NonTranspose,NonTranspose,16,8192,28672,1,<ptr>,28672,<ptr>,8192,0,<ptr>,8192,unset,Vector<sycl::event>OfSize:0) mode:standard host:N/A device:N/A GPU0
+dispatch torch_bf16 m=16 n=8192 k=28672
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,attr-scratchpad:user,,16x28672:28672x8192,0
+dispatch onednn_bf16 m=16 n=8192 k=28672
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,,,16x28672:28672x8192,0
+dispatch onednn_int8 m=16 n=8192 k=28672
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:s8::blocked:ab::f0 wei:s8::blocked:ab::f0 dst:s32::blocked:ab::f0,,,16x28672:28672x8192,0
+dispatch onemkl_bf16 m=32 n=4096 k=14336
+MKL_VERBOSE oneapi::mkl::blas::row_major::gemm[bfloat16](<ptr>,NonTranspose,NonTranspose,32,4096,14336,1,<ptr>,14336,<ptr>,4096,0,<ptr>,4096,unset,Vector<sycl::event>OfSize:0) mode:standard host:N/A device:N/A GPU0
+dispatch torch_bf16 m=32 n=4096 k=14336
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,attr-scratchpad:user,,32x14336:14336x4096,0
+dispatch onednn_bf16 m=32 n=4096 k=14336
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,,,32x14336:14336x4096,0
+dispatch onednn_int8 m=32 n=4096 k=14336
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:s8::blocked:ab::f0 wei:s8::blocked:ab::f0 dst:s32::blocked:ab::f0,,,32x14336:14336x4096,0
+dispatch onemkl_bf16 m=64 n=8192 k=8192
+MKL_VERBOSE oneapi::mkl::blas::row_major::gemm[bfloat16](<ptr>,NonTranspose,NonTranspose,64,8192,8192,1,<ptr>,8192,<ptr>,8192,0,<ptr>,8192,unset,Vector<sycl::event>OfSize:0) mode:standard host:N/A device:N/A GPU0
+dispatch torch_bf16 m=64 n=8192 k=8192
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,attr-scratchpad:user,,64x8192:8192x8192,0
+dispatch onednn_bf16 m=64 n=8192 k=8192
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,,,64x8192:8192x8192,0
+dispatch onednn_int8 m=64 n=8192 k=8192
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:s8::blocked:ab::f0 wei:s8::blocked:ab::f0 dst:s32::blocked:ab::f0,,,64x8192:8192x8192,0
+dispatch onemkl_bf16 m=256 n=4096 k=14336
+MKL_VERBOSE oneapi::mkl::blas::row_major::gemm[bfloat16](<ptr>,NonTranspose,NonTranspose,256,4096,14336,1,<ptr>,14336,<ptr>,4096,0,<ptr>,4096,unset,Vector<sycl::event>OfSize:0) mode:standard host:N/A device:N/A GPU0
+dispatch torch_bf16 m=256 n=4096 k=14336
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,attr-scratchpad:user,,256x14336:14336x4096,0
+dispatch onednn_bf16 m=256 n=4096 k=14336
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,,,256x14336:14336x4096,0
+dispatch onednn_int8 m=256 n=4096 k=14336
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:s8::blocked:ab::f0 wei:s8::blocked:ab::f0 dst:s32::blocked:ab::f0,,,256x14336:14336x4096,0
+dispatch onemkl_bf16 m=512 n=8192 k=8192
+MKL_VERBOSE oneapi::mkl::blas::row_major::gemm[bfloat16](<ptr>,NonTranspose,NonTranspose,512,8192,8192,1,<ptr>,8192,<ptr>,8192,0,<ptr>,8192,unset,Vector<sycl::event>OfSize:0) mode:standard host:N/A device:N/A GPU0
+dispatch torch_bf16 m=512 n=8192 k=8192
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,attr-scratchpad:user,,512x8192:8192x8192,0
+dispatch onednn_bf16 m=512 n=8192 k=8192
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,,,512x8192:8192x8192,0
+dispatch onednn_int8 m=512 n=8192 k=8192
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:s8::blocked:ab::f0 wei:s8::blocked:ab::f0 dst:s32::blocked:ab::f0,,,512x8192:8192x8192,0
+dispatch onemkl_bf16 m=2048 n=4096 k=4096
+MKL_VERBOSE oneapi::mkl::blas::row_major::gemm[bfloat16](<ptr>,NonTranspose,NonTranspose,2048,4096,4096,1,<ptr>,4096,<ptr>,4096,0,<ptr>,4096,unset,Vector<sycl::event>OfSize:0) mode:standard host:N/A device:N/A GPU0
+dispatch torch_bf16 m=2048 n=4096 k=4096
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,attr-scratchpad:user,,2048x4096:4096x4096,0
+dispatch onednn_bf16 m=2048 n=4096 k=4096
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:bf16::blocked:ab::f0 wei:bf16::blocked:ab::f0 dst:bf16::blocked:ab::f0,,,2048x4096:4096x4096,0
+dispatch onednn_int8 m=2048 n=4096 k=4096
+onednn_verbose,v1,primitive,warning,exec,SYCL queue does not have profiling enabled and sycl_ext_oneapi_profiling_tag is not supported. Verbose profiling is paused and execution times will not be reported.,src/gpu/intel/sycl/stream.cpp:121
+onednn_verbose,v1,primitive,exec,gpu,matmul,jit:gemm:any,undef,src:s8::blocked:ab::f0 wei:s8::blocked:ab::f0 dst:s32::blocked:ab::f0,,,2048x4096:4096x4096,0

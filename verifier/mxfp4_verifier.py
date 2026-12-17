@@ -157,7 +157,7 @@ def run_baselines(dtype_str: str = "bf16") -> None:
     ]
     flush_buf = torch.empty(L2_FLUSH_BYTES // 4, device="xpu", dtype=torch.float32)
 
-    print(f"=== STOCK PYTORCH XPU (oneMKL) {dtype_str.upper()} GEMM BASELINES (L2-flushed) ===")
+    print(f"=== STOCK PYTORCH XPU {dtype_str.upper()} GEMM BASELINES (L2-flushed) ===")
     print(f"{'Shape (M,N,K)':>20} | {'Lat (us)':>9} | {'TFLOPS' :>7} | {'Eff BW' :>9} | {'M1 MXFP4 Target'}")
     print("-" * 82)
     for m, n, k in shapes:
@@ -180,12 +180,29 @@ def run_baselines(dtype_str: str = "bf16") -> None:
         print(f"{str((m, n, k)):>20} | {med*1e6:9.1f} | {tflops:7.2f} | {eff_bw:6.1f}GB/s | {note}")
 
 
+def run_vendor_baselines(csv_path=None, trace=False):
+    """Explicit oneDNN BF16/s8, oneMKL BF16 and stock PyTorch on the same queue."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from benchmarks.baselines import run_vendor_baselines as run
+    run(csv_path=csv_path, trace=trace)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--dtype", choices=["bf16", "fp16"], default="bf16")
     p.add_argument("--self-test", action="store_true")
+    p.add_argument("--vendor-baselines", action="store_true",
+                   help="benchmark direct oneDNN and oneMKL alongside PyTorch")
+    p.add_argument("--csv", help="write vendor baseline medians")
+    p.add_argument("--trace", action="store_true", help="show vendor dispatch details")
     args = p.parse_args()
     if args.self_test:
         verify_mxfp4_gemm(gemm_mxfp4_ref, dtype=torch.bfloat16)
         verify_mxfp4_gemm(gemm_mxfp4_ref, dtype=torch.float16)
-    run_baselines(args.dtype)
+    if args.vendor_baselines:
+        run_vendor_baselines(args.csv, args.trace)
+    else:
+        run_baselines(args.dtype)
