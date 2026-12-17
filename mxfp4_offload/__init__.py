@@ -9,6 +9,7 @@ from mxfp4_dynamic import resident
 from mxfp4_moe.routed import Experts
 from mxfp4_xpu import Packed
 from ._copy_queue import CopyQueue
+from .packing import pack_host_bank
 
 
 @lru_cache(maxsize=None)

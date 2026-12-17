@@ -9,8 +9,11 @@ def resident(x, ids, coeff, bank):
 
     x is contiguous BF16/FP16 [B,H], ids int64 [B,8], coeff FP32 [B,8].
     All tensors, including the packed experts, must be on the same XPU.
+    Order and retain inputs until the current XPU stream has consumed them.
     """
     e, h, inter, gate, down = bank
+    if x.ndim != 2:
+        raise ValueError("expected [batch, hidden]")
     b = x.shape[0]
     if not (1 <= b <= 1024 and 1 <= e <= 1024 and h > 0 and inter > 0
             and h % 32 == inter % 32 == 0 and x.shape == (b, h)
@@ -23,9 +26,9 @@ def resident(x, ids, coeff, bank):
         if (w.dtype != torch.uint8 or s.dtype != torch.uint8 or w.data_ptr() % 16
                 or w.shape != (e*width//16, k//32, 16, 16) or s.shape != w.shape[:-1]):
             raise ValueError("invalid packed expert bank")
-    if any(t.device != x.device or not t.is_contiguous()
+    if any(t.device != x.device or not t.is_contiguous() or t.is_neg()
            for t in (x, ids, coeff, *gate, *down)):
-        raise ValueError("expected contiguous tensors on one XPU")
+        raise ValueError("expected contiguous tensors with materialized signs on one XPU")
 
     rows = b * 8
     tile = 1 if b == 1 else 8 if b <= 8 else 16

@@ -35,9 +35,12 @@ case "${1:-}" in
     shift ;;
   --main) merged=1; shift ;;
 esac
+full=0
 if (( $# == 0 )); then
     (( merged == 0 )) || exit 2
-    set -- pcie route-host route-direct route-device offload-serial offload-double offload-lru offload-hot
+    full=1
+    set -- pcie route-host route-direct route-device offload-serial offload-double \
+        offload-lru offload-hot offload-copy offload-dma offload-ahead offload-pipeline
 fi
 if (( merged )); then mode=merged-$mode; fi
 round=benchmarks/m2b_results/$mode-$(date -u +%Y%m%dT%H%M%SZ)
@@ -54,6 +57,10 @@ for name in "$@"; do
             if (( ! merged )); then tree="$HOME/b70-mxfp4-wt/$name"; fi ;;
         *) echo "Unknown contender" >&2; exit 2 ;;
     esac
+    if (( merged )) && [[ $name != route-device && $name != offload-pipeline && $name != route-host && $name != pcie ]]; then
+        echo "The merged implementation does not contain $name" >&2
+        exit 2
+    fi
     dir=$round/$name
     mkdir "$dir"
     echo "=== $name ==="
@@ -107,7 +114,7 @@ for name in "$@"; do
         echo PASS | tee "$dir/status.txt"
     fi
 done
-if [[ $mode == score && $# == 8 && $fail == 0 ]]; then
+if [[ $mode == score && $full == 1 && $fail == 0 ]]; then
     python scripts/m2b_scoreboard.py "$round" > "$round/scoreboard.md"
     cp "$round/scoreboard.md" benchmarks/m2b_scoreboard.md
 fi
