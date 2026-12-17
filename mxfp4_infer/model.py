@@ -96,6 +96,9 @@ class Layer:
             if mark:
                 mark("dense")
             packed = F.linear(z, self.qkv)
+            if (packed.dtype != torch.bfloat16 or not packed.is_contiguous()
+                    or packed.shape != (b, s, 5120)):
+                raise ValueError("expected contiguous BF16 QKV with width 5120")
             if mark:
                 mark("attention")
             q = x.new_empty((b, 32, s, 128))
@@ -147,6 +150,8 @@ class Layer:
         if fused:
             # The private projection output can hold the residual. Preserve
             # incoming hidden states so callers may retain a full layer trace.
+            if y.shape != x.shape or y.dtype != torch.bfloat16:
+                raise ValueError("attention output must match the BF16 residual")
             y = y.contiguous()
             a = z.view(-1, h)
             _fused.add_norm(self.queue, x.data_ptr(), self.post.data_ptr(),
@@ -179,10 +184,17 @@ class Model:
                 or c.get("use_sliding_window") or c.get("mlp_only_layers")
                 or c.get("decoder_sparse_step", 1) != 1 or c["hidden_act"] != "silu"):
             raise ValueError("expected top-8 Qwen3 MoE with unscaled rotary embeddings")
+        if (c["num_attention_heads"] % c["num_key_value_heads"]
+                or c["head_dim"] % 2 or not 8 <= c["num_experts"] <= 1024):
+            raise ValueError("unsupported expert count or attention geometry")
         self.stream = torch.xpu.current_stream()
         self.embed = src.weight("model.embed_tokens")
         self.lm_head = src.weight("lm_head")
         self.final_norm = src.weight("model.norm")
+        if (self.embed.shape != (c["vocab_size"], c["hidden_size"])
+                or self.lm_head.shape != self.embed.shape
+                or self.final_norm.shape != (c["hidden_size"],)):
+            raise ValueError("invalid embedding, final norm or head dimensions")
         self.layers = [Layer(src, j, offload, cache_slots, variant != "base")
                        for j in range(c["num_hidden_layers"])]
         self.mark = None
@@ -190,6 +202,8 @@ class Model:
         self.device = self.embed.device
 
     def _check_stream(self):
+        if torch.is_autocast_enabled("xpu"):
+            raise ValueError("disable XPU autocast for weight-only BF16 execution")
         if torch.xpu.current_stream(self.device) != self.stream:
             raise RuntimeError("use the model on its construction stream")
 
