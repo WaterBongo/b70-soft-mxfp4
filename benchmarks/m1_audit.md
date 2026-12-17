@@ -44,3 +44,24 @@ The [29 measured cases](m1_combined.md) met 22 performance goals, including 18 o
 M=32 and M=64 exceeded 1.5× across all paths. At M ≥ 256 the per-shape threshold is 70% of the measured direct BF16 rate. BF16 missed at M=256 and M=2048. Experimental INT8 missed at M=2048. FP16 met all three relative goals and reached 125.363 and 127.846 TFLOPS at M=512 and M=2048. Only those two cases also cleared the separate 111 T/s threshold. Floating-point rates count FLOPs and INT8 rates count integer operations.
 
 Keep the FP32 acceptance criterion in place. Further work on INT8 must distinguish reduction-order effects from kernel error, and any faster version needs a fresh audit before selection.
+
+## Closure replay and open follow-ups
+
+**Verdict for these 165 values** — all are explained by FP32 summation order under cancellation. [Independent replay](../scripts/replay_int8.py) regenerated each raw matrix, decoded its low and high nibbles independently of the GPU packing, multiplied doubled E2M1 integers by signed activation bytes in INT64 and applied the original exponent. Each 32-term block was exactly representable in FP32. An FP32 cumulative sum in each of the actual 16, 4 or 1 stripes followed by the same stripe reduction reproduced the recorded kernel and a fresh hardware run **bit for bit in 165/165 cases**. No unpack, index or scale error was needed to explain any of them. This verdict is limited to those recorded cases.
+
+The minimum ratio of the sum of absolute terms to the absolute result was 291,453. Even after exact within-block reduction, the minimum ratio was 61,938. The [per-coordinate CSV](results/int8_replay.csv) retains all 165 replays. Absolute error alone exceeded 0.02 at 22 coordinates. Six exceeded 0.02 + 0.02×abs(FP64). The three where the original oracle was closer overlap those six once.
+
+| Input seed | M | Row, column | Kernel = replay | FP32 oracle | FP64 | Flag |
+| --- | --- | --- | --- | --- | --- | --- |
+| 20261219 | 256 | 150, 2142 | 1.204468 | 1.153442 | 1.160645 | Both |
+| 20261219 | 256 | 204, 2219 | −0.636719 | −0.710938 | −0.597046 | Tolerance |
+| 20261219 | 256 | 253, 3648 | −1.555176 | −1.429199 | −1.492920 | Tolerance |
+| 20261220 | 512 | 310, 2769 | 0.887207 | 1.094238 | 0.938965 | Tolerance |
+| 3236523154 | 512 | 505, 1062 | −0.140869 | −0.072510 | −0.113403 | Tolerance |
+| 2048876298 | 64 | 56, 225 | −0.917969 | −0.880127 | −0.893555 | Oracle closer |
+| 2048876300 | 512 | 1, 2046 | −1.471191 | −1.420410 | −1.442261 | Oracle closer |
+| 2048876300 | 512 | 325, 1561 | −0.805664 | −0.956055 | −0.848755 | Tolerance |
+
+The m1-done tag records the end of dense tuning. W4A8 remains experimental and the full FP32 comparison still fails. The M2 tournament uses W4A16 only. Open performance work includes the two 4096² decode bandwidth cases per dtype, BF16 prefill at M=256 and 2048, INT8 at M=2048, and the separate 111 T/s large-prefill target for BF16 and INT8. No tolerance, synchronization or cache-flush changes were made.
+
+[Hardware edge tests](../tests/test_int8_edges.py) passed all 256 scale codes on every dispatch family with zero tolerance, including subnormals, NaN, both signed extrema, and isolated overflow on the last of 17 blocks.
