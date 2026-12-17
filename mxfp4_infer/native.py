@@ -82,7 +82,7 @@ class NativeDecode:
         # order, and public results never alias the next step's workspace.
         rows = 9 if b == 1 else b
         self._routes = torch.empty(48 * rows * 8, device=DEVICE, dtype=torch.long)
-        self._rows = 0
+        self._rows = self.last_tile = 0
 
         def buf(count, dtype=BF):
             return keep(torch.empty(count, device=DEVICE, dtype=dtype), (count,), dtype)
@@ -122,7 +122,7 @@ class NativeDecode:
         else:
             shape = (*ids.shape, V) if all_logits else (self.batch, V)
             result = torch.empty(shape, device=DEVICE, dtype=torch.float32)
-        self._plan.step(model.stream.sycl_queue, ids.data_ptr(), result.data_ptr(),
-                        n, pos, all_logits, greedy)
+        self.last_tile = self._plan.step(model.stream.sycl_queue, ids.data_ptr(), result.data_ptr(),
+                                         n, pos, all_logits, greedy)
         self._rows = self.batch * n
         return result

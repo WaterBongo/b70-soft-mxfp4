@@ -127,7 +127,7 @@ class Layer:
             if mark:
                 mark("dense")
             if self.fused:
-                q, k, v = F.linear(z, self.qkv).split((4096, 512, 512), -1)
+                q, k, v = self._project_qkv(z).split((4096, 512, 512), -1)
             else:
                 q, k, v = self.q(z), self.k(z), self.v(z)
             if mark:

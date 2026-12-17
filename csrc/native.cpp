@@ -175,7 +175,7 @@ struct Plan {
   int batch, capacity;
   float eps;
 
-  void step(uintptr_t queue, uintptr_t tokens, uintptr_t output, int seq,
+  int step(uintptr_t queue, uintptr_t tokens, uintptr_t output, int seq,
             int pos, bool all, bool greedy) const {
     if (weights.size() != layers || batch < 1 || batch > 16 ||
         seq < 1 || seq > (batch == 1 ? 9 : 1) || pos < 0 || pos > capacity - seq)
@@ -225,6 +225,7 @@ struct Plan {
             dst[i] = float(src[i]);
           }});
     }
+    return tile;
   }
 };
 }  // namespace
