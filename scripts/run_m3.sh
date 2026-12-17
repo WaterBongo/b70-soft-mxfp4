@@ -47,7 +47,11 @@ if [[ $tree != "$root" ]]; then
         cp "$so" "$(basename "$(dirname "$so")")/"
     done
 fi
-if [[ -x scripts/build_infer.sh ]]; then scripts/build_infer.sh >"$round/build.log" 2>&1; fi
+if [[ -x scripts/build_infer.sh ]]; then
+    scripts/build_infer.sh >"$round/build.log" 2>&1
+    dump=$(cat build/infer/dump_path)
+    grep -hE '(grf_count|simd_size|spill|scratch|name: .*Norm|name: .*Qkv)' "$dump"/*.zeinfo >"$round/igc.log"
+fi
 sha256sum build/_vendor*.so build/m2b_trace.so mxfp4_*/*.so >"$round/native.sha256"
 for mode in "$@"; do
     opts=()
@@ -63,6 +67,10 @@ for mode in "$@"; do
         ZE_ENABLE_TRACING_LAYER=1 python -u -m verifier.m3_model_verifier "$model" "${opts[@]}" --output "$round/$mode.json" >"$round/$mode.log" 2>&1 ;;
       timing*)
         python -u -m verifier.m3_timing "$model" "${opts[@]}" --output "$round/$mode.json" >"$round/$mode.log" 2>&1 ;;
+      context*)
+        python -u -m scripts.m3_context "$model" "${opts[@]}" --output "$round/$mode.json" >"$round/$mode.log" 2>&1 ;;
+      diagnostics*)
+        ZE_ENABLE_TRACING_LAYER=1 python -u -m scripts.m3_diagnostics "$model" "${opts[@]}" --output "$round/$mode.json" >"$round/$mode.log" 2>&1 ;;
       examples*)
         python -u -m mxfp4_infer --model "$model" --examples "${opts[@]}" --output "$round/$mode.json" >"$round/$mode.log" 2>&1 ;;
       *) exit 2 ;;
