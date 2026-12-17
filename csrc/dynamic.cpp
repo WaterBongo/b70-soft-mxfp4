@@ -57,14 +57,17 @@ class Projection;
 template<bool BF, bool Gate, int R>
 void projection(sycl::queue &q, const uint16_t *x, const Words *w, const uint8_t *s,
                 void *y, const int *meta, const int64_t *ids, int e, int cap,
-                int width, int k) {
+                int width, int k, bool match_decode) {
   constexpr int outputs = Gate ? 2 : 1;
   int panels = width / 16;
   int blocks = k / 32;
   int jobs = cap * panels;
-  int target = Gate && blocks >= 128 ? 8192 : Gate && blocks >= 64 && jobs >= 512 ? 4096 : 2048;
+  // Use exactly the same split-K reduction as eight independent assignments
+  // in single-token decode. Scheduling and weight reuse still use all jobs.
+  int cost = match_decode ? 8 * panels : jobs;
+  int target = Gate && blocks >= 128 ? 8192 : Gate && blocks >= 64 && cost >= 512 ? 4096 : 2048;
   int groups = 1;
-  while (groups < 16 && groups * 2 <= blocks && size_t(jobs) * groups < target)
+  while (groups < 16 && groups * 2 <= blocks && size_t(cost) * groups < target)
     groups *= 2;
   int threads = groups * 16;
   q.submit([&](sycl::handler &h) {
@@ -131,10 +134,10 @@ void projection(sycl::queue &q, const uint16_t *x, const Words *w, const uint8_t
 template<bool BF, bool Gate>
 void project(sycl::queue &q, const uint16_t *x, const Words *w, const uint8_t *s,
              void *y, const int *meta, const int64_t *ids, int e, int cap,
-             int width, int k, int r) {
-  if (r == 1) projection<BF, Gate, 1>(q,x,w,s,y,meta,ids,e,cap,width,k);
-  else if (r == 8) projection<BF, Gate, 8>(q,x,w,s,y,meta,ids,e,cap,width,k);
-  else projection<BF, Gate, 16>(q,x,w,s,y,meta,ids,e,cap,width,k);
+             int width, int k, int r, bool match_decode) {
+  if (r == 1) projection<BF, Gate, 1>(q,x,w,s,y,meta,ids,e,cap,width,k,match_decode);
+  else if (r == 8) projection<BF, Gate, 8>(q,x,w,s,y,meta,ids,e,cap,width,k,match_decode);
+  else projection<BF, Gate, 16>(q,x,w,s,y,meta,ids,e,cap,width,k,match_decode);
 }
 }  // namespace
 
@@ -142,7 +145,7 @@ void dynamic_route(sycl::queue &q, const uint16_t *x, const int64_t *ids,
                    const float *coeff, const Words *w1, const uint8_t *s1,
                    const Words *w2, const uint8_t *s2, int *meta, uint16_t *a,
                    uint16_t *z, float *down, float *y, int b, int e, int h,
-                   int inter, int cap, int r, bool bf) {
+                   int inter, int cap, int r, bool bf, bool match_decode) {
   const int *inverse = meta + 1 + 3 * cap;
   if (b != 1) {
     routes(q, ids, meta, e, b * 8, cap, r);
@@ -155,11 +158,11 @@ void dynamic_route(sycl::queue &q, const uint16_t *x, const int64_t *ids,
     });
   }
   if (bf) {
-    project<true, true>(q,a,w1,s1,z,meta,ids,e,cap,inter,h,r);
-    project<true, false>(q,z,w2,s2,down,meta,ids,e,cap,h,inter,r);
+    project<true, true>(q,a,w1,s1,z,meta,ids,e,cap,inter,h,r,match_decode);
+    project<true, false>(q,z,w2,s2,down,meta,ids,e,cap,h,inter,r,match_decode);
   } else {
-    project<false, true>(q,a,w1,s1,z,meta,ids,e,cap,inter,h,r);
-    project<false, false>(q,z,w2,s2,down,meta,ids,e,cap,h,inter,r);
+    project<false, true>(q,a,w1,s1,z,meta,ids,e,cap,inter,h,r,match_decode);
+    project<false, false>(q,z,w2,s2,down,meta,ids,e,cap,h,inter,r,match_decode);
   }
   q.parallel_for<Combine>(sycl::range<1>(size_t(b) * h), [=](sycl::id<1> id) {
     int token = id[0] / h, col = id[0] % h;

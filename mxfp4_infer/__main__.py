@@ -66,26 +66,64 @@ def chat_ids(tok, prompt, tools):
     return tok.encode(chat, add_special_tokens=False)
 
 
-def generate(model, tok, prompt, tools, eos, count):
+def live_decode(model, inputs, first, eos, count, draft_length, on_tokens=None):
+    """Consume the pending first token. Stop at EOS, keeping it in the trace."""
+    trace = [first.item()]
+    if on_tokens:
+        on_tokens(trace.copy())
+    if trace[0] in eos or count == 1:
+        return trace, []
+    if draft_length:
+        from .speculate import decode
+        output, steps = decode(model, inputs, first, count-1, draft_length,
+                               on_tokens=on_tokens, stops=eos)
+        trace.extend(output.cpu()[0].tolist())
+        return trace, steps
+    for _ in range(count-1):
+        first = model.forward(first).argmax(dim=-1, keepdim=True)
+        token = first.item()
+        trace.append(token)
+        if on_tokens:
+            on_tokens([token])
+        if token in eos:
+            break
+    return trace, []
+
+
+def speculation_stats(steps):
+    proposed = sum(len(step["proposed"]) for step in steps)
+    accepted = sum(step["accepted"] for step in steps)
+    return dict(proposed=proposed, accepted=accepted,
+                acceptance=accepted/proposed if proposed else None,
+                replayed=sum(step["replayed"] for step in steps))
+
+
+def generate(model, tok, prompt, tools, eos, count, draft_length=0):
     inputs = chat_ids(tok, prompt, tools)
     model.allocate(1, len(inputs) + count)
     ids = torch.tensor([inputs], device="xpu", dtype=torch.long)
-    tokens = []
-    for _ in range(count):
-        ids = model.forward(ids).argmax(dim=-1, keepdim=True)
-        tokens.append(ids)
-
-    # Transfer once, after all feedback steps. Preserve the uncut trace for
-    # replay, but never display the synthetic continuation after a stop token.
-    trace = torch.cat(tokens, dim=1).cpu()[0].tolist()
+    if draft_length:
+        first = model.forward(ids).argmax(dim=-1, keepdim=True)
+        trace, steps = live_decode(model, inputs, first, eos, count, draft_length)
+    else:
+        # Keep the original asynchronous greedy CLI and its uncut trace.
+        tokens = []
+        for _ in range(count):
+            ids = model.forward(ids).argmax(dim=-1, keepdim=True)
+            tokens.append(ids)
+        trace = torch.cat(tokens, dim=1).cpu()[0].tolist()
     stop = next((i for i, token in enumerate(trace) if token in eos), len(trace))
     visible = trace[:stop]
     text = tok.decode(visible, skip_special_tokens=False, clean_up_tokenization_spaces=False)
-    return {
+    result = {
         "prompt": prompt, "tools": tools, "prompt_token_ids": inputs,
         "token_ids": visible, "text": text, "raw_token_ids": trace,
         "finish_reason": "eos" if stop < len(trace) else "length",
     }
+    if draft_length:
+        result["speculation"] = dict(draft_length=draft_length, steps=steps,
+                                     **speculation_stats(steps))
+    return result
 
 
 @torch.inference_mode()
@@ -99,8 +137,17 @@ def main():
     parser.add_argument("--offload", action="store_true", help="Stream expert weights from host memory")
     parser.add_argument("--cache-slots", type=int, default=16, help="Resident expert slots per layer")
     parser.add_argument("--max-new-tokens", type=int, default=128)
+    parser.add_argument("--spec-decode", action="store_true",
+                        help="Use prompt lookup and batched target verification")
+    parser.add_argument("--draft-length", type=int, choices=(4, 8),
+                        help="Maximum speculative proposal length (default 4)")
     parser.add_argument("--output", type=Path, help="Save prompts, token traces and responses as JSON")
     args = parser.parse_args()
+    if args.draft_length and not args.spec_decode:
+        parser.error("--draft-length requires --spec-decode")
+    if args.spec_decode and args.offload:
+        parser.error("speculation requires resident weights. Omit --offload")
+    draft_length = (args.draft_length or 4) if args.spec_decode else 0
     if args.max_new_tokens < 1 or args.cache_slots < 0:
         parser.error("use a positive generation length and a nonnegative cache size")
     if args.examples and args.tools:
@@ -120,7 +167,7 @@ def main():
     for prompt, functions in requests:
         if args.examples:
             print(f"\nUser\n{prompt}\n\nAssistant", flush=True)
-        result = generate(model, tok, prompt, functions, eos, args.max_new_tokens)
+        result = generate(model, tok, prompt, functions, eos, args.max_new_tokens, draft_length)
         print(result["text"], flush=True)
         results.append(result)
     if args.output:

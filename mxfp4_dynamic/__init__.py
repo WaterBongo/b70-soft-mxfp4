@@ -4,9 +4,10 @@ from . import _dynamic
 
 
 @torch.no_grad()
-def resident(x, ids, coeff, bank):
+def resident(x, ids, coeff, bank, *, match_decode=False):
     """Return FP32 routed activations. Out-of-range IDs yield a NaN token row.
 
+    match_decode preserves single-token split-K order for speculative chunks.
     x is contiguous BF16/FP16 [B,H], ids int64 [B,8], coeff FP32 [B,8].
     All tensors, including the packed experts, must be on the same XPU.
     Order and retain inputs until the current XPU stream has consumed them.
@@ -43,5 +44,5 @@ def resident(x, ids, coeff, bank):
     y = x.new_empty((b, h), dtype=torch.float32)
     queue = torch.xpu.current_stream(x.device).sycl_queue
     _dynamic.run(queue, *(t.data_ptr() for t in (x, ids, coeff, *gate, *down, meta, a, z, d, y)),
-                 b, e, h, inter, cap, tile, x.dtype == torch.bfloat16)
+                 b, e, h, inter, cap, tile, x.dtype == torch.bfloat16, match_decode)
     return y

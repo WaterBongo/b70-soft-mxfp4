@@ -65,7 +65,7 @@ class Layer:
                              cache_slots=cache_slots) if offload else None
         self.bank = None if offload else bank
 
-    def moe(self, x):
+    def moe(self, x, match_decode=False):
         # Match the BF16 router rounding before the FP32 M2 reduction.
         p = F.linear(x, self.router).float().softmax(-1)
         # Large row counts select a spilling PyTorch subgroup sort on Xe2.
@@ -80,7 +80,7 @@ class Layer:
         if self.engine is not None:
             return self.engine(x, ids, coeff)
         if len(x) <= 1024:
-            return resident(x, ids, coeff, self.bank)
+            return resident(x, ids, coeff, self.bank, match_decode=match_decode)
         return torch.cat([resident(a, i, w, self.bank)
                           for a, i, w in zip(x.split(1024), ids.split(1024), coeff.split(1024))])
 
@@ -134,20 +134,27 @@ class Layer:
         repeat = self.nq // self.nkv
         k = self.keys[:, :, :end]
         v = self.values[:, :, :end]
-        if fused and s == 1:
-            # Each query in a group attends to the same full KV prefix.
-            # Fold the group into the query length to avoid copying KV.
+        if fused and pos and b == 1 and 1 < s <= 9:
+            # Match the reduction geometry and live prefix of greedy GQA.
+            # Projections, routing and the MoE stay grouped across tokens.
+            rows = []
+            queries = q.transpose(1, 2).contiguous().view(s, 1, self.nkv, repeat, self.d)
+            for i, query in enumerate(queries.unbind(0)):
+                live = pos + i + 1
+                row = F.scaled_dot_product_attention(query, k[:, :, :live], v[:, :, :live])
+                rows.append(row.reshape(1, 1, -1))
+            y = torch.cat(rows, dim=1)
+        elif fused and s == 1:
             q = q.view(b, self.nkv, repeat, self.d)
+            y = F.scaled_dot_product_attention(q, k, v).reshape(b, 1, -1)
         else:
             k = k.repeat_interleave(repeat, dim=1)
             v = v.repeat_interleave(repeat, dim=1)
-        mask = None
-        if pos and s > 1:
-            mask = torch.ones(s, end, device=x.device, dtype=torch.bool).tril(pos)
-        y = F.scaled_dot_product_attention(q, k, v, attn_mask=mask, is_causal=(pos == 0 and s > 1))
-        if fused and s == 1:
-            y = y.reshape(b, 1, -1)
-        else:
+            mask = None
+            if pos and s > 1:
+                mask = torch.ones(s, end, device=x.device, dtype=torch.bool).tril(pos)
+            y = F.scaled_dot_product_attention(q, k, v, attn_mask=mask,
+                                               is_causal=(pos == 0 and s > 1))
             y = y.transpose(1, 2).reshape(b, s, -1)
         if mark:
             mark("dense")
@@ -169,7 +176,7 @@ class Layer:
             a = norm(x, self.post, self.eps).view(-1, h)
         if mark:
             mark("moe")
-        z = self.moe(a)
+        z = self.moe(a, match_decode=bool(pos and b == 1 and 1 < s <= 9))
         if mark:
             mark("other")
         return x + z.view_as(x).to(x.dtype)
@@ -237,7 +244,15 @@ class Model:
         self.position = 0
 
     @torch.inference_mode()
-    def forward(self, ids, trace=None):
+    def rewind(self, position):
+        """Discard tentative KV entries. Subsequent calls overwrite the discarded tail."""
+        self._check_stream()
+        if type(position) is not int or not 0 <= position <= self.position:
+            raise ValueError("KV rewind outside live prefix")
+        self.position = position
+
+    @torch.inference_mode()
+    def forward(self, ids, trace=None, *, all_logits=False):
         self._check_stream()
         if (ids.ndim != 2 or len(ids) != self.batch or ids.shape[1] <= 0 or not self.batch
                 or ids.dtype != torch.long or ids.device != self.device):
@@ -254,7 +269,7 @@ class Model:
             x = layer(x, rope, start, mark)
             if trace is not None:
                 trace.append(x)
-        x = norm(x[:, -1], self.final_norm, self.config["rms_norm_eps"])
+        x = norm(x if all_logits else x[:, -1], self.final_norm, self.config["rms_norm_eps"])
         if mark:
             mark("dense")
         logits = F.linear(x, self.lm_head).float()
