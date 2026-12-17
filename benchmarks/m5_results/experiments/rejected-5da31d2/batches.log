@@ -1,0 +1,46 @@
+teacher forced 512
+teacher forced 1024
+teacher forced 1536
+teacher forced 2048
+teacher forced 2560
+teacher forced 3072
+teacher forced 3584
+teacher forced 4096
+teacher forced 4608
+teacher forced 5120
+teacher forced 5632
+teacher forced 6144
+teacher forced 6656
+teacher forced 7168
+teacher forced 7680
+teacher forced 8192
+{'nll': 2.3408757457919624, 'cosine': 0.9993317589164753, 'kl': 0.0025603191592887546, 'top1': 0.9754638671875, 'top5_set': 0.8428955078125, 'top5_overlap': 0.9681396484375, 'max_abs': 0.5099968081340194, 'mean_abs': 0.09195638841512968, 'worst_abs': 7.515625, 'worst_kl': 0.24733447972799544, 'perplexity': 10.390331868973819}
+teacher forced 512
+teacher forced 1024
+teacher forced 1536
+teacher forced 2048
+teacher forced 2560
+teacher forced 3072
+teacher forced 3584
+teacher forced 4096
+teacher forced 4608
+teacher forced 5120
+teacher forced 5632
+teacher forced 6144
+teacher forced 6656
+teacher forced 7168
+teacher forced 7680
+teacher forced 8192
+{'nll': 2.3408757457919624, 'cosine': 0.9993317589164753, 'kl': 0.0025603191592887546, 'top1': 0.9754638671875, 'top5_set': 0.8428955078125, 'top5_overlap': 0.9681396484375, 'max_abs': 0.5099968081340194, 'mean_abs': 0.09195638841512968, 'worst_abs': 7.515625, 'worst_kl': 0.24733447972799544, 'perplexity': 10.390331868973819}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/gato/b70-mxfp4-wt/m5-final/scripts/m5_batch_quality.py", line 78, in <module>
+    main(p.parse_args())
+  File "/home/gato/b70-mxfp4/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 157, in inference_mode
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gato/b70-mxfp4-wt/m5-final/scripts/m5_batch_quality.py", line 68, in main
+    assert out["passed"]
+           ~~~^^^^^^^^^^
+AssertionError

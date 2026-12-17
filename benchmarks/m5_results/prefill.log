@@ -1,0 +1,46 @@
+verifier/m5_speed_verifier.py: OK
+verifier/M4_VERIFIER.sha256: OK
+scripts/M4_BANDWIDTH.sha256: OK
+scripts/M4_LIVE.sha256: OK
+scripts/M4_MATH.sha256: OK
+scripts/idle.sh: OK
+mxfp4_infer/speculate.py: OK
+benchmarks/m4_results/reference.json: OK
+verifier/m4_eval_verifier.py: OK
+verifier/m4_reference.py: OK
+verifier/m4_spec_eval.py: OK
+verifier/m4_tasks.py: OK
+verifier/M3_VERIFIER.sha256: OK
+scripts/m3_diagnostics.py: OK
+scripts/m4_corpus.sh: OK
+verifier/m3_model_verifier.py: OK
+verifier/m3_timing.py: OK
+verifier/M3_MODEL.sha256: OK
+verifier/M2B_VERIFIER.sha256: OK
+verifier/m2b_offload.py: OK
+verifier/m2b_trace.cpp: OK
+verifier/m2b_pcie.py: OK
+verifier/m2_moe_verifier.py: OK
+verifier/m2_baselines.py: OK
+verifier/mxfp4_verifier.py: OK
+verifier/m2_moe_verifier.py: OK
+verifier/m2_baselines.py: OK
+verifier/mxfp4_verifier.py: OK
+verifier/mxfp4_verifier.py: OK
+teacher forced 512
+teacher forced 1024
+teacher forced 1536
+teacher forced 2048
+teacher forced 2560
+teacher forced 3072
+teacher forced 3584
+teacher forced 4096
+teacher forced 4608
+teacher forced 5120
+teacher forced 5632
+teacher forced 6144
+teacher forced 6656
+teacher forced 7168
+teacher forced 7680
+teacher forced 8192
+{'nll': 2.3415304584919747, 'cosine': 0.9993995143907878, 'kl': 0.002520017537856671, 'top1': 0.974609375, 'top5_set': 0.843994140625, 'top5_overlap': 0.9682861328125, 'max_abs': 0.5059489842096809, 'mean_abs': 0.09032508646862085, 'worst_abs': 9.125, 'worst_kl': 0.14510698655839113, 'perplexity': 10.397136778593078}

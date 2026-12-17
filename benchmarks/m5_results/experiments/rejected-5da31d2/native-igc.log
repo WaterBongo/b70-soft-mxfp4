@@ -1,0 +1,76 @@
+  - name:            _ZTSN12_GLOBAL__N_115VocabProjectionILi1EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_115VocabProjectionILi8EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_115VocabProjectionILi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_115VocabProjectionILi1EEE
+  - name:            _ZTSN12_GLOBAL__N_115VocabProjectionILi8EEE
+  - name:            _ZTSN12_GLOBAL__N_115VocabProjectionILi16EEE
+  - name:            _ZTSN12_GLOBAL__N_14NormILb0EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_14NormILb1EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_13QkvE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_19EmbeddingE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_16RouterILi4EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_16RouterILi1EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_16SelectE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_16AddMoEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_19MaxReduceILb0EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_19MaxReduceILb1EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_17ConvertE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_14NormILb0EEE
+  - name:            _ZTSN12_GLOBAL__N_14NormILb1EEE
+  - name:            _ZTSN12_GLOBAL__N_13QkvE
+  - name:            _ZTSN12_GLOBAL__N_19EmbeddingE
+  - name:            _ZTSN12_GLOBAL__N_16RouterILi4EEE
+  - name:            _ZTSN12_GLOBAL__N_16RouterILi1EEE
+  - name:            _ZTSN12_GLOBAL__N_16SelectE
+  - name:            _ZTSN12_GLOBAL__N_16AddMoEE
+  - name:            _ZTSN12_GLOBAL__N_19MaxReduceILb0EEE
+  - name:            _ZTSN12_GLOBAL__N_19MaxReduceILb1EEE
+  - name:            _ZTSN12_GLOBAL__N_17ConvertE
+  - name:            _ZTSN12_GLOBAL__N_110GqaPartialILi2ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_111GqaFinalizeILi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_110GqaPartialILi2ELi4EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_111GqaFinalizeILi4EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_17GqaDpasILi4ELi8EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_110GqaPartialILi2ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_111GqaFinalizeILi16EEE
+  - name:            _ZTSN12_GLOBAL__N_110GqaPartialILi2ELi4EEE
+  - name:            _ZTSN12_GLOBAL__N_111GqaFinalizeILi4EEE
+  - name:            _ZTSN12_GLOBAL__N_17GqaDpasILi4ELi8EEE

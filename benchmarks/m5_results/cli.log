@@ -1,0 +1,2 @@
+GT0 idle residency before run 100.0%
+def cost(n): return n * 3

@@ -1,0 +1,16 @@
+GT0 idle residency before run 100.0%
+seed 203402076
+qkv m=  1 mx 21.684 us vs BF16 38.879 us 498.7 GB/s rel 0.000000
+qkv m=  4 mx 22.849 us vs BF16 39.964 us 473.2 GB/s rel 0.000000
+qkv m=  8 mx 22.272 us vs BF16 39.844 us 485.5 GB/s rel 0.000000
+qkv m=  9 mx 22.262 us vs BF16 38.852 us 485.7 GB/s rel 0.000008
+qkv m= 16 mx 21.388 us vs BF16 38.987 us 505.6 GB/s rel 0.000002
+qkv m=128 mx 79.238 us vs BF16 49.150 us 136.5 GB/s rel 0.000000
+qkv m=512 mx 191.155 us vs BF16 84.938 us 56.6 GB/s rel 0.000000
+o m=  1 mx 20.200 us vs BF16 32.288 us 428.2 GB/s rel 0.000000
+o m=  4 mx 20.250 us vs BF16 32.016 us 427.2 GB/s rel 0.000000
+o m=  8 mx 20.282 us vs BF16 31.869 us 426.5 GB/s rel 0.000001
+o m=  9 mx 20.541 us vs BF16 31.924 us 421.1 GB/s rel 0.000000
+o m= 16 mx 19.955 us vs BF16 31.858 us 433.5 GB/s rel 0.000003
+o m=128 mx 82.789 us vs BF16 31.378 us 104.5 GB/s rel 0.000000
+o m=512 mx 166.770 us vs BF16 90.351 us 51.9 GB/s rel 0.000035

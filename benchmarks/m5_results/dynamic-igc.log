@@ -1,0 +1,196 @@
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb1ELi1EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi1EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb1ELi4EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi4EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb1ELi8EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi8EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb1ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb0ELb1ELi1EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb0ELb1ELi8EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb0ELb1ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb1ELi1EEE
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi1EEE
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb1ELi4EEE
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi4EEE
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb1ELi8EEE
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi8EEE
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb1ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb0ELb1ELi1EEE
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb0ELb1ELi8EEE
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb0ELb1ELi16EEE
+  - name:            _ZTSN4sycl3_V16detail19__pf_kernel_wrapperIN12_GLOBAL__N_16GatherEEE
+      grf_count:       128
+      simd_size:       32
+  - name:            _ZTSN12_GLOBAL__N_16GatherE
+      grf_count:       128
+      simd_size:       32
+  - name:            _ZTSN4sycl3_V16detail19__pf_kernel_wrapperIN12_GLOBAL__N_17CombineEEE
+      grf_count:       128
+      simd_size:       32
+  - name:            _ZTSN12_GLOBAL__N_17CombineE
+      grf_count:       128
+      simd_size:       32
+  - name:            _ZTSN4sycl3_V16detail19__pf_kernel_wrapperIN12_GLOBAL__N_16GatherEEE
+  - name:            _ZTSN12_GLOBAL__N_16GatherE
+  - name:            _ZTSN4sycl3_V16detail19__pf_kernel_wrapperIN12_GLOBAL__N_17CombineEEE
+  - name:            _ZTSN12_GLOBAL__N_17CombineE
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb1ELi1EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi1EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb1ELi4EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi4EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb1ELi8EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi8EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb1ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi1EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi1EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi4EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi4EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi8EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi8EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi1EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi1EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi4EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi4EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi8EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi8EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DeviceRoutesE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb1ELb1ELi1EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb1ELb1ELi8EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb1ELb1ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb1ELb0ELi1EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb1ELb0ELi8EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb1ELb0ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb0ELb0ELi1EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb0ELb0ELi8EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb0ELb0ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb1ELi1EEE
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi1EEE
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb1ELi4EEE
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi4EEE
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb1ELi8EEE
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi8EEE
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb1ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi1EEE
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi1EEE
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi4EEE
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi4EEE
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi8EEE
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi8EEE
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi1EEE
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi1EEE
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi4EEE
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi4EEE
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi8EEE
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi8EEE
+  - name:            _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_112DeviceRoutesE
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb1ELb1ELi1EEE
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb1ELb1ELi8EEE
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb1ELb1ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb1ELb0ELi1EEE
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb1ELb0ELi8EEE
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb1ELb0ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb0ELb0ELi1EEE
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb0ELb0ELi8EEE
+  - name:            _ZTSN12_GLOBAL__N_110ProjectionILb0ELb0ELi16EEE

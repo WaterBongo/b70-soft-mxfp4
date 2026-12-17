@@ -1,0 +1,34 @@
+teacher forced 512
+teacher forced 1024
+teacher forced 1536
+teacher forced 2048
+teacher forced 2560
+teacher forced 3072
+teacher forced 3584
+teacher forced 4096
+teacher forced 4608
+teacher forced 5120
+teacher forced 5632
+teacher forced 6144
+teacher forced 6656
+teacher forced 7168
+teacher forced 7680
+teacher forced 8192
+{'nll': 2.3417468861949193, 'cosine': 0.9992742036818503, 'kl': 0.002524829807492653, 'top1': 0.9766845703125, 'top5_set': 0.8416748046875, 'top5_overlap': 0.967919921875, 'max_abs': 0.5105152106843889, 'mean_abs': 0.092188842036362, 'worst_abs': 10.99609375, 'worst_kl': 0.13739998050811417, 'perplexity': 10.399387250546722}
+teacher forced 512
+teacher forced 1024
+teacher forced 1536
+teacher forced 2048
+teacher forced 2560
+teacher forced 3072
+teacher forced 3584
+teacher forced 4096
+teacher forced 4608
+teacher forced 5120
+teacher forced 5632
+teacher forced 6144
+teacher forced 6656
+teacher forced 7168
+teacher forced 7680
+teacher forced 8192
+{'nll': 2.3417468861949193, 'cosine': 0.9992742036818503, 'kl': 0.002524829807492653, 'top1': 0.9766845703125, 'top5_set': 0.8416748046875, 'top5_overlap': 0.967919921875, 'max_abs': 0.5105152106843889, 'mean_abs': 0.092188842036362, 'worst_abs': 10.99609375, 'worst_kl': 0.13739998050811417, 'perplexity': 10.399387250546722}

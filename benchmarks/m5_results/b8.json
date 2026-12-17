@@ -1,0 +1,220 @@
+{
+ "mode": "b8",
+ "baseline": false,
+ "seed": 42317,
+ "complete": true,
+ "passed": true,
+ "commit": "7dc844fb7be7ea3fd9d8d27cf5a9e5d487c094f5",
+ "device": "Intel(R) Arc(TM) Pro B70 Graphics",
+ "torch": "2.16.0+xpu",
+ "weight_bytes": {
+  "attention": 934281216,
+  "router": 25165824,
+  "all_experts": 15401484288,
+  "norms": 421888,
+  "head": 622329856,
+  "embedding": 622329856
+ },
+ "rows": [
+  {
+   "batch": 8,
+   "prompt": 128,
+   "tg": 128,
+   "k": 0,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 1805544186
+    },
+    {
+     "rep": 1,
+     "ns": 1805460571
+    },
+    {
+     "rep": 2,
+     "ns": 1805333470
+    }
+   ],
+   "prompt_hash": "cf698c6d825c6ac0371c2a0366bfe835f3ddaa52fd29a9e9b5aa25e8960e5244",
+   "first": [
+    220,
+    576,
+    29734,
+    576,
+    220,
+    576,
+    29734,
+    576
+   ],
+   "output_with_suffix_hash": "13282556880b28c032da4f5489af3d3df3ce97f6264ebd32c79b06773754c1df",
+   "tokens_per_s": 567.1682984651566
+  },
+  {
+   "batch": 8,
+   "prompt": 128,
+   "tg": 512,
+   "k": 0,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 7744335539
+    },
+    {
+     "rep": 1,
+     "ns": 7744318673
+    },
+    {
+     "rep": 2,
+     "ns": 7744611864
+    }
+   ],
+   "prompt_hash": "cf698c6d825c6ac0371c2a0366bfe835f3ddaa52fd29a9e9b5aa25e8960e5244",
+   "first": [
+    220,
+    576,
+    29734,
+    576,
+    220,
+    576,
+    29734,
+    576
+   ],
+   "output_with_suffix_hash": "66cbd9823aeaa8542f646c81d5bef30a03d8ebe0577894556dfa5e3ba97acb27",
+   "tokens_per_s": 528.9027030624893
+  },
+  {
+   "batch": 8,
+   "prompt": 512,
+   "tg": 128,
+   "k": 0,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 1875537999
+    },
+    {
+     "rep": 1,
+     "ns": 1875608985
+    },
+    {
+     "rep": 2,
+     "ns": 1875681294
+    }
+   ],
+   "prompt_hash": "7060f0687c87fea99e09902f242950f135bca87b10c44059577627e20fd83a76",
+   "first": [
+    220,
+    576,
+    29734,
+    576,
+    220,
+    576,
+    29734,
+    576
+   ],
+   "output_with_suffix_hash": "574c2089b85d236351a2ec5b36deb6f36515afe29da372bb83387aae04fddd98",
+   "tokens_per_s": 545.9560111885473
+  },
+  {
+   "batch": 8,
+   "prompt": 512,
+   "tg": 512,
+   "k": 0,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 8089170362
+    },
+    {
+     "rep": 1,
+     "ns": 8089108881
+    },
+    {
+     "rep": 2,
+     "ns": 8088668518
+    }
+   ],
+   "prompt_hash": "7060f0687c87fea99e09902f242950f135bca87b10c44059577627e20fd83a76",
+   "first": [
+    220,
+    576,
+    29734,
+    576,
+    220,
+    576,
+    29734,
+    576
+   ],
+   "output_with_suffix_hash": "7e60ed3e5488f474b7a42095149ab198f15a82d2c42337b42d248ead89a0aa52",
+   "tokens_per_s": 506.35985499228934
+  },
+  {
+   "batch": 8,
+   "prompt": 2048,
+   "tg": 128,
+   "k": 0,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 2177066317
+    },
+    {
+     "rep": 1,
+     "ns": 2177403944
+    },
+    {
+     "rep": 2,
+     "ns": 2177317003
+    }
+   ],
+   "prompt_hash": "770d45bb179ac8f8f8905457d8489d5ee5bc21332a0e23af247288d427d00a34",
+   "first": [
+    220,
+    576,
+    29734,
+    576,
+    220,
+    320,
+    29734,
+    576
+   ],
+   "output_with_suffix_hash": "366bedd381ad914f33b2b1e49ca089d046c193c6dcf85b2b21c8f9c3010bf43d",
+   "tokens_per_s": 470.3035885859015
+  },
+  {
+   "batch": 8,
+   "prompt": 2048,
+   "tg": 512,
+   "k": 0,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 9258372261
+    },
+    {
+     "rep": 1,
+     "ns": 9257665698
+    },
+    {
+     "rep": 2,
+     "ns": 9258553467
+    }
+   ],
+   "prompt_hash": "770d45bb179ac8f8f8905457d8489d5ee5bc21332a0e23af247288d427d00a34",
+   "first": [
+    220,
+    576,
+    29734,
+    576,
+    220,
+    320,
+    29734,
+    576
+   ],
+   "output_with_suffix_hash": "2c7d995be0fc07e093512f59503b569bc25bf368a6eee0e7e63af2e649121200",
+   "tokens_per_s": 442.41038106169106
+  }
+ ],
+ "peak_allocated": 20269996544,
+ "peak_reserved": 24974983168
+}

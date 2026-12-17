@@ -2,6 +2,45 @@
 
 Start with the [build and verification instructions](README.md#build-on-linux) for a full-history clone. The examples here assume the B70 environment is active. The original branch tournaments used additional worktrees. This release includes merged implementations, milestone tags and archived comparisons. Worktree-only commands are marked below.
 
+## Native Qwen3 decode (M5)
+
+Use the [M5 build and audit instructions](benchmarks/m5_speed_audit.md) on a prepared B70. The native option keeps mixed OCP MXFP4 and MXFP8 tensors resident. The default CLI and host-offloaded engine retain their earlier behavior.
+
+```bash
+cd ~/b70-mxfp4
+source ./env.sh
+scripts/build_m5.sh
+flock /tmp/b70-mxfp4-gpu.lock python -m mxfp4_infer --native --max-new-tokens 128 \
+    --prompt "Write a Python function to remove duplicate strings in order."
+flock /tmp/b70-mxfp4-gpu.lock python -m mxfp4_infer --native --spec-decode --draft-length 8 \
+    --prompt "Change only the factor from 2 to 3. Return the complete function. def cost(n): return n * 2"
+```
+
+`SpeedModel` runs on one in-order XPU stream. Allocate the KV cache before use. Pass contiguous or strided `torch.long` IDs on XPU 0 in the range 0 through 151935. Input IDs are trusted and the native call avoids a host read to validate the range. Keep weights and cache tensors alive and unmodified. Reallocating the cache replaces the native address table.
+
+```python
+from pathlib import Path
+import torch
+from mxfp4_infer.speed import SpeedModel
+
+path = Path("models/Qwen3-30B-A3B-Instruct-2507-MXFP4-Mixed-CT-AutoRound")
+with torch.inference_mode():
+    model = SpeedModel(path)
+    model.allocate(batch=1, capacity=256)
+    ids = torch.tensor([[151644, 872, 198, 9707, 151645, 198, 151644, 77091, 198]], device=model.device)
+    pending = model.forward(ids).argmax(-1, keepdim=True)
+    generated = [pending]
+    for _ in range(127):
+        pending = model.predict(pending)
+        generated.append(pending)
+    print(torch.cat(generated, dim=1).cpu().tolist())
+```
+
+* `forward` returns last-position FP32 logits with shape `[B,151936]`. Set `all_logits=True` for `[B,S,151936]`. The scores are BF16 values widened to FP32. Long prompts are processed in blocks of up to 512 total rows.
+* `predict` returns `[B,S]` device argmax IDs. One call consumes a single token per sequence at B=1..16 or 1..9 tokens at B=1. A draft verifier must commit only matching predictions plus one target bonus or correction and rewind uncommitted KV positions. The CLI's EOS-aware speculative path reuses the locked M4 lookup and requests logits. The fixed-work M5 verifier uses the device argmax directly.
+* `reset()` rewinds to zero. `rewind(position)` only shortens the live prefix. Unused cache entries never count as valid keys. All sequences in a batch share a position. B1, B8 and B16 are the scored sizes.
+* The loader accepts the pinned model's finite E4M3FN codes and E8M0 scale range. The current W8A16 implementation supports scale bytes 10 through 246. The model uses 109 through 119. See [performance and limits](benchmarks/m5_speed_report.md).
+
 ## Real model inference (M3)
 
 [Measurements](benchmarks/m3_report.md) and [verification notes](benchmarks/m3_audit.md) cover the 48-layer Intel AutoRound Qwen3-30B-A3B-Instruct-2507 mixed checkpoint. Run on the B70 from `~/b70-mxfp4` with the M2-B native extensions and the vendor reference already built. Weights stay in the ignored `models/` directory.

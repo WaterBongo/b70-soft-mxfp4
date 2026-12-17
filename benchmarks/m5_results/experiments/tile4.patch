@@ -1,0 +1,12 @@
+diff --git a/csrc/dynamic.cpp b/csrc/dynamic.cpp
+index 753bfd4..c264add 100644
+--- a/csrc/dynamic.cpp
++++ b/csrc/dynamic.cpp
+@@ -136,6 +136,7 @@ void project(sycl::queue &q, const uint16_t *x, const Words *w, const uint8_t *s
+              void *y, const int *meta, const int64_t *ids, int e, int cap,
+              int width, int k, int r, bool match_decode) {
+   if (r == 1) projection<BF, Gate, 1>(q,x,w,s,y,meta,ids,e,cap,width,k,match_decode);
++  else if (r == 4) projection<BF, Gate, 4>(q,x,w,s,y,meta,ids,e,cap,width,k,match_decode);
+   else if (r == 8) projection<BF, Gate, 8>(q,x,w,s,y,meta,ids,e,cap,width,k,match_decode);
+   else projection<BF, Gate, 16>(q,x,w,s,y,meta,ids,e,cap,width,k,match_decode);
+ }

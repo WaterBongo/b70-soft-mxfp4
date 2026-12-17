@@ -1,0 +1,20 @@
+  - name:            _ZTSN12_GLOBAL__N_110GqaPartialILi2ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_111GqaFinalizeILi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_110GqaPartialILi2ELi4EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_111GqaFinalizeILi4EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_17GqaDpasILi4ELi8EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_110GqaPartialILi2ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_111GqaFinalizeILi16EEE
+  - name:            _ZTSN12_GLOBAL__N_110GqaPartialILi2ELi4EEE
+  - name:            _ZTSN12_GLOBAL__N_111GqaFinalizeILi4EEE
+  - name:            _ZTSN12_GLOBAL__N_17GqaDpasILi4ELi8EEE

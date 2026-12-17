@@ -1,0 +1,40 @@
+verifier/m5_speed_verifier.py: OK
+verifier/M4_VERIFIER.sha256: OK
+scripts/M4_BANDWIDTH.sha256: OK
+scripts/M4_LIVE.sha256: OK
+scripts/M4_MATH.sha256: OK
+scripts/idle.sh: OK
+mxfp4_infer/speculate.py: OK
+benchmarks/m4_results/reference.json: OK
+verifier/m4_eval_verifier.py: OK
+verifier/m4_reference.py: OK
+verifier/m4_spec_eval.py: OK
+verifier/m4_tasks.py: OK
+verifier/M3_VERIFIER.sha256: OK
+scripts/m3_diagnostics.py: OK
+scripts/m4_corpus.sh: OK
+verifier/m3_model_verifier.py: OK
+verifier/m3_timing.py: OK
+verifier/M3_MODEL.sha256: OK
+verifier/M2B_VERIFIER.sha256: OK
+verifier/m2b_offload.py: OK
+verifier/m2b_trace.cpp: OK
+verifier/m2b_pcie.py: OK
+verifier/m2_moe_verifier.py: OK
+verifier/m2_baselines.py: OK
+verifier/mxfp4_verifier.py: OK
+verifier/m2_moe_verifier.py: OK
+verifier/m2_baselines.py: OK
+verifier/mxfp4_verifier.py: OK
+verifier/mxfp4_verifier.py: OK
+1 1 581 0
+1 2 677 0
+1 3 677 0
+1 4 677 0
+1 5 677 0
+1 6 677 0
+1 7 677 0
+1 8 677 0
+1 9 677 0
+8 1 629 0
+16 1 629 0

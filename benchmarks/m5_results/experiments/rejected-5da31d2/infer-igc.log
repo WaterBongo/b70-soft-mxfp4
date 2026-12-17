@@ -1,0 +1,12 @@
+  - name:            _ZTSN12_GLOBAL__N_14NormILb0EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_14NormILb1EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_13QkvE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_14NormILb0EEE
+  - name:            _ZTSN12_GLOBAL__N_14NormILb1EEE
+  - name:            _ZTSN12_GLOBAL__N_13QkvE

@@ -14,12 +14,25 @@ Run a 30B mixture-of-experts model on a single B70. The SYCL kernels unpack OCP 
 | [M3 · Capped Qwen3](benchmarks/m3_report.md) | **44.43 tok/s** | Batch 1, 16 expert slots per layer, 5.69 GiB peak |
 | [M4 · Code edits](benchmarks/m4_report.md) | **230.84 tok/s · 2.14×** | Eight-token drafts vs 107.84 tok/s greedy, two fixed prompts |
 | [M4 · Accuracy](benchmarks/m4_audit.md) | **10.4023 vs 10.4030 PPL** | Resident vs same-checkpoint BF16, 8,192 WikiText-2 predictions |
+| [M5 · Native greedy](benchmarks/m5_speed_report.md) | **155.5 / 858.0 tok/s** | B1 / B16 aggregate, 128-token prompt and 128 post-first tokens |
+| [M5 · Code editing](benchmarks/m5_speed_report.md) | **385.8 tok/s** | k=8, 512-token prompt, 454 post-first tokens through EOS |
+| [M5 · Parity](benchmarks/m5_speed_audit.md) | **10.3994 vs 10.4030 PPL** | Identical B1/B8/B16 logit hashes, 8,192 WikiText-2 predictions |
 
 Dense and MoE bandwidth count logical bytes. MoE counts each active expert's packed weights and scales once per call. The PCIe measurement uses actual payload bytes and synchronized wall time. Token rates above exclude prefill. [Hardware and software](ENVIRONMENT.md) · [Kernel API](USAGE.md) · [Release and PDF reports](https://github.com/WaterBongo/b70-soft-mxfp4/releases/tag/v1.0-m4-verified)
 
 ![Dense GEMM and grouped top-eight MoE rooflines against 608 GB/s GDDR6 and the measured oneMKL compute ceiling](benchmarks/plots/roofline.svg)
 
 ![Qwen3 decode throughput by expert placement, batch size, prompt length and drafting strategy](benchmarks/plots/throughput.svg)
+
+## Native MXFP8 attention and resident decode (M5)
+
+On a prepared B70, build the native path and opt in with `--native`. It retains BF16 activations and the BF16 vocabulary head, reads attention as E4M3FN with group-32 E8M0 scales and submits all 48 layers from one C++ call per decode step. [Long-run results](benchmarks/m5_speed_report.md) · [Audit and replay](benchmarks/m5_speed_audit.md) · [Python API](USAGE.md#native-qwen3-decode-m5)
+
+```bash
+source ./env.sh
+scripts/build_m5.sh
+flock /tmp/b70-mxfp4-gpu.lock python -m mxfp4_infer --native --prompt "Explain grouped-query attention in two sentences."
+```
 
 ## Real model inference (M3)
 
@@ -58,7 +71,7 @@ Use a B70 host with the [tested Intel stack](ENVIRONMENT.md), a working Xe drive
 
 ```bash
 set -eo pipefail
-git clone https://github.com/WaterBongo/b70-soft-mxfp4.git "$HOME/b70-mxfp4"
+git clone --branch opt/beat-xeserve https://github.com/WaterBongo/b70-soft-mxfp4.git "$HOME/b70-mxfp4"
 cd ~/b70-mxfp4
 export PATH="$HOME/.local/bin:$PATH"
 uv venv --python 3.12.16 .venv
@@ -79,15 +92,14 @@ source ./env.sh
 benchmarks/build_vendor.sh
 for op in decode prefill int8; do scripts/build_kernel.sh "$op"; done
 scripts/build_moe.sh
-scripts/build_dynamic.sh
 scripts/build_offload.sh
-scripts/build_infer.sh
+scripts/build_m5.sh
 scripts/m3_setup.sh
 ```
 
 ## Verify and reproduce
 
-The five verifier manifests use paths relative to the repository root. The extra `M3_MODEL.sha256` uses filenames relative to the checkpoint, so a single `sha256sum -c verifier/*.sha256` from the root would look in the wrong directory. Run these checks after setup.
+The six verifier manifests use paths relative to the repository root. The extra `M3_MODEL.sha256` uses filenames relative to the checkpoint, so a single `sha256sum -c verifier/*.sha256` from the root would look in the wrong directory. Run these checks after setup.
 
 ```bash
 set -eo pipefail
@@ -99,10 +111,11 @@ model=models/Qwen3-30B-A3B-Instruct-2507-MXFP4-Mixed-CT-AutoRound
 manifest="$PWD/verifier/M3_MODEL.sha256"
 (cd "$model" && sha256sum -c "$manifest")
 python scripts/check_m4_results.py benchmarks/m4_results
+python scripts/check_m5_results.py benchmarks/m5_results
 flock /tmp/b70-mxfp4-gpu.lock python -m pytest -q tests
 ```
 
-For a fresh M4 evaluation, use a non-root account with sufficient pinned memory. The reference holds 40.5 GiB of BF16 experts on the host. The test machine had 122 GiB of RAM. The runner checks GT0 idle residency, takes the shared GPU lock, rebuilds native code and checks hashes before and after each mode. Keep other GPU workloads idle.
+For a fresh M4 evaluation, use the original M4 `main` checkout at `b6492f4` and a non-root account with sufficient pinned memory. The reference holds 40.5 GiB of BF16 experts on the host. The test machine had 122 GiB of RAM. The runner checks GT0 idle residency, takes the shared GPU lock, rebuilds native code and checks hashes before and after each mode. Keep other GPU workloads idle.
 
 ```bash
 cd ~/b70-mxfp4
@@ -125,6 +138,7 @@ Use [resident routing](mxfp4_dynamic/__init__.py) for changing top-eight IDs whe
 | `m2b-verified` | [Offload audit](benchmarks/m2b_audit.md) · [Transfer and layer timings](benchmarks/m2b_scoreboard.md) |
 | `m3-verified` | [Qwen3 performance](benchmarks/m3_report.md) · [Parity and memory audit](benchmarks/m3_audit.md) |
 | `m4-verified` | [Accuracy and speculation](benchmarks/m4_report.md) · [Verification audit](benchmarks/m4_audit.md) · [Per-token results](benchmarks/m4_results/) |
+| `m5-speed-verified` | [Long decode](benchmarks/m5_speed_report.md) · [M5 audit](benchmarks/m5_speed_audit.md) · [Run evidence](benchmarks/m5_results/) |
 | Post-M4 inspection | [Qwen4 feasibility](benchmarks/m4_qwen4.md) · [33-shard header inventory](benchmarks/m4_qwen4_inventory.json) |
 
 The accuracy reference dequantizes the same checkpoint. It does not measure loss against the original unquantized model. All three modes scored 7/8 on coding and 8/8 on tools. The strict 96-token math test scored 0/8 in every mode. A separately locked 512-token final-answer test scored 16/16. These are small local tests. Qwen4 requires a separate text decoder. Two-GPU scaling awaits a second B70.

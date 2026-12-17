@@ -51,6 +51,7 @@ def check(root):
     reference = json.loads(Path("benchmarks/m4_results/reference.json").read_text())["corpus"]
     extra = read(root, "batches")
     seeds = {extra["seed"]}
+    decode_hashes = set()
     for mode in ("prefill", "serial", "8", "16"):
         if mode.isdigit():
             run = extra[mode]
@@ -59,6 +60,8 @@ def check(root):
             run = read(root, mode)
             seeds.add(run["seed"])
         c = run["corpus"]
+        if mode != "prefill":
+            decode_hashes.add(c["logit_hash"])
         assert c["token_hash"] == reference["token_hash"] and c["text_hash"] == reference["text_hash"]
         assert c["predictions"] == 8192 and c["context"] == 512
         for name, v in c["per_token"].items():
@@ -69,6 +72,7 @@ def check(root):
         assert math.isclose(ppl, c["summary"]["perplexity"]) and math.isclose(delta, run["relative_ppl_change"])
         assert abs(delta) <= 0.001 and cosine >= 0.999
         print(f"{mode} PPL {ppl:.8f} ({delta:+.5%}), cosine {cosine:.8f}")
+    assert len(decode_hashes) == 1, "B1, B8 and B16 logits diverged"
     audit, trace = read(root, "audit"), read(root, "trace")
     seeds.update((audit["seed"], trace["seed"]))
     assert len(seeds) == 5 and 42317 not in seeds
@@ -127,6 +131,26 @@ def check(root):
         return table
 
     base, result = matrix(root / "baseline"), matrix(root)
+    if (root / "live.json").is_file():
+        live = json.loads((root / "live.json").read_text())
+        ends = json.loads((root / "ending.json").read_text())
+        assert live["passed"] and live["commit"] == (root / "commit.txt").read_text().strip()
+        assert len(live["rows"]) == 18 and {r["prompt"] for r in ends["rows"]} == {128, 512, 2048}
+        for data in ends["rows"]:
+            p = data["prompt"]
+            for n in (128, 512):
+                row = result["code", p, n, 0]
+                assert row["prompt_hash"] == data["prompt_hash"] and row["first"] == [data["first"]]
+                assert row["output_with_suffix_hash"] == data["hashes"][str(n)]
+            stop = data["first_eos_index"]
+            tokens = [data["first"], *data["ids"]]
+            assert stop == next((j for j, t in enumerate(tokens) if t in ends["eos"]), None)
+            if p in (128, 512):
+                assert stop
+                digest = sha256(b"".join(t.to_bytes(8, "little") for t in tokens[:stop+1])).hexdigest()
+                trials = [t for t in live["rows"] if t["prompt"] == p]
+                assert {(t["rep"], t["k"]) for t in trials} == {(i, k) for i in range(3) for k in (0, 4, 8)}
+                assert all(t["post_first"] == stop and t["output_hash"] == digest and t["ns"] > 0 for t in trials)
     traffic = read(root, "traffic")["rows"]
     assert len(traffic) == len(result) == len(base) == 36
     by_key = {(r["mode"], r["prompt"], r["tg"], r["k"]): r for r in traffic}

@@ -1,0 +1,169 @@
+{
+ "commit": "7dc844fb7be7ea3fd9d8d27cf5a9e5d487c094f5",
+ "seed": 42317,
+ "rows": [
+  {
+   "prompt": 128,
+   "k": 0,
+   "rep": 0,
+   "ns": 516287126,
+   "post_first": 77,
+   "output_hash": "53889923b6708df197bb7e1b718927e8b73d40e42d511edcc92518f7e9803aca",
+   "iterations": 77
+  },
+  {
+   "prompt": 128,
+   "k": 4,
+   "rep": 0,
+   "ns": 227733202,
+   "post_first": 77,
+   "output_hash": "53889923b6708df197bb7e1b718927e8b73d40e42d511edcc92518f7e9803aca",
+   "iterations": 20
+  },
+  {
+   "prompt": 128,
+   "k": 8,
+   "rep": 0,
+   "ns": 193462346,
+   "post_first": 77,
+   "output_hash": "53889923b6708df197bb7e1b718927e8b73d40e42d511edcc92518f7e9803aca",
+   "iterations": 14
+  },
+  {
+   "prompt": 128,
+   "k": 4,
+   "rep": 1,
+   "ns": 227786111,
+   "post_first": 77,
+   "output_hash": "53889923b6708df197bb7e1b718927e8b73d40e42d511edcc92518f7e9803aca",
+   "iterations": 20
+  },
+  {
+   "prompt": 128,
+   "k": 8,
+   "rep": 1,
+   "ns": 193533203,
+   "post_first": 77,
+   "output_hash": "53889923b6708df197bb7e1b718927e8b73d40e42d511edcc92518f7e9803aca",
+   "iterations": 14
+  },
+  {
+   "prompt": 128,
+   "k": 0,
+   "rep": 1,
+   "ns": 516552235,
+   "post_first": 77,
+   "output_hash": "53889923b6708df197bb7e1b718927e8b73d40e42d511edcc92518f7e9803aca",
+   "iterations": 77
+  },
+  {
+   "prompt": 128,
+   "k": 8,
+   "rep": 2,
+   "ns": 193472472,
+   "post_first": 77,
+   "output_hash": "53889923b6708df197bb7e1b718927e8b73d40e42d511edcc92518f7e9803aca",
+   "iterations": 14
+  },
+  {
+   "prompt": 128,
+   "k": 0,
+   "rep": 2,
+   "ns": 516454568,
+   "post_first": 77,
+   "output_hash": "53889923b6708df197bb7e1b718927e8b73d40e42d511edcc92518f7e9803aca",
+   "iterations": 77
+  },
+  {
+   "prompt": 128,
+   "k": 4,
+   "rep": 2,
+   "ns": 227740132,
+   "post_first": 77,
+   "output_hash": "53889923b6708df197bb7e1b718927e8b73d40e42d511edcc92518f7e9803aca",
+   "iterations": 20
+  },
+  {
+   "prompt": 512,
+   "k": 0,
+   "rep": 0,
+   "ns": 3098188859,
+   "post_first": 454,
+   "output_hash": "c61c27003672ca34d0f9b965637fdde62e39114c252c5b5728437f1bb6ad4386",
+   "iterations": 454
+  },
+  {
+   "prompt": 512,
+   "k": 4,
+   "rep": 0,
+   "ns": 1408337928,
+   "post_first": 454,
+   "output_hash": "c61c27003672ca34d0f9b965637fdde62e39114c252c5b5728437f1bb6ad4386",
+   "iterations": 120
+  },
+  {
+   "prompt": 512,
+   "k": 8,
+   "rep": 0,
+   "ns": 1176770835,
+   "post_first": 454,
+   "output_hash": "c61c27003672ca34d0f9b965637fdde62e39114c252c5b5728437f1bb6ad4386",
+   "iterations": 81
+  },
+  {
+   "prompt": 512,
+   "k": 4,
+   "rep": 1,
+   "ns": 1408434864,
+   "post_first": 454,
+   "output_hash": "c61c27003672ca34d0f9b965637fdde62e39114c252c5b5728437f1bb6ad4386",
+   "iterations": 120
+  },
+  {
+   "prompt": 512,
+   "k": 8,
+   "rep": 1,
+   "ns": 1176887830,
+   "post_first": 454,
+   "output_hash": "c61c27003672ca34d0f9b965637fdde62e39114c252c5b5728437f1bb6ad4386",
+   "iterations": 81
+  },
+  {
+   "prompt": 512,
+   "k": 0,
+   "rep": 1,
+   "ns": 3098077121,
+   "post_first": 454,
+   "output_hash": "c61c27003672ca34d0f9b965637fdde62e39114c252c5b5728437f1bb6ad4386",
+   "iterations": 454
+  },
+  {
+   "prompt": 512,
+   "k": 8,
+   "rep": 2,
+   "ns": 1176690063,
+   "post_first": 454,
+   "output_hash": "c61c27003672ca34d0f9b965637fdde62e39114c252c5b5728437f1bb6ad4386",
+   "iterations": 81
+  },
+  {
+   "prompt": 512,
+   "k": 0,
+   "rep": 2,
+   "ns": 3098066274,
+   "post_first": 454,
+   "output_hash": "c61c27003672ca34d0f9b965637fdde62e39114c252c5b5728437f1bb6ad4386",
+   "iterations": 454
+  },
+  {
+   "prompt": 512,
+   "k": 4,
+   "rep": 2,
+   "ns": 1408644370,
+   "post_first": 454,
+   "output_hash": "c61c27003672ca34d0f9b965637fdde62e39114c252c5b5728437f1bb6ad4386",
+   "iterations": 120
+  }
+ ],
+ "passed": true
+}

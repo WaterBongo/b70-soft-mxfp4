@@ -1,0 +1,147 @@
+{
+  "model": "/home/gato/b70-mxfp4/models/Qwen3-30B-A3B-Instruct-2507-MXFP4-Mixed-CT-AutoRound",
+  "native": true,
+  "offload": false,
+  "cache_slots": 16,
+  "max_new_tokens": 64,
+  "eos_token_ids": [
+    151643,
+    151645
+  ],
+  "results": [
+    {
+      "prompt": "Change only the factor from 2 to 3. Return the complete function. def cost(n): return n * 2",
+      "tools": null,
+      "prompt_token_ids": [
+        151644,
+        872,
+        198,
+        4072,
+        1172,
+        279,
+        8168,
+        504,
+        220,
+        17,
+        311,
+        220,
+        18,
+        13,
+        3411,
+        279,
+        4583,
+        729,
+        13,
+        707,
+        2783,
+        1445,
+        1648,
+        470,
+        308,
+        353,
+        220,
+        17,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "token_ids": [
+        750,
+        2783,
+        1445,
+        1648,
+        470,
+        308,
+        353,
+        220,
+        18
+      ],
+      "text": "def cost(n): return n * 3",
+      "raw_token_ids": [
+        750,
+        2783,
+        1445,
+        1648,
+        470,
+        308,
+        353,
+        220,
+        18,
+        151645
+      ],
+      "finish_reason": "eos",
+      "speculation": {
+        "draft_length": 8,
+        "steps": [
+          {
+            "proposed": [],
+            "accepted": 0,
+            "emitted": [
+              2783
+            ],
+            "position": 34,
+            "replayed": 1
+          },
+          {
+            "proposed": [
+              1445
+            ],
+            "accepted": 1,
+            "emitted": [
+              1445,
+              1648
+            ],
+            "position": 36,
+            "replayed": 0
+          },
+          {
+            "proposed": [
+              470,
+              308,
+              353,
+              220,
+              17,
+              151645,
+              198,
+              151644
+            ],
+            "accepted": 4,
+            "emitted": [
+              470,
+              308,
+              353,
+              220,
+              18
+            ],
+            "position": 41,
+            "replayed": 0
+          },
+          {
+            "proposed": [
+              13,
+              3411,
+              279,
+              4583,
+              729,
+              13,
+              707,
+              2783
+            ],
+            "accepted": 0,
+            "emitted": [
+              151645
+            ],
+            "position": 42,
+            "replayed": 0
+          }
+        ],
+        "proposed": 17,
+        "accepted": 5,
+        "acceptance": 0.29411764705882354,
+        "replayed": 1
+      }
+    }
+  ]
+}
