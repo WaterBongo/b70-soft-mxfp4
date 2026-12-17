@@ -1,0 +1,28 @@
+probe torch.bfloat16 1 4096 4096
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_decode
+probe torch.bfloat16 1 4096 14336
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_decode
+probe torch.bfloat16 1 8192 28672
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_decode
+probe torch.bfloat16 8 4096 4096
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_decode
+probe torch.bfloat16 8 8192 28672
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_decode
+probe torch.bfloat16 16 4096 14336
+ZE_METADATA spill=0 private=0 local=8192 simd=16 name=_decode
+probe torch.bfloat16 16 8192 28672
+ZE_METADATA spill=0 private=0 local=8192 simd=16 name=_decode
+probe torch.float16 1 4096 4096
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_decode
+probe torch.float16 1 4096 14336
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_decode
+probe torch.float16 1 8192 28672
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_decode
+probe torch.float16 8 4096 4096
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_decode
+probe torch.float16 8 8192 28672
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_decode
+probe torch.float16 16 4096 14336
+ZE_METADATA spill=0 private=0 local=8192 simd=16 name=_decode
+probe torch.float16 16 8192 28672
+ZE_METADATA spill=0 private=0 local=8192 simd=16 name=_decode

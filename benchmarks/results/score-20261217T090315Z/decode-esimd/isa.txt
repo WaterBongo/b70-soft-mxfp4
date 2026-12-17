@@ -1,0 +1,24 @@
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi1ELi16EEE
+//.thread_config numGRF=256, numAcc=8, numSWSB=32
+//.instCount 237
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi4ELi16EEE
+//.thread_config numGRF=256, numAcc=8, numSWSB=32
+//.instCount 258
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi8ELi16EEE
+//.thread_config numGRF=256, numAcc=8, numSWSB=32
+//.instCount 278
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi16ELi16EEE
+//.thread_config numGRF=256, numAcc=8, numSWSB=32
+//.instCount 321
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi1ELi16EEE
+//.thread_config numGRF=256, numAcc=8, numSWSB=32
+//.instCount 296
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi4ELi16EEE
+//.thread_config numGRF=256, numAcc=8, numSWSB=32
+//.instCount 317
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi8ELi16EEE
+//.thread_config numGRF=256, numAcc=8, numSWSB=32
+//.instCount 337
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi16ELi16EEE
+//.thread_config numGRF=256, numAcc=8, numSWSB=32
+//.instCount 382

@@ -1,0 +1,6 @@
+warning: Undefined function _Z38intel_sub_group_f16_f16_matrix_mad_k16Dv8_sDv8_iDv8_f found in /tmp/icpx-96f0caaf12/binding-d95fa9.bc. This may result in runtime errors.
+warning: Undefined function _Z40intel_sub_group_bf16_bf16_matrix_mad_k16Dv8_sDv8_iDv8_f found in /tmp/icpx-96f0caaf12/binding-d95fa9.bc. This may result in runtime errors.
+Compilation from IR - skipping loading of FCL
+Build succeeded.
+Compilation from IR - skipping loading of FCL
+Build succeeded.
