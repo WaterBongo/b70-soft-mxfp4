@@ -13,7 +13,7 @@ export PYTHONDONTWRITEBYTECODE=1
 unset PYTHONOPTIMIZE PYTHONPATH ZE_ENABLE_TRACING_LAYER ONEDNN_VERBOSE MKL_VERBOSE
 # Pin the committed manifest, too. Regenerating a matching hash in a contender
 # cannot make a modified verifier eligible.
-lock_commit=3c6aef3
+lock_commit=3c6aef3cc84a8b0bd4f90a94b1e42d2ad5b00835
 verify_tree() (
     cd "$1" || exit 1
     sha256sum -c verifier/VERIFIER.sha256 &&
@@ -99,8 +99,8 @@ for name in "${names[@]}"; do
             echo '256 (requested)' > "$dir/grf.txt"
         fi
         seed=$(python -c 'import secrets; print(secrets.randbits(32))')
-        verify_tree "$tree"
-        idle
+        verify_tree "$tree" | tee "$dir/preflight.log"
+        idle | tee -a "$dir/preflight.log"
         python -u scripts/score.py "$tree" "$op" "$mode" "$dir/scores.json" --seed "$seed" 2>&1 | tee "$dir/gates.log"
         if [[ $mode == score ]]; then
             ZE_ENABLE_TRACING_LAYER=1 python -u scripts/score.py "$tree" "$op" trace /dev/null 2> "$dir/spill.log"

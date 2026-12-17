@@ -39,7 +39,11 @@ icpx -O3 -fsycl -fsycl-targets=spir64_gen \
   - `INT8 8x16x32 -> INT32`: `max_err=0` (4096/4096 PASS)
 - `triton-xpu 3.9.1` (`20.2.0`) smoke test: **PASS**
 
-## Measured Stock PyTorch XPU (`oneMKL`) Baselines (L2-Flushed, 64 MB flush)
+## Historical stock PyTorch XPU baselines (64 MB flush)
+
+The original stock run used `torch.matmul`. [Dispatch traces](benchmarks/results/dispatch.log) on this stack identify bundled oneDNN 3.14.1 on all 12 shapes. Tournament speedups use the [direct oneMKL BF16 medians](benchmarks/results/baselines.csv), measured separately alongside oneDNN 3.13.2 and stock PyTorch.
+
+
 | Shape `(M, N, K)` | BF16 Lat (us) | BF16 TFLOPS | BF16 Eff BW | M1 MXFP4 Target |
 |---|---:|---:|---:|---|
 | `(1, 4096, 4096)` | 73.8 | 0.45 | 454.7 GB/s | <= 25 us (~3–3.7×, ~18 us @ 80% BW) |
