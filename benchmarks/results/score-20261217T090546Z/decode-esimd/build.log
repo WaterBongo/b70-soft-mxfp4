@@ -1,0 +1,15 @@
+csrc/decode.cpp:113:5: warning: kernel has both attribute 'sycl::reqd_sub_group_size' and kernel properties; if the kernel properties contains the property "sycl::ext::oneapi::experimental::sub_group_size" it will be ignored [-Wignored-attributes]
+  113 |   [[sycl::reqd_sub_group_size(16)]]
+      |     ^
+csrc/decode.cpp:113:5: warning: kernel has both attribute 'sycl::reqd_sub_group_size' and kernel properties; if the kernel properties contains the property "sycl::ext::oneapi::experimental::sub_group_size" it will be ignored [-Wignored-attributes]
+csrc/decode.cpp:113:5: warning: kernel has both attribute 'sycl::reqd_sub_group_size' and kernel properties; if the kernel properties contains the property "sycl::ext::oneapi::experimental::sub_group_size" it will be ignored [-Wignored-attributes]
+csrc/decode.cpp:113:5: warning: kernel has both attribute 'sycl::reqd_sub_group_size' and kernel properties; if the kernel properties contains the property "sycl::ext::oneapi::experimental::sub_group_size" it will be ignored [-Wignored-attributes]
+csrc/decode.cpp:113:5: warning: kernel has both attribute 'sycl::reqd_sub_group_size' and kernel properties; if the kernel properties contains the property "sycl::ext::oneapi::experimental::sub_group_size" it will be ignored [-Wignored-attributes]
+csrc/decode.cpp:113:5: warning: kernel has both attribute 'sycl::reqd_sub_group_size' and kernel properties; if the kernel properties contains the property "sycl::ext::oneapi::experimental::sub_group_size" it will be ignored [-Wignored-attributes]
+csrc/decode.cpp:113:5: warning: kernel has both attribute 'sycl::reqd_sub_group_size' and kernel properties; if the kernel properties contains the property "sycl::ext::oneapi::experimental::sub_group_size" it will be ignored [-Wignored-attributes]
+csrc/decode.cpp:113:5: warning: kernel has both attribute 'sycl::reqd_sub_group_size' and kernel properties; if the kernel properties contains the property "sycl::ext::oneapi::experimental::sub_group_size" it will be ignored [-Wignored-attributes]
+8 warnings generated.
+Compilation from IR - skipping loading of FCL
+Build succeeded.
+Compilation from IR - skipping loading of FCL
+Build succeeded.
