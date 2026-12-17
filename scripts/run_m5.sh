@@ -49,8 +49,8 @@ for mode in "$@"; do (
     verify >>"$out/preflight.log"
     idle | tee -a "$out/preflight.log"
     seed=42317
+    if [[ $mode == trace ]]; then export ZE_ENABLE_TRACING_LAYER=1; fi
     case "$mode" in
-        trace) export ZE_ENABLE_TRACING_LAYER=1 ;;&
         trace|audit|prefill|serial) seed=$(python -c 'import secrets; print(secrets.randbits(31))') ;;
     esac
     echo "$(date -u) $mode seed=$seed"

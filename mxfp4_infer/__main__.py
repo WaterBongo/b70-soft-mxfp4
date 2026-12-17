@@ -109,7 +109,10 @@ def generate(model, tok, prompt, tools, eos, count, draft_length=0):
         # Keep the original asynchronous greedy CLI and its uncut trace.
         tokens = []
         for _ in range(count):
-            ids = model.forward(ids).argmax(dim=-1, keepdim=True)
+            if tokens and hasattr(model, "predict"):
+                ids = model.predict(ids)
+            else:
+                ids = model.forward(ids).argmax(dim=-1, keepdim=True)
             tokens.append(ids)
         trace = torch.cat(tokens, dim=1).cpu()[0].tolist()
     stop = next((i for i, token in enumerate(trace) if token in eos), len(trace))
@@ -135,6 +138,8 @@ def main():
     task.add_argument("--examples", action="store_true", help="Run coding, arithmetic and tool prompts")
     parser.add_argument("--tools", type=Path, help="JSON functions for --prompt. Calls are printed only.")
     parser.add_argument("--offload", action="store_true", help="Stream expert weights from host memory")
+    parser.add_argument("--native", action="store_true",
+                        help="Use M5 packed MXFP8 attention and the native resident decoder")
     parser.add_argument("--cache-slots", type=int, default=16, help="Resident expert slots per layer")
     parser.add_argument("--max-new-tokens", type=int, default=128)
     parser.add_argument("--spec-decode", action="store_true",
@@ -145,6 +150,8 @@ def main():
     args = parser.parse_args()
     if args.draft_length and not args.spec_decode:
         parser.error("--draft-length requires --spec-decode")
+    if args.native and args.offload:
+        parser.error("native decode requires resident weights. Omit --offload")
     if args.spec_decode and args.offload:
         parser.error("speculation requires resident weights. Omit --offload")
     draft_length = (args.draft_length or 4) if args.spec_decode else 0
@@ -162,7 +169,11 @@ def main():
     path = args.model.expanduser().resolve()
     tok = AutoTokenizer.from_pretrained(str(path), local_files_only=True, trust_remote_code=False)
     eos = eos_ids(path, tok)
-    model = Model(path, offload=args.offload, cache_slots=args.cache_slots, variant="auto")
+    if args.native:
+        from .speed import SpeedModel
+        model = SpeedModel(path)
+    else:
+        model = Model(path, offload=args.offload, cache_slots=args.cache_slots, variant="auto")
     results = []
     for prompt, functions in requests:
         if args.examples:
@@ -172,7 +183,7 @@ def main():
         results.append(result)
     if args.output:
         record = {
-            "model": str(path), "offload": args.offload, "cache_slots": args.cache_slots,
+            "model": str(path), "native": args.native, "offload": args.offload, "cache_slots": args.cache_slots,
             "max_new_tokens": args.max_new_tokens, "eos_token_ids": eos, "results": results,
         }
         args.output.expanduser().write_text(json.dumps(record, indent=2, ensure_ascii=False)

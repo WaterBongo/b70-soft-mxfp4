@@ -48,6 +48,13 @@ class Layer:
         attn = key+"self_attn."
         self.qnorm = loader.weight(attn+"q_norm")
         self.knorm = loader.weight(attn+"k_norm")
+        self._load_attention(loader, attn, fused)
+        bank = loader.experts(j, offload)
+        self.engine = Engine(bank, self.h, c["moe_intermediate_size"],
+                             cache_slots=cache_slots) if offload else None
+        self.bank = None if offload else bank
+
+    def _load_attention(self, loader, attn, fused):
         self.q, self.k, self.v, self.o = (Linear(loader, attn+proj+"_proj") for proj in "qkvo")
         self.fused = (fused and (self.h, self.d, self.nq, self.nkv) == (2048, 128, 32, 4)
                       and not any(p.packed for p in (self.q, self.k, self.v)))
@@ -60,10 +67,12 @@ class Layer:
             self.qkv = torch.cat((self.q.w, self.k.w, self.v.w))
             del self.q, self.k, self.v
             self.queue = torch.xpu.current_stream(self.pre.device).sycl_queue
-        bank = loader.experts(j, offload)
-        self.engine = Engine(bank, self.h, c["moe_intermediate_size"],
-                             cache_slots=cache_slots) if offload else None
-        self.bank = None if offload else bank
+
+    def _project_qkv(self, x):
+        return F.linear(x, self.qkv)
+
+    def _project_o(self, x):
+        return self.o(x)
 
     def moe(self, x, match_decode=False):
         # Match the BF16 router rounding before the FP32 M2 reduction.
@@ -102,7 +111,7 @@ class Layer:
                         0, b*s, self.eps)
             if mark:
                 mark("dense")
-            packed = F.linear(z, self.qkv)
+            packed = self._project_qkv(z)
             if (packed.dtype != torch.bfloat16 or not packed.is_contiguous()
                     or packed.shape != (b, s, 5120)):
                 raise ValueError("expected contiguous BF16 QKV with width 5120")
@@ -158,7 +167,7 @@ class Layer:
             y = y.transpose(1, 2).reshape(b, s, -1)
         if mark:
             mark("dense")
-        y = self.o(y)
+        y = self._project_o(y)
         if mark:
             mark("other")
         if fused:
@@ -185,6 +194,8 @@ class Layer:
 class Model:
     """Single-stream, lockstep batches on xpu:0. Reset between unrelated prompts."""
 
+    layer_type = Layer
+
     @torch.inference_mode()
     def __init__(self, path, *, offload=False, cache_slots=16, variant="auto"):
         if variant not in ("base", "auto", "fused"):
@@ -209,11 +220,14 @@ class Model:
                 or self.lm_head.shape != self.embed.shape
                 or self.final_norm.shape != (c["hidden_size"],)):
             raise ValueError("invalid embedding, final norm or head dimensions")
-        self.layers = [Layer(src, j, offload, cache_slots, variant != "base")
+        self.layers = [self.layer_type(src, j, offload, cache_slots, variant != "base")
                        for j in range(c["num_hidden_layers"])]
         self.mark = None
         self.batch = self.capacity = self.position = 0
         self.device = self.embed.device
+
+    def _project_head(self, x):
+        return F.linear(x, self.lm_head).float()
 
     def _check_stream(self):
         if torch.is_autocast_enabled("xpu"):
@@ -272,6 +286,6 @@ class Model:
         x = norm(x if all_logits else x[:, -1], self.final_norm, self.config["rms_norm_eps"])
         if mark:
             mark("dense")
-        logits = F.linear(x, self.lm_head).float()
+        logits = self._project_head(x)
         self.position = end
         return logits
