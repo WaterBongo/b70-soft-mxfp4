@@ -1,0 +1,50 @@
+Device Intel(R) Arc(TM) Pro B70 Graphics seed 20261217 backend onemkl_bf16
+probe onemkl_bf16/edge/edges61/bf16/layer launches 42 max_spill 0 metadata_sha256 50968861bcec5c49
+OK onemkl_bf16/edge/edges61/bf16 active 5 rows 61 max_rel_l2 7.85093925514957e-06
+probe onemkl_bf16/edge/single19/bf16/layer launches 12 max_spill 0 metadata_sha256 b80e82402840e1fd
+OK onemkl_bf16/edge/single19/bf16 active 1 rows 19 max_rel_l2 0.0
+probe onemkl_bf16/edge/zero19/bf16/layer launches 76 max_spill 0 metadata_sha256 c6a4499432506f31
+OK onemkl_bf16/edge/zero19/bf16 active 10 rows 152 max_rel_l2 0.0
+probe onemkl_bf16/small/decode1/bf16/layer launches 62 max_spill 0 metadata_sha256 0fb7906858694e6e
+OK onemkl_bf16/small/decode1/bf16 active 8 rows 8 max_rel_l2 6.386594009200053e-08
+median_us onemkl_bf16/small/decode1/bf16 291.6490002462524 unique_GB/s None
+probe onemkl_bf16/small/decode8/bf16/layer launches 266 max_spill 0 metadata_sha256 0ced1c9fc1fff287
+OK onemkl_bf16/small/decode8/bf16 active 37 rows 64 max_rel_l2 2.846911047527101e-05
+median_us onemkl_bf16/small/decode8/bf16 1191.5510003746022 unique_GB/s None
+probe onemkl_bf16/small/spec4/bf16/layer launches 90 max_spill 0 metadata_sha256 8b7aafce66d939ed
+OK onemkl_bf16/small/spec4/bf16 active 12 rows 32 max_rel_l2 2.5467392333666794e-05
+median_us onemkl_bf16/small/spec4/bf16 422.47500005032634 unique_GB/s None
+probe onemkl_bf16/small/spec8/bf16/layer launches 154 max_spill 0 metadata_sha256 e485ef02e5955205
+OK onemkl_bf16/small/spec8/bf16 active 21 rows 64 max_rel_l2 5.65275104236207e-06
+median_us onemkl_bf16/small/spec8/bf16 699.1910004217061 unique_GB/s None
+probe onemkl_bf16/small/spec16/bf16/layer launches 210 max_spill 0 metadata_sha256 a9fcc640296c7350
+OK onemkl_bf16/small/spec16/bf16 active 29 rows 128 max_rel_l2 4.197457019472495e-05
+median_us onemkl_bf16/small/spec16/bf16 944.8809996683849 unique_GB/s None
+probe onemkl_bf16/small/prefill256/bf16/layer launches 456 max_spill 0 metadata_sha256 1ac9ace7c9b16a7e
+OK onemkl_bf16/small/prefill256/bf16 active 64 rows 2048 max_rel_l2 6.803574797231704e-05
+median_us onemkl_bf16/small/prefill256/bf16 2214.560000538768 unique_GB/s None
+probe onemkl_bf16/small/prefill1024/bf16/layer launches 456 max_spill 0 metadata_sha256 3ec3cfe5d804e4c4
+OK onemkl_bf16/small/prefill1024/bf16 active 64 rows 8192 max_rel_l2 5.304512524162419e-05
+median_us onemkl_bf16/small/prefill1024/bf16 3009.3650002527284 unique_GB/s None
+probe onemkl_bf16/large/decode1/bf16/layer launches 62 max_spill 0 metadata_sha256 cc52a243ffe1e087
+OK onemkl_bf16/large/decode1/bf16 active 8 rows 8 max_rel_l2 2.6287827495252714e-05
+median_us onemkl_bf16/large/decode1/bf16 644.2289995902684 unique_GB/s None
+probe onemkl_bf16/large/decode8/bf16/layer launches 364 max_spill 0 metadata_sha256 e6e756dda6e38307
+OK onemkl_bf16/large/decode8/bf16 active 51 rows 64 max_rel_l2 2.9179775083321147e-05
+median_us onemkl_bf16/large/decode8/bf16 3915.1769997261 unique_GB/s None
+probe onemkl_bf16/large/spec4/bf16/layer launches 104 max_spill 0 metadata_sha256 316e5aaf852b350a
+OK onemkl_bf16/large/spec4/bf16 active 14 rows 32 max_rel_l2 6.819397822255269e-05
+median_us onemkl_bf16/large/spec4/bf16 1103.1089998141397 unique_GB/s None
+probe onemkl_bf16/large/spec8/bf16/layer launches 161 max_spill 0 metadata_sha256 6b262e6742837a14
+OK onemkl_bf16/large/spec8/bf16 active 22 rows 64 max_rel_l2 0.00013449249672703445
+median_us onemkl_bf16/large/spec8/bf16 1716.0209999929066 unique_GB/s None
+probe onemkl_bf16/large/spec16/bf16/layer launches 238 max_spill 0 metadata_sha256 710991be8d790bfd
+OK onemkl_bf16/large/spec16/bf16 active 33 rows 128 max_rel_l2 5.5802658607717603e-05
+median_us onemkl_bf16/large/spec16/bf16 2556.8639994162368 unique_GB/s None
+probe onemkl_bf16/large/prefill256/bf16/layer launches 1719 max_spill 0 metadata_sha256 4189711e4eb9ffc0
+OK onemkl_bf16/large/prefill256/bf16 active 244 rows 2048 max_rel_l2 9.096349822357297e-05
+median_us onemkl_bf16/large/prefill256/bf16 19278.945999758434 unique_GB/s None
+probe onemkl_bf16/large/prefill1024/bf16/layer launches 1803 max_spill 0 metadata_sha256 9ec2a2600eb4ac0e
+OK onemkl_bf16/large/prefill1024/bf16 active 256 rows 8192 max_rel_l2 0.00011491068289615214
+median_us onemkl_bf16/large/prefill1024/bf16 22864.556999593333 unique_GB/s None
+PASS onemkl_bf16 14 full cases
