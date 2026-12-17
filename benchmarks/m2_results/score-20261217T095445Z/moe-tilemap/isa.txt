@@ -1,0 +1,48 @@
+//.kernel _ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi1ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 335
+//.kernel _ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi1ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 306
+//.kernel _ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi4ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 360
+//.kernel _ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi4ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 355
+//.kernel _ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi8ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 391
+//.kernel _ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi8ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 419
+//.kernel _ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 461
+//.kernel _ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 550
+//.kernel _ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi1ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 239
+//.kernel _ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi1ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 210
+//.kernel _ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi4ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 264
+//.kernel _ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi4ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 259
+//.kernel _ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi8ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 295
+//.kernel _ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi8ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 323
+//.kernel _ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 364
+//.kernel _ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 454

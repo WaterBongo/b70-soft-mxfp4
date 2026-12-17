@@ -1,0 +1,96 @@
+//.kernel _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb1ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 569
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 597
+//.kernel _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb1ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 683
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 644
+//.kernel _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb1ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 813
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 680
+//.kernel _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb1ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 1103
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 787
+//.kernel _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 347
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 365
+//.kernel _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 394
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 388
+//.kernel _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 458
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 417
+//.kernel _ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 568
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 452
+//.kernel _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 253
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 271
+//.kernel _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 300
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 294
+//.kernel _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 364
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 323
+//.kernel _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 474
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 358
+//.kernel _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb1ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 382
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 410
+//.kernel _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb1ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 495
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 456
+//.kernel _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb1ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 625
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 491
+//.kernel _ZTSN12_GLOBAL__N_112DirectKernelILb0ELb1ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 918
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 601
