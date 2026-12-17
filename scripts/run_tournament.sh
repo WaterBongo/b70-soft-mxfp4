@@ -16,31 +16,19 @@ unset PYTHONOPTIMIZE PYTHONPATH ZE_ENABLE_TRACING_LAYER ONEDNN_VERBOSE MKL_VERBO
 lock_commit=3c6aef3cc84a8b0bd4f90a94b1e42d2ad5b00835
 verify_tree() (
     cd "$1" || exit 1
+    local expected="$lock_commit"
+    if [[ "$1" = "$root" ]]; then
+        expected=a1669a25c034e7b81e0874e8cf4a9dadcb01b976
+        sha256sum -c verifier/M2_VERIFIER.sha256 || exit 1
+    fi
     sha256sum -c verifier/VERIFIER.sha256 &&
-    git diff --exit-code --quiet "$lock_commit" -- verifier/ &&
+    git diff --exit-code --quiet "$expected" -- verifier/ &&
     test -z "$(git status --porcelain --untracked-files=all -- verifier/)" &&
-    test -z "$(git log --format=%H "$lock_commit"..HEAD -- verifier/)" &&
-    test -z "$(find verifier -not -type d -not -name VERIFIER.sha256 -not -name mxfp4_verifier.py -not -path '*/__pycache__/*.pyc' -print -quit)"
+    test -z "$(git log --format=%H "$expected"..HEAD -- verifier/)" &&
+    test -z "$(git ls-files --others --ignored --exclude-standard -- verifier/ | grep -vE '^verifier/__pycache__/[^/]+[.]pyc$')"
 )
 verify_tree "$root" || { echo 'Main verifier diverged' >&2; exit 1; }
-idle() {
-    # Observe actual Xe render/compute GT deep-idle residency. GNOME holds
-    # an open DRM fd even when there is no competing compute.
-    python - <<'PY'
-from pathlib import Path
-import time
-idle = Path('/sys/class/drm/card0/device/tile0/gt0/gtidle/idle_residency_ms')
-for _ in range(120):
-    start, prev = time.monotonic(), int(idle.read_text())
-    time.sleep(0.25)
-    fraction = (int(idle.read_text()) - prev) / (1000 * (time.monotonic() - start))
-    if fraction >= 0.9:
-        print(f"GT0 idle residency before run {min(fraction, 1):.1%}")
-        break
-else:
-    raise SystemExit("GPU busy for 30s, refusing to score")
-PY
-}
+source "$root/scripts/idle.sh"
 mode=score
 names=(decode-esimd decode-triton prefill-w4a8 prefill-w4a16)
 case "${1:-}" in
