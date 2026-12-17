@@ -12,7 +12,7 @@ def check(root):
     if not __debug__:
         raise RuntimeError("assertions required")
     for manifest in [*Path("verifier").glob("*VERIFIER.sha256"),
-                     *Path("scripts").glob("M4_*.sha256"), Path("scripts/M5_TRAFFIC.sha256")]:
+                     *Path("scripts").glob("M4_*.sha256"), *Path("scripts").glob("M5_*.sha256")]:
         for line in manifest.read_text().splitlines():
             digest, path = line.split()
             assert sha256(Path(path).read_bytes()).hexdigest() == digest, path
@@ -34,7 +34,7 @@ def check(root):
     for folder in (root, root / "baseline"):
         assert sorted((folder / "checkpoint.log").read_text().splitlines()) == sorted(model_files)
         preflight = (folder / "preflight.log").read_text()
-        minimum = 4 if folder.name == "baseline" else 10
+        minimum = 4 if folder.name == "baseline" else 11
         assert preflight.count("GT0 idle residency before run") >= minimum
         assert preflight.count("verifier/m5_speed_verifier.py: OK") >= minimum * 2
         for line in (folder / "native.sha256").read_text().splitlines():
@@ -49,10 +49,15 @@ def check(root):
     print(tests.strip().splitlines()[-1])
 
     reference = json.loads(Path("benchmarks/m4_results/reference.json").read_text())["corpus"]
-    seeds = set()
-    for mode in ("prefill", "serial"):
-        run = read(root, mode)
-        seeds.add(run["seed"])
+    extra = read(root, "batches")
+    seeds = {extra["seed"]}
+    for mode in ("prefill", "serial", "8", "16"):
+        if mode.isdigit():
+            run = extra[mode]
+            assert run["passed"]
+        else:
+            run = read(root, mode)
+            seeds.add(run["seed"])
         c = run["corpus"]
         assert c["token_hash"] == reference["token_hash"] and c["text_hash"] == reference["text_hash"]
         assert c["predictions"] == 8192 and c["context"] == 512
@@ -66,7 +71,7 @@ def check(root):
         print(f"{mode} PPL {ppl:.8f} ({delta:+.5%}), cosine {cosine:.8f}")
     audit, trace = read(root, "audit"), read(root, "trace")
     seeds.update((audit["seed"], trace["seed"]))
-    assert len(seeds) == 4 and 42317 not in seeds
+    assert len(seeds) == 5 and 42317 not in seeds
     spec = audit["transcripts"]
     assert spec["passed"] and spec["audit"] and spec["seed"] == audit["seed"]
     assert not spec["mismatches"] and len(spec["cases"]) == 9

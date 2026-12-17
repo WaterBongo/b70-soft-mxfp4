@@ -21,7 +21,7 @@ if [[ ${1:-} == --baseline ]]; then
     sha256sum -c benchmarks/m4_results/native.sha256
     if [[ $# == 0 ]]; then set -- b1 b8 b16 code; fi
 fi
-if [[ $# == 0 ]]; then set -- trace prefill serial audit tests b1 b8 b16 code traffic; fi
+if [[ $# == 0 ]]; then set -- trace prefill serial audit tests batches b1 b8 b16 code traffic; fi
 verify() {
     test "$(git rev-parse HEAD)" = "$commit"
     git merge-base --is-ancestor "$lock" HEAD
@@ -29,7 +29,7 @@ verify() {
     test -z "$(git log --format=%H "$lock"..HEAD -- verifier/)"
     test -z "$(git status --porcelain --untracked-files=all -- verifier/ mxfp4_* csrc scripts tests)"
     test -z "$(git ls-files --others --ignored --exclude-standard -- verifier/ | grep -vE '^verifier/__pycache__/[^/]+[.]pyc$')"
-    for file in verifier/*VERIFIER.sha256 scripts/M4_*.sha256 scripts/M5_TRAFFIC.sha256; do sha256sum -c "$file"; done
+    for file in verifier/*VERIFIER.sha256 scripts/M4_*.sha256 scripts/M5_*.sha256; do sha256sum -c "$file"; done
     sha256sum -c "$out/native.sha256"
 }
 echo "Evidence in $out at $commit"
@@ -51,9 +51,9 @@ for mode in "$@"; do (
     seed=42317
     if [[ $mode == trace ]]; then export ZE_ENABLE_TRACING_LAYER=1; fi
     # The growing B16 KV prefix can otherwise fragment the 32 GB allocator.
-    if [[ $mode == b16 ]]; then
+    if [[ $mode == b16 || $mode == traffic || $mode == audit ]]; then
         export PYTORCH_ALLOC_CONF=expandable_segments:True
-        echo "PYTORCH_ALLOC_CONF=$PYTORCH_ALLOC_CONF" >"$out/b16.env"
+        echo "PYTORCH_ALLOC_CONF=$PYTORCH_ALLOC_CONF" >"$out/$mode.env"
     fi
     case "$mode" in
         trace|audit|prefill|serial) seed=$(python -c 'import secrets; print(secrets.randbits(31))') ;;
@@ -61,6 +61,9 @@ for mode in "$@"; do (
     echo "$(date -u) $mode seed=$seed"
     if [[ $mode == tests ]]; then
         python -m pytest -qs tests >"$out/tests.log" 2>&1
+    elif [[ $mode == batches ]]; then
+        python -u -m scripts.m5_batch_quality "$model" --logits "${M4_LOGITS:-$root/build/m4/reference.bin}" \
+            --output "$out/batches.json" >"$out/batches.log" 2>&1
     elif [[ $mode == traffic ]]; then
         python -u -m scripts.m5_traffic "$model" "$out" >"$out/traffic.log" 2>&1
     else
