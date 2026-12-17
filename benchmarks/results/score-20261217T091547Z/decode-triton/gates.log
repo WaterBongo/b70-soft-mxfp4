@@ -1,0 +1,18 @@
+[Gate 1 VERIFIER] ALL 9 MXFP4 (torch.bfloat16) cases PASSED (rel_l2 <= 0.001)
+Additional full oracle, zero and reuse checks passed dtype=torch.bfloat16 seed=2361989456
+[Gate 1 VERIFIER] ALL 9 MXFP4 (torch.float16) cases PASSED (rel_l2 <= 0.001)
+Additional full oracle, zero and reuse checks passed dtype=torch.float16 seed=2361989456
+1x4096x4096 torch.bfloat16 59.800 us 149.319 GB/s 0.561 T/s 1.157x
+1x4096x14336 torch.bfloat16 139.189 us 224.386 GB/s 0.844 T/s 1.504x
+1x8192x28672 torch.bfloat16 504.349 us 247.555 GB/s 0.931 T/s 1.574x
+8x4096x4096 torch.bfloat16 58.228 us 155.320 GB/s 4.610 T/s 1.192x
+8x8192x28672 torch.bfloat16 520.674 us 240.785 GB/s 7.218 T/s 1.528x
+16x4096x14336 torch.bfloat16 165.470 us 192.089 GB/s 11.356 T/s 1.270x
+16x8192x28672 torch.bfloat16 604.009 us 208.540 GB/s 12.444 T/s 1.321x
+1x4096x4096 torch.float16 53.300 us 167.529 GB/s 0.630 T/s 1.298x
+1x4096x14336 torch.float16 135.934 us 229.759 GB/s 0.864 T/s 1.540x
+1x8192x28672 torch.float16 484.549 us 257.671 GB/s 0.969 T/s 1.638x
+8x4096x4096 torch.float16 56.424 us 160.286 GB/s 4.757 T/s 1.230x
+8x8192x28672 torch.float16 505.570 us 247.978 GB/s 7.433 T/s 1.574x
+16x4096x14336 torch.float16 220.883 us 143.900 GB/s 8.507 T/s 0.951x
+16x8192x28672 torch.float16 881.396 us 142.910 GB/s 8.528 T/s 0.905x
