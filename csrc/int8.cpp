@@ -67,18 +67,18 @@ inline float half_scale(unsigned e) {
 }
 
 namespace {
-template<int grf, class F>
+template<class F>
 struct MatrixKernel {
     F body;
     auto get(sycl::ext::oneapi::experimental::properties_tag) const {
         return sycl::ext::oneapi::experimental::properties{
-            sycl::ext::intel::experimental::grf_size<grf>,
+            sycl::ext::intel::experimental::grf_size<128>,
             sycl::ext::oneapi::experimental::sub_group_size<16>};
     }
     void operator()(sycl::nd_item<1> it) const { body(it); }
 };
 
-template<int rows, int stripes, int grf=128>
+template<int rows, int stripes>
 void launch(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
             void* out, int m, int n, int k) {
     const int groups = k / 32, cols = n / 16;
@@ -104,9 +104,9 @@ void launch(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
             auto raw = weights[idx];
             auto e = s[idx];
             for (int t = stripe; t < groups; t += stripes) {
-                int8v b = expand<(rows == 64 && grf == 128)>(raw);
+                int8v b = expand<(rows == 64)>(raw);
                 float factor = half_scale(e);
-                if constexpr (grf == 128 && rows == 64) {
+                if constexpr (rows == 64) {
                     // Keep the next panel read independent of loop control.
                     // The final iteration can safely reread its own panel.
                     idx += (t + stripes < groups) ? 16 * stripes : 0;
@@ -121,7 +121,7 @@ void launch(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
 #ifdef __SYCL_DEVICE_ONLY__
 #pragma unroll
                 for (int j = 0; j < rows / 32; ++j) {
-                    if constexpr (rows == 64 && grf == 128)
+                    if constexpr (rows == 64)
                         __builtin_IB_subgroup_block_read_prefetch_u8_m32k32v1(
                             reinterpret_cast<intptr_t>(a), k - 1, m - 1, k - 1,
                             coord{(t + 3 * stripes) * 32, r + j * 32}, 4);
@@ -162,7 +162,7 @@ void launch(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
             }
         };
         handler.parallel_for(sycl::nd_range<1>(tiles * threads, threads),
-                             MatrixKernel<grf, decltype(body)>{body});
+                             MatrixKernel<decltype(body)>{body});
     });
 }
 }
@@ -171,8 +171,5 @@ void int8(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
           void* out, int m, int n, int k, int) {
     if (m <= 32) launch<32, 16>(q, a, w, s, out, m, n, k);
     else if (m <= 64) launch<32, 4>(q, a, w, s, out, m, n, k);
-    // If fewer than eight subgroups per XVE launch, spend more GRFs on
-    // scheduling independent DPAS messages instead of reserving occupancy.
-    else if (((m + 63) / 64) * (n / 16) < 2048) launch<64, 1, 256>(q, a, w, s, out, m, n, k);
     else launch<64, 1>(q, a, w, s, out, m, n, k);
 }
