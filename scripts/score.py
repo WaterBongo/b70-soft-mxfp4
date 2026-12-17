@@ -110,6 +110,24 @@ def test_codes(fn, dtype):
     assert torch.isnan(y[1]) and y[2].item() == 4 and (y[3:] == 32).all()
 
 
+def check_bf16_range(fn):
+    # A finite scaled result can overflow if the unscaled partial is first
+    # accumulated at the original exponent. Check each tile family.
+    for m, n in ((1, 16), (17, 32), (128, 128), (512, 4096)):
+        a = torch.full((m, 32), 2.0**125, device="xpu", dtype=torch.bfloat16)
+        qw = torch.full((n, 16), 0x77, device="xpu", dtype=torch.uint8)
+        sc = torch.full((n, 1), 121, device="xpu", dtype=torch.uint8)
+        out = fn(a, mx.repack_mxfp4(qw, sc))
+        torch.xpu.synchronize()
+        assert torch.isfinite(out).all() and (out == 3.0 * 2.0**125).all()
+        # No wrap or clamping in the top eight finite exponent codes.
+        a.fill_(2.0**-126)
+        qw.fill_(0x11)
+        sc[:, 0] = torch.arange(239, 255, dtype=torch.uint8, device="xpu").repeat(n//16)
+        check(fn(a, mx.repack_mxfp4(qw, sc)), locked.gemm_mxfp4_ref(a, qw, sc))
+    print("Finite BF16 block and high exponent probes passed")
+
+
 def score(fn, dtype, shapes, flush):
     rows = []
     for i, (m, n, k) in enumerate(shapes):
@@ -186,6 +204,8 @@ if __name__ == "__main__":
                 locked.verify_mxfp4_gemm(gate_a16, dtype=dtype)
             extra_gate(fn, dtype, args.seed)
             test_codes(fn, dtype)
+            if dtype == torch.bfloat16:
+                check_bf16_range(fn)
             if args.mode == "audit":
                 fresh_gate(fn, dtype, args.seed + 100)
         if args.mode == "score":
