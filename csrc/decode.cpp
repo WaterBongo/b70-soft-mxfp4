@@ -49,7 +49,7 @@ inline Vec<uint16_t, 2 * Rows> load_a(const uint16_t *a, int m, int k,
 //     x + [x>=2] + (2*bias-3)*[x!=0].
 // Adding [x>=2] never overflows a nibble (7 -> 8).
 template<bool BF>
-inline void unpack(Pairs &b, int start, uint32_t word) {
+inline void unpack(Pairs &b, int start, uint32_t word, uint16_t biased_exp) {
   // FP16 DPAS on Xe2 accepts the unmodified E2M1 exponent/fraction at
   // 2^-14 scale, including 0.5 * 2^-14. Undo this after the 32-way dot.
   if constexpr (!BF) {
@@ -61,7 +61,6 @@ inline void unpack(Pairs &b, int start, uint32_t word) {
     return;
   }
   constexpr int shift = 6;
-  constexpr int bias = 127;
   const uint32_t x = word & 0x77777777u;
   const uint32_t mant = x + (((x + 0x66666666u) >> 3) & 0x11111111u);
   const uint32_t nz = x + 0x77777777u;
@@ -71,8 +70,7 @@ inline void unpack(Pairs &b, int start, uint32_t word) {
     const uint32_t sign = (word << (12 - offset)) & 0x80008000u;
     const uint32_t bits = offset <= shift ? mant << (shift - offset)
                                          : mant >> (offset - shift);
-    const uint32_t exp = ((nz >> offset) & 0x00080008u)
-                         * ((2 * bias - 3) << (shift - 3));
+    const uint32_t exp = ((nz >> offset) & 0x00080008u) * biased_exp;
     b[start + i] = sign | (exp + (bits & (0x000f000fu << shift)));
   }
 }
@@ -143,14 +141,20 @@ void launch(sycl::queue &q, const uint16_t *a, const Words *w, const uint8_t *s,
             const int idx = (col - lane) * blocks + block * 16 + lane;
             const Words raw = w[idx];
             const auto av = load_a<Rows>(a, m, k, first, block, lane);
-            const float scale = e8m0(s[idx]);
+            // BF16 activations can approach FLT_MAX. Give the unscaled
+            // 32-way dot eight exponent bits of headroom (32*6 < 256)
+            // whenever the compensating FP32 scale remains representable.
+            const uint32_t e = s[idx];
+            const uint32_t rebias = BF && e <= 246 ? 8u : 0u;
+            const float scale = e8m0(e + rebias);
+            const uint16_t biased_exp = (2 * (127 - rebias) - 3) << 3;
 
             Pairs b[2];
 #pragma unroll
             for (int t = 0; t < 2; ++t) {
 #pragma unroll
               for (int j = 0; j < 2; ++j)
-                unpack<BF>(b[t], j * 4, raw[t * 2 + j]);
+                unpack<BF>(b[t], j * 4, raw[t * 2 + j], biased_exp);
             }
 
 #pragma unroll
