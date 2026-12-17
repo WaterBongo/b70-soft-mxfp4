@@ -32,21 +32,10 @@ def repack_mxfp4(qweights: torch.Tensor, scales: torch.Tensor) -> Packed:
 repack_mxfp4_xpu = repack_mxfp4
 
 
+from . import _decode, _prefill
+
+
 def gemm_w4a16(a: torch.Tensor, packed: Packed) -> torch.Tensor:
-    """BF16 or FP16 input and output, FP32 accumulation."""
-    return _a16(a, *packed)
-
-
-def gemm_w4a8(a: torch.Tensor, packed: Packed) -> torch.Tensor:
-    """Signed INT8 input, unit activation scale, FP32 output."""
-    return _a8(a, *packed)
-
-
-# An isolated contender only provides its own precision. Never substitute a
-# different backend for a missing kernel during a tournament.
-def _unavailable(*args):
-    raise NotImplementedError("this precision is not built in this worktree")
-
-
-_a16 = _a8 = _unavailable
-from ._decode import gemm as _a16
+    """Return BF16 or FP16 on the current XPU stream, accumulating in FP32."""
+    op = _decode if a.size(0) <= 16 else _prefill
+    return op.gemm(a, packed.words, packed.scales)
