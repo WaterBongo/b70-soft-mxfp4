@@ -40,7 +40,7 @@ if (( $# == 0 )); then
     (( merged == 0 )) || exit 2
     full=1
     set -- pcie route-host route-direct route-device offload-serial offload-double \
-        offload-lru offload-hot offload-copy offload-dma offload-ahead offload-pipeline
+        offload-lru offload-hot offload-copy offload-dma offload-ahead offload-pipeline offload-meta
 fi
 if (( merged )); then mode=merged-$mode; fi
 round=benchmarks/m2b_results/$mode-$(date -u +%Y%m%dT%H%M%SZ)
@@ -53,7 +53,7 @@ for name in "$@"; do
     tree=$root
     case "$name" in
         pcie|route-host) ;;
-        route-direct|route-device|offload-serial|offload-double|offload-lru|offload-hot|offload-copy|offload-dma|offload-ahead|offload-pipeline)
+        route-direct|route-device|offload-serial|offload-double|offload-lru|offload-hot|offload-copy|offload-dma|offload-ahead|offload-pipeline|offload-meta)
             if (( ! merged )); then tree="$HOME/b70-mxfp4-wt/$name"; fi ;;
         *) echo "Unknown contender" >&2; exit 2 ;;
     esac
@@ -78,14 +78,14 @@ for name in "$@"; do
         [[ -z $(git -C "$tree" status --porcelain -- "${paths[@]}") ]]
         policy=$name
         case $name in
-            offload-copy|offload-ahead|offload-pipeline) policy=offload-lru ;;
+            offload-copy|offload-ahead|offload-pipeline|offload-meta) policy=offload-lru ;;
             offload-dma) policy=offload-hot ;;
         esac
         echo "strategy=$name policy=$policy" >> "$dir/preflight.log"
         if [[ $name == offload-* && -f "$tree/scripts/build_offload.sh" ]]; then
             "$tree/scripts/build_offload.sh" > "$dir/build.log" 2>&1
         fi
-        if [[ ( $name == route-* || $name == offload-ahead || $name == offload-pipeline ) && $name != route-host && -f "$tree/scripts/build_dynamic.sh" ]]; then
+        if [[ ( $name == route-* || $name == offload-ahead || $name == offload-pipeline || $name == offload-meta ) && $name != route-host && -f "$tree/scripts/build_dynamic.sh" ]]; then
             "$tree/scripts/build_dynamic.sh" >> "$dir/build.log" 2>&1
             dump=$(cat "$tree/build/dynamic/dump_path")
             grep -h 'grf_count:' "$dump"/*.zeinfo | awk '{print $2}' | sort -un > "$dir/grf.txt"

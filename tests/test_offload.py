@@ -53,11 +53,14 @@ def test_failed_upload_cannot_leave_old_mapping(monkeypatch):
     expected = engine(x, ids, c)
     assert engine.misses == 1
 
+    transfer = engine._transfer
+
     def fail(*args):
+        transfer(*args)
         raise MemoryError("injected after DMA submission")
 
     with monkeypatch.context() as patch:
-        patch.setattr(offload, "_Batch", fail)
+        patch.setattr(engine, "_transfer", fail)
         with pytest.raises(MemoryError):
             engine(x, ids + 1, c)
     y = engine(x, ids, c)
