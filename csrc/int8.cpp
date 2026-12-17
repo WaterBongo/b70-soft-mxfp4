@@ -1,12 +1,13 @@
 #include <sycl/sycl.hpp>
 #include <cstdint>
+#include <cstdlib>
+#include <sycl/ext/intel/experimental/grf_size_properties.hpp>
 
 namespace {
 using coord = int __attribute__((ext_vector_type(2)));
 using short8 = short __attribute__((ext_vector_type(8)));
 using ushort32 = unsigned short __attribute__((ext_vector_type(32)));
 using words4 = unsigned __attribute__((ext_vector_type(4)));
-using bytes4 = unsigned char __attribute__((ext_vector_type(4)));
 using int8v = int __attribute__((ext_vector_type(8)));
 using float8 = float __attribute__((ext_vector_type(8)));
 }
@@ -28,7 +29,9 @@ inline int8v expand(words4 raw) {
 #pragma unroll
     for (int i = 0; i < 8; ++i) {
         unsigned word = raw[i / 2] >> (8 * (i % 2));
-        unsigned x = (word & 0x000f000fu) | ((word << 4) & 0x0f000f00u);
+        // [k0,k2,k1,k3] -> [k0,0,k1,0,k2,0,k3,0] in nibble order.
+        unsigned pairs = (word & 255u) | ((word >> 8) & 0xff00u);
+        unsigned x = (pairs | (pairs << 12)) & 0x0f0f0f0fu;
         unsigned mag = x & 0x07070707u;
         unsigned hi = (mag >> 2) & 0x01010101u;
         unsigned seven = (mag + 0x01010101u) & 0x08080808u;
@@ -36,8 +39,7 @@ inline int8v expand(words4 raw) {
         // The 7-bit xor followed by +1 and a sign flip maps -0 to 0.
         unsigned sign = (x >> 3) & 0x01010101u;
         unsigned y = ((twice ^ (sign * 127u)) + sign) ^ (sign << 7);
-        auto z = sycl::bit_cast<bytes4>(y);
-        b[i] = sycl::bit_cast<int>(__builtin_shufflevector(z, z, 0, 2, 1, 3));
+        b[i] = sycl::bit_cast<int>(y);
     }
     return b;
 }
@@ -52,18 +54,18 @@ inline float half_scale(unsigned e) {
 }
 
 namespace {
-template<class F>
-struct Narrow {
+template<int grf, class F>
+struct MatrixKernel {
     F body;
     auto get(sycl::ext::oneapi::experimental::properties_tag) const {
         return sycl::ext::oneapi::experimental::properties{
-            sycl::ext::intel::experimental::grf_size<128>,
+            sycl::ext::intel::experimental::grf_size<grf>,
             sycl::ext::oneapi::experimental::sub_group_size<16>};
     }
     void operator()(sycl::nd_item<1> it) const { body(it); }
 };
 
-template<int rows, int stripes>
+template<int rows, int stripes, int grf=128>
 void launch(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
             void* out, int m, int n, int k) {
     const int groups = k / 32, cols = n / 16;
@@ -73,8 +75,7 @@ void launch(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
     constexpr int threads = 16 * stripes;
     q.submit([&](sycl::handler& handler) {
         sycl::local_accessor<float> partial(stripes == 1 ? 1 : rows * threads, handler);
-        handler.parallel_for(sycl::nd_range<1>(tiles * threads, threads),
-            Narrow{[=](sycl::nd_item<1> it) {
+        auto body = [=](sycl::nd_item<1> it) {
             (void)a; (void)k;  // Retain the same SYCL capture on the host and device.
             int tile = it.get_group_linear_id();
             int lane = it.get_sub_group().get_local_linear_id();
@@ -92,16 +93,16 @@ void launch(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
             for (int t = stripe; t < groups; t += stripes) {
                 int8v b = expand(raw);
                 float factor = half_scale(e);
-                // Fetch one further weight panel, reusing the last valid
-                // address on the final iteration. Only current t contributes.
-                idx += (t + stripes < groups) ? 16 * stripes : 0;
-                raw = weights[idx];
-                e = s[idx];
+                if (t + stripes < groups) {
+                    idx += 16 * stripes;
+                    raw = weights[idx];
+                    e = s[idx];
+                }
                 // The 2D message loads 32 rows and zero-pads the bottom tile.
 #ifdef __SYCL_DEVICE_ONLY__
 #pragma unroll
                 for (int j = 0; j < rows / 32; ++j) {
-                    if constexpr (rows == 64)
+                    if constexpr (rows == 64 && grf == 128)
                         __builtin_IB_subgroup_block_read_prefetch_u8_m32k32v1(
                             reinterpret_cast<intptr_t>(a), k - 1, m - 1, k - 1,
                             coord{(t + 3 * stripes) * 32, r + j * 32}, 4);
@@ -140,7 +141,9 @@ void launch(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
                     dst[(r + i) * n + c * 16 + lane] = x;
                 }
             }
-        }});
+        };
+        handler.parallel_for(sycl::nd_range<1>(tiles * threads, threads),
+                             MatrixKernel<grf, decltype(body)>{body});
     });
 }
 }
@@ -149,6 +152,8 @@ void int8(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
           void* out, int m, int n, int k, int) {
     if (m <= 32) launch<32, 16>(q, a, w, s, out, m, n, k);
     else if (m <= 64) launch<32, 4>(q, a, w, s, out, m, n, k);
-    else if (m <= 256) launch<64, 2>(q, a, w, s, out, m, n, k);
+    // If fewer than eight subgroups per XVE launch, spend more GRFs on
+    // scheduling independent DPAS messages instead of reserving occupancy.
+    else if (((m + 63) / 64) * (n / 16) < 2048) launch<64, 1, 256>(q, a, w, s, out, m, n, k);
     else launch<64, 1>(q, a, w, s, out, m, n, k);
 }
