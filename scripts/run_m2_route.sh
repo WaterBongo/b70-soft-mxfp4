@@ -10,7 +10,8 @@ unset PYTHONPATH PYTHONOPTIMIZE MXFP4_MOE_BACKEND ONEDNN_VERBOSE MKL_VERBOSE
 exec 9>/tmp/b70-mxfp4-gpu.lock
 flock 9
 verify() {
-    local lock=8b7c91a2d2a27d11d6edbaa7e420b868250402d4
+    local lock=3692b63bac1c68becc6221aec015f62c3473a45b
+    sha256sum -c verifier/M4_VERIFIER.sha256
     sha256sum -c verifier/M3_VERIFIER.sha256
     sha256sum -c verifier/M2B_VERIFIER.sha256
     sha256sum -c verifier/VERIFIER.sha256

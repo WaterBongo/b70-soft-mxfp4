@@ -18,7 +18,8 @@ verify_tree() (
     cd "$1" || exit 1
     local expected="$lock_commit"
     if [[ "$1" = "$root" ]]; then
-        expected=8b7c91a2d2a27d11d6edbaa7e420b868250402d4
+        expected=3692b63bac1c68becc6221aec015f62c3473a45b
+        sha256sum -c verifier/M4_VERIFIER.sha256 || exit 1
         sha256sum -c verifier/M3_VERIFIER.sha256 || exit 1
         sha256sum -c verifier/M2B_VERIFIER.sha256 || exit 1
         sha256sum -c verifier/M2_VERIFIER.sha256 || exit 1

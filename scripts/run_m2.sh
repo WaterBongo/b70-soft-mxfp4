@@ -15,7 +15,8 @@ lock=a1669a25c034e7b81e0874e8cf4a9dadcb01b976
 verify() (
     cd "$1" || exit 1
     if [[ "$1" == "$root" ]]; then
-        lock=8b7c91a2d2a27d11d6edbaa7e420b868250402d4
+        lock=3692b63bac1c68becc6221aec015f62c3473a45b
+        sha256sum -c verifier/M4_VERIFIER.sha256 || exit 1
         sha256sum -c verifier/M3_VERIFIER.sha256 || exit 1
         sha256sum -c verifier/M2B_VERIFIER.sha256 || exit 1
     fi

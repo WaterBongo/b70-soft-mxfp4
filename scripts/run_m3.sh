@@ -13,12 +13,20 @@ export PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false O
 unset PYTHONPATH PYTHONOPTIMIZE MXFP4_MOE_BACKEND ZE_ENABLE_TRACING_LAYER
 verify() (
     cd "$1"
+    local native="$lock"
+    if [[ "$1" == "$root" ]]; then
+        local lock=3692b63bac1c68becc6221aec015f62c3473a45b
+        native=49c38ee981a9ca479b96074dc11a9e2c31057043
+        git merge-base --is-ancestor "$native" HEAD
+        sha256sum -c verifier/M4_VERIFIER.sha256
+    fi
     sha256sum -c verifier/VERIFIER.sha256
     sha256sum -c verifier/M2_VERIFIER.sha256
     sha256sum -c verifier/M2B_VERIFIER.sha256
     sha256sum -c verifier/M3_VERIFIER.sha256
     git merge-base --is-ancestor "$lock" HEAD
-    git diff --exit-code --quiet "$lock" -- verifier/ mxfp4_xpu mxfp4_dynamic mxfp4_moe mxfp4_offload csrc
+    git diff --exit-code --quiet "$lock" -- verifier/
+    git diff --exit-code --quiet "$native" -- mxfp4_xpu mxfp4_dynamic mxfp4_moe mxfp4_offload csrc
     test -z "$(git log --format=%H "$lock"..HEAD -- verifier/)"
     test -z "$(git status --porcelain --untracked-files=all -- verifier/ mxfp4_* csrc)"
     test -z "$(git ls-files --others --ignored --exclude-standard -- verifier/ | grep -vE '^verifier/__pycache__/[^/]+[.]pyc$')"
