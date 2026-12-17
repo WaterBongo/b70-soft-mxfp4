@@ -1,0 +1,48 @@
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 627
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 759
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 911
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 1250
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 377
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 430
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 503
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 626
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 283
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 336
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 409
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 532
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 440
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 571
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 722
+//.kernel _ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 1064

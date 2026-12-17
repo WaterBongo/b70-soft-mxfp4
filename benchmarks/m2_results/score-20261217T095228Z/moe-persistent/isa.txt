@@ -1,0 +1,48 @@
+//.kernel _ZTSN12_GLOBAL__N_110PersistentILb1ELi1ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 388
+//.kernel _ZTSN12_GLOBAL__N_110PersistentILb1ELi1ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 388
+//.kernel _ZTSN12_GLOBAL__N_110PersistentILb1ELi4ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 404
+//.kernel _ZTSN12_GLOBAL__N_110PersistentILb1ELi4ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 456
+//.kernel _ZTSN12_GLOBAL__N_110PersistentILb1ELi8ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 424
+//.kernel _ZTSN12_GLOBAL__N_110PersistentILb1ELi8ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 544
+//.kernel _ZTSN12_GLOBAL__N_110PersistentILb1ELi16ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 468
+//.kernel _ZTSN12_GLOBAL__N_110PersistentILb1ELi16ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 724
+//.kernel _ZTSN12_GLOBAL__N_110PersistentILb0ELi1ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 292
+//.kernel _ZTSN12_GLOBAL__N_110PersistentILb0ELi1ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 292
+//.kernel _ZTSN12_GLOBAL__N_110PersistentILb0ELi4ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 308
+//.kernel _ZTSN12_GLOBAL__N_110PersistentILb0ELi4ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 360
+//.kernel _ZTSN12_GLOBAL__N_110PersistentILb0ELi8ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 328
+//.kernel _ZTSN12_GLOBAL__N_110PersistentILb0ELi8ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 448
+//.kernel _ZTSN12_GLOBAL__N_110PersistentILb0ELi16ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 371
+//.kernel _ZTSN12_GLOBAL__N_110PersistentILb0ELi16ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 626
