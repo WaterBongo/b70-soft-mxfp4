@@ -102,6 +102,17 @@ for name in "${names[@]}"; do
         verify_tree "$tree" | tee "$dir/preflight.log"
         idle | tee -a "$dir/preflight.log"
         python -u scripts/score.py "$tree" "$op" "$mode" "$dir/scores.json" --seed "$seed" 2>&1 | tee "$dir/gates.log"
+        if [[ $mode == audit && $name == combined ]]; then
+            # Check all outputs of the same inputs as the integrated timings,
+            # then new random data. Preserve both logs even when one fails.
+            audit_rc=0
+            python -u scripts/check_full_outputs.py --benchmark-inputs > "$dir/bench.log" 2>&1 || audit_rc=1
+            python -u scripts/check_full_outputs.py --seed "$seed" > "$dir/fresh.log" 2>&1 || audit_rc=1
+            if (( audit_rc )); then
+                echo "Full-output failure. See $dir/bench.log and $dir/fresh.log" >&2
+                exit 1
+            fi
+        fi
         if [[ $mode == score ]]; then
             ZE_ENABLE_TRACING_LAYER=1 python -u scripts/score.py "$tree" "$op" trace /dev/null 2> "$dir/spill.log"
             # Each probe must have exactly one recorded kernel launch.

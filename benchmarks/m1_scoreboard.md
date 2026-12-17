@@ -2,6 +2,8 @@
 
 Only Gate 1 passes receive scores. W4A16 checks BF16 and FP16. W4A8 checks exact activation planes and native INT8.
 
+**INT8 timings are provisional.** Gate 1 covers its own cases. The separate full-output audit of merged build `49c2927` found native INT8 mismatches against FP32. The shape counts below measure performance only. See `benchmarks/m1_audit.md` for the evidence.
+
 | Contender | Commit | Gate 1 | GRFs | Shape goals met | ≥111 T/s at M ≥ 256 |
 | --- | --- | --- | --- | --- | --- |
 | decode-esimd | `60a2ecd8cc40` | PASS | 128 | 10/14 | — |

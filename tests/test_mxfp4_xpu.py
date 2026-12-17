@@ -8,13 +8,16 @@ from verifier.mxfp4_verifier import gemm_mxfp4_ref
 @pytest.mark.parametrize("dtype", [torch.bfloat16, torch.float16, torch.int8])
 @pytest.mark.parametrize("m,n,k", [(1, 16, 32), (8, 48, 96), (16, 80, 512),
                                     (17, 112, 544), (50, 32, 224), (97, 96, 256),
-                                    (129, 48, 320), (513, 4096, 96)])
+                                    (129, 48, 320), (512, 4096, 96), (513, 4096, 96)])
 def test_current_stream_and_dispatch(m, n, k, dtype):
     torch.manual_seed(2718 + m)
     with torch.xpu.stream(torch.xpu.Stream()):
-        q = torch.randint(0, 256, (n, k//2), device="xpu", dtype=torch.uint8)
-        s = torch.randint(115, 132, (n, k//32), device="xpu", dtype=torch.uint8)
-        a = torch.randint(-128, 128, (m, k), device="xpu", dtype=torch.int8) if dtype == torch.int8 else torch.randn((m, k), device="xpu", dtype=dtype)
+        q = torch.randint(0, 256, (n, k // 2), device="xpu", dtype=torch.uint8)
+        s = torch.randint(115, 132, (n, k // 32), device="xpu", dtype=torch.uint8)
+        if dtype == torch.int8:
+            a = torch.randint(-128, 128, (m, k), device="xpu", dtype=dtype)
+        else:
+            a = torch.randn((m, k), device="xpu", dtype=dtype)
         packed = mx.repack_mxfp4(q, s)
         assert sum(t.nbytes for t in packed) == n * (k // 2 + k // 32)
         expected = gemm_mxfp4_ref(a.float() if dtype == torch.int8 else a, q, s)
@@ -51,3 +54,26 @@ def test_input_contract():
         mx.gemm_w4a16(torch.zeros(1, 64, dtype=torch.bfloat16, device="xpu"), p)
     with pytest.raises(RuntimeError):
         mx.gemm_w4a8(torch.zeros(1, 32, dtype=torch.bfloat16, device="xpu"), p)
+
+
+@pytest.mark.parametrize("dtype", [torch.bfloat16, torch.float16, torch.int8])
+def test_each_position_and_code(dtype):
+    # One-hot rows isolate each K position, including the two nibbles of a
+    # byte, across three panels. No rounding is needed for these values.
+    k = 96
+    q = torch.arange(256, device="xpu").byte().view(256, 1).expand(-1, k // 2)
+    s = torch.tensor([126, 127, 128], device="xpu", dtype=torch.uint8).expand(256, -1)
+    values = torch.tensor([0, 0.5, 1, 1.5, 2, 3, 4, 6], device="xpu")
+    codes = torch.arange(256, device="xpu")
+    expected = torch.empty((k, 256), device="xpu")
+    for offset in (0, 1):
+        nibble = (codes >> (offset * 4)) & 15
+        expected[offset::2] = values[nibble & 7] * (1 - 2 * (nibble >> 3))
+    expected[:32] *= 0.5
+    expected[64:] *= 2
+    a = torch.eye(k, device="xpu").to(dtype)
+    p = mx.repack_mxfp4(q, s)
+    for rows in (1, 8, 16, k):
+        got = mx.gemm(a[:rows], p)
+        torch.xpu.synchronize()
+        torch.testing.assert_close(got.float(), expected[:rows], rtol=0, atol=0)
