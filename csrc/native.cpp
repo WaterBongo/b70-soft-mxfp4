@@ -185,7 +185,10 @@ struct Plan {
     const auto &[x, z, packed, queries, attn, partial, y, scores, routes, coeff,
                  meta, a, mid, down, mix, logits, maxima] = scratch;
     int rows = batch * seq;
-    int tile = rows == 1 ? 1 : rows <= 8 ? 8 : 16;
+    // Real top-eight routing gives far fewer live rows than the whole
+    // batch. Cap the tile at eight and use the serial K partition for
+    // both grouped verification and batched greedy decoding.
+    int tile = rows == 1 ? 1 : 8;
     int cap = rows * 8;  // at most 128 assignments
     embed(q, ptr<int64_t>(tokens), ptr<BF>(table), ptr<BF>(x), rows);
     norm<false>(queue, x, weights[0][0], z, 0, rows, eps);
@@ -206,7 +209,7 @@ struct Plan {
                     ptr<Words>(w1), ptr<uint8_t>(s1), ptr<Words>(w2), ptr<uint8_t>(s2),
                     ptr<int>(meta), ptr<uint16_t>(rows == 1 ? z : a), ptr<uint16_t>(mid),
                     ptr<float>(down), ptr<float>(mix), rows, experts, hidden, 768,
-                    cap, tile, true, batch == 1 && seq > 1);
+                    cap, tile, true, rows > 1);
       uintptr_t scale = j + 1 < layers ? weights[j+1][0] : final;
       add_moe(q, ptr<BF>(y), ptr<float>(mix), ptr<BF>(scale), ptr<BF>(x), ptr<BF>(z), rows, eps);
     }
