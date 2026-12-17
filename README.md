@@ -2,6 +2,8 @@
 
 This is an inference-only PyTorch XPU extension for a single Xe2 B70. It computes A times the transpose of the compressed weight matrix. The [contender table](benchmarks/m1_scoreboard.md) and [integrated dispatcher results](benchmarks/m1_combined.md) report synchronized, cache-flushed timings. A pass means the gates ran successfully. Performance targets are tracked separately.
 
+**M1 remains open.** See the [selection and numerical audit](benchmarks/m1_audit.md). W4A16 passed the full-output checks. Native INT8 is experimental and missed the FP32 elementwise tolerance on some large matrices. INT8 performance figures are provisional.
+
 ## Run on the build server
 
 Use the provisioned [oneAPI 2026.2 environment](ENVIRONMENT.md). All builds target bmg_g31. From the server checkout, run
@@ -50,6 +52,8 @@ scripts/run_tournament.sh --audit decode-esimd
 scripts/run_tournament.sh --audit prefill-w4a16
 scripts/run_tournament.sh --audit prefill-w4a8
 scripts/run_tournament.sh --combined
+# Includes all output elements. Returns nonzero on the recorded INT8 discrepancy.
+scripts/run_tournament.sh --audit combined
 ```
 
 The runner on main checks the locked manifest and verifier history, builds from clean candidate sources, waits for GPU idle residency, and holds a single lock across the sequential runs. It scores all 12 baseline shapes in their applicable precision and batch regimes. Each candidate exposes the same entry points. Calling an unsupported precision in an isolated worktree raises an error. Run the merged checkout to use all precisions.
