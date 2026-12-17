@@ -26,7 +26,7 @@ template<class T>
 T *ptr(uintptr_t p) { return reinterpret_cast<T *>(p); }
 
 class Embedding;
-class Router;
+template<int R> class Router;
 class Select;
 class AddMoE;
 class Convert;
@@ -42,25 +42,38 @@ void embed(sycl::queue &q, const int64_t *ids, const BF *table, BF *x, int rows)
       }});
 }
 
-// One workgroup per small router dot keeps the single-row case parallel.
-// Round to BF16 before selection, as in the independent PyTorch target.
-void route(sycl::queue &q, const BF *x, const BF *w, BF *scores,
-           int64_t *ids, float *coeff, int rows) {
+// Batch 8 and 16 share each BF16 router load across four rows. Keep the
+// 128-thread reduction order and BF16 rounding identical to one-row routing.
+template<int R>
+void router_dots(sycl::queue &q, const BF *x, const BF *w, BF *scores, int rows) {
   constexpr int threads = 128;
-  q.parallel_for<Router>(
-      sycl::nd_range<1>(size_t(rows) * experts * threads, threads),
+  q.parallel_for<Router<R>>(
+      sycl::nd_range<1>(size_t(rows / R) * experts * threads, threads),
       SmallGRF{[=](sycl::nd_item<1> item) {
         int job = item.get_group_linear_id();
         int lane = item.get_local_linear_id();
-        int i = job / experts * hidden;
-        int j = job % experts * hidden;
-        float sum = 0;
+        int row = job / experts * R;
+        int expert = job % experts;
+        float sums[R] = {};
 #pragma unroll
-        for (int k = lane; k < hidden; k += threads)
-          sum += float(x[i+k]) * float(w[j+k]);
-        sum = sycl::reduce_over_group(item.get_group(), sum, sycl::plus<float>());
-        if (!lane) scores[job] = BF(sum);
+        for (int k = lane; k < hidden; k += threads) {
+          float value = float(w[expert * hidden + k]);
+#pragma unroll
+          for (int r = 0; r < R; ++r)
+            sums[r] += float(x[(row + r) * hidden + k]) * value;
+        }
+#pragma unroll
+        for (int r = 0; r < R; ++r) {
+          float dot = sycl::reduce_over_group(item.get_group(), sums[r], sycl::plus<float>());
+          if (!lane) scores[(row + r) * experts + expert] = BF(dot);
+        }
       }});
+}
+
+void route(sycl::queue &q, const BF *x, const BF *w, BF *scores,
+           int64_t *ids, float *coeff, int rows, int batch) {
+  if (batch == 8 || batch == 16) router_dots<4>(q, x, w, scores, rows);
+  else router_dots<1>(q, x, w, scores, rows);
 
   // A subgroup owns all 128 experts. A sortable BF16 key makes ties stable
   // by lower expert ID. Normalizing just the selected eight cancels the
@@ -201,7 +214,7 @@ struct Plan {
             ptr<uint16_t>(y), rows, hidden, 4096);
       norm<true>(queue, x, post, z, y, rows, eps);
       auto ids = ptr<int64_t>(routes) + j * cap;
-      route(q, ptr<BF>(z), ptr<BF>(router), ptr<BF>(scores), ids, ptr<float>(coeff), rows);
+      route(q, ptr<BF>(z), ptr<BF>(router), ptr<BF>(scores), ids, ptr<float>(coeff), rows, batch);
       dynamic_route(q, ptr<uint16_t>(z), ids, ptr<float>(coeff),
                     ptr<Words>(w1), ptr<uint8_t>(s1), ptr<Words>(w2), ptr<uint8_t>(s2),
                     ptr<int>(meta), ptr<uint16_t>(rows == 1 ? z : a), ptr<uint16_t>(mid),
@@ -242,7 +255,7 @@ PYBIND11_MODULE(_native, m) {
   m.def("_route", [](uintptr_t queue, uintptr_t x, uintptr_t w, uintptr_t scores,
                     uintptr_t ids, uintptr_t coeff, int rows) {
     route(stream(queue), ptr<BF>(x), ptr<BF>(w), ptr<BF>(scores), ptr<int64_t>(ids),
-          ptr<float>(coeff), rows);
+          ptr<float>(coeff), rows, rows);
   });
 }
 #endif
