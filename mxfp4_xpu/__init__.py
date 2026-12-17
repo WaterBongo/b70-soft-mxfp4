@@ -1,6 +1,7 @@
 """Inference on prepacked, GPU-resident OCP MXFP4 weights (low nibble first)."""
 from typing import NamedTuple
 import torch
+from . import _decode, _prefill, _int8
 
 
 class Packed(NamedTuple):
@@ -32,10 +33,17 @@ def repack_mxfp4(qweights: torch.Tensor, scales: torch.Tensor) -> Packed:
 repack_mxfp4_xpu = repack_mxfp4
 
 
-from . import _decode, _prefill
-
-
 def gemm_w4a16(a: torch.Tensor, packed: Packed) -> torch.Tensor:
     """Return BF16 or FP16 on the current XPU stream, accumulating in FP32."""
     op = _decode if a.size(0) <= 16 else _prefill
     return op.gemm(a, packed.words, packed.scales)
+
+
+def gemm_w4a8(a: torch.Tensor, packed: Packed) -> torch.Tensor:
+    """Return FP32 for signed INT8 activations with unit activation scale."""
+    return _int8.gemm(a, packed.words, packed.scales)
+
+
+def gemm(a: torch.Tensor, packed: Packed) -> torch.Tensor:
+    """Select by activation dtype and batch size without requantizing inputs."""
+    return gemm_w4a8(a, packed) if a.dtype == torch.int8 else gemm_w4a16(a, packed)
