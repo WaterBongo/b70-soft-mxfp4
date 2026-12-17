@@ -83,7 +83,14 @@ def check(root):
         (b, s, p) for b, s in expected for p in (127, 512, 2048)}
     records = trace["probes"]
     assert {(r["batch"], r["length"]) for r in records if r["path"] == "predict"} == expected
-    assert len(records) == 25
+    expected_probes = {(1, 0, s, "all_logits") for s in (128, 512)}
+    expected_probes.update((b, 2049 + (s - 1) * s // 2, s, "predict") for b, s in expected)
+    for b in (1, 8, 16):
+        n = 512 // b
+        expected_probes.update((b, p, n, "logits") for p in (0, n, 2048 - n))
+        expected_probes.add((b, 2048, 1, "logits"))
+    assert len(records) == len(expected_probes) == 25
+    assert {(r["batch"], r["start"], r["length"], r["path"]) for r in records} == expected_probes
     assert all(r["kernels"] >= 48 and not r["max_spill"] and not r["spilled"] for r in records)
     print(sum(r["kernels"] for r in records), "launches, zero spills")
 
@@ -120,7 +127,15 @@ def check(root):
     by_key = {(r["mode"], r["prompt"], r["tg"], r["k"]): r for r in traffic}
     for key, row in result.items():
         assert row["prompt_hash"] == base[key]["prompt_hash"]
-        t = by_key[key]["totals"]
+        entry = by_key[key]
+        t, hist = entry["totals"], entry["target_lengths"]
+        batch, n, p = row["batch"], row["tg"], row["prompt"]
+        assert entry["batch"] == batch and sum(hist.values()) == t["calls"]
+        assert all(1 <= int(s) <= 1 + row["k"] and count > 0 for s, count in hist.items())
+        assert batch * sum(int(s) * count for s, count in hist.items()) == t["target_tokens"]
+        assert t["kv_write"] == 98304 * t["target_tokens"]
+        if not row["k"]:
+            assert t["kv_min_read"] == batch * 98304 * (n * p + n * (n + 1) // 2)
         assert 0 < t["unique_expert_bytes"] <= t["expert_tile_bytes"]
         assert t["calls"] == row["trials"][0].get("calls", row["tg"])
         assert t["issued_matrix_bytes"] == t["calls"] * (934281216 + 25165824 + 622329856) + t["expert_tile_bytes"]

@@ -50,6 +50,11 @@ for mode in "$@"; do (
     idle | tee -a "$out/preflight.log"
     seed=42317
     if [[ $mode == trace ]]; then export ZE_ENABLE_TRACING_LAYER=1; fi
+    # The growing B16 KV prefix can otherwise fragment the 32 GB allocator.
+    if [[ $mode == b16 ]]; then
+        export PYTORCH_ALLOC_CONF=expandable_segments:True
+        echo "PYTORCH_ALLOC_CONF=$PYTORCH_ALLOC_CONF" >"$out/b16.env"
+    fi
     case "$mode" in
         trace|audit|prefill|serial) seed=$(python -c 'import secrets; print(secrets.randbits(31))') ;;
     esac
