@@ -1,0 +1,37 @@
+[Gate 1 VERIFIER] ALL 9 MXFP4 (torch.bfloat16) cases PASSED (rel_l2 <= 0.001)
+Additional full oracle, zero and reuse checks passed dtype=torch.bfloat16 seed=855502330
+Finite BF16 block and high exponent probes passed
+[Gate 1 VERIFIER] ALL 9 MXFP4 (torch.float16) cases PASSED (rel_l2 <= 0.001)
+Additional full oracle, zero and reuse checks passed dtype=torch.float16 seed=855502330
+[Gate 1 VERIFIER] ALL 9 MXFP4 (torch.bfloat16) cases PASSED (rel_l2 <= 0.001)
+[Gate 1 VERIFIER] ALL 9 MXFP4 (torch.float16) cases PASSED (rel_l2 <= 0.001)
+Additional full oracle, zero and reuse checks passed dtype=torch.int8 seed=855502330
+1x4096x4096 torch.bfloat16 24.967 us 357.643 GB/s 1.344 T/s 2.772x
+1x4096x14336 torch.bfloat16 63.776 us 489.714 GB/s 1.841 T/s 3.282x
+1x8192x28672 torch.bfloat16 230.026 us 542.783 GB/s 2.042 T/s 3.451x
+8x4096x4096 torch.bfloat16 23.535 us 384.277 GB/s 11.406 T/s 2.950x
+8x8192x28672 torch.bfloat16 229.005 us 547.457 GB/s 16.411 T/s 3.475x
+16x4096x14336 torch.bfloat16 67.722 us 469.345 GB/s 27.746 T/s 3.103x
+16x8192x28672 torch.bfloat16 231.117 us 545.006 GB/s 32.521 T/s 3.452x
+32x4096x14336 torch.bfloat16 93.591 us 345.918 GB/s 40.154 T/s 2.252x
+64x8192x8192 torch.bfloat16 124.177 us 303.991 GB/s 69.175 T/s 1.970x
+256x4096x14336 torch.bfloat16 409.886 us 99.131 GB/s 73.349 T/s 0.674x
+512x8192x8192 torch.bfloat16 690.879 us 75.887 GB/s 99.467 T/s 0.727x
+2048x4096x4096 torch.bfloat16 697.499 us 60.885 GB/s 98.523 T/s 0.582x
+1x4096x4096 torch.float16 22.443 us 397.865 GB/s 1.495 T/s 3.084x
+1x4096x14336 torch.float16 61.593 us 507.071 GB/s 1.907 T/s 3.399x
+1x8192x28672 torch.float16 227.322 us 549.240 GB/s 2.067 T/s 3.492x
+8x4096x4096 torch.float16 22.734 us 397.817 GB/s 11.808 T/s 3.054x
+8x8192x28672 torch.float16 224.928 us 557.380 GB/s 16.708 T/s 3.538x
+16x4096x14336 torch.float16 66.230 us 479.918 GB/s 28.372 T/s 3.173x
+16x8192x28672 torch.float16 231.639 us 543.778 GB/s 32.448 T/s 3.444x
+32x4096x14336 torch.float16 87.391 us 370.459 GB/s 43.003 T/s 2.412x
+64x8192x8192 torch.float16 104.176 us 362.355 GB/s 82.456 T/s 2.349x
+256x4096x14336 torch.float16 363.406 us 111.810 GB/s 82.731 T/s 0.760x
+512x8192x8192 torch.float16 548.165 us 95.644 GB/s 125.363 T/s 0.916x
+2048x4096x4096 torch.float16 537.518 us 79.006 GB/s 127.846 T/s 0.755x
+32x4096x14336 torch.int8 81.242 us 396.078 GB/s 46.258 T/s 2.595x
+64x8192x8192 torch.int8 124.257 us 308.015 GB/s 69.130 T/s 1.969x
+256x4096x14336 torch.int8 375.294 us 104.077 GB/s 80.110 T/s 0.736x
+512x8192x8192 torch.int8 651.760 us 86.877 GB/s 105.437 T/s 0.770x
+2048x4096x4096 torch.int8 756.137 us 67.258 GB/s 90.882 T/s 0.537x
