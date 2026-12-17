@@ -50,7 +50,7 @@ for name in "$@"; do
     tree=$root
     case "$name" in
         pcie|route-host) ;;
-        route-direct|route-device|offload-serial|offload-double|offload-lru|offload-hot|offload-copy|offload-dma)
+        route-direct|route-device|offload-serial|offload-double|offload-lru|offload-hot|offload-copy|offload-dma|offload-ahead)
             if (( ! merged )); then tree="$HOME/b70-mxfp4-wt/$name"; fi ;;
         *) echo "Unknown contender" >&2; exit 2 ;;
     esac
@@ -71,15 +71,15 @@ for name in "$@"; do
         [[ -z $(git -C "$tree" status --porcelain -- "${paths[@]}") ]]
         policy=$name
         case $name in
-            offload-copy) policy=offload-lru ;;
+            offload-copy|offload-ahead) policy=offload-lru ;;
             offload-dma) policy=offload-hot ;;
         esac
         echo "strategy=$name policy=$policy" >> "$dir/preflight.log"
         if [[ $name == offload-* && -f "$tree/scripts/build_offload.sh" ]]; then
             "$tree/scripts/build_offload.sh" > "$dir/build.log" 2>&1
         fi
-        if [[ $name == route-* && $name != route-host && -f "$tree/scripts/build_dynamic.sh" ]]; then
-            "$tree/scripts/build_dynamic.sh" > "$dir/build.log" 2>&1
+        if [[ ( $name == route-* || $name == offload-ahead ) && $name != route-host && -f "$tree/scripts/build_dynamic.sh" ]]; then
+            "$tree/scripts/build_dynamic.sh" >> "$dir/build.log" 2>&1
             dump=$(cat "$tree/build/dynamic/dump_path")
             grep -h 'grf_count:' "$dump"/*.zeinfo | awk '{print $2}' | sort -un > "$dir/grf.txt"
             grep -hE '^//\.(kernel|thread_config|instCount)' "$dump"/*.asm > "$dir/isa.txt"
