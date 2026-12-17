@@ -31,8 +31,20 @@ namespace {
 // and the third compensates E2M1's sole positive subnormal (0.5).
 template <bool BF>
 inline i32x4 expand(uint32_t word) {
-  constexpr int shift = BF ? 6 : 9;
-  constexpr unsigned bias = BF ? (251u << 3) : (27u << 6);
+  if constexpr (!BF) {
+    // Map the E2M1 bit fields directly into binary16, representing each
+    // weight at 2^-14 of its value. Xe2 FP16 DPAS preserves the 0.5 code
+    // as a subnormal. Undo this exact power of two once in the epilogue.
+    i32x4 b;
+#pragma unroll
+    for (int j = 0; j < 4; ++j) {
+      unsigned mag = ((word >> (4*j)) & 0x00070007u) << 9;
+      b[j] = ((word << (12 - 4*j)) & 0x80008000u) | mag;
+    }
+    return b;
+  }
+  constexpr int shift = 6;
+  constexpr unsigned bias = 251u << 3;
   // The largest single-nibble sum is 14. Neither addition carries into
   // the adjacent nibble, so we normalize all eight magnitudes together.
   unsigned x = word & 0x77777777u;
@@ -192,11 +204,16 @@ void run(sycl::queue &q, const void *a, const uint8_t *w, const uint8_t *s,
       }
 #pragma unroll
       for (int i = 0; i < Rows; ++i) {
-        if (row + i < m) dst[(row + i) * n + col * 16 + lane] = T(acc[i / 8][i % 8]);
+        if (row + i < m) dst[(row + i) * n + col * 16 + lane] = T(acc[i / 8][i % 8] * (BF ? 1.0f : 16384.0f));
       }
     };
     sycl::nd_range<2> range({size_t(htiles * 4), size_t(n)}, {4, size_t(cols * 16)});
-    h.parallel_for(range, MatrixKernel<128, decltype(kernel)>{kernel});
+    // With fewer than 2048 subgroups in flight the smaller register
+    // allocation cannot increase occupancy on this 32-core Xe2 device.
+    if (Rows == 64 && m*n < 2048*64*16)
+      h.parallel_for(range, MatrixKernel<256, decltype(kernel)>{kernel});
+    else
+      h.parallel_for(range, MatrixKernel<128, decltype(kernel)>{kernel});
   });
 }
 }  // namespace
