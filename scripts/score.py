@@ -63,12 +63,15 @@ def extra_gate(fn, dtype, seed):
         check(got, locked.gemm_mxfp4_ref(a.float() if dtype == torch.int8 else a, qw, sc))
         # Reuse input addresses with new data, then use the previous packed
         # object again. This catches stale address caches and aliased outputs.
+        snapshot = got.clone()
         qw.fill_(0x88)
         sc.fill_(127)
         zero = fn(a, mx.repack_mxfp4(qw, sc))
         torch.xpu.synchronize()
         assert torch.isfinite(zero).all() and zero.abs().max().item() == 0
-        torch.testing.assert_close(fn(a, p), got, rtol=0, atol=0)
+        assert got.data_ptr() != zero.data_ptr()
+        torch.testing.assert_close(got, snapshot, rtol=0, atol=0)
+        torch.testing.assert_close(fn(a, p), snapshot, rtol=0, atol=0)
     print(f"Additional full oracle, zero and reuse checks passed {dtype=} {seed=}")
 
 
