@@ -74,7 +74,7 @@ def worker(args):
     torch.xpu.synchronize()
     torch.xpu.reset_peak_memory_stats()
     model = Model(path, offload=args.worker == "offload", cache_slots=16, variant="auto")
-    model.allocate(1, len(inputs) + args.max_new_tokens + k)
+    model.allocate(1, len(inputs) + args.max_new_tokens)
     ids = torch.tensor([inputs], device=model.device, dtype=torch.long)
     display = Display(tok, eos)
     torch.xpu.synchronize()

@@ -100,7 +100,7 @@ def speculation_stats(steps):
 
 def generate(model, tok, prompt, tools, eos, count, draft_length=0):
     inputs = chat_ids(tok, prompt, tools)
-    model.allocate(1, len(inputs) + count + draft_length)
+    model.allocate(1, len(inputs) + count)
     ids = torch.tensor([inputs], device="xpu", dtype=torch.long)
     if draft_length:
         first = model.forward(ids).argmax(dim=-1, keepdim=True)

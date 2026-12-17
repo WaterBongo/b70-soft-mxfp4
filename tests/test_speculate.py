@@ -22,6 +22,9 @@ class Toy:
         self.calls = []
         self.discarded = []
 
+    def _check_stream(self):
+        pass
+
     def rewind(self, pos):
         assert 0 <= pos < self.position
         self.discarded.append(self.position-pos)
@@ -78,6 +81,9 @@ def test_live_grouped_prefix():
     torch.manual_seed(seed)
     model = Model(DEFAULT_MODEL)
     model.allocate(1, 512)
+    token = torch.zeros((1, 1), device=model.device, dtype=torch.long)
+    with torch.xpu.stream(torch.xpu.Stream()), pytest.raises(RuntimeError):
+        decode(model, [], token, 0, 4)
     for n, start in zip(range(2, 10), (31, 64, 127, 128, 129, 250, 255, 287), strict=True):
         model.reset()
         x = torch.randint(1, 150000, (1, start+n), device=model.device)

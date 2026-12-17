@@ -37,6 +37,7 @@ def decode(model, prompt_ids, first_token, steps, k, *, on_tokens=None, stops=()
     Only accepted inputs enter the live KV range. A rejected draft token is
     replaced with the target's prediction, never with another draft token.
     """
+    model._check_stream()
     if (k not in (4, 8) or steps < 0 or first_token.shape != (1, 1)
             or first_token.dtype != torch.long or first_token.device != model.device
             or model.position != len(prompt_ids) or model.position + steps > model.capacity):
