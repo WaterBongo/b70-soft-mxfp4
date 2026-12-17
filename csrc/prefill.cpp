@@ -11,10 +11,13 @@ using i32x8 = int __attribute__((ext_vector_type(8)));
 using f32x8 = float __attribute__((ext_vector_type(8)));
 using bf16 = sycl::ext::oneapi::bfloat16;
 using u32x4 = unsigned int __attribute__((ext_vector_type(4)));
+using u16x16 = unsigned short __attribute__((ext_vector_type(16)));
 using u16x32 = unsigned short __attribute__((ext_vector_type(32)));
 }  // namespace
 
 #ifdef __SYCL_DEVICE_ONLY__
+SYCL_EXTERNAL extern "C" u16x16 __builtin_IB_subgroup_block_read_flat_u16_m8k16v2(
+    intptr_t, int, int, int, coord);
 SYCL_EXTERNAL extern "C" u16x32 __builtin_IB_subgroup_block_read_flat_u16_m16k16v2(
     intptr_t, int, int, int, coord);
 SYCL_EXTERNAL extern "C" void __builtin_IB_subgroup_block_read_prefetch_u16_m8k16v2(
@@ -143,6 +146,78 @@ struct MatrixKernel {
   void operator()(sycl::nd_item<2> it) const { body(it); }
 };
 
+// Keep the same 64-row A panel for two adjacent 16-column weight
+// panels. At 128 FP32 accumulator registers this path needs large GRFs.
+template <bool BF>
+inline void wide_mad(const void *a, int m, int k, int t, int row, f32x8 (&left)[8],
+                     f32x8 (&right)[8], const i32x8 &l0, const i32x8 &l1,
+                     const i32x8 &r0, const i32x8 &r1, float sl, float sr) {
+#ifdef __SYCL_DEVICE_ONLY__
+#pragma unroll
+  for (int i = 0; i < 8; ++i) {
+    auto block = __builtin_IB_subgroup_block_read_flat_u16_m8k16v2(
+        reinterpret_cast<intptr_t>(a), 2 * k - 1, m - 1, 2 * k - 1,
+        coord{t * 32, row + i * 8});
+    auto a0 = sycl::bit_cast<i16x8>(block.lo);
+    auto a1 = sycl::bit_cast<i16x8>(block.hi);
+    f32x8 lo, hi;
+    mul<BF>(lo, a0, l0);
+    mul<BF>(hi, a0, r0);
+    mad<BF>(lo, a1, l1);
+    mad<BF>(hi, a1, r1);
+    left[i] += lo * sl;
+    right[i] += hi * sr;
+  }
+#else
+  std::abort();
+#endif
+}
+
+template <bool BF>
+void run_wide(sycl::queue &q, const void *a, const uint8_t *w, const uint8_t *s,
+              void *out, int m, int n, int k) {
+  using T = std::conditional_t<BF, bf16, sycl::half>;
+  auto dst = static_cast<T *>(out);
+  auto weights = reinterpret_cast<const u32x4 *>(w);
+  int groups = k / 32;
+  int mt = (m + 63) / 64, nt = n / 32;
+  int h = mt % 2 == 0 ? 2 : 1;
+  int width = nt % 4 == 0 ? 4 : nt % 2 == 0 ? 2 : 1;
+  int both = (mt / h) | (nt / width);
+  int mask = both % 4 == 0 ? 3 : both % 2 == 0 ? 1 : 0;
+  auto kernel = [=](sycl::nd_item<2> it) {
+    int gy = it.get_group(0), gx = it.get_group(1);
+    int by = (gy & ~mask) | (gx & mask);
+    int bx = (gx & ~mask) | (gy & mask);
+    int row = (by * h + it.get_local_id(0)) * 64;
+    int col = bx * width + it.get_local_id(1) / 16;
+    int lane = it.get_local_id(1) % 16;
+    int base = col * groups * 32 + lane;
+    f32x8 left[8] = {}, right[8] = {};
+    for (int t = 0; t < groups; ++t) {
+      int li = base + t * 16, ri = li + groups * 16;
+      u32x4 l = weights[li], r = weights[ri];
+      float sl = block_scale(s[li]), sr = block_scale(s[ri]);
+      prefetch_a<64>(a, m, k, t + 3, row + (col % 4) * 16);
+      i32x8 l0 = join(expand<BF>(l[0]), expand<BF>(l[1]));
+      i32x8 l1 = join(expand<BF>(l[2]), expand<BF>(l[3]));
+      i32x8 r0 = join(expand<BF>(r[0]), expand<BF>(r[1]));
+      i32x8 r1 = join(expand<BF>(r[2]), expand<BF>(r[3]));
+      wide_mad<BF>(a, m, k, t, row, left, right, l0, l1, r0, r1, sl, sr);
+    }
+#pragma unroll
+    for (int i = 0; i < 64; ++i) {
+      if (row + i < m) {
+        int off = (row + i) * n + col * 32 + lane;
+        dst[off] = T(left[i / 8][i % 8] * (BF ? 1.0f : 16384.0f));
+        dst[off + 16] = T(right[i / 8][i % 8] * (BF ? 1.0f : 16384.0f));
+      }
+    }
+  };
+  sycl::nd_range<2> range({size_t(mt), size_t(nt * 16)}, {size_t(h), size_t(width * 16)});
+  q.parallel_for(range, MatrixKernel<256, decltype(kernel)>{kernel});
+}
+
 template <bool BF, int Rows = 32>
 void run(sycl::queue &q, const void *a, const uint8_t *w, const uint8_t *s,
          void *out, int m, int n, int k) {
@@ -218,7 +293,10 @@ void run(sycl::queue &q, const void *a, const uint8_t *w, const uint8_t *s,
 
 void prefill(sycl::queue &q, const void *a, const uint8_t *w, const uint8_t *s,
              void *out, int m, int n, int k, int dtype) {
-  if (m >= 128) {
+  if (m >= 128 && n % 32 == 0) {
+    if (dtype == 0) run_wide<true>(q, a, w, s, out, m, n, k);
+    else run_wide<false>(q, a, w, s, out, m, n, k);
+  } else if (m >= 128) {
     if (dtype == 0) run<true, 64>(q, a, w, s, out, m, n, k);
     else run<false, 64>(q, a, w, s, out, m, n, k);
   } else {
