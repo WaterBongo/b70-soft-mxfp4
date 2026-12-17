@@ -24,9 +24,15 @@ void launch(sycl::queue &q, const uint16_t *a, const Words *w, const uint8_t *s,
           const int first = (tile / (n / 16)) * Rows;
           const int col = (tile % (n / 16)) * 16 + lane;
 
+          // The base is invariant across K. Materialize it outside the
+          // loop so IGC cannot rematerialize a scalar mul+macl per block.
+          unsigned base = (col - lane) * blocks;
+#ifdef __SYCL_DEVICE_ONLY__
+          asm("mov (M1,16) %0(0,0)<1> %1(0,0)<1;1,0>" : "=rw"(base) : "rw"(base));
+#endif
           Vec<float, R> sum[Panels] = {};
           for (int block = group; block < blocks; block += Groups) {
-            const int idx = (col - lane) * blocks + block * 16 + lane;
+            const int idx = base + block * 16 + lane;
             const Words raw = w[idx];
             const auto av = load_a<Rows>(a, m, k, first, block, lane);
             // BF16 activations can approach FLT_MAX. Give the unscaled

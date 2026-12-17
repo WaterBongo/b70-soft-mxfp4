@@ -72,7 +72,7 @@ inline void unpack(Pairs &b, int start, uint32_t word, uint32_t bias) {
 #pragma unroll
     for (int i = 0; i < 4; ++i) {
       const uint32_t v = word >> (4 * i);
-      b[start + i] = ((v & 0x00070007u) << 9) | ((v & 0x00080008u) << 12);
+      b[start + i] = ((v & 0x00070007u) << 9) | ((word << (12 - 4 * i)) & 0x80008000u);
     }
     return;
   }
