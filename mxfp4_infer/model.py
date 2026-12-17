@@ -138,8 +138,8 @@ class Layer:
             # Match the reduction geometry and live prefix of greedy GQA.
             # Projections, routing and the MoE stay grouped across tokens.
             rows = []
-            for i in range(s):
-                query = q[:, :, i].contiguous().view(1, self.nkv, repeat, self.d)
+            queries = q.transpose(1, 2).contiguous().view(s, 1, self.nkv, repeat, self.d)
+            for i, query in enumerate(queries.unbind(0)):
                 live = pos + i + 1
                 row = F.scaled_dot_product_attention(query, k[:, :, :live], v[:, :, :live])
                 rows.append(row.reshape(1, 1, -1))

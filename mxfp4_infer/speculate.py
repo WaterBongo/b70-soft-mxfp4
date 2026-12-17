@@ -41,6 +41,8 @@ def decode(model, prompt_ids, first_token, steps, k, *, on_tokens=None, stops=()
             or first_token.dtype != torch.long or first_token.device != model.device
             or model.position != len(prompt_ids) or model.position + steps > model.capacity):
         raise ValueError("expected one prefilled sequence, available KV space and k=4 or 8")
+    if any(layer.engine is not None or not layer.fused for layer in model.layers):
+        raise ValueError("speculation requires the fused resident Qwen3 target")
     pending = first_token
     first = pending.item()
     index = Lookup([*prompt_ids, first])
