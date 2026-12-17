@@ -36,7 +36,7 @@ inline void project(sycl::nd_item<1> it, const uint16_t *x, const Words *w,
         unpack<BF>(b[t], j * 4, raw[t * 2 + j], bias);
     }
 
-    // Hot experts reuse one unpacked weight block for two 16-row loads.
+    // Hot experts reuse each weight block across 16-row panels.
     // Setting the actual panel height masks any rows of the next expert.
 #pragma unroll
     for (int r0 = 0; r0 < Rows; r0 += Height) {
@@ -117,6 +117,9 @@ void launch(sycl::queue &q, const uint16_t *x, const Words *w, const uint8_t *s,
             case 32:
               if constexpr (Stripes == 1) run.template operator()<32>();
               break;
+            case 64:
+              if constexpr (Stripes == 1) run.template operator()<64>();
+              break;
           }
         }});
   });
@@ -132,7 +135,14 @@ void grouped(sycl::queue &q, const uint16_t *x, const uint8_t *w, const uint8_t 
                         static_cast<float *>(y), reinterpret_cast<const Panel *>(meta),
                         n, k, tiles);
   };
-  if (mode == 4) {
+  // A 128-GRF B70 admits 2048 subgroups at once. Keep four stripes
+  // for sparse schedules and for longer dots with fewer than four waves.
+  // Shorter K already has little work to amortize the SLM reduction.
+  const size_t jobs = size_t(tiles) * (n / 16);
+  constexpr int resident = 2048;
+  const bool stripe = jobs < resident ||
+                      (jobs < 4 * resident && k / 32 >= 4 * 8);
+  if (mode == 4 && stripe) {
     if (bf) dispatch.template operator()<true, 4>();
     else dispatch.template operator()<false, 4>();
   } else {
