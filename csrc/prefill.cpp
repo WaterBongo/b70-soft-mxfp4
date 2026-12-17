@@ -26,37 +26,31 @@ SYCL_EXTERNAL extern "C" void __builtin_IB_subgroup_block_read_prefetch_u16_m16k
 namespace {
 // Per 32-bit word the nibbles are [k0,k2,k4,k6,k1,k3,k5,k7].
 // Expand two consecutive K entries in parallel to one DPAS VNNI pair.
-// In units of half a mantissa the unsigned float encoding for magnitude x
-// is x + (2*bias-3) * (x>=1) + (x>=2). The second term skips zero,
-// and the third compensates E2M1's sole positive subnormal (0.5).
+// Both conversions use only integer operations in the unpack loop.
 template <bool BF>
 inline i32x4 expand(uint32_t word) {
-  if constexpr (!BF) {
-    // Map the E2M1 bit fields directly into binary16, representing each
-    // weight at 2^-14 of its value. Xe2 FP16 DPAS preserves the 0.5 code
-    // as a subnormal. Undo this exact power of two once in the epilogue.
-    i32x4 b;
+  i32x4 b;
+  if constexpr (BF) {
+    // BF16 magnitudes are 0, 0x3f00, 0x3f80, 0x3fc0, 0x4000,
+    // 0x4040, 0x4080, 0x40c0. Add 0x3f00 for every nonzero
+    // magnitude. Drop bit zero only for the E2M1 subnormal 0.5.
+    unsigned x = word & 0x77777777u;
+    unsigned nz = x + 0x77777777u;  // nibble sums fit in four bits
+    unsigned mag = x & (0x66666666u | (x >> 1) | (x >> 2));
 #pragma unroll
     for (int j = 0; j < 4; ++j) {
-      unsigned mag = ((word >> (4*j)) & 0x00070007u) << 9;
-      b[j] = ((word << (12 - 4*j)) & 0x80008000u) | mag;
+      unsigned bias = ((nz >> (4*j)) & 0x00080008u) * (0x3f00u >> 3);
+      unsigned low = ((mag >> (4*j)) & 0x00070007u) << 6;
+      b[j] = ((word << (12 - 4*j)) & 0x80008000u) | (bias + low);
     }
-    return b;
-  }
-  constexpr int shift = 6;
-  constexpr unsigned bias = 251u << 3;
-  // The largest single-nibble sum is 14. Neither addition carries into
-  // the adjacent nibble, so we normalize all eight magnitudes together.
-  unsigned x = word & 0x77777777u;
-  unsigned nz = x + 0x77777777u;
-  unsigned mag = x + (((x + 0x66666666u) >> 3) & 0x11111111u);
-  i32x4 b;
+  } else {
+    // At 2^-14 scale E2M1 fields directly encode binary16. Xe2 FP16
+    // DPAS preserves the 0.5 code as a subnormal.
 #pragma unroll
-  for (int j = 0; j < 4; ++j) {
-    unsigned pair = (mag >> (4*j)) & 0x000f000fu;
-    unsigned nonzero = (nz >> (4*j)) & 0x00080008u;
-    unsigned sign = (word << (12 - 4*j)) & 0x80008000u;
-    b[j] = sign | ((pair << shift) + nonzero * bias);
+    for (int j = 0; j < 4; ++j) {
+      unsigned low = ((word >> (4*j)) & 0x00070007u) << 9;
+      b[j] = ((word << (12 - 4*j)) & 0x80008000u) | low;
+    }
   }
   return b;
 }
@@ -186,7 +180,8 @@ void run(sycl::queue &q, const void *a, const uint8_t *w, const uint8_t *s,
         prefetch_a<Rows>(a, m, k, t + 3 * split, row + (lx / 16) * (Rows / 4));
         i32x8 b0 = join(expand<BF>(word[0]), expand<BF>(word[1]));
         i32x8 b1 = join(expand<BF>(word[2]), expand<BF>(word[3]));
-        block_mad<BF, Rows>(a, m, k, t, row, b0, b1, block_scale(e), acc);
+        float scale = block_scale(e);
+        block_mad<BF, Rows>(a, m, k, t, row, b0, b1, scale, acc);
       }
       if (split > 1) {
         if (part > 0) {
@@ -210,10 +205,13 @@ void run(sycl::queue &q, const void *a, const uint8_t *w, const uint8_t *s,
     sycl::nd_range<2> range({size_t(htiles * 4), size_t(n)}, {4, size_t(cols * 16)});
     // With fewer than 2048 subgroups in flight the smaller register
     // allocation cannot increase occupancy on this 32-core Xe2 device.
-    if (Rows == 64 && m*n < 2048*64*16)
-      h.parallel_for(range, MatrixKernel<256, decltype(kernel)>{kernel});
-    else
-      h.parallel_for(range, MatrixKernel<128, decltype(kernel)>{kernel});
+    if constexpr (Rows == 64) {
+      if (m * n < 2048 * 64 * 16) {
+        h.parallel_for(range, MatrixKernel<256, decltype(kernel)>{kernel});
+        return;
+      }
+    }
+    h.parallel_for(range, MatrixKernel<128, decltype(kernel)>{kernel});
   });
 }
 }  // namespace
