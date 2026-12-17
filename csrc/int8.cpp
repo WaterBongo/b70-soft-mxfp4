@@ -31,7 +31,7 @@ inline int8v expand(words4 raw) {
         unsigned seven = (mag + 0x01010101u) & 0x08080808u;
         unsigned twice = mag + ((hi * 3u) & mag) + (seven >> 2);
         // The 7-bit xor followed by +1 and a sign flip maps -0 to 0.
-        unsigned sign = x >> 3;
+        unsigned sign = (x >> 3) & 0x01010101u;
         unsigned y = ((twice ^ (sign * 127u)) + sign) ^ (sign << 7);
         auto z = sycl::bit_cast<bytes4>(y);
         b[i] = sycl::bit_cast<int>(__builtin_shufflevector(z, z, 0, 2, 1, 3));
