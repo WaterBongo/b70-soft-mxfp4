@@ -99,7 +99,8 @@ void launch(sycl::queue &q, const uint16_t *x, const Words *w, const uint8_t *s,
   // A fused job covers twice the bytes of a linear job. On long K
   // projections amortize a partial final wave across four waves of
   // 2048 resident subgroups, subject to at least eight blocks per stripe.
-  const int target = Fused && blocks >= 128 ? 8192 : 2048;
+  const int target = Fused && blocks >= 128 ? 8192 :
+                     Fused && blocks >= 64 && jobs >= 512 ? 4096 : 2048;
   const int limit = Fused && blocks >= 128 ? blocks / 8 : blocks;
   int groups = 1;
   while (groups < 16 && 2 * groups <= limit && size_t(jobs) * groups < target)
