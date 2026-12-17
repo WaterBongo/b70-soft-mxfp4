@@ -1,0 +1,59 @@
+{
+  "revision": "c4b3dbe18eeff69eebc02b243b190ab44cbcb3fd",
+  "shards": 16,
+  "bytes": 17606012928,
+  "bf16_bytes": 61064245248,
+  "scale_codes": {
+    "expert": [
+      111,
+      126
+    ],
+    "attention": [
+      109,
+      119
+    ]
+  },
+  "sample": [
+    145,
+    194,
+    140,
+    162,
+    34,
+    46,
+    105,
+    178,
+    162,
+    17,
+    153,
+    144,
+    76,
+    34,
+    145,
+    173
+  ],
+  "tensors": 37491,
+  "layout": {
+    "down_proj weight_packed U8 [2048, 384]": 6144,
+    "down_proj weight_scale U8 [2048, 24]": 6144,
+    "embed_tokens weight BF16 [151936, 2048]": 1,
+    "gate weight BF16 [128, 2048]": 48,
+    "gate_proj weight_packed U8 [768, 1024]": 6144,
+    "gate_proj weight_scale U8 [768, 64]": 6144,
+    "input_layernorm weight BF16 [2048]": 48,
+    "k_norm weight BF16 [128]": 48,
+    "k_proj weight F8_E4M3 [512, 2048]": 48,
+    "k_proj weight_scale U8 [512, 64]": 48,
+    "lm_head weight BF16 [151936, 2048]": 1,
+    "norm weight BF16 [2048]": 1,
+    "o_proj weight F8_E4M3 [2048, 4096]": 48,
+    "o_proj weight_scale U8 [2048, 128]": 48,
+    "post_attention_layernorm weight BF16 [2048]": 48,
+    "q_norm weight BF16 [128]": 48,
+    "q_proj weight F8_E4M3 [4096, 2048]": 48,
+    "q_proj weight_scale U8 [4096, 64]": 48,
+    "up_proj weight_packed U8 [768, 1024]": 6144,
+    "up_proj weight_scale U8 [768, 64]": 6144,
+    "v_proj weight F8_E4M3 [512, 2048]": 48,
+    "v_proj weight_scale U8 [512, 64]": 48
+  }
+}

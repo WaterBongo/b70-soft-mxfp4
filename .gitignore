@@ -6,3 +6,5 @@ build/
 scripts/gate0_dpas_smoke
 *.so
 .pytest_cache/
+
+/models/

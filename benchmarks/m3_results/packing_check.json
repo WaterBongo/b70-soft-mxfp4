@@ -1,0 +1,79 @@
+{
+  "bf16_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/resolve/0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe/model-00001-of-00016.safetensors",
+  "intel_expected_url": "https://huggingface.co/intel-ai/Qwen3-30B-A3B-Instruct-2507-MXFP4-Mixed-CT-AutoRound/resolve/c4b3dbe18eeff69eebc02b243b190ab44cbcb3fd/model-00002-of-00016.safetensors",
+  "sample": "First 4096 consecutive weights per projection in row-major order",
+  "scale": "2**(uint8 - 127) per 32 consecutive weights, 255 is NaN",
+  "results": {
+    "model.layers.0.mlp.experts.0.gate_proj.weight": {
+      "bf16": {
+        "dtype": "BF16",
+        "shape": [
+          768,
+          2048
+        ],
+        "offset": 625610296,
+        "sample_bytes": 8192,
+        "sample_sha256": "e1657dba3943635e1b38a69b117259970808289c446a68ad1b247455b2b80ece"
+      },
+      "weight": {
+        "dtype": "U8",
+        "shape": [
+          768,
+          1024
+        ],
+        "offset": 681121328,
+        "sample_bytes": 2048,
+        "sample_sha256": "c0f12596ba7fde3892e74772e0afe5e236252d46394e07cadfab26c7d4e88342"
+      },
+      "weight_scale": {
+        "dtype": "U8",
+        "shape": [
+          768,
+          64
+        ],
+        "offset": 681907760,
+        "sample_bytes": 128,
+        "sample_sha256": "d8373ea574f96eb1b317b1fef52ec6fc93006303b031024bd8a7170b23007148"
+      },
+      "format": "MXFP4, even K low",
+      "cosine": 0.9938577503427029,
+      "norm_ratio_decoded_over_bf16": 0.986893301056867,
+      "cosine_even_k_high": 0.01980553981912642
+    },
+    "model.layers.0.self_attn.q_proj.weight": {
+      "bf16": {
+        "dtype": "BF16",
+        "shape": [
+          4096,
+          2048
+        ],
+        "offset": 1849827384,
+        "sample_bytes": 8192,
+        "sample_sha256": "70eb2f24f64dae315c2ed1f6563bc154e977f6f4c7633e84cd80753ff8be18a3"
+      },
+      "weight": {
+        "dtype": "F8_E4M3",
+        "shape": [
+          4096,
+          2048
+        ],
+        "offset": 633099824,
+        "sample_bytes": 4096,
+        "sample_sha256": "8d34eec10a7e6a088ad15e261d10d0adeecefc95c297c8ee8feb62b1923b75ca"
+      },
+      "weight_scale": {
+        "dtype": "U8",
+        "shape": [
+          4096,
+          64
+        ],
+        "offset": 1001444912,
+        "sample_bytes": 128,
+        "sample_sha256": "5f433326d086915dc6e130cb28ac6d2320c28fc64bb825980a5dda3ebb8a4622"
+      },
+      "format": "MXFP8 E4M3FN",
+      "cosine": 0.9996392395974315,
+      "norm_ratio_decoded_over_bf16": 0.9979988207591892
+    }
+  }
+}
