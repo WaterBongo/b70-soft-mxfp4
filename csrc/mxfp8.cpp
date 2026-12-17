@@ -4,42 +4,28 @@
 namespace {
 // Each little-endian dword stores k0,k2,k1,k3, so the two bytes in the
 // low (or high) position of its two halfwords form a DPAS VNNI pair.
-// Adding (scale - 7) to the E4 exponent applies both E8M0 and the BF16
-// bias exactly. Validated scales keep both adds inside their halfwords.
-inline uint32_t normal_pair(uint32_t u, uint32_t bias) {
-  return ((u & 0x007f007fu) << 4) + ((u & 0x00800080u) << 8) + bias;
+// Placing the four exponent bits and three fraction bits directly into
+// binary16 yields E4M3FN * 2^-8, including both zeros and subnormals.
+// Xe2 preserves the half subnormals on conversion to float. One exact
+// power of two compensates for both that bias and the group scale.
+inline uint32_t scale_pair(uint32_t pair, float factor) {
+  const auto fp = sycl::bit_cast<Vec<_Float16, 2>>(pair);
+  const uint32_t lo = sycl::bit_cast<uint32_t>(float(fp[0]) * factor);
+  const uint32_t hi = sycl::bit_cast<uint32_t>(float(fp[1]) * factor);
+  return (lo >> 16) | (hi & 0xffff0000u);
 }
 
-inline uint32_t scalar(uint32_t u, uint32_t scale) {
-  const uint32_t sign = (u & 128) << 8;
-  const uint32_t mag = u & 127;
-  if (mag >= 8) return sign + (mag << 4) + ((scale - 7) << 7);
-  // Subnormals equal mag * 2^-9 before the block scale. The integer
-  // conversion supplies the normalized exponent and mantissa for 1..7.
-  const uint32_t bf = sycl::bit_cast<uint32_t>(float(mag)) >> 16;
-  return sign + (mag ? bf + (scale << 7) - (136 << 7) : 0);
-}
-
-inline Pairs expand(const Words raw, uint32_t scale, sycl::sub_group sg) {
-  uint32_t all = ~0u;
-#pragma unroll
-  for (int i = 0; i < 4; ++i)
-    all &= (raw[i] & 0x7f7f7f7fu) + 0x78787878u;
-
+// For the validated E8M0 range 10..246 the FP32 exponent is 18..254.
+// Every nonzero result is normal and exactly representable as BF16.
+inline Pairs expand(const Words raw, uint32_t scale) {
+  const float factor = sycl::bit_cast<float>((scale + 8) << 23);
   Pairs packed;
-  const uint32_t bias = (scale - 7) * 0x00800080u;
-  if (sycl::all_of_group(sg, (all & 0x80808080u) == 0x80808080u)) {
 #pragma unroll
-    for (int i = 0; i < 4; ++i) {
-      packed[2*i] = normal_pair(raw[i], bias);
-      packed[2*i+1] = normal_pair(raw[i] >> 8, bias);
-    }
-  } else {
-#pragma unroll
-    for (int i = 0; i < 4; ++i) {
-      packed[2*i] = scalar(raw[i], scale) | (scalar(raw[i] >> 16, scale) << 16);
-      packed[2*i+1] = scalar(raw[i] >> 8, scale) | (scalar(raw[i] >> 24, scale) << 16);
-    }
+  for (int i = 0; i < 4; ++i) {
+    const uint32_t lo = ((raw[i] & 0x007f007fu) << 7) | ((raw[i] & 0x00800080u) << 8);
+    const uint32_t hi = ((raw[i] & 0x7f007f00u) >> 1) | (raw[i] & 0x80008000u);
+    packed[2*i] = scale_pair(lo, factor);
+    packed[2*i+1] = scale_pair(hi, factor);
   }
   return packed;
 }
@@ -71,17 +57,25 @@ void project(sycl::queue &q, const uint16_t *x, const Pairs *w,
             const int idx = (col - lane) * blocks + block * 16 + lane;
             const Pairs raw = w[idx];
             const uint32_t scale = scales[idx];
-            const auto a = load_a<Rows>(x, m, k, first, block, lane);
+            const Pairs lo = expand(raw.lo, scale);
+            const Pairs hi = expand(raw.hi, scale);
+            // Reuse both expanded K halves across two 16-row A loads
+            // during prefill. The DPAS order within each row is unchanged.
+            constexpr int panel = Rows <= 16 ? Rows : 16;
 #pragma unroll
-            for (int t = 0; t < 2; ++t) {
-              const Pairs b = expand(t ? raw.hi : raw.lo, scale, sg);
+            for (int r = 0; r < Rows; r += panel) {
+              const auto a = load_a<panel>(x, m, k, first + r, block, lane);
 #pragma unroll
-              for (int p = 0; p < panels; ++p) {
-                Vec<uint16_t, R> v;
+              for (int t = 0; t < 2; ++t) {
 #pragma unroll
-                for (int r = 0; r < R; ++r)
-                  v[r] = a[t * Rows + p * R + r];
-                sum[p] = dpas<true, R>(sum[p], v, b);
+                for (int p = 0; p < panel; p += R) {
+                  Vec<uint16_t, R> v;
+#pragma unroll
+                  for (int i = 0; i < R; ++i)
+                    v[i] = a[t * panel + p + i];
+                  auto &acc = sum[(r + p) / R];
+                  acc = dpas<true, R>(acc, v, t ? hi : lo);
+                }
               }
             }
           }
@@ -118,5 +112,5 @@ void mxfp8(sycl::queue &q, const uint16_t *x, const uint8_t *w,
   else if (m <= 4) project<4, 16>(q, x, weights, scales, out, m, n, k);
   else if (m <= 8) project<8, 16>(q, x, weights, scales, out, m, n, k);
   else if (m <= 16) project<16, 16>(q, x, weights, scales, out, m, n, k);
-  else project<16, 1>(q, x, weights, scales, out, m, n, k);
+  else project<32, 1>(q, x, weights, scales, out, m, n, k);
 }
