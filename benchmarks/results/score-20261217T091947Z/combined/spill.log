@@ -1,0 +1,58 @@
+probe torch.bfloat16 1 4096 4096
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi1ELi16EEE
+probe torch.bfloat16 1 4096 14336
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi1ELi16EEE
+probe torch.bfloat16 1 8192 28672
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi1ELi16EEE
+probe torch.bfloat16 8 4096 4096
+ZE_METADATA spill=0 private=0 local=8192 simd=16 name=_ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi8ELi16EEE
+probe torch.bfloat16 8 8192 28672
+ZE_METADATA spill=0 private=0 local=8192 simd=16 name=_ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi8ELi16EEE
+probe torch.bfloat16 16 4096 14336
+ZE_METADATA spill=0 private=0 local=16384 simd=16 name=_ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi16ELi16EEE
+probe torch.bfloat16 16 8192 28672
+ZE_METADATA spill=0 private=0 local=16384 simd=16 name=_ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi16ELi16EEE
+probe torch.bfloat16 32 4096 14336
+ZE_METADATA spill=0 private=0 local=32768 simd=16 name=_ZTSN12_GLOBAL__N_112MatrixKernelILi128EZZNS_3runILb1ELi32EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi2EEEE_EE
+probe torch.bfloat16 64 8192 8192
+ZE_METADATA spill=0 private=0 local=32768 simd=16 name=_ZTSN12_GLOBAL__N_112MatrixKernelILi128EZZNS_3runILb1ELi32EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi2EEEE_EE
+probe torch.bfloat16 256 4096 14336
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_112MatrixKernelILi256EZZNS_3runILb1ELi64EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi2EEEE_EE
+probe torch.bfloat16 512 8192 8192
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112MatrixKernelILi256EZNS_8run_wideILb1EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiEUlNS3_7nd_itemILi2EEEE_EE
+probe torch.bfloat16 2048 4096 4096
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112MatrixKernelILi256EZNS_8run_wideILb1EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiEUlNS3_7nd_itemILi2EEEE_EE
+probe torch.float16 1 4096 4096
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi1ELi16EEE
+probe torch.float16 1 4096 14336
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi1ELi16EEE
+probe torch.float16 1 8192 28672
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi1ELi16EEE
+probe torch.float16 8 4096 4096
+ZE_METADATA spill=0 private=0 local=8192 simd=16 name=_ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi8ELi16EEE
+probe torch.float16 8 8192 28672
+ZE_METADATA spill=0 private=0 local=8192 simd=16 name=_ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi8ELi16EEE
+probe torch.float16 16 4096 14336
+ZE_METADATA spill=0 private=0 local=16384 simd=16 name=_ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi16ELi16EEE
+probe torch.float16 16 8192 28672
+ZE_METADATA spill=0 private=0 local=16384 simd=16 name=_ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi16ELi16EEE
+probe torch.float16 32 4096 14336
+ZE_METADATA spill=0 private=0 local=32768 simd=16 name=_ZTSN12_GLOBAL__N_112MatrixKernelILi128EZZNS_3runILb0ELi32EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi2EEEE_EE
+probe torch.float16 64 8192 8192
+ZE_METADATA spill=0 private=0 local=32768 simd=16 name=_ZTSN12_GLOBAL__N_112MatrixKernelILi128EZZNS_3runILb0ELi32EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi2EEEE_EE
+probe torch.float16 256 4096 14336
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_112MatrixKernelILi256EZZNS_3runILb0ELi64EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi2EEEE_EE
+probe torch.float16 512 8192 8192
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112MatrixKernelILi256EZNS_8run_wideILb0EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiEUlNS3_7nd_itemILi2EEEE_EE
+probe torch.float16 2048 4096 4096
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112MatrixKernelILi256EZNS_8run_wideILb0EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiEUlNS3_7nd_itemILi2EEEE_EE
+probe torch.int8 32 4096 14336
+ZE_METADATA spill=0 private=0 local=32768 simd=16 name=_ZTSN12_GLOBAL__N_112MatrixKernelILi128EZZNS_6launchILi32ELi16ELi128EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi1EEEE_EE
+probe torch.int8 64 8192 8192
+ZE_METADATA spill=0 private=0 local=8192 simd=16 name=_ZTSN12_GLOBAL__N_112MatrixKernelILi128EZZNS_6launchILi32ELi4ELi128EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi1EEEE_EE
+probe torch.int8 256 4096 14336
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112MatrixKernelILi256EZZNS_6launchILi64ELi1ELi256EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi1EEEE_EE
+probe torch.int8 512 8192 8192
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112MatrixKernelILi128EZZNS_6launchILi64ELi1ELi128EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi1EEEE_EE
+probe torch.int8 2048 4096 4096
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112MatrixKernelILi128EZZNS_6launchILi64ELi1ELi128EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi1EEEE_EE
