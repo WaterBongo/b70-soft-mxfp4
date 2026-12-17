@@ -57,7 +57,7 @@ for name in "$@"; do
             if (( ! merged )); then tree="$HOME/b70-mxfp4-wt/$name"; fi ;;
         *) echo "Unknown contender" >&2; exit 2 ;;
     esac
-    if (( merged )) && [[ $name != route-device && $name != offload-pipeline && $name != route-host && $name != pcie ]]; then
+    if (( merged )) && [[ $name != route-device && $name != offload-meta && $name != route-host && $name != pcie ]]; then
         echo "The merged implementation does not contain $name" >&2
         exit 2
     fi

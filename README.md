@@ -6,7 +6,7 @@ This is an inference-only PyTorch XPU extension for a single Xe2 B70. It compute
 
 ## GPU-resident MoE (M2-A)
 
-See the [four-strategy scoreboard](benchmarks/m2_scoreboard.md), [integration audit](benchmarks/m2_audit.md) and [routed timings](benchmarks/m2_dispatch.md). The inference API takes MXFP4 weights and preselected top-k expert IDs and coefficients. It runs entirely GPU-resident experts. Planning reads the IDs back to the host when they arrive on the GPU. There is no expert offloading.
+See the [four-strategy scoreboard](benchmarks/m2_scoreboard.md), [integration audit](benchmarks/m2_audit.md) and [routed timings](benchmarks/m2_dispatch.md). The inference API takes MXFP4 weights and preselected top-k expert IDs and coefficients. It runs entirely GPU-resident experts. Planning reads the IDs back to the host when they arrive on the GPU. For live IDs or host-resident experts, see M2-B below.
 
 Build the dense modules as described below first, then run `scripts/build_moe.sh`. The following example runs a small synthetic layer.
 
@@ -46,6 +46,55 @@ scripts/run_m2.sh --main-audit moe-fused-swiglu
 scripts/run_m2.sh --main-audit moe-bucketed
 scripts/run_m2_route.sh
 flock /tmp/b70-mxfp4-gpu.lock python -m pytest -q tests
+```
+
+## Changing expert IDs and host offload (M2-B)
+
+The [M2-B scoreboard](benchmarks/m2b_scoreboard.md) compares the resident routes and transfer schedules. The [audit](benchmarks/m2b_audit.md) covers cache behavior, transfer accounting and limitations.
+
+After building M2-A, run `scripts/build_dynamic.sh` and `scripts/build_offload.sh` on the B70. Both use the existing PyTorch XPU context. The offload extension requires a Level Zero copy-only engine and PyTorch support for importing an external SYCL queue.
+
+**All weights fit on the GPU.** Use `resident` with the M2-A bank and live router outputs from the example above. A new set of eight IDs per token can occupy the same tensor on every call. No CPU plan or ID readback is needed.
+
+```python
+from mxfp4_dynamic import resident
+
+y = resident(x, ids, values.softmax(-1), bank)
+```
+
+Give it contiguous tensors on one XPU. Activations are 64-byte-aligned BF16 or FP16, IDs are int64 and coefficients are FP32. The supported batch and expert counts are both 1 through 1024. Hidden and intermediate widths are multiples of 32. An invalid expert ID yields a NaN row for the affected token. The result is an independent FP32 tensor. Respect current-stream ordering and keep inputs alive through GPU use.
+
+**Weights live on the host.** The following example replaces the GPU bank with a streaming source of raw CPU tensors. In a loader, yield one expert at a time in router order. Concatenate gate and up along the output dimension. Each pair contains low-nibble-first E2M1 bytes and one E8M0 byte per 32 inputs. The packer writes directly to pinned CPU memory.
+
+```python
+from mxfp4_offload import Engine, pack_host_bank
+
+def cpu_matrix(n, k):
+    return (torch.randint(256, (n, k // 2), dtype=torch.uint8, device="cpu"),
+            torch.randint(116, 121, (n, k // 32), dtype=torch.uint8, device="cpu"))
+
+experts = ((cpu_matrix(2 * I, H), cpu_matrix(H, I)) for _ in range(E))
+host = pack_host_bank(experts, E, H, I)
+engine = Engine(host, H, I, cache_slots=16, chunk=4)
+y = engine(x, ids, values.softmax(-1))
+torch.xpu.synchronize()
+print(engine.misses)  # distinct experts fetched on the last call
+```
+
+Keep the engine across calls. One caller may switch streams on the same device after ordering producer work. The engine reads IDs on the CPU for cache scheduling. Out-of-range indices raise `ValueError`. Call `engine.invalidate()` before replacing any pinned bytes and drain other readers of the same bank. Concurrent calls on one engine are unsupported. There is no next-token prediction or cross-layer preloading.
+
+For each layer, pinned bytes are `E * 3 * H * I * 17 // 32`. GPU weights occupy `(cache_slots + 2 * chunk) * 3 * H * I * 17 // 32` bytes plus allocator rounding. Activations, route descriptors, outputs and framework allocations are extra. Set `cache_slots=0` for pure streaming. The defaults favor a changing hot set. Long prefills that visit most experts are transfer-bound.
+
+Run from the B70 main checkout with the contender worktrees present. The runner serializes all GPU work. The optional capacity check needs a large amount of free host memory.
+
+```bash
+source ./env.sh
+sha256sum -c verifier/M2B_VERIFIER.sha256
+scripts/run_m2b.sh
+scripts/run_m2b.sh --main-audit route-device offload-meta
+scripts/run_m2b.sh --main route-device offload-meta
+flock /tmp/b70-mxfp4-gpu.lock python -m pytest -q tests
+flock /tmp/b70-mxfp4-gpu.lock python scripts/m2b_capacity.py
 ```
 
 ## Dense builds and usage
