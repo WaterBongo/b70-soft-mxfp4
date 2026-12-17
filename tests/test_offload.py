@@ -92,3 +92,19 @@ def test_invalid_ids_and_live_updates(batch):
         resident(x, ids.int(), c, gpu)
     with pytest.raises(ValueError):
         resident(x, ids, torch._neg_view(c), gpu)
+
+
+@pytest.mark.parametrize("batch", [2, 8, 16])
+def test_qwen_matched_routes(batch):
+    # A popular expert spans tiles, while some experts see only one row.
+    # The fixed 8/2 split must match independent serial projections exactly.
+    _, gpu = banks(17, 2048, 768)
+    x = torch.randn(batch, gpu.hidden, device="xpu", dtype=torch.bfloat16)
+    ids = torch.arange(batch * 8, device="xpu").view(batch, 8) % 17
+    ids[:, :2] = 0
+    coeff = torch.randn(batch, 8, device="xpu").softmax(-1)
+    expected = torch.cat([resident(x[j:j+1], ids[j:j+1], coeff[j:j+1], gpu)
+                          for j in range(batch)])
+    actual = resident(x, ids, coeff, gpu, match_decode=True)
+    assert torch.isfinite(actual).all()
+    assert torch.equal(actual.view(torch.int32), expected.view(torch.int32))

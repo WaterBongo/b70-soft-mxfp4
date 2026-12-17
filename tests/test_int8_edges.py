@@ -25,8 +25,7 @@ def _scales(codes):
 
 @pytest.mark.parametrize("m", [1, 32, 33, 65, 1024])
 def test_int8_all_e8m0_codes(m):
-    # N=2048, M=1024 reaches exactly 2048 tiles (the 128-GRF large path).
-    # Smaller cases exercise the 16-stripe, 4-stripe and 256-GRF kernels.
+    # Exercise the 16-, 4- and 1-stripe kernels, including partial tiles.
     # With one nonzero activation and weight 0.5, e=0,1,2 must give
     # 2^-128, 2^-127 and 2^-126. Even at e=254 each weight fits in FP32.
     codes = list(range(256))
