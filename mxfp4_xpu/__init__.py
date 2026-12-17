@@ -49,3 +49,4 @@ def _unavailable(*args):
 
 
 _a16 = _a8 = _unavailable
+from ._int8 import gemm as _a8
