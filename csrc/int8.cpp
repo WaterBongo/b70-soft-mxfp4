@@ -63,6 +63,7 @@ void launch(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
         sycl::local_accessor<float> partial(stripes == 1 ? 1 : rows * threads, handler);
         handler.parallel_for(sycl::nd_range<1>(tiles * threads, threads),
             [=](sycl::nd_item<1> it) [[sycl::reqd_sub_group_size(16)]] {
+            (void)a; (void)k;  // Retain the same SYCL capture on the host and device.
             int tile = it.get_group_linear_id();
             int lane = it.get_sub_group().get_local_linear_id();
             int stripe = it.get_sub_group().get_group_linear_id();
