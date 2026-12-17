@@ -51,13 +51,15 @@ void routes(sycl::queue &q, const int64_t *ids, int *meta, int e, int rows,
   });
 }
 
-template<bool BF, bool Gate, int R>
+template<bool BF, bool Gate, int R, bool Qwen = false>
 class Projection;
 
-template<bool BF, bool Gate, int R>
+template<bool BF, bool Gate, int R, bool Qwen = false>
 void projection(sycl::queue &q, const uint16_t *x, const Words *w, const uint8_t *s,
                 void *y, const int *meta, const int64_t *ids, int e, int cap,
-                int width, int k, bool match_decode) {
+                int out_features, int in_features, bool match_decode) {
+  const int width = Qwen ? (Gate ? 768 : 2048) : out_features;
+  const int k = Qwen ? (Gate ? 2048 : 768) : in_features;
   constexpr int outputs = Gate ? 2 : 1;
   int panels = width / 16;
   int blocks = k / 32;
@@ -66,13 +68,16 @@ void projection(sycl::queue &q, const uint16_t *x, const Words *w, const uint8_t
   // in single-token decode. Scheduling and weight reuse still use all jobs.
   int cost = match_decode ? 8 * panels : jobs;
   int target = Gate && blocks >= 128 ? 8192 : Gate && blocks >= 64 && cost >= 512 ? 4096 : 2048;
-  int groups = 1;
-  while (groups < 16 && groups * 2 <= blocks && size_t(cost) * groups < target)
-    groups *= 2;
+  int stripes = 1;
+  while (stripes < 16 && stripes * 2 <= blocks && size_t(cost) * stripes < target)
+    stripes *= 2;
+  // Qwen3 serial and matched verification split gate/up eight ways and
+  // down twice. Constant bounds let IGC unroll the FP32 SLM reduction.
+  const int groups = Qwen ? (Gate ? 8 : 2) : stripes;
   int threads = groups * 16;
   q.submit([&](sycl::handler &h) {
     sycl::local_accessor<float> partial(groups > 1 ? R * threads * outputs : 1, h);
-    h.parallel_for<Projection<BF, Gate, R>>(
+    h.parallel_for<Projection<BF, Gate, R, Qwen>>(
         sycl::nd_range<1>(size_t(jobs) * threads, threads),
         SmallGRF{[=](sycl::nd_item<1> item) {
           int job = item.get_group_linear_id();
@@ -97,13 +102,17 @@ void projection(sycl::queue &q, const uint16_t *x, const Words *w, const uint8_t
           size_t stride = size_t(width) * blocks;
           size_t base = size_t(expert) * outputs * stride + size_t(col - lane) * blocks + lane;
           auto a = x + size_t(R == 1 && Gate ? 0 : first) * k;
+          const auto weights = [&] {
+            if constexpr (Qwen) return stream_weights(w);
+            else return w;
+          }();
           Vec<float, R> g = {}, u = {};
           for (int block = part; block < blocks; block += groups) {
             auto av = load_a<R>(a, live, k, 0, block, lane);
             size_t idx = base + size_t(block) * 16;
-            accumulate<BF, R>(g, av, w[idx], s[idx]);
+            accumulate<BF, R>(g, av, Words(weights[idx]), s[idx]);
             if constexpr (Gate)
-              accumulate<BF, R>(u, av, w[idx + stride], s[idx + stride]);
+              accumulate<BF, R>(u, av, Words(weights[idx + stride]), s[idx + stride]);
           }
           if (groups == 1) {
 #pragma unroll
@@ -135,6 +144,12 @@ template<bool BF, bool Gate>
 void project(sycl::queue &q, const uint16_t *x, const Words *w, const uint8_t *s,
              void *y, const int *meta, const int64_t *ids, int e, int cap,
              int width, int k, int r, bool match_decode) {
+  if constexpr (BF) {
+    if ((match_decode || cap == 8) && width == (Gate ? 768 : 2048) && k == (Gate ? 2048 : 768)) {
+      if (r == 1) return projection<BF, Gate, 1, true>(q,x,w,s,y,meta,ids,e,cap,width,k,match_decode);
+      if (r == 8) return projection<BF, Gate, 8, true>(q,x,w,s,y,meta,ids,e,cap,width,k,match_decode);
+    }
+  }
   if (r == 1) projection<BF, Gate, 1>(q,x,w,s,y,meta,ids,e,cap,width,k,match_decode);
   else if (r == 8) projection<BF, Gate, 8>(q,x,w,s,y,meta,ids,e,cap,width,k,match_decode);
   else projection<BF, Gate, 16>(q,x,w,s,y,meta,ids,e,cap,width,k,match_decode);

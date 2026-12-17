@@ -1,6 +1,8 @@
 #pragma once
 #include <sycl/sycl.hpp>
 #include <sycl/ext/intel/experimental/grf_size_properties.hpp>
+#include <sycl/ext/intel/experimental/cache_control_properties.hpp>
+#include <sycl/ext/oneapi/experimental/annotated_ptr/annotated_ptr.hpp>
 #include <cstdint>
 
 // One workgroup owns [Rows,16] outputs. Its SIMD16 subgroups stripe the
@@ -11,6 +13,20 @@ template<typename T, int N>
 using Vec = T __attribute__((ext_vector_type(N)));
 using Words = Vec<uint32_t, 4>;
 using Pairs = Vec<uint32_t, 8>;
+
+// Stream each single-use weight panel through L1 without filling L2.
+// Keep the pointer annotation on the indexed load so IGC emits .st.uc.
+template<class T>
+inline auto stream_weights(const T *ptr) {
+#ifdef __SYCL_DEVICE_ONLY__
+  using namespace sycl::ext::intel::experimental;
+  return sycl::ext::oneapi::experimental::annotated_ptr(
+      ptr, read_hint<cache_control<cache_mode::streaming, cache_level::L1>,
+                     cache_control<cache_mode::uncached, cache_level::L2>>);
+#else
+  return ptr;
+#endif
+}
 
 // A 2D block read delivers two 16-column matrices in DPAS A order.
 // Hardware fills edge rows outside the supplied height with zeros.

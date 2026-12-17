@@ -1,8 +1,6 @@
 // The BF16 vocabulary projection has 9,496 column tiles, enough independent
 // work even at one row. Stream weights in DPAS order without any split-K.
 #include "dpas.hpp"
-#include <sycl/ext/intel/experimental/cache_control_properties.hpp>
-#include <sycl/ext/oneapi/experimental/annotated_ptr/annotated_ptr.hpp>
 
 namespace {
 constexpr int vocab = 151936;
@@ -24,15 +22,7 @@ void project(sycl::queue &q, const uint16_t *x, const Pairs *weights,
         int lane = item.get_sub_group().get_local_linear_id();
         // Each decode tile streams its weights once. Leave activations cached.
         const Pairs *base = weights + (col - lane) * (hidden / 16) + lane;
-#ifdef __SYCL_DEVICE_ONLY__
-        using namespace sycl::ext::intel::experimental;
-        sycl::ext::oneapi::experimental::annotated_ptr w(
-            base,
-            read_hint<cache_control<cache_mode::streaming, cache_level::L1>,
-                      cache_control<cache_mode::uncached, cache_level::L2>>);
-#else
-        const Pairs *w = base;
-#endif
+        const auto w = stream_weights(base);
         Vec<float, step> accum[R / step] = {};
         // The 16-row tile needs extra activation and accumulator GRFs.
         constexpr int blocks = R == 16 ? 2 : 4;
