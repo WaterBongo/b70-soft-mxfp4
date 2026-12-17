@@ -5,6 +5,8 @@ from functools import lru_cache
 import torch
 
 import mxfp4_moe as moe
+from mxfp4_dynamic import resident
+from mxfp4_moe.routed import Experts
 from mxfp4_xpu import Packed
 from ._copy_queue import CopyQueue
 
@@ -59,6 +61,8 @@ class Engine:
         caps = [cache_slots, chunk, chunk]
         views = self._memory.split([cap * stride for cap in caps])
         self._banks = [_Bank(buf, cap, sizes, h, inter) for cap, buf in zip(caps, views)]
+        cache = self._banks[0]
+        self._resident = Experts(cache_slots, h, inter, cache.gate, cache.down)
         self._native, self._copy = _copy_engine(self.device)
         self._memory.record_stream(self._copy)
         # Also orders potential reuse of a cached allocator block on first use.
@@ -70,6 +74,7 @@ class Engine:
 
     def invalidate(self):
         """Drain host reads before updating the pinned bank, then forget all slots."""
+        self._done.synchronize()
         self._copy.synchronize()
         self._lru.clear()
         self.misses = 0
@@ -143,7 +148,8 @@ class Engine:
         stream.wait_event(self._done)
         self._memory.record_stream(stream)
         assignments = {}
-        for position, expert in enumerate(ids.flatten().cpu().tolist()):
+        live = ids.flatten().cpu().tolist()
+        for position, expert in enumerate(live):
             if not 0 <= expert < len(self.host):
                 raise ValueError("expert ID outside the host weight bank")
             assignments.setdefault(expert, []).append(position)
@@ -151,8 +157,24 @@ class Engine:
         if not batches:
             return x.new_empty(x.shape, dtype=torch.float32)
 
-        # Build all metadata before the asynchronous region. Counts are in
-        # physical slot order; other live cache slots have zero work here.
+        # Host scheduling still needs the live IDs. A hit-only top-8 call
+        # needs just one small slot map, no new grouped plans or scatter.
+        if (not self.misses and ids.size(1) == 8 and len(x) <= 1024
+                and self._resident.count <= 1024 and x.is_contiguous()
+                and not x.data_ptr() % 64 and 8*len(x)*max(self.h, self._resident.inter) < 2**31):
+            slots = torch.tensor([updated[e] for e in live], dtype=torch.long,
+                                 pin_memory=True).view_as(ids).to(self.device, non_blocking=True)
+            start = self._begin(stream)
+            result = resident(x, slots, coeff.float().contiguous(), self._resident)
+            self._done = self._finish("compute", stream, start)
+            self._lru = updated
+            return result
+
+        # The synchronous ID read already waited for the previous reader.
+        # Start the first two uploads before CPU plan construction. When
+        # hits lead the list, they can run during the first cache fill.
+        released = [None, None, None]
+        ready = [self._transfer(batch, released) for batch in batches[:2]]
         positions, jobs = [], []
         for index, entries, _ in batches:
             bank = self._banks[index]
@@ -167,15 +189,9 @@ class Engine:
         order = torch.tensor(positions, dtype=torch.long, device=self.device)
         a = x.index_select(0, order // ids.shape[1])
         output = torch.empty(a.shape, device=self.device, dtype=torch.float32)
-        self._copy.wait_event(self._done)
-        released = [None, None, None]
-        ready = self._transfer(batches[0], released)
         for i, (plan, first, end) in enumerate(jobs):
-            # Enqueue one batch ahead. A staging window is not overwritten
-            # until its last projection finished; cache fills use disjoint slots.
-            ahead = self._transfer(batches[i + 1], released) if i + 1 < len(jobs) else None
-            if ready is not None:
-                stream.wait_event(ready)
+            if ready[i] is not None:
+                stream.wait_event(ready[i])
             index = batches[i][0]
             bank = self._banks[index]
             start = self._begin(stream)
@@ -183,7 +199,8 @@ class Engine:
             y = plan.linear(z, bank.down)
             output.index_copy_(0, order[first:end], y)
             released[index] = self._finish("compute", stream, start)
-            ready = ahead
+            if i + 2 < len(batches):
+                ready.append(self._transfer(batches[i+2], released))
         self._done = released[batches[-1][0]]
         self._lru = updated
         return (output.view(*ids.shape, self.h) * coeff.float().unsqueeze(-1)).sum(1)
