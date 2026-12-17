@@ -10,6 +10,37 @@ using Vec = T __attribute__((ext_vector_type(N)));
 using Words = Vec<uint32_t, 4>;
 using Pairs = Vec<uint32_t, 8>;
 
+// A 2D block read delivers two 16-column matrices in DPAS A order.
+// Hardware fills edge rows outside the supplied height with zeros.
+#ifdef __SYCL_DEVICE_ONLY__
+SYCL_EXTERNAL extern "C" Vec<uint16_t, 8> __builtin_IB_subgroup_block_read_flat_u16_m4k16v2(
+    intptr_t, int, int, int, Vec<int, 2>);
+SYCL_EXTERNAL extern "C" Vec<uint16_t, 16> __builtin_IB_subgroup_block_read_flat_u16_m8k16v2(
+    intptr_t, int, int, int, Vec<int, 2>);
+SYCL_EXTERNAL extern "C" Vec<uint16_t, 32> __builtin_IB_subgroup_block_read_flat_u16_m16k16v2(
+    intptr_t, int, int, int, Vec<int, 2>);
+#endif
+
+template<int Rows>
+inline Vec<uint16_t, 2 * Rows> load_a(const uint16_t *a, int m, int k,
+                                      int first, int block, int lane) {
+#ifdef __SYCL_DEVICE_ONLY__
+  const auto base = reinterpret_cast<intptr_t>(a);
+  const int pitch = k * 2 - 1;
+  const Vec<int, 2> coord{block * 32, first};
+  if constexpr (Rows == 4)
+    return __builtin_IB_subgroup_block_read_flat_u16_m4k16v2(base, pitch, m - 1, pitch, coord);
+  else if constexpr (Rows == 8)
+    return __builtin_IB_subgroup_block_read_flat_u16_m8k16v2(base, pitch, m - 1, pitch, coord);
+  else if constexpr (Rows == 16)
+    return __builtin_IB_subgroup_block_read_flat_u16_m16k16v2(base, pitch, m - 1, pitch, coord);
+  else
+    return {a[block * 32 + lane], a[block * 32 + lane + 16]};
+#else
+  return {};
+#endif
+}
+
 // The offline permutation puts consecutive k values in corresponding
 // nibbles of the two 16-bit halves. Decode both halves with 32-bit ALU.
 // Magnitude code x maps to (exponent:mantissa) = x + (2*bias - 3)*[x>0]
@@ -79,6 +110,7 @@ void launch(sycl::queue &q, const uint16_t *a, const Words *w, const uint8_t *s,
           for (int block = group; block < blocks; block += Groups) {
             const int idx = (col - lane) * blocks + block * 16 + lane;
             const Words raw = w[idx];
+            const auto av = load_a<Rows>(a, m, k, first, block, lane);
             const float scale = e8m0(s[idx]);
 
             Pairs b[2];
@@ -96,10 +128,8 @@ void launch(sycl::queue &q, const uint16_t *a, const Words *w, const uint8_t *s,
               for (int t = 0; t < 2; ++t) {
                 Vec<uint16_t, R> x;
 #pragma unroll
-                for (int r = 0; r < R; ++r) {
-                  const int row = sycl::min(first + p * R + r, m - 1);
-                  x[r] = a[row * k + block * 32 + t * 16 + lane];
-                }
+                for (int r = 0; r < R; ++r)
+                  x[r] = av[t * Rows + p * R + r];
                 dot = dpas<BF, R>(dot, x, b[t]);
               }
               sum[p] += dot * scale;
