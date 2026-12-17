@@ -2,12 +2,14 @@
 import torch
 
 from .base import Base
+from . import _native
 
 FUSED = False
 
 
 class Plan(Base):
     fused = FUSED
+    _launch = staticmethod(_native.run_bucketed)
 
     def __init__(self, counts, device):
         super().__init__(counts, device)

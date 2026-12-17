@@ -10,7 +10,7 @@ source scripts/idle.sh
 exec 9>/tmp/b70-mxfp4-gpu.lock
 flock 9
 export PYTHONDONTWRITEBYTECODE=1 ZE_ENABLE_TRACING_LAYER=1
-unset PYTHONPATH PYTHONOPTIMIZE ONEDNN_VERBOSE MKL_VERBOSE
+unset PYTHONPATH PYTHONOPTIMIZE ONEDNN_VERBOSE MKL_VERBOSE MXFP4_MOE_BACKEND
 lock=a1669a25c034e7b81e0874e8cf4a9dadcb01b976
 verify() (
     cd "$1" || exit 1
@@ -77,6 +77,9 @@ for name in "${names[@]}"; do
         verify "$root" >> "$dir/preflight.log"
         verify "$tree" >> "$dir/preflight.log"
         idle | tee -a "$dir/preflight.log"
+        if [[ $tree == "$root" && $name == moe-bucketed ]]; then
+            export MXFP4_MOE_BACKEND=bucketed
+        fi
         python -u verifier/m2_moe_verifier.py "$name" "$tree" "$dir/results.json" "${opts[@]}" > "$dir/gates.log" 2>&1
         [[ $(git -C "$tree" rev-parse HEAD) == "$(cat "$dir/commit.txt")" ]]
         [[ -z $(git -C "$tree" status --porcelain -- csrc scripts/build_moe.sh mxfp4_moe) ]]

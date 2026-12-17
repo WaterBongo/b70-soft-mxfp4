@@ -3,6 +3,8 @@ from . import _native
 
 
 class Base:
+    _launch = staticmethod(_native.run)
+
     def __init__(self, counts, device):
         self.counts = counts
         self.device = device
@@ -41,7 +43,7 @@ class Base:
         y = torch.empty((self.m, n // 2 if fused else n), device=self.device,
                         dtype=x.dtype if fused else torch.float32)
         if self.m:
-            _native.run(self.stream.sycl_queue, x.data_ptr(), w.data_ptr(), s.data_ptr(),
+            self._launch(self.stream.sycl_queue, x.data_ptr(), w.data_ptr(), s.data_ptr(),
                         y.data_ptr(), self.meta.data_ptr(), self.scratch.data_ptr(),
                         self.m, n, k, self.tiles, self.mode, x.dtype == torch.bfloat16, fused)
         return y

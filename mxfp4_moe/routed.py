@@ -50,7 +50,7 @@ def pack_experts(gate_up, down):
 class Route:
     """Reusable top-k route bound to one XPU stream. Coefficients are caller supplied."""
 
-    def __init__(self, expert_ids, num_experts, device):
+    def __init__(self, expert_ids, num_experts, device, *, backend="auto"):
         if (expert_ids.ndim != 2 or expert_ids.dtype not in (torch.int32, torch.int64)
                 or not expert_ids.shape[1] or num_experts <= 0):
             raise ValueError("expected integral [batch, top_k] expert indices")
@@ -61,7 +61,11 @@ class Route:
         if ((ids < 0) | (ids >= num_experts)).any():
             raise ValueError("expert index outside the weight bank")
         order = ids.argsort(stable=True)
-        self.plan = prepare(ids.bincount(minlength=num_experts).tolist(), device)
+        counts = ids.bincount(minlength=num_experts).tolist()
+        self.plan = prepare(counts, device, backend="fused" if backend == "auto" else backend)
+        # Hot BF16 experts benefit from reusing each panel over up to 64 rows.
+        self.bf16_plan = (prepare(counts, device, backend="bucketed")
+                          if backend == "auto" and max(counts) > 16 else self.plan)
         self.gather = (order // self.top_k).to(self.plan.device)
         self.inverse = order.argsort().to(self.plan.device)
 
@@ -73,10 +77,11 @@ class Route:
                 or x.device != self.plan.device or coeff.device != self.plan.device):
             raise ValueError("route, experts and token tensors must agree")
         a = x.index_select(0, self.gather)
-        if self.plan.fused:
-            z = self.plan.gate(a, weights.gate_up)
+        plan = self.bf16_plan if x.dtype == torch.bfloat16 else self.plan
+        if plan.fused:
+            z = plan.gate(a, weights.gate_up)
         else:
-            g, u = self.plan.linear(a, weights.gate_up).chunk(2, dim=1)
+            g, u = plan.linear(a, weights.gate_up).chunk(2, dim=1)
             z = (F.silu(g) * u).to(a.dtype)
-        y = self.plan.linear(z, weights.down).index_select(0, self.inverse)
+        y = plan.linear(z, weights.down).index_select(0, self.inverse)
         return (y.view(self.batch, self.top_k, weights.hidden) * coeff.float().unsqueeze(-1)).sum(1)
