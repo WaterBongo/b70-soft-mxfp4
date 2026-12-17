@@ -196,7 +196,7 @@ void run(sycl::queue &q, const void *a, const uint8_t *w, const uint8_t *s,
       }
     };
     sycl::nd_range<2> range({size_t(htiles * 4), size_t(n)}, {4, size_t(cols * 16)});
-    h.parallel_for(range, MatrixKernel<Rows == 32 ? 128 : 256, decltype(kernel)>{kernel});
+    h.parallel_for(range, MatrixKernel<128, decltype(kernel)>{kernel});
   });
 }
 }  // namespace
