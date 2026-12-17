@@ -13,7 +13,8 @@ using float8 = float __attribute__((ext_vector_type(8)));
 
 // The same Xe2 subgroup interfaces used by sycl-tla's legacy MMA and copy atoms.
 #ifdef __SYCL_DEVICE_ONLY__
-SYCL_EXTERNAL int8v intel_sub_group_i8_i8_matrix_mad_k32(short8, int8v, int8v);
+SYCL_EXTERNAL extern "C" void __builtin_IB_subgroup_block_read_prefetch_u8_m32k32v1(
+    intptr_t, int, int, int, coord, int);
 SYCL_EXTERNAL extern "C" ushort32 __builtin_IB_subgroup_block_read_flat_u8_m32k32v1(
     intptr_t, int, int, int, coord);
 #endif
@@ -91,15 +92,19 @@ void launch(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
             for (int t = stripe; t < groups; t += stripes) {
                 int8v b = expand(raw);
                 float factor = half_scale(e);
-                if (t + stripes < groups) {
-                    idx += 16 * stripes;
-                    raw = weights[idx];
-                    e = s[idx];
-                }
+                // Fetch one further weight panel, reusing the last valid
+                // address on the final iteration. Only current t contributes.
+                idx += (t + stripes < groups) ? 16 * stripes : 0;
+                raw = weights[idx];
+                e = s[idx];
                 // The 2D message loads 32 rows and zero-pads the bottom tile.
 #ifdef __SYCL_DEVICE_ONLY__
 #pragma unroll
                 for (int j = 0; j < rows / 32; ++j) {
+                    if constexpr (rows == 64)
+                        __builtin_IB_subgroup_block_read_prefetch_u8_m32k32v1(
+                            reinterpret_cast<intptr_t>(a), k - 1, m - 1, k - 1,
+                            coord{(t + 3 * stripes) * 32, r + j * 32}, 4);
                     auto block = __builtin_IB_subgroup_block_read_flat_u8_m32k32v1(
                         reinterpret_cast<intptr_t>(a), k - 1, m - 1, k - 1,
                         coord{t * 32, r + j * 32});
@@ -108,7 +113,10 @@ void launch(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
                         short8 x;
 #pragma unroll
                         for (int p = 0; p < 8; ++p) x[p] = block[i * 8 + p];
-                        auto dot = intel_sub_group_i8_i8_matrix_mad_k32(x, b, int8v{});
+                        int8v dot;
+                        asm("{\n.decl A v_type=G type=UD num_elts=64 alias=<%2,0>\n"
+                            "dpas.s8.s8.8.8 (M1, 16) %0.0 %%null.0 %1.0 A(0,0)\n}\n"
+                            : "=rw"(dot) : "rw"(b), "rw"(x));
                         acc[j * 4 + i] += __builtin_convertvector(dot, float8) * factor;
                     }
                 }
@@ -141,5 +149,6 @@ void int8(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
           void* out, int m, int n, int k, int) {
     if (m <= 32) launch<32, 16>(q, a, w, s, out, m, n, k);
     else if (m <= 64) launch<32, 4>(q, a, w, s, out, m, n, k);
+    else if (m <= 256) launch<64, 2>(q, a, w, s, out, m, n, k);
     else launch<64, 1>(q, a, w, s, out, m, n, k);
 }
