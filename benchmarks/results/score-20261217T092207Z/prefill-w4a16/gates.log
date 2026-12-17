@@ -1,0 +1,15 @@
+[Gate 1 VERIFIER] ALL 9 MXFP4 (torch.bfloat16) cases PASSED (rel_l2 <= 0.001)
+Additional full oracle, zero and reuse checks passed dtype=torch.bfloat16 seed=2483225090
+Finite BF16 block and high exponent probes passed
+[Gate 1 VERIFIER] ALL 9 MXFP4 (torch.float16) cases PASSED (rel_l2 <= 0.001)
+Additional full oracle, zero and reuse checks passed dtype=torch.float16 seed=2483225090
+32x4096x14336 torch.bfloat16 90.036 us 359.576 GB/s 41.740 T/s 2.341x
+64x8192x8192 torch.bfloat16 126.580 us 298.220 GB/s 67.862 T/s 1.933x
+256x4096x14336 torch.bfloat16 416.377 us 97.585 GB/s 72.206 T/s 0.663x
+512x8192x8192 torch.bfloat16 687.854 us 76.221 GB/s 99.904 T/s 0.730x
+2048x4096x4096 torch.bfloat16 697.349 us 60.898 GB/s 98.544 T/s 0.582x
+32x4096x14336 torch.float16 79.309 us 408.211 GB/s 47.385 T/s 2.658x
+64x8192x8192 torch.float16 102.504 us 368.266 GB/s 83.801 T/s 2.387x
+256x4096x14336 torch.float16 361.804 us 112.305 GB/s 83.097 T/s 0.763x
+512x8192x8192 torch.float16 547.724 us 95.721 GB/s 125.464 T/s 0.916x
+2048x4096x4096 torch.float16 541.294 us 78.455 GB/s 126.954 T/s 0.750x
