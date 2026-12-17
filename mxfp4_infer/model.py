@@ -8,6 +8,7 @@ from mxfp4_dynamic import resident
 from mxfp4_offload import Engine
 from mxfp4_xpu import gemm_w4a16
 from .loader import Loader
+from . import _fused
 
 
 def norm(x, weight, eps):
@@ -33,7 +34,7 @@ class Linear:
 
 
 class Layer:
-    def __init__(self, loader, j, offload, cache_slots):
+    def __init__(self, loader, j, offload, cache_slots, fused):
         c = loader.config
         self.eps = c["rms_norm_eps"]
         self.h = c["hidden_size"]
@@ -48,6 +49,17 @@ class Layer:
         self.qnorm = loader.weight(attn+"q_norm")
         self.knorm = loader.weight(attn+"k_norm")
         self.q, self.k, self.v, self.o = (Linear(loader, attn+proj+"_proj") for proj in "qkvo")
+        self.fused = (fused and (self.h, self.d, self.nq, self.nkv) == (2048, 128, 32, 4)
+                      and not any(p.packed for p in (self.q, self.k, self.v)))
+        if self.fused:
+            if (self.pre.shape != (2048,) or self.post.shape != (2048,)
+                    or self.qnorm.shape != (128,) or self.knorm.shape != (128,)
+                    or self.q.w.shape != (4096, 2048)
+                    or self.k.w.shape != (512, 2048) or self.v.w.shape != (512, 2048)):
+                raise ValueError("invalid Qwen3 norm or projection dimensions")
+            self.qkv = torch.cat((self.q.w, self.k.w, self.v.w))
+            del self.q, self.k, self.v
+            self.queue = torch.xpu.current_stream(self.pre.device).sycl_queue
         bank = loader.experts(j, offload)
         self.engine = Engine(bank, self.h, c["moe_intermediate_size"],
                              cache_slots=cache_slots) if offload else None
@@ -69,35 +81,80 @@ class Layer:
         b, s, h = x.shape
         if mark:
             mark("other")
-        z = norm(x, self.pre, self.eps)
-        if mark:
-            mark("dense")
-        q, k, v = self.q(z), self.k(z), self.v(z)
-        if mark:
-            mark("attention")
-        cos, sin = (t.unsqueeze(1) for t in rope)
-        q = norm(q.view(b, s, self.nq, self.d), self.qnorm, self.eps).transpose(1, 2)
-        k = norm(k.view(b, s, self.nkv, self.d), self.knorm, self.eps).transpose(1, 2)
-        v = v.view(b, s, self.nkv, self.d).transpose(1, 2)
-        q, k = rotate(q, cos, sin), rotate(k, cos, sin)
         end = pos+s
-        self.keys[:, :, pos:end].copy_(k)
-        self.values[:, :, pos:end].copy_(v)
+        fused = self.fused and x.is_contiguous() and x.dtype == torch.bfloat16
+        if fused:
+            if (h != self.h or x.device != self.pre.device or b != self.keys.size(0)
+                    or pos < 0 or end > self.keys.size(2)
+                    or len(rope) != 2 or any(t.shape != (1, s, 128) or not t.is_contiguous()
+                                             or t.dtype != x.dtype or t.device != x.device
+                                             for t in rope)):
+                raise ValueError("invalid activation, rotary or KV geometry")
+            z = torch.empty_like(x)
+            _fused.norm(self.queue, x.data_ptr(), self.pre.data_ptr(), z.data_ptr(),
+                        0, b*s, self.eps)
+            if mark:
+                mark("dense")
+            packed = F.linear(z, self.qkv)
+            if mark:
+                mark("attention")
+            q = x.new_empty((b, 32, s, 128))
+            _fused.qkv(self.queue, packed.data_ptr(), self.qnorm.data_ptr(),
+                       self.knorm.data_ptr(), rope[0].data_ptr(), rope[1].data_ptr(),
+                       q.data_ptr(), self.keys.data_ptr(), self.values.data_ptr(),
+                       b, s, pos, self.keys.size(2), self.eps)
+        else:
+            z = norm(x, self.pre, self.eps)
+            if mark:
+                mark("dense")
+            if self.fused:
+                q, k, v = F.linear(z, self.qkv).split((4096, 512, 512), -1)
+            else:
+                q, k, v = self.q(z), self.k(z), self.v(z)
+            if mark:
+                mark("attention")
+            cos, sin = (t.unsqueeze(1) for t in rope)
+            q = norm(q.view(b, s, self.nq, self.d), self.qnorm, self.eps).transpose(1, 2)
+            k = norm(k.view(b, s, self.nkv, self.d), self.knorm, self.eps).transpose(1, 2)
+            v = v.view(b, s, self.nkv, self.d).transpose(1, 2)
+            q, k = rotate(q, cos, sin), rotate(k, cos, sin)
+            self.keys[:, :, pos:end].copy_(k)
+            self.values[:, :, pos:end].copy_(v)
+
         repeat = self.nq // self.nkv
-        k = self.keys[:, :, :end].repeat_interleave(repeat, dim=1)
-        v = self.values[:, :, :end].repeat_interleave(repeat, dim=1)
+        k = self.keys[:, :, :end]
+        v = self.values[:, :, :end]
+        if fused and s == 1:
+            # Each query in a group attends to the same full KV prefix.
+            # Fold the group into the query length to avoid copying KV.
+            q = q.view(b, self.nkv, repeat, self.d)
+        else:
+            k = k.repeat_interleave(repeat, dim=1)
+            v = v.repeat_interleave(repeat, dim=1)
         mask = None
         if pos and s > 1:
             mask = torch.ones(s, end, device=x.device, dtype=torch.bool).tril(pos)
         y = F.scaled_dot_product_attention(q, k, v, attn_mask=mask, is_causal=(pos == 0 and s > 1))
-        y = y.transpose(1, 2).reshape(b, s, -1)
+        if fused and s == 1:
+            y = y.reshape(b, 1, -1)
+        else:
+            y = y.transpose(1, 2).reshape(b, s, -1)
         if mark:
             mark("dense")
         y = self.o(y)
         if mark:
             mark("other")
-        x = x + y
-        a = norm(x, self.post, self.eps).view(-1, h)
+        if fused:
+            # The private projection output can hold the residual. Preserve
+            # incoming hidden states so callers may retain a full layer trace.
+            y = y.contiguous()
+            a = z.view(-1, h)
+            _fused.add_norm(self.queue, x.data_ptr(), self.post.data_ptr(),
+                            a.data_ptr(), y.data_ptr(), b*s, self.eps)
+            x = y
+        else:
+            x = x + y
+            a = norm(x, self.post, self.eps).view(-1, h)
         if mark:
             mark("moe")
         z = self.moe(a)
@@ -111,7 +168,7 @@ class Model:
 
     @torch.inference_mode()
     def __init__(self, path, *, offload=False, cache_slots=16, variant="auto"):
-        if variant not in ("base", "auto"):
+        if variant not in ("base", "auto", "fused"):
             raise ValueError("unknown inference variant")
         if torch.xpu.current_device() != 0:
             raise ValueError("expected current device xpu:0")
@@ -126,7 +183,8 @@ class Model:
         self.embed = src.weight("model.embed_tokens")
         self.lm_head = src.weight("lm_head")
         self.final_norm = src.weight("model.norm")
-        self.layers = [Layer(src, j, offload, cache_slots) for j in range(c["num_hidden_layers"])]
+        self.layers = [Layer(src, j, offload, cache_slots, variant != "base")
+                       for j in range(c["num_hidden_layers"])]
         self.mark = None
         self.batch = self.capacity = self.position = 0
         self.device = self.embed.device
