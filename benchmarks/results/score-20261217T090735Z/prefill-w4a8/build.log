@@ -1,0 +1,3 @@
+warning: Undefined function _Z36intel_sub_group_i8_i8_matrix_mad_k32Dv8_sDv8_iS0_ found in /tmp/icpx-f86f8e40f3/binding-57dd99.bc. This may result in runtime errors.
+Compilation from IR - skipping loading of FCL
+Build succeeded.

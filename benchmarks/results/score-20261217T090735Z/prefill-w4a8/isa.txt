@@ -1,0 +1,9 @@
+//.kernel _ZTSN12_GLOBAL__N_16NarrowIZZNS_6launchILi32ELi16EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 636
+//.kernel _ZTSN12_GLOBAL__N_16NarrowIZZNS_6launchILi32ELi4EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 572
+//.kernel _ZTSN12_GLOBAL__N_16NarrowIZZNS_6launchILi64ELi1EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi1EEEE_EE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 1334

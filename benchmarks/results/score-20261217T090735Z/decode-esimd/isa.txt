@@ -1,0 +1,48 @@
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi1ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 282
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi4ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 303
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi8ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 323
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi16ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 403
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi1ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 298
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi4ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 319
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi8ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 339
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi16ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 384
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi1ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 222
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi4ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 243
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi8ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 263
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi16ELi8EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 341
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi1ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 238
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi4ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 259
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi8ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 279
+//.kernel _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi16ELi16EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 322
