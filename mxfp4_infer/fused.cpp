@@ -1,4 +1,4 @@
-#ifndef __SYCL_DEVICE_ONLY__
+#if !defined(__SYCL_DEVICE_ONLY__) && !defined(M5_EMBED_FUSED)
 #include <pybind11/pybind11.h>
 #endif
 #include <sycl/sycl.hpp>
@@ -118,7 +118,7 @@ void qkv(uintptr_t queue, uintptr_t packed, uintptr_t qw, uintptr_t kw,
 }
 } // namespace
 
-#ifndef __SYCL_DEVICE_ONLY__
+#if !defined(__SYCL_DEVICE_ONLY__) && !defined(M5_EMBED_FUSED)
 PYBIND11_MODULE(_fused, m) {
   m.def("norm", &norm<false>);
   m.def("add_norm", &norm<true>);
