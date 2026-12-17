@@ -42,12 +42,13 @@ git rev-parse HEAD >"$round/commit.txt"
 mkdir -p build
 icpx -fPIC -O2 -shared verifier/m2b_trace.cpp -lze_loader -o build/m2b_trace.so
 if [[ $tree != "$root" ]]; then
+    cp "$root"/build/_vendor*.so build/
     for so in "$root"/mxfp4_{dynamic,xpu,moe,offload}/*.so; do
         cp "$so" "$(basename "$(dirname "$so")")/"
     done
 fi
 if [[ -x scripts/build_infer.sh ]]; then scripts/build_infer.sh >"$round/build.log" 2>&1; fi
-sha256sum mxfp4_*/*.so >"$round/native.sha256"
+sha256sum build/_vendor*.so build/m2b_trace.so mxfp4_*/*.so >"$round/native.sha256"
 for mode in "$@"; do
     opts=()
     if [[ $mode == *-offload ]]; then opts+=(--offload); fi
