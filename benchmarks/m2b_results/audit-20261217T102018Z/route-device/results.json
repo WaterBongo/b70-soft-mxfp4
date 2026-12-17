@@ -1,0 +1,1298 @@
+[
+  {
+    "geometry": "edge",
+    "regime": "repeat",
+    "batch": 17,
+    "dt": "bf16",
+    "seed": 2127106456,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 7.375133037612613e-08,
+    "checked": 10,
+    "spill": 0
+  },
+  {
+    "geometry": "edge",
+    "regime": "repeat",
+    "batch": 17,
+    "dt": "fp16",
+    "seed": 2127106456,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 1.0208658096644285e-07,
+    "checked": 10,
+    "spill": 0
+  },
+  {
+    "geometry": "edge",
+    "regime": "shift",
+    "batch": 1,
+    "dt": "bf16",
+    "seed": 2127106556,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 8.721949029677489e-08,
+    "checked": 10,
+    "spill": 0
+  },
+  {
+    "geometry": "edge",
+    "regime": "shift",
+    "batch": 1,
+    "dt": "fp16",
+    "seed": 2127106556,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 2.108859462168766e-06,
+    "checked": 10,
+    "spill": 0
+  },
+  {
+    "geometry": "edge",
+    "regime": "prefill",
+    "batch": 33,
+    "dt": "bf16",
+    "seed": 2127106656,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 3.946621518480242e-07,
+    "checked": 10,
+    "spill": 0
+  },
+  {
+    "geometry": "edge",
+    "regime": "prefill",
+    "batch": 33,
+    "dt": "fp16",
+    "seed": 2127106656,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 3.927527359337546e-06,
+    "checked": 10,
+    "spill": 0
+  },
+  {
+    "geometry": "edge",
+    "regime": "decode",
+    "batch": 8,
+    "dt": "bf16",
+    "seed": 2127106756,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 8.267896589586599e-08,
+    "checked": 10,
+    "spill": 0
+  },
+  {
+    "geometry": "edge",
+    "regime": "decode",
+    "batch": 8,
+    "dt": "fp16",
+    "seed": 2127106756,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 3.3870248444145545e-05,
+    "checked": 10,
+    "spill": 0
+  },
+  {
+    "geometry": "small",
+    "regime": "hot",
+    "batch": 1,
+    "dt": "bf16",
+    "seed": 2127107456,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 4.0456154692947166e-07,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "small",
+    "regime": "hot",
+    "batch": 1,
+    "dt": "fp16",
+    "seed": 2127107456,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 1.3720278730033897e-05,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "small",
+    "regime": "cold",
+    "batch": 1,
+    "dt": "bf16",
+    "seed": 2127107556,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 6.40063944956637e-07,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "small",
+    "regime": "cold",
+    "batch": 1,
+    "dt": "fp16",
+    "seed": 2127107556,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 1.6144829714903608e-05,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "small",
+    "regime": "mixed",
+    "batch": 1,
+    "dt": "bf16",
+    "seed": 2127107656,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 1.1928391074889078e-07,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "small",
+    "regime": "mixed",
+    "batch": 1,
+    "dt": "fp16",
+    "seed": 2127107656,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 1.986071583814919e-05,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "small",
+    "regime": "shift",
+    "batch": 1,
+    "dt": "bf16",
+    "seed": 2127107756,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 1.2121381587348878e-06,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "small",
+    "regime": "shift",
+    "batch": 1,
+    "dt": "fp16",
+    "seed": 2127107756,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 5.345184035832062e-06,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "small",
+    "regime": "decode",
+    "batch": 8,
+    "dt": "bf16",
+    "seed": 2127107856,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 1.4503053535008803e-05,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "small",
+    "regime": "decode",
+    "batch": 8,
+    "dt": "fp16",
+    "seed": 2127107856,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 2.1940317310509272e-05,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "small",
+    "regime": "spec",
+    "batch": 8,
+    "dt": "bf16",
+    "seed": 2127107956,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 8.62245633470593e-06,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "small",
+    "regime": "spec",
+    "batch": 8,
+    "dt": "fp16",
+    "seed": 2127107956,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 2.5783259843592532e-05,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "small",
+    "regime": "prefill",
+    "batch": 256,
+    "dt": "bf16",
+    "seed": 2127108056,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 2.6517129299463704e-05,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "small",
+    "regime": "prefill",
+    "batch": 256,
+    "dt": "fp16",
+    "seed": 2127108056,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 1.3209473763708957e-05,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "large",
+    "regime": "hot",
+    "batch": 1,
+    "dt": "bf16",
+    "seed": 2127108456,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 4.640709448722191e-05,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "large",
+    "regime": "hot",
+    "batch": 1,
+    "dt": "fp16",
+    "seed": 2127108456,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 3.063547410420142e-05,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "large",
+    "regime": "cold",
+    "batch": 1,
+    "dt": "bf16",
+    "seed": 2127108556,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 7.46779769542627e-05,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "large",
+    "regime": "cold",
+    "batch": 1,
+    "dt": "fp16",
+    "seed": 2127108556,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 1.5637522665201686e-05,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "large",
+    "regime": "mixed",
+    "batch": 1,
+    "dt": "bf16",
+    "seed": 2127108656,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 9.726712960400619e-06,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "large",
+    "regime": "mixed",
+    "batch": 1,
+    "dt": "fp16",
+    "seed": 2127108656,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 2.6703433832153678e-05,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "large",
+    "regime": "shift",
+    "batch": 1,
+    "dt": "bf16",
+    "seed": 2127108756,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 4.1800963117566425e-06,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "large",
+    "regime": "shift",
+    "batch": 1,
+    "dt": "fp16",
+    "seed": 2127108756,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 3,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 5.712147412850754e-06,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "large",
+    "regime": "decode",
+    "batch": 8,
+    "dt": "bf16",
+    "seed": 2127108856,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 1.6067808246589266e-05,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "large",
+    "regime": "decode",
+    "batch": 8,
+    "dt": "fp16",
+    "seed": 2127108856,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 1.581656761118211e-05,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "large",
+    "regime": "spec",
+    "batch": 8,
+    "dt": "bf16",
+    "seed": 2127108956,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 1.1677506336127408e-05,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "large",
+    "regime": "spec",
+    "batch": 8,
+    "dt": "fp16",
+    "seed": 2127108956,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 1.3440137990983203e-05,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "large",
+    "regime": "prefill",
+    "batch": 256,
+    "dt": "bf16",
+    "seed": 2127109056,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 2.8867814762634225e-05,
+    "checked": 5,
+    "spill": 0
+  },
+  {
+    "geometry": "large",
+    "regime": "prefill",
+    "batch": 256,
+    "dt": "fp16",
+    "seed": 2127109056,
+    "probes": [
+      {
+        "j": 0,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 1,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      },
+      {
+        "j": 4,
+        "copies": 0,
+        "kernels": 5,
+        "spill": 0,
+        "payload": 0,
+        "timing": null
+      }
+    ],
+    "max_rel": 1.6978838175418787e-05,
+    "checked": 5,
+    "spill": 0
+  }
+]

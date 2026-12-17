@@ -1,0 +1,17 @@
+Intel(R) Arc(TM) Pro B70 Graphics offload-double seed 2127106456 audit True
+Traceback (most recent call last):
+  File "/home/gato/b70-mxfp4/verifier/m2b_offload.py", line 317, in <module>
+    main(parser.parse_args())
+  File "/home/gato/b70-mxfp4/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 157, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gato/b70-mxfp4/verifier/m2b_offload.py", line 302, in main
+    rows.append(case(args, mod, raw, bank, host, geom, dims, kind, b, dt, seed, flush))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gato/b70-mxfp4/verifier/m2b_offload.py", line 190, in case
+    y, fetched, ncopy, kernels = trace(lambda: call(j), None if resident else host, label)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gato/b70-mxfp4/verifier/m2b_offload.py", line 68, in trace
+    assert size < stride, (label, "unexpected non-bank transfer", size)
+           ^^^^^^^^^^^^^
+AssertionError: ('offload-double/edge/repeat17/bf16', 'unexpected non-bank transfer', 174080)

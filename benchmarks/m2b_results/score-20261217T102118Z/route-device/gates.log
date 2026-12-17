@@ -1,0 +1,146 @@
+Intel(R) Arc(TM) Pro B70 Graphics route-device seed 20261217 audit False
+probe route-device/edge/repeat17/bf16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/edge/repeat17/bf16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/edge/repeat17/bf16 kernels 5 spill=0 copies 0 host_experts []
+PASS route-device/edge/repeat17/bf16 rel_l2 5.858160511706956e-05 us None
+probe route-device/edge/repeat17/fp16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/edge/repeat17/fp16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/edge/repeat17/fp16 kernels 5 spill=0 copies 0 host_experts []
+PASS route-device/edge/repeat17/fp16 rel_l2 1.7722325083013857e-06 us None
+probe route-device/edge/shift1/bf16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/edge/shift1/bf16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/edge/shift1/bf16 kernels 3 spill=0 copies 0 host_experts []
+PASS route-device/edge/shift1/bf16 rel_l2 8.536642326362198e-08 us None
+probe route-device/edge/shift1/fp16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/edge/shift1/fp16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/edge/shift1/fp16 kernels 3 spill=0 copies 0 host_experts []
+PASS route-device/edge/shift1/fp16 rel_l2 3.7993149248904956e-07 us None
+probe route-device/edge/prefill33/bf16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/edge/prefill33/bf16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/edge/prefill33/bf16 kernels 5 spill=0 copies 0 host_experts []
+PASS route-device/edge/prefill33/bf16 rel_l2 2.846895768016111e-06 us None
+probe route-device/edge/prefill33/fp16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/edge/prefill33/fp16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/edge/prefill33/fp16 kernels 5 spill=0 copies 0 host_experts []
+PASS route-device/edge/prefill33/fp16 rel_l2 9.361134289065376e-06 us None
+probe route-device/edge/decode8/bf16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/edge/decode8/bf16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/edge/decode8/bf16 kernels 5 spill=0 copies 0 host_experts []
+PASS route-device/edge/decode8/bf16 rel_l2 8.395974049335564e-08 us None
+probe route-device/edge/decode8/fp16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/edge/decode8/fp16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/edge/decode8/fp16 kernels 5 spill=0 copies 0 host_experts []
+PASS route-device/edge/decode8/fp16 rel_l2 2.0103399947402067e-05 us None
+probe route-device/small/hot1/bf16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/small/hot1/bf16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/small/hot1/bf16 kernels 3 spill=0 copies 0 host_experts []
+PASS route-device/small/hot1/bf16 rel_l2 3.9170467061921954e-05 us 57.577
+probe route-device/small/hot1/fp16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/small/hot1/fp16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/small/hot1/fp16 kernels 3 spill=0 copies 0 host_experts []
+PASS route-device/small/hot1/fp16 rel_l2 1.844607868406456e-05 us 57.005
+probe route-device/small/cold1/bf16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/small/cold1/bf16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/small/cold1/bf16 kernels 3 spill=0 copies 0 host_experts []
+PASS route-device/small/cold1/bf16 rel_l2 9.16254248295445e-06 us 57.356
+probe route-device/small/cold1/fp16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/small/cold1/fp16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/small/cold1/fp16 kernels 3 spill=0 copies 0 host_experts []
+PASS route-device/small/cold1/fp16 rel_l2 5.9545840485952795e-05 us 56.555
+probe route-device/small/mixed1/bf16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/small/mixed1/bf16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/small/mixed1/bf16 kernels 3 spill=0 copies 0 host_experts []
+PASS route-device/small/mixed1/bf16 rel_l2 0.0003712306497618556 us 57.887
+probe route-device/small/mixed1/fp16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/small/mixed1/fp16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/small/mixed1/fp16 kernels 3 spill=0 copies 0 host_experts []
+PASS route-device/small/mixed1/fp16 rel_l2 1.1118983820779249e-05 us 56.925
+probe route-device/small/shift1/bf16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/small/shift1/bf16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/small/shift1/bf16 kernels 3 spill=0 copies 0 host_experts []
+PASS route-device/small/shift1/bf16 rel_l2 8.340066415257752e-06 us 56.886
+probe route-device/small/shift1/fp16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/small/shift1/fp16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/small/shift1/fp16 kernels 3 spill=0 copies 0 host_experts []
+PASS route-device/small/shift1/fp16 rel_l2 2.167499769711867e-05 us 56.676
+probe route-device/small/decode8/bf16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/small/decode8/bf16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/small/decode8/bf16 kernels 5 spill=0 copies 0 host_experts []
+PASS route-device/small/decode8/bf16 rel_l2 5.457359293359332e-05 us 179.39
+probe route-device/small/decode8/fp16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/small/decode8/fp16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/small/decode8/fp16 kernels 5 spill=0 copies 0 host_experts []
+PASS route-device/small/decode8/fp16 rel_l2 2.223895353381522e-05 us 167.622
+probe route-device/small/spec8/bf16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/small/spec8/bf16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/small/spec8/bf16 kernels 5 spill=0 copies 0 host_experts []
+PASS route-device/small/spec8/bf16 rel_l2 7.40432515158318e-05 us 107.051
+probe route-device/small/spec8/fp16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/small/spec8/fp16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/small/spec8/fp16 kernels 5 spill=0 copies 0 host_experts []
+PASS route-device/small/spec8/fp16 rel_l2 1.6006024452508427e-05 us 102.685
+probe route-device/small/prefill256/bf16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/small/prefill256/bf16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/small/prefill256/bf16 kernels 5 spill=0 copies 0 host_experts []
+PASS route-device/small/prefill256/bf16 rel_l2 7.110383739927784e-05 us 524.118
+probe route-device/small/prefill256/fp16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/small/prefill256/fp16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/small/prefill256/fp16 kernels 5 spill=0 copies 0 host_experts []
+PASS route-device/small/prefill256/fp16 rel_l2 1.836837145674508e-05 us 404.567
+probe route-device/large/hot1/bf16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/large/hot1/bf16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/large/hot1/bf16 kernels 3 spill=0 copies 0 host_experts []
+PASS route-device/large/hot1/bf16 rel_l2 6.724196282448247e-05 us 176.705
+probe route-device/large/hot1/fp16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/large/hot1/fp16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/large/hot1/fp16 kernels 3 spill=0 copies 0 host_experts []
+PASS route-device/large/hot1/fp16 rel_l2 3.113344791927375e-05 us 177.316
+probe route-device/large/cold1/bf16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/large/cold1/bf16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/large/cold1/bf16 kernels 3 spill=0 copies 0 host_experts []
+PASS route-device/large/cold1/bf16 rel_l2 7.182444824138656e-05 us 176.335
+probe route-device/large/cold1/fp16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/large/cold1/fp16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/large/cold1/fp16 kernels 3 spill=0 copies 0 host_experts []
+PASS route-device/large/cold1/fp16 rel_l2 4.8709775001043454e-05 us 178.408
+probe route-device/large/mixed1/bf16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/large/mixed1/bf16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/large/mixed1/bf16 kernels 3 spill=0 copies 0 host_experts []
+PASS route-device/large/mixed1/bf16 rel_l2 0.00012199867342133075 us 175.844
+probe route-device/large/mixed1/fp16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/large/mixed1/fp16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/large/mixed1/fp16 kernels 3 spill=0 copies 0 host_experts []
+PASS route-device/large/mixed1/fp16 rel_l2 2.2229443857213482e-05 us 173.39
+probe route-device/large/shift1/bf16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/large/shift1/bf16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/large/shift1/bf16 kernels 3 spill=0 copies 0 host_experts []
+PASS route-device/large/shift1/bf16 rel_l2 0.000241774512687698 us 174.633
+probe route-device/large/shift1/fp16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/large/shift1/fp16 kernels 3 spill=0 copies 0 host_experts []
+probe route-device/large/shift1/fp16 kernels 3 spill=0 copies 0 host_experts []
+PASS route-device/large/shift1/fp16 rel_l2 2.4418655812041834e-05 us 172.91
+probe route-device/large/decode8/bf16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/large/decode8/bf16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/large/decode8/bf16 kernels 5 spill=0 copies 0 host_experts []
+PASS route-device/large/decode8/bf16 rel_l2 0.00014946944429539144 us 1025.41
+probe route-device/large/decode8/fp16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/large/decode8/fp16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/large/decode8/fp16 kernels 5 spill=0 copies 0 host_experts []
+PASS route-device/large/decode8/fp16 rel_l2 3.005628241226077e-05 us 1005.13
+probe route-device/large/spec8/bf16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/large/spec8/bf16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/large/spec8/bf16 kernels 5 spill=0 copies 0 host_experts []
+PASS route-device/large/spec8/bf16 rel_l2 5.184143810765818e-05 us 486.28
+probe route-device/large/spec8/fp16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/large/spec8/fp16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/large/spec8/fp16 kernels 5 spill=0 copies 0 host_experts []
+PASS route-device/large/spec8/fp16 rel_l2 5.305460945237428e-05 us 466.401
+probe route-device/large/prefill256/bf16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/large/prefill256/bf16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/large/prefill256/bf16 kernels 5 spill=0 copies 0 host_experts []
+PASS route-device/large/prefill256/bf16 rel_l2 5.4042651754571125e-05 us 5565.553
+probe route-device/large/prefill256/fp16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/large/prefill256/fp16 kernels 5 spill=0 copies 0 host_experts []
+probe route-device/large/prefill256/fp16 kernels 5 spill=0 copies 0 host_experts []
+PASS route-device/large/prefill256/fp16 rel_l2 2.7711832444765605e-05 us 5179.593
+PASS all route-device

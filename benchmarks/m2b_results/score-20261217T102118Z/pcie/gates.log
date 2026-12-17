@@ -1,0 +1,10 @@
+small_expert pinned=True 1671168 bytes 55.894 us 29.899 GB/s
+small_top8 pinned=True 13369344 bytes 303.486 us 44.053 GB/s
+large_expert pinned=True 10027008 bytes 207.232 us 48.385 GB/s
+large_top8 pinned=True 80216064 bytes 1470.409 us 54.554 GB/s
+sustained pinned=True 268435456 bytes 4763.876 us 56.348 GB/s
+small_expert pinned=False 1671168 bytes 78.928 us 21.173 GB/s
+small_top8 pinned=False 13369344 bytes 794.614 us 16.825 GB/s
+large_expert pinned=False 10027008 bytes 471.358 us 21.273 GB/s
+large_top8 pinned=False 80216064 bytes 4537.746 us 17.678 GB/s
+sustained pinned=False 268435456 bytes 14950.907 us 17.954 GB/s

@@ -1,0 +1,182 @@
+Intel(R) Arc(TM) Pro B70 Graphics offload-double seed 814537298 audit True
+probe offload-double/edge/repeat17/bf16 kernels 6 spill=0 copies 7 host_experts [63]
+probe offload-double/edge/repeat17/bf16 kernels 6 spill=0 copies 7 host_experts [63]
+probe offload-double/edge/repeat17/bf16 kernels 6 spill=0 copies 7 host_experts [63]
+probe offload-double/edge/repeat17/bf16/warm kernels 6 spill=0 copies 7 host_experts [63]
+PASS offload-double/edge/repeat17/bf16 rel_l2 6.674654287053272e-06 us None
+probe offload-double/edge/repeat17/fp16 kernels 6 spill=0 copies 7 host_experts [63]
+probe offload-double/edge/repeat17/fp16 kernels 6 spill=0 copies 7 host_experts [63]
+probe offload-double/edge/repeat17/fp16 kernels 6 spill=0 copies 7 host_experts [63]
+probe offload-double/edge/repeat17/fp16/warm kernels 6 spill=0 copies 7 host_experts [63]
+PASS offload-double/edge/repeat17/fp16 rel_l2 1.2820580195693765e-05 us None
+probe offload-double/edge/shift1/bf16 kernels 9 spill=0 copies 36 host_experts [6, 23, 26, 36, 43, 51, 52, 54]
+probe offload-double/edge/shift1/bf16 kernels 9 spill=0 copies 36 host_experts [14, 23, 35, 36, 45, 51, 52, 59]
+probe offload-double/edge/shift1/bf16 kernels 9 spill=0 copies 36 host_experts [14, 23, 26, 36, 43, 51, 52, 54]
+probe offload-double/edge/shift1/bf16/warm kernels 9 spill=0 copies 36 host_experts [14, 23, 26, 36, 43, 51, 52, 54]
+PASS offload-double/edge/shift1/bf16 rel_l2 8.260283124172929e-08 us None
+probe offload-double/edge/shift1/fp16 kernels 9 spill=0 copies 36 host_experts [6, 23, 26, 36, 43, 51, 52, 54]
+probe offload-double/edge/shift1/fp16 kernels 9 spill=0 copies 36 host_experts [14, 23, 35, 36, 45, 51, 52, 59]
+probe offload-double/edge/shift1/fp16 kernels 9 spill=0 copies 36 host_experts [14, 23, 26, 36, 43, 51, 52, 54]
+probe offload-double/edge/shift1/fp16/warm kernels 9 spill=0 copies 36 host_experts [14, 23, 26, 36, 43, 51, 52, 54]
+PASS offload-double/edge/shift1/fp16 rel_l2 9.677006573838298e-08 us None
+probe offload-double/edge/prefill33/bf16 kernels 48 spill=0 copies 249 host_experts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 62, 63]
+probe offload-double/edge/prefill33/bf16 kernels 48 spill=0 copies 253 host_experts [0, 1, 2, 4, 5, 6, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 45, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+probe offload-double/edge/prefill33/bf16 kernels 48 spill=0 copies 253 host_experts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 61, 62, 63]
+probe offload-double/edge/prefill33/bf16/warm kernels 48 spill=0 copies 253 host_experts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 61, 62, 63]
+PASS offload-double/edge/prefill33/bf16 rel_l2 2.8487451345426962e-05 us None
+probe offload-double/edge/prefill33/fp16 kernels 48 spill=0 copies 249 host_experts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 62, 63]
+probe offload-double/edge/prefill33/fp16 kernels 48 spill=0 copies 253 host_experts [0, 1, 2, 4, 5, 6, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 45, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+probe offload-double/edge/prefill33/fp16 kernels 48 spill=0 copies 253 host_experts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 61, 62, 63]
+probe offload-double/edge/prefill33/fp16/warm kernels 48 spill=0 copies 253 host_experts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 61, 62, 63]
+PASS offload-double/edge/prefill33/fp16 rel_l2 6.268666766118258e-06 us None
+probe offload-double/edge/decode8/bf16 kernels 36 spill=0 copies 177 host_experts [5, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 41, 42, 43, 45, 48, 49, 50, 51, 52, 53, 54, 55, 56, 61]
+probe offload-double/edge/decode8/bf16 kernels 33 spill=0 copies 172 host_experts [0, 1, 2, 3, 4, 5, 7, 8, 10, 11, 14, 19, 21, 22, 23, 25, 29, 30, 33, 34, 35, 38, 39, 40, 41, 42, 44, 47, 48, 50, 51, 52, 54, 55, 56, 58, 59, 60, 62, 63]
+probe offload-double/edge/decode8/bf16 kernels 36 spill=0 copies 181 host_experts [2, 4, 6, 7, 8, 9, 11, 12, 16, 17, 19, 21, 25, 26, 28, 29, 30, 31, 33, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 49, 51, 52, 53, 55, 57, 59, 60, 61, 62, 63]
+probe offload-double/edge/decode8/bf16/warm kernels 36 spill=0 copies 181 host_experts [2, 4, 6, 7, 8, 9, 11, 12, 16, 17, 19, 21, 25, 26, 28, 29, 30, 31, 33, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 49, 51, 52, 53, 55, 57, 59, 60, 61, 62, 63]
+PASS offload-double/edge/decode8/bf16 rel_l2 8.52754382663079e-08 us None
+probe offload-double/edge/decode8/fp16 kernels 36 spill=0 copies 177 host_experts [5, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 41, 42, 43, 45, 48, 49, 50, 51, 52, 53, 54, 55, 56, 61]
+probe offload-double/edge/decode8/fp16 kernels 33 spill=0 copies 172 host_experts [0, 1, 2, 3, 4, 5, 7, 8, 10, 11, 14, 19, 21, 22, 23, 25, 29, 30, 33, 34, 35, 38, 39, 40, 41, 42, 44, 47, 48, 50, 51, 52, 54, 55, 56, 58, 59, 60, 62, 63]
+probe offload-double/edge/decode8/fp16 kernels 36 spill=0 copies 181 host_experts [2, 4, 6, 7, 8, 9, 11, 12, 16, 17, 19, 21, 25, 26, 28, 29, 30, 31, 33, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 49, 51, 52, 53, 55, 57, 59, 60, 61, 62, 63]
+probe offload-double/edge/decode8/fp16/warm kernels 36 spill=0 copies 181 host_experts [2, 4, 6, 7, 8, 9, 11, 12, 16, 17, 19, 21, 25, 26, 28, 29, 30, 31, 33, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 49, 51, 52, 53, 55, 57, 59, 60, 61, 62, 63]
+PASS offload-double/edge/decode8/fp16 rel_l2 1.2072631534465472e-06 us None
+probe offload-double/small/hot1/bf16 kernels 9 spill=0 copies 36 host_experts [13, 24, 32, 34, 41, 43, 47, 56]
+probe offload-double/small/hot1/bf16 kernels 9 spill=0 copies 36 host_experts [13, 18, 24, 34, 38, 41, 43, 56]
+probe offload-double/small/hot1/bf16 kernels 9 spill=0 copies 36 host_experts [9, 18, 26, 32, 34, 38, 41, 43]
+probe offload-double/small/hot1/bf16/warm kernels 9 spill=0 copies 36 host_experts [9, 18, 26, 32, 34, 38, 41, 43]
+PASS offload-double/small/hot1/bf16 rel_l2 9.424576887795411e-07 us None
+probe offload-double/small/hot1/fp16 kernels 9 spill=0 copies 36 host_experts [13, 24, 32, 34, 41, 43, 47, 56]
+probe offload-double/small/hot1/fp16 kernels 9 spill=0 copies 36 host_experts [13, 18, 24, 34, 38, 41, 43, 56]
+probe offload-double/small/hot1/fp16 kernels 9 spill=0 copies 36 host_experts [9, 18, 26, 32, 34, 38, 41, 43]
+probe offload-double/small/hot1/fp16/warm kernels 9 spill=0 copies 36 host_experts [9, 18, 26, 32, 34, 38, 41, 43]
+PASS offload-double/small/hot1/fp16 rel_l2 6.094636319176061e-06 us None
+probe offload-double/small/cold1/bf16 kernels 9 spill=0 copies 36 host_experts [3, 10, 14, 31, 38, 42, 46, 54]
+probe offload-double/small/cold1/bf16 kernels 9 spill=0 copies 36 host_experts [18, 22, 26, 40, 41, 44, 48, 53]
+probe offload-double/small/cold1/bf16 kernels 9 spill=0 copies 36 host_experts [2, 6, 8, 20, 39, 52, 56, 62]
+probe offload-double/small/cold1/bf16/warm kernels 9 spill=0 copies 36 host_experts [2, 6, 8, 20, 39, 52, 56, 62]
+PASS offload-double/small/cold1/bf16 rel_l2 5.169956125428143e-07 us None
+probe offload-double/small/cold1/fp16 kernels 9 spill=0 copies 36 host_experts [3, 10, 14, 31, 38, 42, 46, 54]
+probe offload-double/small/cold1/fp16 kernels 9 spill=0 copies 36 host_experts [18, 22, 26, 40, 41, 44, 48, 53]
+probe offload-double/small/cold1/fp16 kernels 9 spill=0 copies 36 host_experts [2, 6, 8, 20, 39, 52, 56, 62]
+probe offload-double/small/cold1/fp16/warm kernels 9 spill=0 copies 36 host_experts [2, 6, 8, 20, 39, 52, 56, 62]
+PASS offload-double/small/cold1/fp16 rel_l2 6.731346729793586e-06 us None
+probe offload-double/small/mixed1/bf16 kernels 9 spill=0 copies 36 host_experts [1, 10, 15, 23, 28, 36, 37, 59]
+probe offload-double/small/mixed1/bf16 kernels 9 spill=0 copies 36 host_experts [15, 22, 23, 28, 32, 37, 40, 49]
+probe offload-double/small/mixed1/bf16 kernels 9 spill=0 copies 36 host_experts [1, 5, 10, 15, 28, 37, 49, 62]
+probe offload-double/small/mixed1/bf16/warm kernels 9 spill=0 copies 36 host_experts [1, 5, 10, 15, 28, 37, 49, 62]
+PASS offload-double/small/mixed1/bf16 rel_l2 1.1834444535452349e-07 us None
+probe offload-double/small/mixed1/fp16 kernels 9 spill=0 copies 36 host_experts [1, 10, 15, 23, 28, 36, 37, 59]
+probe offload-double/small/mixed1/fp16 kernels 9 spill=0 copies 36 host_experts [15, 22, 23, 28, 32, 37, 40, 49]
+probe offload-double/small/mixed1/fp16 kernels 9 spill=0 copies 36 host_experts [1, 5, 10, 15, 28, 37, 49, 62]
+probe offload-double/small/mixed1/fp16/warm kernels 9 spill=0 copies 36 host_experts [1, 5, 10, 15, 28, 37, 49, 62]
+PASS offload-double/small/mixed1/fp16 rel_l2 2.4804587610560702e-06 us None
+probe offload-double/small/shift1/bf16 kernels 9 spill=0 copies 36 host_experts [9, 10, 19, 24, 28, 29, 32, 55]
+probe offload-double/small/shift1/bf16 kernels 9 spill=0 copies 36 host_experts [4, 9, 19, 24, 28, 29, 32, 55]
+probe offload-double/small/shift1/bf16 kernels 9 spill=0 copies 36 host_experts [9, 24, 28, 29, 32, 40, 53, 55]
+probe offload-double/small/shift1/bf16/warm kernels 9 spill=0 copies 36 host_experts [9, 24, 28, 29, 32, 40, 53, 55]
+PASS offload-double/small/shift1/bf16 rel_l2 4.3592585825535934e-06 us None
+probe offload-double/small/shift1/fp16 kernels 9 spill=0 copies 36 host_experts [9, 10, 19, 24, 28, 29, 32, 55]
+probe offload-double/small/shift1/fp16 kernels 9 spill=0 copies 36 host_experts [4, 9, 19, 24, 28, 29, 32, 55]
+probe offload-double/small/shift1/fp16 kernels 9 spill=0 copies 36 host_experts [9, 24, 28, 29, 32, 40, 53, 55]
+probe offload-double/small/shift1/fp16/warm kernels 9 spill=0 copies 36 host_experts [9, 24, 28, 29, 32, 40, 53, 55]
+PASS offload-double/small/shift1/fp16 rel_l2 5.993393187964102e-06 us None
+probe offload-double/small/decode8/bf16 kernels 36 spill=0 copies 177 host_experts [0, 1, 2, 3, 5, 6, 8, 10, 11, 12, 13, 14, 17, 19, 23, 24, 25, 26, 27, 29, 31, 33, 35, 37, 38, 39, 40, 42, 43, 45, 47, 48, 49, 51, 54, 56, 57, 59, 60, 62, 63]
+probe offload-double/small/decode8/bf16 kernels 36 spill=0 copies 177 host_experts [0, 1, 3, 5, 6, 7, 9, 10, 11, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 30, 31, 32, 33, 34, 38, 40, 41, 43, 45, 46, 47, 48, 50, 53, 56, 58, 59, 61, 62]
+probe offload-double/small/decode8/bf16 kernels 36 spill=0 copies 181 host_experts [0, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 16, 19, 20, 21, 22, 23, 24, 25, 26, 27, 29, 31, 32, 33, 34, 38, 39, 40, 41, 44, 45, 46, 47, 48, 51, 52, 53, 56, 57, 60, 61]
+probe offload-double/small/decode8/bf16/warm kernels 36 spill=0 copies 181 host_experts [0, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 16, 19, 20, 21, 22, 23, 24, 25, 26, 27, 29, 31, 32, 33, 34, 38, 39, 40, 41, 44, 45, 46, 47, 48, 51, 52, 53, 56, 57, 60, 61]
+PASS offload-double/small/decode8/bf16 rel_l2 1.1057447409257293e-05 us None
+probe offload-double/small/decode8/fp16 kernels 36 spill=0 copies 177 host_experts [0, 1, 2, 3, 5, 6, 8, 10, 11, 12, 13, 14, 17, 19, 23, 24, 25, 26, 27, 29, 31, 33, 35, 37, 38, 39, 40, 42, 43, 45, 47, 48, 49, 51, 54, 56, 57, 59, 60, 62, 63]
+probe offload-double/small/decode8/fp16 kernels 36 spill=0 copies 177 host_experts [0, 1, 3, 5, 6, 7, 9, 10, 11, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 30, 31, 32, 33, 34, 38, 40, 41, 43, 45, 46, 47, 48, 50, 53, 56, 58, 59, 61, 62]
+probe offload-double/small/decode8/fp16 kernels 36 spill=0 copies 181 host_experts [0, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 16, 19, 20, 21, 22, 23, 24, 25, 26, 27, 29, 31, 32, 33, 34, 38, 39, 40, 41, 44, 45, 46, 47, 48, 51, 52, 53, 56, 57, 60, 61]
+probe offload-double/small/decode8/fp16/warm kernels 36 spill=0 copies 181 host_experts [0, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 16, 19, 20, 21, 22, 23, 24, 25, 26, 27, 29, 31, 32, 33, 34, 38, 39, 40, 41, 44, 45, 46, 47, 48, 51, 52, 53, 56, 57, 60, 61]
+PASS offload-double/small/decode8/fp16 rel_l2 8.90316459845053e-06 us None
+probe offload-double/small/spec8/bf16 kernels 18 spill=0 copies 79 host_experts [1, 3, 5, 6, 18, 19, 20, 23, 24, 28, 30, 32, 41, 45, 48, 51, 53, 60]
+probe offload-double/small/spec8/bf16 kernels 18 spill=0 copies 83 host_experts [2, 6, 7, 8, 9, 12, 14, 18, 26, 28, 30, 34, 35, 37, 41, 42, 44, 49, 55]
+probe offload-double/small/spec8/bf16 kernels 18 spill=0 copies 79 host_experts [2, 18, 20, 25, 32, 33, 35, 36, 37, 41, 43, 50, 51, 55, 56, 57, 62, 63]
+probe offload-double/small/spec8/bf16/warm kernels 18 spill=0 copies 79 host_experts [2, 18, 20, 25, 32, 33, 35, 36, 37, 41, 43, 50, 51, 55, 56, 57, 62, 63]
+PASS offload-double/small/spec8/bf16 rel_l2 1.0898299478867557e-05 us None
+probe offload-double/small/spec8/fp16 kernels 18 spill=0 copies 79 host_experts [1, 3, 5, 6, 18, 19, 20, 23, 24, 28, 30, 32, 41, 45, 48, 51, 53, 60]
+probe offload-double/small/spec8/fp16 kernels 18 spill=0 copies 83 host_experts [2, 6, 7, 8, 9, 12, 14, 18, 26, 28, 30, 34, 35, 37, 41, 42, 44, 49, 55]
+probe offload-double/small/spec8/fp16 kernels 18 spill=0 copies 79 host_experts [2, 18, 20, 25, 32, 33, 35, 36, 37, 41, 43, 50, 51, 55, 56, 57, 62, 63]
+probe offload-double/small/spec8/fp16/warm kernels 18 spill=0 copies 79 host_experts [2, 18, 20, 25, 32, 33, 35, 36, 37, 41, 43, 50, 51, 55, 56, 57, 62, 63]
+PASS offload-double/small/spec8/fp16 rel_l2 1.4871934581606183e-05 us None
+probe offload-double/small/prefill256/bf16 kernels 51 spill=0 copies 274 host_experts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+probe offload-double/small/prefill256/bf16 kernels 51 spill=0 copies 274 host_experts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+probe offload-double/small/prefill256/bf16 kernels 51 spill=0 copies 274 host_experts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+probe offload-double/small/prefill256/bf16/warm kernels 51 spill=0 copies 274 host_experts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+PASS offload-double/small/prefill256/bf16 rel_l2 2.6226920454064384e-05 us None
+probe offload-double/small/prefill256/fp16 kernels 51 spill=0 copies 274 host_experts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+probe offload-double/small/prefill256/fp16 kernels 51 spill=0 copies 274 host_experts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+probe offload-double/small/prefill256/fp16 kernels 51 spill=0 copies 274 host_experts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+probe offload-double/small/prefill256/fp16/warm kernels 51 spill=0 copies 274 host_experts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+PASS offload-double/small/prefill256/fp16 rel_l2 1.0441584890941158e-05 us None
+probe offload-double/large/hot1/bf16 kernels 9 spill=0 copies 36 host_experts [33, 37, 69, 71, 129, 193, 203, 219]
+probe offload-double/large/hot1/bf16 kernels 9 spill=0 copies 36 host_experts [25, 33, 37, 54, 113, 129, 145, 193]
+probe offload-double/large/hot1/bf16 kernels 9 spill=0 copies 36 host_experts [25, 37, 54, 69, 129, 193, 203, 219]
+probe offload-double/large/hot1/bf16/warm kernels 9 spill=0 copies 36 host_experts [25, 37, 54, 69, 129, 193, 203, 219]
+PASS offload-double/large/hot1/bf16 rel_l2 1.3383474595229927e-07 us None
+probe offload-double/large/hot1/fp16 kernels 9 spill=0 copies 36 host_experts [33, 37, 69, 71, 129, 193, 203, 219]
+probe offload-double/large/hot1/fp16 kernels 9 spill=0 copies 36 host_experts [25, 33, 37, 54, 113, 129, 145, 193]
+probe offload-double/large/hot1/fp16 kernels 9 spill=0 copies 36 host_experts [25, 37, 54, 69, 129, 193, 203, 219]
+probe offload-double/large/hot1/fp16/warm kernels 9 spill=0 copies 36 host_experts [25, 37, 54, 69, 129, 193, 203, 219]
+PASS offload-double/large/hot1/fp16 rel_l2 2.8850930902990513e-05 us None
+probe offload-double/large/cold1/bf16 kernels 9 spill=0 copies 36 host_experts [15, 16, 37, 41, 68, 129, 172, 208]
+probe offload-double/large/cold1/bf16 kernels 9 spill=0 copies 36 host_experts [14, 23, 71, 74, 136, 144, 196, 232]
+probe offload-double/large/cold1/bf16 kernels 9 spill=0 copies 36 host_experts [4, 42, 59, 104, 143, 155, 204, 217]
+probe offload-double/large/cold1/bf16/warm kernels 9 spill=0 copies 36 host_experts [4, 42, 59, 104, 143, 155, 204, 217]
+PASS offload-double/large/cold1/bf16 rel_l2 3.7323960100366094e-07 us None
+probe offload-double/large/cold1/fp16 kernels 9 spill=0 copies 36 host_experts [15, 16, 37, 41, 68, 129, 172, 208]
+probe offload-double/large/cold1/fp16 kernels 9 spill=0 copies 36 host_experts [14, 23, 71, 74, 136, 144, 196, 232]
+probe offload-double/large/cold1/fp16 kernels 9 spill=0 copies 36 host_experts [4, 42, 59, 104, 143, 155, 204, 217]
+probe offload-double/large/cold1/fp16/warm kernels 9 spill=0 copies 36 host_experts [4, 42, 59, 104, 143, 155, 204, 217]
+PASS offload-double/large/cold1/fp16 rel_l2 2.79343130387133e-05 us None
+probe offload-double/large/mixed1/bf16 kernels 9 spill=0 copies 36 host_experts [0, 36, 43, 92, 160, 179, 194, 234]
+probe offload-double/large/mixed1/bf16 kernels 9 spill=0 copies 36 host_experts [53, 92, 125, 160, 179, 194, 230, 244]
+probe offload-double/large/mixed1/bf16 kernels 9 spill=0 copies 36 host_experts [36, 43, 74, 92, 125, 160, 190, 194]
+probe offload-double/large/mixed1/bf16/warm kernels 9 spill=0 copies 36 host_experts [36, 43, 74, 92, 125, 160, 190, 194]
+PASS offload-double/large/mixed1/bf16 rel_l2 2.9273960535647348e-06 us None
+probe offload-double/large/mixed1/fp16 kernels 9 spill=0 copies 36 host_experts [0, 36, 43, 92, 160, 179, 194, 234]
+probe offload-double/large/mixed1/fp16 kernels 9 spill=0 copies 36 host_experts [53, 92, 125, 160, 179, 194, 230, 244]
+probe offload-double/large/mixed1/fp16 kernels 9 spill=0 copies 36 host_experts [36, 43, 74, 92, 125, 160, 190, 194]
+probe offload-double/large/mixed1/fp16/warm kernels 9 spill=0 copies 36 host_experts [36, 43, 74, 92, 125, 160, 190, 194]
+PASS offload-double/large/mixed1/fp16 rel_l2 1.0964465218421537e-05 us None
+probe offload-double/large/shift1/bf16 kernels 9 spill=0 copies 36 host_experts [15, 47, 91, 134, 191, 222, 241, 243]
+probe offload-double/large/shift1/bf16 kernels 9 spill=0 copies 36 host_experts [15, 47, 52, 134, 151, 201, 222, 241]
+probe offload-double/large/shift1/bf16 kernels 9 spill=0 copies 36 host_experts [15, 47, 91, 134, 191, 222, 241, 243]
+probe offload-double/large/shift1/bf16/warm kernels 9 spill=0 copies 36 host_experts [15, 47, 91, 134, 191, 222, 241, 243]
+PASS offload-double/large/shift1/bf16 rel_l2 7.716324034845456e-05 us None
+probe offload-double/large/shift1/fp16 kernels 9 spill=0 copies 36 host_experts [15, 47, 91, 134, 191, 222, 241, 243]
+probe offload-double/large/shift1/fp16 kernels 9 spill=0 copies 36 host_experts [15, 47, 52, 134, 151, 201, 222, 241]
+probe offload-double/large/shift1/fp16 kernels 9 spill=0 copies 36 host_experts [15, 47, 91, 134, 191, 222, 241, 243]
+probe offload-double/large/shift1/fp16/warm kernels 9 spill=0 copies 36 host_experts [15, 47, 91, 134, 191, 222, 241, 243]
+PASS offload-double/large/shift1/fp16 rel_l2 6.545883479702752e-06 us None
+probe offload-double/large/decode8/bf16 kernels 42 spill=0 copies 223 host_experts [6, 14, 17, 23, 40, 44, 46, 56, 58, 59, 60, 64, 70, 75, 93, 107, 108, 116, 117, 118, 119, 122, 124, 131, 133, 135, 143, 150, 154, 156, 168, 170, 171, 175, 177, 179, 186, 194, 195, 200, 201, 204, 209, 214, 215, 216, 219, 221, 234, 237, 241, 246]
+probe offload-double/large/decode8/bf16 kernels 48 spill=0 copies 249 host_experts [12, 13, 14, 17, 28, 29, 41, 43, 44, 51, 55, 57, 60, 64, 69, 76, 91, 97, 100, 101, 103, 108, 111, 112, 132, 133, 135, 137, 147, 150, 153, 158, 161, 170, 173, 177, 186, 189, 193, 199, 201, 203, 205, 211, 213, 214, 215, 220, 221, 222, 228, 232, 237, 241, 244, 248, 253, 255]
+probe offload-double/large/decode8/bf16 kernels 42 spill=0 copies 223 host_experts [0, 2, 8, 14, 26, 30, 35, 36, 42, 45, 47, 50, 59, 61, 68, 69, 76, 77, 94, 96, 105, 115, 117, 120, 124, 127, 130, 135, 140, 144, 146, 147, 155, 165, 166, 171, 172, 179, 189, 200, 201, 210, 213, 214, 215, 220, 221, 234, 241, 243, 247, 255]
+probe offload-double/large/decode8/bf16/warm kernels 42 spill=0 copies 223 host_experts [0, 2, 8, 14, 26, 30, 35, 36, 42, 45, 47, 50, 59, 61, 68, 69, 76, 77, 94, 96, 105, 115, 117, 120, 124, 127, 130, 135, 140, 144, 146, 147, 155, 165, 166, 171, 172, 179, 189, 200, 201, 210, 213, 214, 215, 220, 221, 234, 241, 243, 247, 255]
+PASS offload-double/large/decode8/bf16 rel_l2 6.755501817679033e-05 us None
+probe offload-double/large/decode8/fp16 kernels 42 spill=0 copies 223 host_experts [6, 14, 17, 23, 40, 44, 46, 56, 58, 59, 60, 64, 70, 75, 93, 107, 108, 116, 117, 118, 119, 122, 124, 131, 133, 135, 143, 150, 154, 156, 168, 170, 171, 175, 177, 179, 186, 194, 195, 200, 201, 204, 209, 214, 215, 216, 219, 221, 234, 237, 241, 246]
+probe offload-double/large/decode8/fp16 kernels 48 spill=0 copies 249 host_experts [12, 13, 14, 17, 28, 29, 41, 43, 44, 51, 55, 57, 60, 64, 69, 76, 91, 97, 100, 101, 103, 108, 111, 112, 132, 133, 135, 137, 147, 150, 153, 158, 161, 170, 173, 177, 186, 189, 193, 199, 201, 203, 205, 211, 213, 214, 215, 220, 221, 222, 228, 232, 237, 241, 244, 248, 253, 255]
+probe offload-double/large/decode8/fp16 kernels 42 spill=0 copies 223 host_experts [0, 2, 8, 14, 26, 30, 35, 36, 42, 45, 47, 50, 59, 61, 68, 69, 76, 77, 94, 96, 105, 115, 117, 120, 124, 127, 130, 135, 140, 144, 146, 147, 155, 165, 166, 171, 172, 179, 189, 200, 201, 210, 213, 214, 215, 220, 221, 234, 241, 243, 247, 255]
+probe offload-double/large/decode8/fp16/warm kernels 42 spill=0 copies 223 host_experts [0, 2, 8, 14, 26, 30, 35, 36, 42, 45, 47, 50, 59, 61, 68, 69, 76, 77, 94, 96, 105, 115, 117, 120, 124, 127, 130, 135, 140, 144, 146, 147, 155, 165, 166, 171, 172, 179, 189, 200, 201, 210, 213, 214, 215, 220, 221, 234, 241, 243, 247, 255]
+PASS offload-double/large/decode8/fp16 rel_l2 8.91845684236614e-06 us None
+probe offload-double/large/spec8/bf16 kernels 18 spill=0 copies 87 host_experts [5, 6, 9, 19, 50, 71, 99, 115, 117, 129, 146, 161, 163, 165, 169, 173, 192, 196, 215, 224]
+probe offload-double/large/spec8/bf16 kernels 18 spill=0 copies 87 host_experts [8, 9, 17, 26, 34, 37, 52, 70, 88, 91, 111, 118, 125, 127, 157, 205, 215, 228, 240, 243]
+probe offload-double/large/spec8/bf16 kernels 21 spill=0 copies 92 host_experts [9, 18, 26, 32, 44, 64, 74, 86, 113, 125, 126, 137, 138, 157, 202, 204, 208, 220, 225, 230, 234]
+probe offload-double/large/spec8/bf16/warm kernels 21 spill=0 copies 92 host_experts [9, 18, 26, 32, 44, 64, 74, 86, 113, 125, 126, 137, 138, 157, 202, 204, 208, 220, 225, 230, 234]
+PASS offload-double/large/spec8/bf16 rel_l2 2.4766186470515095e-05 us None
+probe offload-double/large/spec8/fp16 kernels 18 spill=0 copies 87 host_experts [5, 6, 9, 19, 50, 71, 99, 115, 117, 129, 146, 161, 163, 165, 169, 173, 192, 196, 215, 224]
+probe offload-double/large/spec8/fp16 kernels 18 spill=0 copies 87 host_experts [8, 9, 17, 26, 34, 37, 52, 70, 88, 91, 111, 118, 125, 127, 157, 205, 215, 228, 240, 243]
+probe offload-double/large/spec8/fp16 kernels 21 spill=0 copies 92 host_experts [9, 18, 26, 32, 44, 64, 74, 86, 113, 125, 126, 137, 138, 157, 202, 204, 208, 220, 225, 230, 234]
+probe offload-double/large/spec8/fp16/warm kernels 21 spill=0 copies 92 host_experts [9, 18, 26, 32, 44, 64, 74, 86, 113, 125, 126, 137, 138, 157, 202, 204, 208, 220, 225, 230, 234]
+PASS offload-double/large/spec8/fp16 rel_l2 5.6951639635371976e-06 us None
+probe offload-double/large/prefill256/bf16 kernels 183 spill=0 copies 1018 host_experts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 83, 84, 85, 86, 87, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 109, 110, 111, 113, 115, 116, 117, 118, 119, 120, 121, 122, 124, 125, 126, 127, 128, 129, 130, 131, 132, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 157, 158, 159, 160, 161, 162, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 227, 228, 229, 230, 231, 232, 233, 234, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255]
+probe offload-double/large/prefill256/bf16 kernels 189 spill=0 copies 1056 host_experts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49, 50, 51, 52, 55, 56, 57, 58, 59, 60, 61, 62, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 211, 212, 213, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255]
+probe offload-double/large/prefill256/bf16 kernels 186 spill=0 copies 1031 host_experts [0, 1, 2, 3, 5, 6, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 65, 67, 68, 69, 70, 71, 72, 73, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 121, 122, 123, 124, 125, 126, 127, 128, 129, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 212, 213, 214, 215, 216, 217, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255]
+probe offload-double/large/prefill256/bf16/warm kernels 186 spill=0 copies 1031 host_experts [0, 1, 2, 3, 5, 6, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 65, 67, 68, 69, 70, 71, 72, 73, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 121, 122, 123, 124, 125, 126, 127, 128, 129, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 212, 213, 214, 215, 216, 217, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255]
+PASS offload-double/large/prefill256/bf16 rel_l2 3.2226515031652525e-05 us None
+probe offload-double/large/prefill256/fp16 kernels 183 spill=0 copies 1018 host_experts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 83, 84, 85, 86, 87, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 109, 110, 111, 113, 115, 116, 117, 118, 119, 120, 121, 122, 124, 125, 126, 127, 128, 129, 130, 131, 132, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 157, 158, 159, 160, 161, 162, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 227, 228, 229, 230, 231, 232, 233, 234, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255]
+probe offload-double/large/prefill256/fp16 kernels 189 spill=0 copies 1056 host_experts [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49, 50, 51, 52, 55, 56, 57, 58, 59, 60, 61, 62, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 211, 212, 213, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255]
+probe offload-double/large/prefill256/fp16 kernels 186 spill=0 copies 1031 host_experts [0, 1, 2, 3, 5, 6, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 65, 67, 68, 69, 70, 71, 72, 73, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 121, 122, 123, 124, 125, 126, 127, 128, 129, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 212, 213, 214, 215, 216, 217, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255]
+probe offload-double/large/prefill256/fp16/warm kernels 186 spill=0 copies 1031 host_experts [0, 1, 2, 3, 5, 6, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 65, 67, 68, 69, 70, 71, 72, 73, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 121, 122, 123, 124, 125, 126, 127, 128, 129, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 212, 213, 214, 215, 216, 217, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255]
+PASS offload-double/large/prefill256/fp16 rel_l2 1.4908444427419454e-05 us None
+PASS all offload-double

@@ -1,0 +1,15 @@
+Intel(R) Arc(TM) Pro B70 Graphics route-direct seed 619094194 audit True
+probe route-direct/edge/repeat17/bf16 kernels 16 spill=0 copies 1 host_experts []
+Traceback (most recent call last):
+  File "/home/gato/b70-mxfp4/verifier/m2b_offload.py", line 317, in <module>
+    main(parser.parse_args())
+  File "/home/gato/b70-mxfp4/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 157, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gato/b70-mxfp4/verifier/m2b_offload.py", line 302, in main
+    rows.append(case(args, mod, raw, bank, host, geom, dims, kind, b, dt, seed, flush))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gato/b70-mxfp4/verifier/m2b_offload.py", line 192, in case
+    assert ncopy == 0, (label, "resident ID path touched host or issued a copy", ncopy)
+           ^^^^^^^^^^
+AssertionError: ('route-direct/edge/repeat17/bf16', 'resident ID path touched host or issued a copy', 1)
