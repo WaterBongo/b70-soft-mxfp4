@@ -41,20 +41,39 @@ inline Vec<uint16_t, 2 * Rows> load_a(const uint16_t *a, int m, int k,
 #endif
 }
 
-// The offline permutation puts consecutive k values in corresponding
-// nibbles of the two 16-bit halves. Decode both halves with 32-bit ALU.
-// Magnitude code x maps to (exponent:mantissa) = x + (2*bias - 3)*[x>0]
-// + [x>1]. In particular, x=1 becomes 0.5, and sign survives x=0.
+// The offline permutation places consecutive k values in matching
+// nibbles of a word's two halves. Treat all eight magnitude nibbles
+// independently. Adding six raises bit 3 iff x >= 2, adding seven
+// tests x != 0. The reconstructed (exponent:mantissa) is
+//     x + [x>=2] + (2*bias-3)*[x!=0].
+// Adding [x>=2] never overflows a nibble (7 -> 8).
 template<bool BF>
-inline uint32_t e2m1_pair(uint32_t v) {
-  constexpr int shift = BF ? 6 : 9;
-  constexpr int bias = BF ? 127 : 15;
-  const uint32_t x = v & 0x00070007u;
-  const uint32_t nonzero = (x + 0x00070007u) & 0x00080008u;
-  const uint32_t normal  = (x + 0x00060006u) & 0x00080008u;
-  const uint32_t mag = (x << shift) + (normal << (shift - 3))
-      + nonzero * ((2 * bias - 3) << (shift - 3));
-  return mag | ((v & 0x00080008u) << 12);
+inline void unpack(Pairs &b, int start, uint32_t word) {
+  // The FP16 DPAS path can consume unmodified E2M1 exponent/fraction
+  // bits at 2^-14 scale. Restore this power of two after the 32-way dot.
+  if constexpr (!BF) {
+#pragma unroll
+    for (int i = 0; i < 4; ++i) {
+      const uint32_t v = word >> (4 * i);
+      b[start + i] = ((v & 0x00070007u) << 9) | ((v & 0x00080008u) << 12);
+    }
+    return;
+  }
+  constexpr int shift = 6;
+  constexpr int bias = 127;
+  const uint32_t x = word & 0x77777777u;
+  const uint32_t mant = x + (((x + 0x66666666u) >> 3) & 0x11111111u);
+  const uint32_t nz = x + 0x77777777u;
+#pragma unroll
+  for (int i = 0; i < 4; ++i) {
+    const int offset = 4 * i;
+    const uint32_t sign = (word << (12 - offset)) & 0x80008000u;
+    const uint32_t bits = offset <= shift ? mant << (shift - offset)
+                                         : mant >> (offset - shift);
+    const uint32_t exp = ((nz >> offset) & 0x00080008u)
+                         * ((2 * bias - 3) << (shift - 3));
+    b[start + i] = sign | (exp + (bits & (0x000f000fu << shift)));
+  }
 }
 
 inline float e8m0(uint32_t exponent) {
@@ -117,8 +136,8 @@ void launch(sycl::queue &q, const uint16_t *a, const Words *w, const uint8_t *s,
 #pragma unroll
             for (int t = 0; t < 2; ++t) {
 #pragma unroll
-              for (int j = 0; j < 8; ++j)
-                b[t][j] = e2m1_pair<BF>(raw[t * 2 + j / 4] >> (4 * (j % 4)));
+              for (int j = 0; j < 2; ++j)
+                unpack<BF>(b[t], j * 4, raw[t * 2 + j]);
             }
 
 #pragma unroll
@@ -132,6 +151,7 @@ void launch(sycl::queue &q, const uint16_t *a, const Words *w, const uint8_t *s,
                   x[r] = av[t * Rows + p * R + r];
                 dot = dpas<BF, R>(dot, x, b[t]);
               }
+              if constexpr (!BF) dot *= 16384.0f;
               sum[p] += dot * scale;
             }
           }
