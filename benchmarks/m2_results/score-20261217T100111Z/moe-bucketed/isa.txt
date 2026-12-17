@@ -1,0 +1,12 @@
+//.kernel _ZTSN12_GLOBAL__N_111BucketedMoEILb1ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 1303
+//.kernel _ZTSN12_GLOBAL__N_111BucketedMoEILb0ELi4EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 915
+//.kernel _ZTSN12_GLOBAL__N_111BucketedMoEILb1ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 2993
+//.kernel _ZTSN12_GLOBAL__N_111BucketedMoEILb0ELi1EEE
+//.thread_config numGRF=128, numAcc=4, numSWSB=16
+//.instCount 2414

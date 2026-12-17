@@ -1,0 +1,50 @@
+Device Intel(R) Arc(TM) Pro B70 Graphics seed 20261217 backend torch_bf16
+probe torch_bf16/edge/edges61/bf16/layer launches 42 max_spill 0 metadata_sha256 d3b39cb1ba3c7bac
+OK torch_bf16/edge/edges61/bf16 active 5 rows 61 max_rel_l2 7.85093925514957e-06
+probe torch_bf16/edge/single19/bf16/layer launches 12 max_spill 0 metadata_sha256 6f8970712f978d77
+OK torch_bf16/edge/single19/bf16 active 1 rows 19 max_rel_l2 0.0
+probe torch_bf16/edge/zero19/bf16/layer launches 76 max_spill 0 metadata_sha256 70f261459186a5d2
+OK torch_bf16/edge/zero19/bf16 active 10 rows 152 max_rel_l2 0.0
+probe torch_bf16/small/decode1/bf16/layer launches 62 max_spill 0 metadata_sha256 6ecad6ab4469a56a
+OK torch_bf16/small/decode1/bf16 active 8 rows 8 max_rel_l2 6.386594009200053e-08
+median_us torch_bf16/small/decode1/bf16 402.46500066132285 unique_GB/s None
+probe torch_bf16/small/decode8/bf16/layer launches 266 max_spill 0 metadata_sha256 1d11cd67637975cd
+OK torch_bf16/small/decode8/bf16 active 37 rows 64 max_rel_l2 4.054146302223671e-06
+median_us torch_bf16/small/decode8/bf16 1715.2989994428935 unique_GB/s None
+probe torch_bf16/small/spec4/bf16/layer launches 90 max_spill 0 metadata_sha256 c0354e54521d1e4d
+OK torch_bf16/small/spec4/bf16 active 12 rows 32 max_rel_l2 1.1684113815135788e-05
+median_us torch_bf16/small/spec4/bf16 586.6920000698883 unique_GB/s None
+probe torch_bf16/small/spec8/bf16/layer launches 154 max_spill 0 metadata_sha256 3ee6c65f056616a8
+OK torch_bf16/small/spec8/bf16 active 21 rows 64 max_rel_l2 8.372555748792365e-05
+median_us torch_bf16/small/spec8/bf16 989.8879998218035 unique_GB/s None
+probe torch_bf16/small/spec16/bf16/layer launches 210 max_spill 0 metadata_sha256 866e79804c0d7cc2
+OK torch_bf16/small/spec16/bf16 active 29 rows 128 max_rel_l2 7.354155968641862e-05
+median_us torch_bf16/small/spec16/bf16 1334.3959999474464 unique_GB/s None
+probe torch_bf16/small/prefill256/bf16/layer launches 456 max_spill 0 metadata_sha256 d7ac3db8a962ec9c
+OK torch_bf16/small/prefill256/bf16 active 64 rows 2048 max_rel_l2 6.17944824625738e-05
+median_us torch_bf16/small/prefill256/bf16 2582.2620000326424 unique_GB/s None
+probe torch_bf16/small/prefill1024/bf16/layer launches 456 max_spill 0 metadata_sha256 23fb3a54ea29f019
+OK torch_bf16/small/prefill1024/bf16 active 64 rows 8192 max_rel_l2 5.466145375976339e-05
+median_us torch_bf16/small/prefill1024/bf16 3283.656999883533 unique_GB/s None
+probe torch_bf16/large/decode1/bf16/layer launches 62 max_spill 0 metadata_sha256 6ecad6ab4469a56a
+OK torch_bf16/large/decode1/bf16 active 8 rows 8 max_rel_l2 9.201594366459176e-06
+median_us torch_bf16/large/decode1/bf16 645.6710007114452 unique_GB/s None
+probe torch_bf16/large/decode8/bf16/layer launches 364 max_spill 0 metadata_sha256 3dcd19e631b332d8
+OK torch_bf16/large/decode8/bf16 active 51 rows 64 max_rel_l2 5.853562834090553e-05
+median_us torch_bf16/large/decode8/bf16 3903.079000338039 unique_GB/s None
+probe torch_bf16/large/spec4/bf16/layer launches 104 max_spill 0 metadata_sha256 191e3289f6084f78
+OK torch_bf16/large/spec4/bf16 active 14 rows 32 max_rel_l2 5.944372605881654e-05
+median_us torch_bf16/large/spec4/bf16 1103.8689999622875 unique_GB/s None
+probe torch_bf16/large/spec8/bf16/layer launches 161 max_spill 0 metadata_sha256 e38ee59089519dbd
+OK torch_bf16/large/spec8/bf16 active 22 rows 64 max_rel_l2 0.00012705444532912225
+median_us torch_bf16/large/spec8/bf16 1719.0549997394555 unique_GB/s None
+probe torch_bf16/large/spec16/bf16/layer launches 238 max_spill 0 metadata_sha256 c0d11b5bbbe3f456
+OK torch_bf16/large/spec16/bf16 active 33 rows 128 max_rel_l2 6.230354483705014e-05
+median_us torch_bf16/large/spec16/bf16 2578.867000011087 unique_GB/s None
+probe torch_bf16/large/prefill256/bf16/layer launches 1719 max_spill 0 metadata_sha256 95fdc9a457434a4d
+OK torch_bf16/large/prefill256/bf16 active 244 rows 2048 max_rel_l2 9.834952652454376e-05
+median_us torch_bf16/large/prefill256/bf16 19490.47400012205 unique_GB/s None
+probe torch_bf16/large/prefill1024/bf16/layer launches 1803 max_spill 0 metadata_sha256 622b00519c81ef38
+OK torch_bf16/large/prefill1024/bf16 active 256 rows 8192 max_rel_l2 0.00010841916082426906
+median_us torch_bf16/large/prefill1024/bf16 23107.64200046833 unique_GB/s None
+PASS torch_bf16 14 full cases

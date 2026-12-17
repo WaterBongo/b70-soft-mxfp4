@@ -1,0 +1,69 @@
+seed 20261217 full-output validation
+probe Route/small/decode1/bf16 launches 6 max_spill 0 metadata_sha256 5bea3a4f568d1573
+PASS Route/small/decode1/bf16 {'geometry': 'small', 'kind': 'decode', 'b': 1, 'dt': 'bf16', 'active': 8, 'backend': 'fused', 'unique_bytes': 13369344, 'launches': 6, 'spill': 0, 'max_rel': 8.647074167811297e-08, 'us': 106.15999963192735, 'bw': 125.93579546301359, 'with_plan_us': 194.49299998086644}
+probe Route/small/decode1/fp16 launches 6 max_spill 0 metadata_sha256 bbbcd10f66df6c4a
+PASS Route/small/decode1/fp16 {'geometry': 'small', 'kind': 'decode', 'b': 1, 'dt': 'fp16', 'active': 8, 'backend': 'fused', 'unique_bytes': 13369344, 'launches': 6, 'spill': 0, 'max_rel': 2.5172864752676105e-06, 'us': 78.86799994594185, 'bw': 169.5154436420816, 'with_plan_us': 162.31399968091864}
+probe Route/small/decode8/bf16 launches 6 max_spill 0 metadata_sha256 506ce1a44ceb7d82
+PASS Route/small/decode8/bf16 {'geometry': 'small', 'kind': 'decode', 'b': 8, 'dt': 'bf16', 'active': 37, 'backend': 'fused', 'unique_bytes': 61833216, 'launches': 6, 'spill': 0, 'max_rel': 3.982946736869053e-07, 'us': 145.39800031343475, 'bw': 425.2686822838417, 'with_plan_us': 236.55499990127282}
+probe Route/small/decode8/fp16 launches 6 max_spill 0 metadata_sha256 6b0a684d684a3ab8
+PASS Route/small/decode8/fp16 {'geometry': 'small', 'kind': 'decode', 'b': 8, 'dt': 'fp16', 'active': 37, 'backend': 'fused', 'unique_bytes': 61833216, 'launches': 6, 'spill': 0, 'max_rel': 6.920842679392081e-06, 'us': 137.5659994664602, 'bw': 449.4803675313353, 'with_plan_us': 225.7999994981219}
+probe Route/small/spec4/bf16 launches 6 max_spill 0 metadata_sha256 db325a0b8f36e0e0
+probe Route/small/spec4/bf16/naive launches 25 max_spill 0 metadata_sha256 c8a127116030d2ad
+PASS Route/small/spec4/bf16 {'geometry': 'small', 'kind': 'spec', 'b': 4, 'dt': 'bf16', 'active': 12, 'backend': 'fused', 'unique_bytes': 20054016, 'launches': 6, 'spill': 0, 'max_rel': 5.0340740926912986e-06, 'us': 66.12899960600771, 'bw': 303.25600144385254, 'with_plan_us': 147.28199948876863, 'naive_us': 166.73099980835104}
+probe Route/small/spec4/fp16 launches 6 max_spill 0 metadata_sha256 03a56e10dcb6e813
+probe Route/small/spec4/fp16/naive launches 25 max_spill 0 metadata_sha256 cb42bb56ef839543
+PASS Route/small/spec4/fp16 {'geometry': 'small', 'kind': 'spec', 'b': 4, 'dt': 'fp16', 'active': 12, 'backend': 'fused', 'unique_bytes': 20054016, 'launches': 6, 'spill': 0, 'max_rel': 4.140093096793862e-06, 'us': 62.604000049759634, 'bw': 320.33122458725376, 'with_plan_us': 143.35600008053007, 'naive_us': 167.4109998930362}
+probe Route/small/spec8/bf16 launches 6 max_spill 0 metadata_sha256 dd482306b0a41367
+probe Route/small/spec8/bf16/naive launches 49 max_spill 0 metadata_sha256 8a1866698c482985
+PASS Route/small/spec8/bf16 {'geometry': 'small', 'kind': 'spec', 'b': 8, 'dt': 'bf16', 'active': 21, 'backend': 'fused', 'unique_bytes': 35094528, 'launches': 6, 'spill': 0, 'max_rel': 9.575956738672176e-08, 'us': 94.38200049771694, 'bw': 371.8349665712894, 'with_plan_us': 181.06199968315195, 'naive_us': 329.5260003142175}
+probe Route/small/spec8/fp16 launches 6 max_spill 0 metadata_sha256 2cc99fe215e489b1
+probe Route/small/spec8/fp16/naive launches 49 max_spill 0 metadata_sha256 50ded826a634b898
+PASS Route/small/spec8/fp16 {'geometry': 'small', 'kind': 'spec', 'b': 8, 'dt': 'fp16', 'active': 21, 'backend': 'fused', 'unique_bytes': 35094528, 'launches': 6, 'spill': 0, 'max_rel': 1.117465399147477e-05, 'us': 90.425999587751, 'bw': 388.1021847698089, 'with_plan_us': 175.89500021131244, 'naive_us': 327.98299980640877}
+probe Route/small/spec16/bf16 launches 6 max_spill 0 metadata_sha256 b97860c2aac0e2e8
+probe Route/small/spec16/bf16/naive launches 97 max_spill 0 metadata_sha256 faf4910341e4fd76
+PASS Route/small/spec16/bf16 {'geometry': 'small', 'kind': 'spec', 'b': 16, 'dt': 'bf16', 'active': 29, 'backend': 'fused', 'unique_bytes': 48463872, 'launches': 6, 'spill': 0, 'max_rel': 1.0544455108174589e-05, 'us': 119.65999965468654, 'bw': 405.01313839091165, 'with_plan_us': 208.18299981328892, 'naive_us': 642.0050003725919}
+probe Route/small/spec16/fp16 launches 6 max_spill 0 metadata_sha256 0134fe486268ce17
+probe Route/small/spec16/fp16/naive launches 97 max_spill 0 metadata_sha256 94c7de0840446131
+PASS Route/small/spec16/fp16 {'geometry': 'small', 'kind': 'spec', 'b': 16, 'dt': 'fp16', 'active': 29, 'backend': 'fused', 'unique_bytes': 48463872, 'launches': 6, 'spill': 0, 'max_rel': 4.126099611312384e-06, 'us': 115.50399995030602, 'bw': 419.58609243706627, 'with_plan_us': 203.28499977040337, 'naive_us': 640.7040000340203}
+probe Route/small/prefill256/bf16 launches 9 max_spill 0 metadata_sha256 770cf8d5bc98e177
+PASS Route/small/prefill256/bf16 {'geometry': 'small', 'kind': 'prefill', 'b': 256, 'dt': 'bf16', 'active': 64, 'backend': 'bucketed', 'unique_bytes': 106954752, 'launches': 9, 'spill': 0, 'max_rel': 1.1676873327814974e-05, 'us': 498.43899978441186, 'bw': 214.57942104502413, 'with_plan_us': 711.7299992387416}
+probe Route/small/prefill256/fp16 launches 6 max_spill 0 metadata_sha256 153e27fdda2b230f
+PASS Route/small/prefill256/fp16 {'geometry': 'small', 'kind': 'prefill', 'b': 256, 'dt': 'fp16', 'active': 64, 'backend': 'fused', 'unique_bytes': 106954752, 'launches': 6, 'spill': 0, 'max_rel': 1.1708756574080326e-05, 'us': 448.83499958814355, 'bw': 238.2941439463121, 'with_plan_us': 645.0999999287887}
+probe Route/small/prefill1024/bf16 launches 9 max_spill 0 metadata_sha256 770cf8d5bc98e177
+PASS Route/small/prefill1024/bf16 {'geometry': 'small', 'kind': 'prefill', 'b': 1024, 'dt': 'bf16', 'active': 64, 'backend': 'bucketed', 'unique_bytes': 106954752, 'launches': 9, 'spill': 0, 'max_rel': 1.4098640349402558e-05, 'us': 1776.7620001905016, 'bw': 60.196442736017815, 'with_plan_us': 2486.3680000635213}
+probe Route/small/prefill1024/fp16 launches 6 max_spill 0 metadata_sha256 153e27fdda2b230f
+PASS Route/small/prefill1024/fp16 {'geometry': 'small', 'kind': 'prefill', 'b': 1024, 'dt': 'fp16', 'active': 64, 'backend': 'fused', 'unique_bytes': 106954752, 'launches': 6, 'spill': 0, 'max_rel': 9.558998499414884e-06, 'us': 1584.4230001675896, 'bw': 67.50391277372712, 'with_plan_us': 2285.8469992570463}
+probe Route/large/decode1/bf16 launches 6 max_spill 0 metadata_sha256 85173d31a6cac3c2
+PASS Route/large/decode1/bf16 {'geometry': 'large', 'kind': 'decode', 'b': 1, 'dt': 'bf16', 'active': 8, 'backend': 'fused', 'unique_bytes': 80216064, 'launches': 6, 'spill': 0, 'max_rel': 2.776246765279211e-05, 'us': 173.27099976682803, 'bw': 462.9514697089952, 'with_plan_us': 253.78200007253326}
+probe Route/large/decode1/fp16 launches 6 max_spill 0 metadata_sha256 e49897b5dc522c7e
+PASS Route/large/decode1/fp16 {'geometry': 'large', 'kind': 'decode', 'b': 1, 'dt': 'fp16', 'active': 8, 'backend': 'fused', 'unique_bytes': 80216064, 'launches': 6, 'spill': 0, 'max_rel': 3.714685817612917e-06, 'us': 169.75600010482594, 'bw': 472.537429902129, 'with_plan_us': 250.05599945870927}
+probe Route/large/decode8/bf16 launches 6 max_spill 0 metadata_sha256 6089f93e3a83299a
+PASS Route/large/decode8/bf16 {'geometry': 'large', 'kind': 'decode', 'b': 8, 'dt': 'bf16', 'active': 51, 'backend': 'fused', 'unique_bytes': 511377408, 'launches': 6, 'spill': 0, 'max_rel': 1.892458567454014e-05, 'us': 918.5310000248137, 'bw': 556.7339675919325, 'with_plan_us': 1026.3430003760732}
+probe Route/large/decode8/fp16 launches 6 max_spill 0 metadata_sha256 54b477be3827289e
+PASS Route/large/decode8/fp16 {'geometry': 'large', 'kind': 'decode', 'b': 8, 'dt': 'fp16', 'active': 51, 'backend': 'fused', 'unique_bytes': 511377408, 'launches': 6, 'spill': 0, 'max_rel': 1.0564202966634184e-05, 'us': 939.7320000061882, 'bw': 544.1736665311307, 'with_plan_us': 1035.1060000175494}
+probe Route/large/spec4/bf16 launches 6 max_spill 0 metadata_sha256 db612a0f24b0d737
+probe Route/large/spec4/bf16/naive launches 25 max_spill 0 metadata_sha256 32abdfaaa18a8d63
+PASS Route/large/spec4/bf16 {'geometry': 'large', 'kind': 'spec', 'b': 4, 'dt': 'bf16', 'active': 14, 'backend': 'fused', 'unique_bytes': 140378112, 'launches': 6, 'spill': 0, 'max_rel': 2.776088194877957e-06, 'us': 273.6910000749049, 'bw': 512.9073004285151, 'with_plan_us': 360.3120003390359, 'naive_us': 672.0999999743071}
+probe Route/large/spec4/fp16 launches 6 max_spill 0 metadata_sha256 66a176ea5dffe578
+probe Route/large/spec4/fp16/naive launches 25 max_spill 0 metadata_sha256 8c45cbd5c965663e
+PASS Route/large/spec4/fp16 {'geometry': 'large', 'kind': 'spec', 'b': 4, 'dt': 'fp16', 'active': 14, 'backend': 'fused', 'unique_bytes': 140378112, 'launches': 6, 'spill': 0, 'max_rel': 5.774761120846961e-06, 'us': 272.8810004555271, 'bw': 514.4297762235674, 'with_plan_us': 358.84899989468977, 'naive_us': 659.8519994440721}
+probe Route/large/spec8/bf16 launches 6 max_spill 0 metadata_sha256 5653f0c3df3cebe2
+probe Route/large/spec8/bf16/naive launches 49 max_spill 0 metadata_sha256 42d5ee1e2b73d104
+PASS Route/large/spec8/bf16 {'geometry': 'large', 'kind': 'spec', 'b': 8, 'dt': 'bf16', 'active': 22, 'backend': 'fused', 'unique_bytes': 220594176, 'launches': 6, 'spill': 0, 'max_rel': 7.697034561715554e-06, 'us': 432.86100026307395, 'bw': 509.6189674420484, 'with_plan_us': 520.1620006118901, 'naive_us': 1346.775000456546}
+probe Route/large/spec8/fp16 launches 6 max_spill 0 metadata_sha256 91defe55ba3885c4
+probe Route/large/spec8/fp16/naive launches 49 max_spill 0 metadata_sha256 7a9f1f498c97f08a
+PASS Route/large/spec8/fp16 {'geometry': 'large', 'kind': 'spec', 'b': 8, 'dt': 'fp16', 'active': 22, 'backend': 'fused', 'unique_bytes': 220594176, 'launches': 6, 'spill': 0, 'max_rel': 1.2059714208589867e-05, 'us': 425.0089996276074, 'bw': 519.0341291438169, 'with_plan_us': 514.2030004208209, 'naive_us': 1340.1249998423737}
+probe Route/large/spec16/bf16 launches 6 max_spill 0 metadata_sha256 bc24bea5c8b41e9d
+probe Route/large/spec16/bf16/naive launches 97 max_spill 0 metadata_sha256 e8863dbc6335139b
+PASS Route/large/spec16/bf16 {'geometry': 'large', 'kind': 'spec', 'b': 16, 'dt': 'bf16', 'active': 33, 'backend': 'fused', 'unique_bytes': 330891264, 'launches': 6, 'spill': 0, 'max_rel': 8.822474228509236e-06, 'us': 634.2830001813127, 'bw': 521.6776484714445, 'with_plan_us': 726.1119999384391, 'naive_us': 2632.5880007789237}
+probe Route/large/spec16/fp16 launches 6 max_spill 0 metadata_sha256 3c122d2f1cd81892
+probe Route/large/spec16/fp16/naive launches 97 max_spill 0 metadata_sha256 097dc8c84a31816d
+PASS Route/large/spec16/fp16 {'geometry': 'large', 'kind': 'spec', 'b': 16, 'dt': 'fp16', 'active': 33, 'backend': 'fused', 'unique_bytes': 330891264, 'launches': 6, 'spill': 0, 'max_rel': 6.646329438808607e-06, 'us': 609.2559997341596, 'bw': 543.1071079224166, 'with_plan_us': 702.9770004010061, 'naive_us': 2682.9139997062157}
+probe Route/large/prefill256/bf16 launches 9 max_spill 0 metadata_sha256 770cf8d5bc98e177
+PASS Route/large/prefill256/bf16 {'geometry': 'large', 'kind': 'prefill', 'b': 256, 'dt': 'bf16', 'active': 244, 'backend': 'bucketed', 'unique_bytes': 2446589952, 'launches': 9, 'spill': 0, 'max_rel': 1.9394119590288028e-05, 'us': 5219.677000241063, 'bw': 468.7243965262616, 'with_plan_us': 5627.651000395417}
+probe Route/large/prefill256/fp16 launches 6 max_spill 0 metadata_sha256 153e27fdda2b230f
+PASS Route/large/prefill256/fp16 {'geometry': 'large', 'kind': 'prefill', 'b': 256, 'dt': 'fp16', 'active': 244, 'backend': 'fused', 'unique_bytes': 2446589952, 'launches': 6, 'spill': 0, 'max_rel': 1.618521309865173e-05, 'us': 5380.780000450613, 'bw': 454.69057493432376, 'with_plan_us': 5795.894000584667}
+probe Route/large/prefill1024/bf16 launches 9 max_spill 0 metadata_sha256 770cf8d5bc98e177
+PASS Route/large/prefill1024/bf16 {'geometry': 'large', 'kind': 'prefill', 'b': 1024, 'dt': 'bf16', 'active': 256, 'backend': 'bucketed', 'unique_bytes': 2566914048, 'launches': 9, 'spill': 0, 'max_rel': 2.5390632799826562e-05, 'us': 9407.913999893935, 'bw': 272.8462492353713, 'with_plan_us': 10314.236999874993}
+probe Route/large/prefill1024/fp16 launches 6 max_spill 0 metadata_sha256 153e27fdda2b230f
+PASS Route/large/prefill1024/fp16 {'geometry': 'large', 'kind': 'prefill', 'b': 1024, 'dt': 'fp16', 'active': 256, 'backend': 'fused', 'unique_bytes': 2566914048, 'launches': 6, 'spill': 0, 'max_rel': 1.3980681615066715e-05, 'us': 8112.356000310683, 'bw': 316.42029120784315, 'with_plan_us': 8990.487000119174}

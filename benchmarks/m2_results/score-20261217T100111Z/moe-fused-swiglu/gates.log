@@ -1,0 +1,246 @@
+Device Intel(R) Arc(TM) Pro B70 Graphics seed 20261217 backend moe-fused-swiglu
+probe moe-fused-swiglu/edge/edges61/bf16/gate_up launches 1 max_spill 0 metadata_sha256 eb1682b452d7165f
+ZE_METADATA spill=0 private=0 local=16384 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi16EEE
+probe moe-fused-swiglu/edge/edges61/bf16/down launches 1 max_spill 0 metadata_sha256 38b3b9a82fc53207
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi16EEE
+probe moe-fused-swiglu/edge/edges61/bf16/layer launches 6 max_spill 0 metadata_sha256 35d871c703cee933
+OK moe-fused-swiglu/edge/edges61/bf16 active 5 rows 61 max_rel_l2 3.597635256369358e-08
+probe moe-fused-swiglu/edge/edges61/fp16/gate_up launches 1 max_spill 0 metadata_sha256 f52c46634f4d08d9
+ZE_METADATA spill=0 private=0 local=16384 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi16EEE
+probe moe-fused-swiglu/edge/edges61/fp16/down launches 1 max_spill 0 metadata_sha256 25340fb11e5ee499
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi16EEE
+probe moe-fused-swiglu/edge/edges61/fp16/layer launches 6 max_spill 0 metadata_sha256 c59263371f8cddf6
+OK moe-fused-swiglu/edge/edges61/fp16 active 5 rows 61 max_rel_l2 3.502427261992125e-06
+probe moe-fused-swiglu/edge/single19/bf16/gate_up launches 1 max_spill 0 metadata_sha256 eb1682b452d7165f
+ZE_METADATA spill=0 private=0 local=16384 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi16EEE
+probe moe-fused-swiglu/edge/single19/bf16/down launches 1 max_spill 0 metadata_sha256 38b3b9a82fc53207
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi16EEE
+probe moe-fused-swiglu/edge/single19/bf16/layer launches 6 max_spill 0 metadata_sha256 35d871c703cee933
+OK moe-fused-swiglu/edge/single19/bf16 active 1 rows 19 max_rel_l2 2.6646068462810035e-08
+probe moe-fused-swiglu/edge/single19/fp16/gate_up launches 1 max_spill 0 metadata_sha256 f52c46634f4d08d9
+ZE_METADATA spill=0 private=0 local=16384 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi16EEE
+probe moe-fused-swiglu/edge/single19/fp16/down launches 1 max_spill 0 metadata_sha256 25340fb11e5ee499
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi16EEE
+probe moe-fused-swiglu/edge/single19/fp16/layer launches 6 max_spill 0 metadata_sha256 c59263371f8cddf6
+OK moe-fused-swiglu/edge/single19/fp16 active 1 rows 19 max_rel_l2 2.295465128554497e-05
+probe moe-fused-swiglu/edge/zero19/bf16/gate_up launches 1 max_spill 0 metadata_sha256 eb1682b452d7165f
+ZE_METADATA spill=0 private=0 local=16384 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi16EEE
+probe moe-fused-swiglu/edge/zero19/bf16/down launches 1 max_spill 0 metadata_sha256 38b3b9a82fc53207
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi16EEE
+probe moe-fused-swiglu/edge/zero19/bf16/layer launches 6 max_spill 0 metadata_sha256 35d871c703cee933
+OK moe-fused-swiglu/edge/zero19/bf16 active 10 rows 152 max_rel_l2 0.0
+probe moe-fused-swiglu/edge/zero19/fp16/gate_up launches 1 max_spill 0 metadata_sha256 f52c46634f4d08d9
+ZE_METADATA spill=0 private=0 local=16384 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi16EEE
+probe moe-fused-swiglu/edge/zero19/fp16/down launches 1 max_spill 0 metadata_sha256 25340fb11e5ee499
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi16EEE
+probe moe-fused-swiglu/edge/zero19/fp16/layer launches 6 max_spill 0 metadata_sha256 c59263371f8cddf6
+OK moe-fused-swiglu/edge/zero19/fp16 active 10 rows 152 max_rel_l2 0.0
+probe moe-fused-swiglu/small/decode1/bf16/gate_up launches 1 max_spill 0 metadata_sha256 635b87b2595a08ce
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi1EEE
+probe moe-fused-swiglu/small/decode1/bf16/down launches 1 max_spill 0 metadata_sha256 f335d301f3a9fce2
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi1EEE
+probe moe-fused-swiglu/small/decode1/bf16/layer launches 6 max_spill 0 metadata_sha256 5bea3a4f568d1573
+OK moe-fused-swiglu/small/decode1/bf16 active 8 rows 8 max_rel_l2 8.647074167811297e-08
+median_us moe-fused-swiglu/small/decode1/bf16 52.258000323490705 unique_GB/s 255.8334401860052
+probe moe-fused-swiglu/small/decode1/fp16/gate_up launches 1 max_spill 0 metadata_sha256 64717b7b4603b419
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi1EEE
+probe moe-fused-swiglu/small/decode1/fp16/down launches 1 max_spill 0 metadata_sha256 ad3bc5775e825146
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi1EEE
+probe moe-fused-swiglu/small/decode1/fp16/layer launches 6 max_spill 0 metadata_sha256 bbbcd10f66df6c4a
+OK moe-fused-swiglu/small/decode1/fp16 active 8 rows 8 max_rel_l2 1.0280313290422782e-05
+median_us moe-fused-swiglu/small/decode1/fp16 51.527999858080875 unique_GB/s 259.4578488748259
+probe moe-fused-swiglu/small/decode8/bf16/gate_up launches 1 max_spill 0 metadata_sha256 ac3c5133870f234f
+ZE_METADATA spill=0 private=0 local=2048 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi4EEE
+probe moe-fused-swiglu/small/decode8/bf16/down launches 1 max_spill 0 metadata_sha256 a1ea07b8f4adf493
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi4EEE
+probe moe-fused-swiglu/small/decode8/bf16/layer launches 6 max_spill 0 metadata_sha256 506ce1a44ceb7d82
+OK moe-fused-swiglu/small/decode8/bf16 active 37 rows 64 max_rel_l2 1.0809372952280683e-06
+median_us moe-fused-swiglu/small/decode8/bf16 144.34700005949708 unique_GB/s 428.3650922742664
+probe moe-fused-swiglu/small/decode8/fp16/gate_up launches 1 max_spill 0 metadata_sha256 271990fd24f7dd46
+ZE_METADATA spill=0 private=0 local=2048 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi4EEE
+probe moe-fused-swiglu/small/decode8/fp16/down launches 1 max_spill 0 metadata_sha256 a6b631d03dfebf54
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi4EEE
+probe moe-fused-swiglu/small/decode8/fp16/layer launches 6 max_spill 0 metadata_sha256 6b0a684d684a3ab8
+OK moe-fused-swiglu/small/decode8/fp16 active 37 rows 64 max_rel_l2 5.066359790362185e-06
+median_us moe-fused-swiglu/small/decode8/fp16 136.75599984708242 unique_GB/s 452.1426194765901
+probe moe-fused-swiglu/small/spec4/bf16/gate_up launches 1 max_spill 0 metadata_sha256 c3ec7ff9cff7ec83
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi4EEE
+probe moe-fused-swiglu/small/spec4/bf16/down launches 1 max_spill 0 metadata_sha256 dc321d3956848ed4
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb0ELi4EEE
+probe moe-fused-swiglu/small/spec4/bf16/layer launches 6 max_spill 0 metadata_sha256 db325a0b8f36e0e0
+OK moe-fused-swiglu/small/spec4/bf16 active 12 rows 32 max_rel_l2 4.355222699814476e-06
+probe moe-fused-swiglu/small/spec4/bf16/naive launches 25 max_spill 0 metadata_sha256 c8a127116030d2ad
+median_us moe-fused-swiglu/small/spec4/bf16 64.67700040957425 unique_GB/s 310.06410119525844
+probe moe-fused-swiglu/small/spec4/fp16/gate_up launches 1 max_spill 0 metadata_sha256 a5a56de71a4fc14d
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi4EEE
+probe moe-fused-swiglu/small/spec4/fp16/down launches 1 max_spill 0 metadata_sha256 04e0aaa19b25efe6
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb0ELi4EEE
+probe moe-fused-swiglu/small/spec4/fp16/layer launches 6 max_spill 0 metadata_sha256 03a56e10dcb6e813
+OK moe-fused-swiglu/small/spec4/fp16 active 12 rows 32 max_rel_l2 1.2916613741253968e-05
+probe moe-fused-swiglu/small/spec4/fp16/naive launches 25 max_spill 0 metadata_sha256 cb42bb56ef839543
+median_us moe-fused-swiglu/small/spec4/fp16 60.491000112961046 unique_GB/s 331.5206553462677
+probe moe-fused-swiglu/small/spec8/bf16/gate_up launches 1 max_spill 0 metadata_sha256 9319624aaecf3f5b
+ZE_METADATA spill=0 private=0 local=8192 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi8EEE
+probe moe-fused-swiglu/small/spec8/bf16/down launches 1 max_spill 0 metadata_sha256 c68e0cfd4ea2a47d
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi8EEE
+probe moe-fused-swiglu/small/spec8/bf16/layer launches 6 max_spill 0 metadata_sha256 dd482306b0a41367
+OK moe-fused-swiglu/small/spec8/bf16 active 21 rows 64 max_rel_l2 4.608935341821052e-06
+probe moe-fused-swiglu/small/spec8/bf16/naive launches 49 max_spill 0 metadata_sha256 8a1866698c482985
+median_us moe-fused-swiglu/small/spec8/bf16 92.82999963033944 unique_GB/s 378.0515796590623
+probe moe-fused-swiglu/small/spec8/fp16/gate_up launches 1 max_spill 0 metadata_sha256 10a9a9ad67c0c94d
+ZE_METADATA spill=0 private=0 local=8192 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi8EEE
+probe moe-fused-swiglu/small/spec8/fp16/down launches 1 max_spill 0 metadata_sha256 49e980b75cf8e20e
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi8EEE
+probe moe-fused-swiglu/small/spec8/fp16/layer launches 6 max_spill 0 metadata_sha256 2cc99fe215e489b1
+OK moe-fused-swiglu/small/spec8/fp16 active 21 rows 64 max_rel_l2 1.1955305126321036e-05
+probe moe-fused-swiglu/small/spec8/fp16/naive launches 49 max_spill 0 metadata_sha256 50ded826a634b898
+median_us moe-fused-swiglu/small/spec8/fp16 88.22299969324376 unique_GB/s 397.7934112649265
+probe moe-fused-swiglu/small/spec16/bf16/gate_up launches 1 max_spill 0 metadata_sha256 eb1682b452d7165f
+ZE_METADATA spill=0 private=0 local=16384 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi16EEE
+probe moe-fused-swiglu/small/spec16/bf16/down launches 1 max_spill 0 metadata_sha256 6802a92b68221a4f
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi16EEE
+probe moe-fused-swiglu/small/spec16/bf16/layer launches 6 max_spill 0 metadata_sha256 b97860c2aac0e2e8
+OK moe-fused-swiglu/small/spec16/bf16 active 29 rows 128 max_rel_l2 1.8551965013102745e-06
+probe moe-fused-swiglu/small/spec16/bf16/naive launches 97 max_spill 0 metadata_sha256 faf4910341e4fd76
+median_us moe-fused-swiglu/small/spec16/bf16 117.70699984481325 unique_GB/s 411.7331345110786
+probe moe-fused-swiglu/small/spec16/fp16/gate_up launches 1 max_spill 0 metadata_sha256 f52c46634f4d08d9
+ZE_METADATA spill=0 private=0 local=16384 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi16EEE
+probe moe-fused-swiglu/small/spec16/fp16/down launches 1 max_spill 0 metadata_sha256 00832dd611d00148
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi16EEE
+probe moe-fused-swiglu/small/spec16/fp16/layer launches 6 max_spill 0 metadata_sha256 0134fe486268ce17
+OK moe-fused-swiglu/small/spec16/fp16 active 29 rows 128 max_rel_l2 1.179864011646714e-05
+probe moe-fused-swiglu/small/spec16/fp16/naive launches 97 max_spill 0 metadata_sha256 94c7de0840446131
+median_us moe-fused-swiglu/small/spec16/fp16 114.98299954837421 unique_GB/s 421.487282383957
+probe moe-fused-swiglu/small/prefill256/bf16/gate_up launches 1 max_spill 0 metadata_sha256 2aa0fc4bf980dcdf
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb1ELb1ELi16EEE
+probe moe-fused-swiglu/small/prefill256/bf16/down launches 1 max_spill 0 metadata_sha256 6802a92b68221a4f
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi16EEE
+probe moe-fused-swiglu/small/prefill256/bf16/layer launches 6 max_spill 0 metadata_sha256 a77d4fb300786c1c
+OK moe-fused-swiglu/small/prefill256/bf16 active 64 rows 2048 max_rel_l2 5.3131145250517875e-05
+median_us moe-fused-swiglu/small/prefill256/bf16 524.5980000836425 unique_GB/s 203.8794505182006
+probe moe-fused-swiglu/small/prefill256/fp16/gate_up launches 1 max_spill 0 metadata_sha256 eb4cff9d0ac9018b
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb0ELb1ELi16EEE
+probe moe-fused-swiglu/small/prefill256/fp16/down launches 1 max_spill 0 metadata_sha256 00832dd611d00148
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi16EEE
+probe moe-fused-swiglu/small/prefill256/fp16/layer launches 6 max_spill 0 metadata_sha256 153e27fdda2b230f
+OK moe-fused-swiglu/small/prefill256/fp16 active 64 rows 2048 max_rel_l2 1.1919211829081178e-05
+median_us moe-fused-swiglu/small/prefill256/fp16 451.6589997365372 unique_GB/s 236.80420862285283
+probe moe-fused-swiglu/small/prefill1024/bf16/gate_up launches 1 max_spill 0 metadata_sha256 2aa0fc4bf980dcdf
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb1ELb1ELi16EEE
+probe moe-fused-swiglu/small/prefill1024/bf16/down launches 1 max_spill 0 metadata_sha256 6802a92b68221a4f
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi16EEE
+probe moe-fused-swiglu/small/prefill1024/bf16/layer launches 6 max_spill 0 metadata_sha256 a77d4fb300786c1c
+OK moe-fused-swiglu/small/prefill1024/bf16 active 64 rows 8192 max_rel_l2 1.948602766788099e-05
+median_us moe-fused-swiglu/small/prefill1024/bf16 1982.1800005956902 unique_GB/s 53.95814303840099
+probe moe-fused-swiglu/small/prefill1024/fp16/gate_up launches 1 max_spill 0 metadata_sha256 eb4cff9d0ac9018b
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb0ELb1ELi16EEE
+probe moe-fused-swiglu/small/prefill1024/fp16/down launches 1 max_spill 0 metadata_sha256 00832dd611d00148
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi16EEE
+probe moe-fused-swiglu/small/prefill1024/fp16/layer launches 6 max_spill 0 metadata_sha256 153e27fdda2b230f
+OK moe-fused-swiglu/small/prefill1024/fp16 active 64 rows 8192 max_rel_l2 1.103522845369298e-05
+median_us moe-fused-swiglu/small/prefill1024/fp16 1560.3450001435704 unique_GB/s 68.5455793367229
+probe moe-fused-swiglu/large/decode1/bf16/gate_up launches 1 max_spill 0 metadata_sha256 9e8150dc17016933
+ZE_METADATA spill=0 private=0 local=2048 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi1EEE
+probe moe-fused-swiglu/large/decode1/bf16/down launches 1 max_spill 0 metadata_sha256 c17f515f56c9b2f9
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi1EEE
+probe moe-fused-swiglu/large/decode1/bf16/layer launches 6 max_spill 0 metadata_sha256 85173d31a6cac3c2
+OK moe-fused-swiglu/large/decode1/bf16 active 8 rows 8 max_rel_l2 5.284763392410241e-05
+median_us moe-fused-swiglu/large/decode1/bf16 173.8520004437305 unique_GB/s 461.4043197389782
+probe moe-fused-swiglu/large/decode1/fp16/gate_up launches 1 max_spill 0 metadata_sha256 54ac4e2664aa1fbb
+ZE_METADATA spill=0 private=0 local=2048 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi1EEE
+probe moe-fused-swiglu/large/decode1/fp16/down launches 1 max_spill 0 metadata_sha256 520267364db1fd95
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi1EEE
+probe moe-fused-swiglu/large/decode1/fp16/layer launches 6 max_spill 0 metadata_sha256 e49897b5dc522c7e
+OK moe-fused-swiglu/large/decode1/fp16 active 8 rows 8 max_rel_l2 3.714685817612917e-06
+median_us moe-fused-swiglu/large/decode1/fp16 173.12999989371747 unique_GB/s 463.3285048763572
+probe moe-fused-swiglu/large/decode8/bf16/gate_up launches 1 max_spill 0 metadata_sha256 f628092ce9ac1fc9
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi4EEE
+probe moe-fused-swiglu/large/decode8/bf16/down launches 1 max_spill 0 metadata_sha256 a1ea07b8f4adf493
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi4EEE
+probe moe-fused-swiglu/large/decode8/bf16/layer launches 6 max_spill 0 metadata_sha256 6089f93e3a83299a
+OK moe-fused-swiglu/large/decode8/bf16 active 51 rows 64 max_rel_l2 3.903366450686008e-05
+median_us moe-fused-swiglu/large/decode8/bf16 921.9659996233531 unique_GB/s 554.659725205605
+probe moe-fused-swiglu/large/decode8/fp16/gate_up launches 1 max_spill 0 metadata_sha256 a52f2b91547e8125
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi4EEE
+probe moe-fused-swiglu/large/decode8/fp16/down launches 1 max_spill 0 metadata_sha256 a6b631d03dfebf54
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi4EEE
+probe moe-fused-swiglu/large/decode8/fp16/layer launches 6 max_spill 0 metadata_sha256 54b477be3827289e
+OK moe-fused-swiglu/large/decode8/fp16 active 51 rows 64 max_rel_l2 1.5299383449018933e-05
+median_us moe-fused-swiglu/large/decode8/fp16 938.1499994560727 unique_GB/s 545.0913055444119
+probe moe-fused-swiglu/large/spec4/bf16/gate_up launches 1 max_spill 0 metadata_sha256 c3ec7ff9cff7ec83
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi4EEE
+probe moe-fused-swiglu/large/spec4/bf16/down launches 1 max_spill 0 metadata_sha256 a1ea07b8f4adf493
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi4EEE
+probe moe-fused-swiglu/large/spec4/bf16/layer launches 6 max_spill 0 metadata_sha256 db612a0f24b0d737
+OK moe-fused-swiglu/large/spec4/bf16 active 14 rows 32 max_rel_l2 7.724796887487173e-06
+probe moe-fused-swiglu/large/spec4/bf16/naive launches 25 max_spill 0 metadata_sha256 32abdfaaa18a8d63
+median_us moe-fused-swiglu/large/spec4/bf16 277.3969999907422 unique_GB/s 506.0549032782797
+probe moe-fused-swiglu/large/spec4/fp16/gate_up launches 1 max_spill 0 metadata_sha256 a5a56de71a4fc14d
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi4EEE
+probe moe-fused-swiglu/large/spec4/fp16/down launches 1 max_spill 0 metadata_sha256 a6b631d03dfebf54
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi4EEE
+probe moe-fused-swiglu/large/spec4/fp16/layer launches 6 max_spill 0 metadata_sha256 66a176ea5dffe578
+OK moe-fused-swiglu/large/spec4/fp16 active 14 rows 32 max_rel_l2 8.046154107432812e-06
+probe moe-fused-swiglu/large/spec4/fp16/naive launches 25 max_spill 0 metadata_sha256 8c45cbd5c965663e
+median_us moe-fused-swiglu/large/spec4/fp16 273.05999992677243 unique_GB/s 514.0925512255392
+probe moe-fused-swiglu/large/spec8/bf16/gate_up launches 1 max_spill 0 metadata_sha256 37aa5f916f4d28e1
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi8EEE
+probe moe-fused-swiglu/large/spec8/bf16/down launches 1 max_spill 0 metadata_sha256 c68e0cfd4ea2a47d
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi8EEE
+probe moe-fused-swiglu/large/spec8/bf16/layer launches 6 max_spill 0 metadata_sha256 5653f0c3df3cebe2
+OK moe-fused-swiglu/large/spec8/bf16 active 22 rows 64 max_rel_l2 1.78342561412137e-05
+probe moe-fused-swiglu/large/spec8/bf16/naive launches 49 max_spill 0 metadata_sha256 42d5ee1e2b73d104
+median_us moe-fused-swiglu/large/spec8/bf16 430.07699969166424 unique_GB/s 512.9178639130921
+probe moe-fused-swiglu/large/spec8/fp16/gate_up launches 1 max_spill 0 metadata_sha256 df3099a4bfff673c
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi8EEE
+probe moe-fused-swiglu/large/spec8/fp16/down launches 1 max_spill 0 metadata_sha256 49e980b75cf8e20e
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi8EEE
+probe moe-fused-swiglu/large/spec8/fp16/layer launches 6 max_spill 0 metadata_sha256 91defe55ba3885c4
+OK moe-fused-swiglu/large/spec8/fp16 active 22 rows 64 max_rel_l2 1.1343471669533756e-05
+probe moe-fused-swiglu/large/spec8/fp16/naive launches 49 max_spill 0 metadata_sha256 7a9f1f498c97f08a
+median_us moe-fused-swiglu/large/spec8/fp16 423.7470002408372 unique_GB/s 520.5799117743016
+probe moe-fused-swiglu/large/spec16/bf16/gate_up launches 1 max_spill 0 metadata_sha256 2b01b46efe6b6341
+ZE_METADATA spill=0 private=0 local=8192 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb1ELb1ELi16EEE
+probe moe-fused-swiglu/large/spec16/bf16/down launches 1 max_spill 0 metadata_sha256 6802a92b68221a4f
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi16EEE
+probe moe-fused-swiglu/large/spec16/bf16/layer launches 6 max_spill 0 metadata_sha256 bc24bea5c8b41e9d
+OK moe-fused-swiglu/large/spec16/bf16 active 33 rows 128 max_rel_l2 2.9381235435721464e-05
+probe moe-fused-swiglu/large/spec16/bf16/naive launches 97 max_spill 0 metadata_sha256 e8863dbc6335139b
+median_us moe-fused-swiglu/large/spec16/bf16 633.3430001177476 unique_GB/s 522.4519161630942
+probe moe-fused-swiglu/large/spec16/fp16/gate_up launches 1 max_spill 0 metadata_sha256 caf7e7a46afd44e8
+ZE_METADATA spill=0 private=0 local=8192 simd=16 name=_ZTSN12_GLOBAL__N_113GroupedKernelILb0ELb1ELi16EEE
+probe moe-fused-swiglu/large/spec16/fp16/down launches 1 max_spill 0 metadata_sha256 00832dd611d00148
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi16EEE
+probe moe-fused-swiglu/large/spec16/fp16/layer launches 6 max_spill 0 metadata_sha256 3c122d2f1cd81892
+OK moe-fused-swiglu/large/spec16/fp16 active 33 rows 128 max_rel_l2 6.514134383905912e-06
+probe moe-fused-swiglu/large/spec16/fp16/naive launches 97 max_spill 0 metadata_sha256 097dc8c84a31816d
+median_us moe-fused-swiglu/large/spec16/fp16 606.9119999665418 unique_GB/s 545.2046820926948
+probe moe-fused-swiglu/large/prefill256/bf16/gate_up launches 1 max_spill 0 metadata_sha256 2aa0fc4bf980dcdf
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb1ELb1ELi16EEE
+probe moe-fused-swiglu/large/prefill256/bf16/down launches 1 max_spill 0 metadata_sha256 6802a92b68221a4f
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi16EEE
+probe moe-fused-swiglu/large/prefill256/bf16/layer launches 6 max_spill 0 metadata_sha256 a77d4fb300786c1c
+OK moe-fused-swiglu/large/prefill256/bf16 active 244 rows 2048 max_rel_l2 4.199459726805799e-05
+median_us moe-fused-swiglu/large/prefill256/bf16 5584.245999671111 unique_GB/s 438.12359844893905
+probe moe-fused-swiglu/large/prefill256/fp16/gate_up launches 1 max_spill 0 metadata_sha256 eb4cff9d0ac9018b
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb0ELb1ELi16EEE
+probe moe-fused-swiglu/large/prefill256/fp16/down launches 1 max_spill 0 metadata_sha256 00832dd611d00148
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi16EEE
+probe moe-fused-swiglu/large/prefill256/fp16/layer launches 6 max_spill 0 metadata_sha256 153e27fdda2b230f
+OK moe-fused-swiglu/large/prefill256/fp16 active 244 rows 2048 max_rel_l2 1.4650498087576125e-05
+median_us moe-fused-swiglu/large/prefill256/fp16 5384.715999753098 unique_GB/s 454.35821538446635
+probe moe-fused-swiglu/large/prefill1024/bf16/gate_up launches 1 max_spill 0 metadata_sha256 2aa0fc4bf980dcdf
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb1ELb1ELi16EEE
+probe moe-fused-swiglu/large/prefill1024/bf16/down launches 1 max_spill 0 metadata_sha256 6802a92b68221a4f
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb1ELb0ELi16EEE
+probe moe-fused-swiglu/large/prefill1024/bf16/layer launches 6 max_spill 0 metadata_sha256 a77d4fb300786c1c
+OK moe-fused-swiglu/large/prefill1024/bf16 active 256 rows 8192 max_rel_l2 2.893025884986855e-05
+median_us moe-fused-swiglu/large/prefill1024/bf16 10499.155000616156 unique_GB/s 244.48767999418595
+probe moe-fused-swiglu/large/prefill1024/fp16/gate_up launches 1 max_spill 0 metadata_sha256 eb4cff9d0ac9018b
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb0ELb1ELi16EEE
+probe moe-fused-swiglu/large/prefill1024/fp16/down launches 1 max_spill 0 metadata_sha256 00832dd611d00148
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_112DirectKernelILb0ELb0ELi16EEE
+probe moe-fused-swiglu/large/prefill1024/fp16/layer launches 6 max_spill 0 metadata_sha256 153e27fdda2b230f
+OK moe-fused-swiglu/large/prefill1024/fp16 active 256 rows 8192 max_rel_l2 1.587922452017665e-05
+median_us moe-fused-swiglu/large/prefill1024/fp16 8129.652999741666 unique_GB/s 315.7470617849948
+PASS moe-fused-swiglu 28 full cases

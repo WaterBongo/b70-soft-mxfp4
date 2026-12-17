@@ -1,0 +1,57 @@
+seed 30569380 full-output validation
+probe Route/small/decode1/bf16 launches 6 max_spill 0 metadata_sha256 5bea3a4f568d1573
+PASS Route/small/decode1/bf16 {'geometry': 'small', 'kind': 'decode', 'b': 1, 'dt': 'bf16', 'active': 8, 'backend': 'fused', 'unique_bytes': 13369344, 'launches': 6, 'spill': 0, 'max_rel': 1.1400378951975654e-07}
+probe Route/small/decode1/fp16 launches 6 max_spill 0 metadata_sha256 bbbcd10f66df6c4a
+PASS Route/small/decode1/fp16 {'geometry': 'small', 'kind': 'decode', 'b': 1, 'dt': 'fp16', 'active': 8, 'backend': 'fused', 'unique_bytes': 13369344, 'launches': 6, 'spill': 0, 'max_rel': 2.1409794044302544e-06}
+probe Route/small/decode8/bf16 launches 6 max_spill 0 metadata_sha256 506ce1a44ceb7d82
+PASS Route/small/decode8/bf16 {'geometry': 'small', 'kind': 'decode', 'b': 8, 'dt': 'bf16', 'active': 36, 'backend': 'fused', 'unique_bytes': 60162048, 'launches': 6, 'spill': 0, 'max_rel': 4.022403572889743e-06}
+probe Route/small/decode8/fp16 launches 6 max_spill 0 metadata_sha256 6b0a684d684a3ab8
+PASS Route/small/decode8/fp16 {'geometry': 'small', 'kind': 'decode', 'b': 8, 'dt': 'fp16', 'active': 36, 'backend': 'fused', 'unique_bytes': 60162048, 'launches': 6, 'spill': 0, 'max_rel': 4.158608248872042e-07}
+probe Route/small/spec4/bf16 launches 6 max_spill 0 metadata_sha256 db325a0b8f36e0e0
+PASS Route/small/spec4/bf16 {'geometry': 'small', 'kind': 'spec', 'b': 4, 'dt': 'bf16', 'active': 14, 'backend': 'fused', 'unique_bytes': 23396352, 'launches': 6, 'spill': 0, 'max_rel': 1.0695031704699431e-07}
+probe Route/small/spec4/fp16 launches 6 max_spill 0 metadata_sha256 03a56e10dcb6e813
+PASS Route/small/spec4/fp16 {'geometry': 'small', 'kind': 'spec', 'b': 4, 'dt': 'fp16', 'active': 14, 'backend': 'fused', 'unique_bytes': 23396352, 'launches': 6, 'spill': 0, 'max_rel': 7.145163635868812e-06}
+probe Route/small/spec8/bf16 launches 6 max_spill 0 metadata_sha256 dd482306b0a41367
+PASS Route/small/spec8/bf16 {'geometry': 'small', 'kind': 'spec', 'b': 8, 'dt': 'bf16', 'active': 19, 'backend': 'fused', 'unique_bytes': 31752192, 'launches': 6, 'spill': 0, 'max_rel': 5.144539159118722e-07}
+probe Route/small/spec8/fp16 launches 6 max_spill 0 metadata_sha256 2cc99fe215e489b1
+PASS Route/small/spec8/fp16 {'geometry': 'small', 'kind': 'spec', 'b': 8, 'dt': 'fp16', 'active': 19, 'backend': 'fused', 'unique_bytes': 31752192, 'launches': 6, 'spill': 0, 'max_rel': 7.950874874040892e-07}
+probe Route/small/spec16/bf16 launches 6 max_spill 0 metadata_sha256 b97860c2aac0e2e8
+PASS Route/small/spec16/bf16 {'geometry': 'small', 'kind': 'spec', 'b': 16, 'dt': 'bf16', 'active': 26, 'backend': 'fused', 'unique_bytes': 43450368, 'launches': 6, 'spill': 0, 'max_rel': 5.100864655105397e-07}
+probe Route/small/spec16/fp16 launches 6 max_spill 0 metadata_sha256 0134fe486268ce17
+PASS Route/small/spec16/fp16 {'geometry': 'small', 'kind': 'spec', 'b': 16, 'dt': 'fp16', 'active': 26, 'backend': 'fused', 'unique_bytes': 43450368, 'launches': 6, 'spill': 0, 'max_rel': 7.142445610952564e-06}
+probe Route/small/prefill256/bf16 launches 9 max_spill 0 metadata_sha256 770cf8d5bc98e177
+PASS Route/small/prefill256/bf16 {'geometry': 'small', 'kind': 'prefill', 'b': 256, 'dt': 'bf16', 'active': 64, 'backend': 'bucketed', 'unique_bytes': 106954752, 'launches': 9, 'spill': 0, 'max_rel': 3.025951809831895e-05}
+probe Route/small/prefill256/fp16 launches 6 max_spill 0 metadata_sha256 153e27fdda2b230f
+PASS Route/small/prefill256/fp16 {'geometry': 'small', 'kind': 'prefill', 'b': 256, 'dt': 'fp16', 'active': 64, 'backend': 'fused', 'unique_bytes': 106954752, 'launches': 6, 'spill': 0, 'max_rel': 8.334005542565137e-06}
+probe Route/small/prefill1024/bf16 launches 9 max_spill 0 metadata_sha256 770cf8d5bc98e177
+PASS Route/small/prefill1024/bf16 {'geometry': 'small', 'kind': 'prefill', 'b': 1024, 'dt': 'bf16', 'active': 64, 'backend': 'bucketed', 'unique_bytes': 106954752, 'launches': 9, 'spill': 0, 'max_rel': 2.0488183508859947e-05}
+probe Route/small/prefill1024/fp16 launches 6 max_spill 0 metadata_sha256 153e27fdda2b230f
+PASS Route/small/prefill1024/fp16 {'geometry': 'small', 'kind': 'prefill', 'b': 1024, 'dt': 'fp16', 'active': 64, 'backend': 'fused', 'unique_bytes': 106954752, 'launches': 6, 'spill': 0, 'max_rel': 1.2119234270357993e-05}
+probe Route/large/decode1/bf16 launches 6 max_spill 0 metadata_sha256 85173d31a6cac3c2
+PASS Route/large/decode1/bf16 {'geometry': 'large', 'kind': 'decode', 'b': 1, 'dt': 'bf16', 'active': 8, 'backend': 'fused', 'unique_bytes': 80216064, 'launches': 6, 'spill': 0, 'max_rel': 1.3739752091623814e-07}
+probe Route/large/decode1/fp16 launches 6 max_spill 0 metadata_sha256 e49897b5dc522c7e
+PASS Route/large/decode1/fp16 {'geometry': 'large', 'kind': 'decode', 'b': 1, 'dt': 'fp16', 'active': 8, 'backend': 'fused', 'unique_bytes': 80216064, 'launches': 6, 'spill': 0, 'max_rel': 4.754207566293189e-06}
+probe Route/large/decode8/bf16 launches 6 max_spill 0 metadata_sha256 6089f93e3a83299a
+PASS Route/large/decode8/bf16 {'geometry': 'large', 'kind': 'decode', 'b': 8, 'dt': 'bf16', 'active': 51, 'backend': 'fused', 'unique_bytes': 511377408, 'launches': 6, 'spill': 0, 'max_rel': 1.834592694649473e-05}
+probe Route/large/decode8/fp16 launches 6 max_spill 0 metadata_sha256 54b477be3827289e
+PASS Route/large/decode8/fp16 {'geometry': 'large', 'kind': 'decode', 'b': 8, 'dt': 'fp16', 'active': 51, 'backend': 'fused', 'unique_bytes': 511377408, 'launches': 6, 'spill': 0, 'max_rel': 7.93908111518249e-06}
+probe Route/large/spec4/bf16 launches 6 max_spill 0 metadata_sha256 db612a0f24b0d737
+PASS Route/large/spec4/bf16 {'geometry': 'large', 'kind': 'spec', 'b': 4, 'dt': 'bf16', 'active': 14, 'backend': 'fused', 'unique_bytes': 140378112, 'launches': 6, 'spill': 0, 'max_rel': 1.565116463098093e-06}
+probe Route/large/spec4/fp16 launches 6 max_spill 0 metadata_sha256 66a176ea5dffe578
+PASS Route/large/spec4/fp16 {'geometry': 'large', 'kind': 'spec', 'b': 4, 'dt': 'fp16', 'active': 14, 'backend': 'fused', 'unique_bytes': 140378112, 'launches': 6, 'spill': 0, 'max_rel': 6.301003850239795e-06}
+probe Route/large/spec8/bf16 launches 6 max_spill 0 metadata_sha256 5653f0c3df3cebe2
+PASS Route/large/spec8/bf16 {'geometry': 'large', 'kind': 'spec', 'b': 8, 'dt': 'bf16', 'active': 22, 'backend': 'fused', 'unique_bytes': 220594176, 'launches': 6, 'spill': 0, 'max_rel': 3.1741576549393358e-06}
+probe Route/large/spec8/fp16 launches 6 max_spill 0 metadata_sha256 91defe55ba3885c4
+PASS Route/large/spec8/fp16 {'geometry': 'large', 'kind': 'spec', 'b': 8, 'dt': 'fp16', 'active': 22, 'backend': 'fused', 'unique_bytes': 220594176, 'launches': 6, 'spill': 0, 'max_rel': 1.1742319657059852e-05}
+probe Route/large/spec16/bf16 launches 6 max_spill 0 metadata_sha256 bc24bea5c8b41e9d
+PASS Route/large/spec16/bf16 {'geometry': 'large', 'kind': 'spec', 'b': 16, 'dt': 'bf16', 'active': 36, 'backend': 'fused', 'unique_bytes': 360972288, 'launches': 6, 'spill': 0, 'max_rel': 5.700432211597217e-06}
+probe Route/large/spec16/fp16 launches 6 max_spill 0 metadata_sha256 3c122d2f1cd81892
+PASS Route/large/spec16/fp16 {'geometry': 'large', 'kind': 'spec', 'b': 16, 'dt': 'fp16', 'active': 36, 'backend': 'fused', 'unique_bytes': 360972288, 'launches': 6, 'spill': 0, 'max_rel': 9.527812835585792e-06}
+probe Route/large/prefill256/bf16 launches 9 max_spill 0 metadata_sha256 770cf8d5bc98e177
+PASS Route/large/prefill256/bf16 {'geometry': 'large', 'kind': 'prefill', 'b': 256, 'dt': 'bf16', 'active': 246, 'backend': 'bucketed', 'unique_bytes': 2466643968, 'launches': 9, 'spill': 0, 'max_rel': 1.0668346476450097e-05}
+probe Route/large/prefill256/fp16 launches 6 max_spill 0 metadata_sha256 153e27fdda2b230f
+PASS Route/large/prefill256/fp16 {'geometry': 'large', 'kind': 'prefill', 'b': 256, 'dt': 'fp16', 'active': 246, 'backend': 'fused', 'unique_bytes': 2466643968, 'launches': 6, 'spill': 0, 'max_rel': 1.2297475223022047e-05}
+probe Route/large/prefill1024/bf16 launches 9 max_spill 0 metadata_sha256 770cf8d5bc98e177
+PASS Route/large/prefill1024/bf16 {'geometry': 'large', 'kind': 'prefill', 'b': 1024, 'dt': 'bf16', 'active': 255, 'backend': 'bucketed', 'unique_bytes': 2556887040, 'launches': 9, 'spill': 0, 'max_rel': 2.216985922132153e-05}
+probe Route/large/prefill1024/fp16 launches 6 max_spill 0 metadata_sha256 153e27fdda2b230f
+PASS Route/large/prefill1024/fp16 {'geometry': 'large', 'kind': 'prefill', 'b': 1024, 'dt': 'fp16', 'active': 255, 'backend': 'fused', 'unique_bytes': 2556887040, 'launches': 6, 'spill': 0, 'max_rel': 1.4037681467016228e-05}
