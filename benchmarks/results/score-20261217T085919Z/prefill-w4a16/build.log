@@ -1,0 +1,25 @@
+csrc/prefill.cpp:81:24: warning: AVX vector return of type 'u16x16' (vector of 16 'unsigned short' values) without 'avx' enabled changes the ABI [-Wpsabi]
+   81 |         u16x16 block = __builtin_IB_subgroup_block_read_flat_u16_m8k16v2(
+      |                        ^
+csrc/prefill.cpp:87:17: warning: AVX vector argument of type 'i32x8' (vector of 8 'int' values) without 'avx' enabled changes the ABI [-Wpsabi]
+   87 |           tmp = intel_sub_group_bf16_bf16_matrix_mad_k16(a0, b0, tmp);
+      |                 ^
+csrc/prefill.cpp:88:17: warning: AVX vector argument of type 'i32x8' (vector of 8 'int' values) without 'avx' enabled changes the ABI [-Wpsabi]
+   88 |           tmp = intel_sub_group_bf16_bf16_matrix_mad_k16(a1, b1, tmp);
+      |                 ^
+csrc/prefill.cpp:81:24: warning: AVX vector return of type 'u16x16' (vector of 16 'unsigned short' values) without 'avx' enabled changes the ABI [-Wpsabi]
+   81 |         u16x16 block = __builtin_IB_subgroup_block_read_flat_u16_m8k16v2(
+      |                        ^
+csrc/prefill.cpp:90:17: warning: AVX vector argument of type 'i32x8' (vector of 8 'int' values) without 'avx' enabled changes the ABI [-Wpsabi]
+   90 |           tmp = intel_sub_group_f16_f16_matrix_mad_k16(a0, b0, tmp);
+      |                 ^
+csrc/prefill.cpp:91:17: warning: AVX vector argument of type 'i32x8' (vector of 8 'int' values) without 'avx' enabled changes the ABI [-Wpsabi]
+   91 |           tmp = intel_sub_group_f16_f16_matrix_mad_k16(a1, b1, tmp);
+      |                 ^
+6 warnings generated.
+warning: Undefined function _Z38intel_sub_group_f16_f16_matrix_mad_k16Dv8_sDv8_iDv8_f found in /tmp/icpx-b4ba52bdf1/binding-1baa0e.bc. This may result in runtime errors.
+warning: Undefined function _Z40intel_sub_group_bf16_bf16_matrix_mad_k16Dv8_sDv8_iDv8_f found in /tmp/icpx-b4ba52bdf1/binding-1baa0e.bc. This may result in runtime errors.
+Compilation from IR - skipping loading of FCL
+Build succeeded.
+Compilation from IR - skipping loading of FCL
+Build succeeded.

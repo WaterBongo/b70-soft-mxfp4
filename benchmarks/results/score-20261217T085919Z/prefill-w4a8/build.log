@@ -1,0 +1,10 @@
+csrc/int8.cpp:64:28: warning: AVX vector argument of type 'int8v' (vector of 8 'int' values) without 'avx' enabled changes the ABI [-Wpsabi]
+   64 |                 auto dot = intel_sub_group_i8_i8_matrix_mad_k32(
+      |                            ^
+csrc/int8.cpp:30:12: warning: AVX vector return of type 'std::enable_if_t<sizeof(int __attribute__((ext_vector_type(8)))) == sizeof(signed char __attribute__((ext_vector_type(32)))) && std::is_trivially_copyable<signed char __attribute__((ext_vector_type(32)))>::value && std::is_trivially_copyable<int __attribute__((ext_vector_type(8)))>::value, int __attribute__((ext_vector_type(8)))>' (aka 'int __attribute__((ext_vector_type(8)))') without 'avx' enabled changes the ABI [-Wpsabi]
+   30 |     return sycl::bit_cast<int8v>(bytes);
+      |            ^
+2 warnings generated.
+warning: Undefined function _Z36intel_sub_group_i8_i8_matrix_mad_k32Dv8_sDv8_iS0_ found in /tmp/icpx-530c0947b4/binding-3bf69d.bc. This may result in runtime errors.
+Compilation from IR - skipping loading of FCL
+Build succeeded.

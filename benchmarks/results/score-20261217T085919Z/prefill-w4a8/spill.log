@@ -1,0 +1,10 @@
+probe torch.int8 32 4096 14336
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSZ4int8RN4sycl3_V15queueEPKvPKhS6_PviiiiEUlNS0_7nd_itemILi1EEEE_
+probe torch.int8 64 8192 8192
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSZ4int8RN4sycl3_V15queueEPKvPKhS6_PviiiiEUlNS0_7nd_itemILi1EEEE_
+probe torch.int8 256 4096 14336
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSZ4int8RN4sycl3_V15queueEPKvPKhS6_PviiiiEUlNS0_7nd_itemILi1EEEE_
+probe torch.int8 512 8192 8192
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSZ4int8RN4sycl3_V15queueEPKvPKhS6_PviiiiEUlNS0_7nd_itemILi1EEEE_
+probe torch.int8 2048 4096 4096
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSZ4int8RN4sycl3_V15queueEPKvPKhS6_PviiiiEUlNS0_7nd_itemILi1EEEE_

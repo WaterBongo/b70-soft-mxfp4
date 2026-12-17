@@ -1,0 +1,97 @@
+device=Intel(R) Arc(TM) Pro B70 Graphics torch=2.16.0+xpu direct oneDNN=3.13.2
+dispatch onemkl_bf16 m=1 n=4096 k=4096
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=bgemm_nocopy_nn_64x8_2x8x2
+dispatch torch_bf16 m=1 n=4096 k=4096
+ZE_METADATA spill=0 private=0 local=8 simd=16 name=gemm_kernel
+dispatch onednn_bf16 m=1 n=4096 k=4096
+ZE_METADATA spill=0 private=0 local=8 simd=16 name=gemm_kernel
+dispatch onednn_int8 m=1 n=4096 k=4096
+ZE_METADATA spill=0 private=0 local=8 simd=16 name=gemm_kernel
+dispatch onemkl_bf16 m=1 n=4096 k=14336
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=bgemm_nocopy_nn_64x8_2x8x2
+dispatch torch_bf16 m=1 n=4096 k=14336
+ZE_METADATA spill=0 private=0 local=8 simd=16 name=gemm_kernel
+dispatch onednn_bf16 m=1 n=4096 k=14336
+ZE_METADATA spill=0 private=0 local=8 simd=16 name=gemm_kernel
+dispatch onednn_int8 m=1 n=4096 k=14336
+ZE_METADATA spill=0 private=0 local=8 simd=16 name=gemm_kernel
+dispatch onemkl_bf16 m=1 n=8192 k=28672
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=bgemm_nocopy_nn_64x8_2x8x2
+dispatch torch_bf16 m=1 n=8192 k=28672
+ZE_METADATA spill=0 private=0 local=8 simd=16 name=gemm_kernel
+dispatch onednn_bf16 m=1 n=8192 k=28672
+ZE_METADATA spill=0 private=0 local=8 simd=16 name=gemm_kernel
+dispatch onednn_int8 m=1 n=8192 k=28672
+ZE_METADATA spill=0 private=0 local=8 simd=16 name=gemm_kernel
+dispatch onemkl_bf16 m=8 n=4096 k=4096
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=bgemm_nocopy_nn_64x8_2x8x2
+dispatch torch_bf16 m=8 n=4096 k=4096
+ZE_METADATA spill=0 private=0 local=8 simd=16 name=gemm_kernel
+dispatch onednn_bf16 m=8 n=4096 k=4096
+ZE_METADATA spill=0 private=0 local=8 simd=16 name=gemm_kernel
+dispatch onednn_int8 m=8 n=4096 k=4096
+ZE_METADATA spill=0 private=0 local=8 simd=16 name=gemm_kernel
+dispatch onemkl_bf16 m=8 n=8192 k=28672
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=bgemm_nocopy_nn_64x8_2x8x2
+dispatch torch_bf16 m=8 n=8192 k=28672
+ZE_METADATA spill=0 private=0 local=8 simd=16 name=gemm_kernel
+dispatch onednn_bf16 m=8 n=8192 k=28672
+ZE_METADATA spill=0 private=0 local=8 simd=16 name=gemm_kernel
+dispatch onednn_int8 m=8 n=8192 k=28672
+ZE_METADATA spill=0 private=0 local=8 simd=16 name=gemm_kernel
+dispatch onemkl_bf16 m=16 n=4096 k=14336
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=bgemm_nocopy_nn_64x8_2x8x2
+dispatch torch_bf16 m=16 n=4096 k=14336
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=gemm_kernel
+dispatch onednn_bf16 m=16 n=4096 k=14336
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=gemm_kernel
+dispatch onednn_int8 m=16 n=4096 k=14336
+ZE_METADATA spill=0 private=0 local=131072 simd=16 name=gemm_kernel
+dispatch onemkl_bf16 m=16 n=8192 k=28672
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=bgemm_nocopy_nn_64x8_2x8x2
+dispatch torch_bf16 m=16 n=8192 k=28672
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=gemm_kernel
+dispatch onednn_bf16 m=16 n=8192 k=28672
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=gemm_kernel
+dispatch onednn_int8 m=16 n=8192 k=28672
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=gemm_kernel
+dispatch onemkl_bf16 m=32 n=4096 k=14336
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=bgemm_nocopy_nn_64x8_2x8x2
+dispatch torch_bf16 m=32 n=4096 k=14336
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=gemm_kernel
+dispatch onednn_bf16 m=32 n=4096 k=14336
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=gemm_kernel
+dispatch onednn_int8 m=32 n=4096 k=14336
+ZE_METADATA spill=0 private=0 local=131072 simd=16 name=gemm_kernel
+dispatch onemkl_bf16 m=64 n=8192 k=8192
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=bgemm_nocopy_nn_64x8_2x8x2
+dispatch torch_bf16 m=64 n=8192 k=8192
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=gemm_kernel
+dispatch onednn_bf16 m=64 n=8192 k=8192
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=gemm_kernel
+dispatch onednn_int8 m=64 n=8192 k=8192
+ZE_METADATA spill=0 private=0 local=65536 simd=16 name=gemm_kernel
+dispatch onemkl_bf16 m=256 n=4096 k=14336
+ZE_METADATA spill=0 private=0 local=131072 simd=16 name=bgemm_nocopy_nn_64x32_4x4x2
+dispatch torch_bf16 m=256 n=4096 k=14336
+ZE_METADATA spill=0 private=0 local=131072 simd=16 name=gemm_kernel
+dispatch onednn_bf16 m=256 n=4096 k=14336
+ZE_METADATA spill=0 private=0 local=131072 simd=16 name=gemm_kernel
+dispatch onednn_int8 m=256 n=4096 k=14336
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=gemm_kernel
+dispatch onemkl_bf16 m=512 n=8192 k=8192
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=bgemm_nocopy_nn_64x32_4x8
+dispatch torch_bf16 m=512 n=8192 k=8192
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=gemm_kernel
+dispatch onednn_bf16 m=512 n=8192 k=8192
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=gemm_kernel
+dispatch onednn_int8 m=512 n=8192 k=8192
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=gemm_kernel
+dispatch onemkl_bf16 m=2048 n=4096 k=4096
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=bgemm_nocopy_nn_64x32_4x8
+dispatch torch_bf16 m=2048 n=4096 k=4096
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=gemm_kernel
+dispatch onednn_bf16 m=2048 n=4096 k=4096
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=gemm_kernel
+dispatch onednn_int8 m=2048 n=4096 k=4096
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=gemm_kernel

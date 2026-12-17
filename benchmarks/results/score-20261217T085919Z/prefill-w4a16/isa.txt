@@ -1,0 +1,6 @@
+//.kernel _ZTSZN12_GLOBAL__N_13runILb0ELi32EEEvRN4sycl3_V15queueEPKvPKhS8_PviiiEUlNS2_7nd_itemILi2EEEE_
+//.thread_config numGRF=256, numAcc=8, numSWSB=32
+//.instCount 836
+//.kernel _ZTSZN12_GLOBAL__N_13runILb1ELi32EEEvRN4sycl3_V15queueEPKvPKhS8_PviiiEUlNS2_7nd_itemILi2EEEE_
+//.thread_config numGRF=256, numAcc=8, numSWSB=32
+//.instCount 836

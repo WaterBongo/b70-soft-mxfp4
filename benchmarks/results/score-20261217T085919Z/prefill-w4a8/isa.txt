@@ -1,0 +1,3 @@
+//.kernel _ZTSZ4int8RN4sycl3_V15queueEPKvPKhS6_PviiiiEUlNS0_7nd_itemILi1EEEE_
+//.thread_config numGRF=256, numAcc=8, numSWSB=32
+//.instCount 875

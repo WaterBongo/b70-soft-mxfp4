@@ -1,0 +1,8 @@
+[Gate 1 VERIFIER] ALL 9 MXFP4 (torch.bfloat16) cases PASSED (rel_l2 <= 0.001)
+[Gate 1 VERIFIER] ALL 9 MXFP4 (torch.float16) cases PASSED (rel_l2 <= 0.001)
+Additional full oracle, zero and reuse checks passed dtype=torch.int8 seed=2964712729
+32x4096x14336 torch.int8 332.470 us 96.785 GB/s 11.304 T/s 0.634x
+64x8192x8192 torch.int8 202.485 us 189.017 GB/s 42.423 T/s 1.208x
+256x4096x14336 torch.int8 659.591 us 59.218 GB/s 45.581 T/s 0.419x
+512x8192x8192 torch.int8 1496.910 us 37.827 GB/s 45.908 T/s 0.335x
+2048x4096x4096 torch.int8 1320.855 us 38.502 GB/s 52.027 T/s 0.307x
