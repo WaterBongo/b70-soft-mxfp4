@@ -1,0 +1,50 @@
+8fec8b371143956f01520bd606c42ac600e93f1c
+verifier/mxfp4_verifier.py: OK
+verifier/m2_moe_verifier.py: OK
+verifier/m2_baselines.py: OK
+verifier/mxfp4_verifier.py: OK
+verifier/m2b_offload.py: OK
+verifier/m2b_trace.cpp: OK
+verifier/m2b_pcie.py: OK
+verifier/m2_moe_verifier.py: OK
+verifier/m2_baselines.py: OK
+verifier/mxfp4_verifier.py: OK
+verifier/m3_model_verifier.py: OK
+verifier/m3_timing.py: OK
+verifier/M3_MODEL.sha256: OK
+verifier/M2B_VERIFIER.sha256: OK
+GT0 idle residency before run 99.8%
+..F..................................................................... [ 90%]
+........                                                                 [100%]
+=================================== FAILURES ===================================
+_____________________ test_real_cache_rewind_and_lifetime ______________________
+
+    @pytest.mark.skipif(not (DEFAULT_MODEL / "config.json").is_file(), reason="requires M3 checkpoint")
+    def test_real_cache_rewind_and_lifetime():
+        model = Model(DEFAULT_MODEL)
+        model.allocate(1, 8)
+        ids = torch.tensor([[151644, 872, 198, 9707]], device="xpu")
+        ptrs = [(l.keys.data_ptr(), l.values.data_ptr()) for l in model.layers]
+        y = model.forward(ids)
+        snap = y.clone()
+        model.forward(ids)
+        assert model.position == 8
+        with pytest.raises(ValueError):
+            model.forward(ids)
+        assert model.position == 8
+        model.reset()
+        with pytest.raises(ValueError):
+            model.forward(ids.int())
+        with torch.xpu.stream(torch.xpu.Stream()), pytest.raises(RuntimeError):
+            model.forward(ids)
+        with torch.autocast(device_type="xpu", dtype=torch.bfloat16), pytest.raises(ValueError):
+            model.forward(ids)
+        assert model.position == 0
+        for layer in model.layers:
+>           layer.keys.fill_(float("nan"))
+E           RuntimeError: Inplace update to inference tensor outside InferenceMode is not allowed.You can make a clone to get a normal tensor before doing inplace update.See https://github.com/pytorch/rfcs/pull/17 for more details.
+
+tests/test_infer.py:76: RuntimeError
+=========================== short test summary info ============================
+FAILED tests/test_infer.py::test_real_cache_rewind_and_lifetime - RuntimeErro...
+1 failed, 79 passed in 8.10s

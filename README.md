@@ -4,6 +4,48 @@ This is an inference-only PyTorch XPU extension for a single Xe2 B70. It compute
 
 **M1 dense tuning closed at `m1-done` with open follow-ups.** See the [selection and numerical audit](benchmarks/m1_audit.md). W4A16 passed the full-output checks. Native INT8 is experimental and missed the FP32 elementwise tolerance on some large matrices. INT8 performance figures are provisional.
 
+## Real model inference (M3)
+
+[Measurements](benchmarks/m3_report.md) and [verification notes](benchmarks/m3_audit.md) cover the 48-layer Intel AutoRound Qwen3-30B-A3B-Instruct-2507 mixed checkpoint. Run on the B70 from `~/b70-mxfp4` with the M2-B native extensions and the vendor reference already built. The Mac checkout holds source and reports. The ignored `models/` directory stays on the B70.
+
+```bash
+cd ~/b70-mxfp4
+source ./env.sh
+scripts/m3_setup.sh
+scripts/build_infer.sh
+python -m mxfp4_infer --prompt "Write a Python function that finds the largest odd integer in a list."
+python -m mxfp4_infer --offload --cache-slots 16 --prompt "What is 37 minus 12 plus 3 times 8?"
+python -m mxfp4_infer --examples --max-new-tokens 128 --output build/examples.json
+```
+
+The setup script pins only the added dependencies and checks the exact checkpoint revision against the frozen file hashes. A custom `--model` takes a local checkpoint directory. Use `--tools functions.json` with a prompt to supply an array of function schemas. The CLI prints the generated call without executing it. Generation is greedy. A fixed token budget avoids host reads during resident decode. Output is trimmed at the first EOS after the device completes. Saved JSON includes the raw token trace.
+
+```python
+from pathlib import Path
+import torch
+from mxfp4_infer import Model
+
+root = Path.home() / "b70-mxfp4/models/Qwen3-30B-A3B-Instruct-2507-MXFP4-Mixed-CT-AutoRound"
+model = Model(root)  # or Model(root, offload=True, cache_slots=16)
+model.allocate(batch=1, capacity=256)
+ids = torch.tensor([[151644, 872, 198, 9707, 151645, 198, 151644, 77091, 198]], device="xpu")
+for step in range(16):
+    logits = model.forward(ids)
+    ids = logits.argmax(dim=-1, keepdim=True)
+torch.xpu.synchronize()
+model.reset()
+```
+
+Use one stream on XPU 0 from construction through inference. Input IDs are lockstep, equal-length rows of int64 tokens with no padding mask. A forward call accepts an initial prompt, one decode token or a contiguous suffix, and returns independent FP32 last-token logits. Allocate once before the first call. Reset rewinds the position for an unrelated batch and retains the expert cache. A new allocation changes capacity. Disable autocast. The runner implements BF16 activations and weight-only inference. MXFP8 attention weights expand to BF16 once. The reusable compressed-tensors loader also recognizes packed MXFP4 dense projections, although this checkpoint has none. New architectures and activation-quantized execution require separate validation.
+
+To reproduce from main, use the provisioned environment and native libraries. The following modes also run the independent streaming BF16 reference and require the vendor extension for verifier imports. The harness verifies checkpoint and source hashes, serializes GPU runs and records results in a new timestamped directory.
+
+```bash
+scripts/run_m3.sh main parity timing parity-offload timing-offload examples
+scripts/run_m3.sh main audit audit-offload context context-offload diagnostics diagnostics-offload
+flock /tmp/b70-mxfp4-gpu.lock python -m pytest -q tests
+```
+
 ## GPU-resident MoE (M2-A)
 
 See the [four-strategy scoreboard](benchmarks/m2_scoreboard.md), [integration audit](benchmarks/m2_audit.md) and [routed timings](benchmarks/m2_dispatch.md). The inference API takes MXFP4 weights and preselected top-k expert IDs and coefficients. It runs entirely GPU-resident experts. Planning reads the IDs back to the host when they arrive on the GPU. For live IDs or host-resident experts, see M2-B below.

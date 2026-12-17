@@ -79,9 +79,9 @@ def main(args):
     tok = AutoTokenizer.from_pretrained(args.path, local_files_only=True)
     model = Model(args.path, offload=args.offload)
     results = []
-    for b in [1, 8]:
-        model.allocate(b, 160)
-        ids = prompts(tok, b, 128, 89).to("xpu")
+    for b, size in ((1, 128), (8, 128), (1, 512), (1, 2048)):
+        model.allocate(b, size + 16)
+        ids = prompts(tok, b, size, 89).to("xpu")
         token, initial = trace(model, ids)
         token, step = trace(model, token)
         # Exclusive CPU thread time attributed to Python frames and native
@@ -99,8 +99,8 @@ def main(args):
             group = ("native" if path == "~" else "runner_python" if
                      "/mxfp4_" in path else "other_python")
             groups[group] += own*1e3/8
-        results.append(dict(batch=b, prefill=initial, decode=step, profiled_thread_ms=dict(groups)))
-        print(b, initial["max_spill"], step["max_spill"], step["payload_bytes"], groups, flush=True)
+        results.append(dict(batch=b, prompt_tokens=size, prefill=initial, decode=step, profiled_thread_ms=dict(groups)))
+        print(b, size, initial["max_spill"], step["max_spill"], step["payload_bytes"], groups, flush=True)
     args.output.write_text(json.dumps(results, indent=2)+"\n")
 
 

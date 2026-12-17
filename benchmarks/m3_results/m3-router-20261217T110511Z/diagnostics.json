@@ -1,0 +1,50 @@
+[
+  {
+    "batch": 1,
+    "prefill": {
+      "kernels": 1211,
+      "max_spill": 0,
+      "spilled": [],
+      "copy_commands": 0,
+      "payload_bytes": 0,
+      "fetched_per_layer": []
+    },
+    "decode": {
+      "kernels": 971,
+      "max_spill": 0,
+      "spilled": [],
+      "copy_commands": 0,
+      "payload_bytes": 0,
+      "fetched_per_layer": []
+    },
+    "profiled_thread_ms": {
+      "native": 8.958866500000001,
+      "other_python": 0.8430005000000002,
+      "runner_python": 3.0430815
+    }
+  },
+  {
+    "batch": 8,
+    "prefill": {
+      "kernels": 1979,
+      "max_spill": 0,
+      "spilled": [],
+      "copy_commands": 0,
+      "payload_bytes": 0,
+      "fetched_per_layer": []
+    },
+    "decode": {
+      "kernels": 1067,
+      "max_spill": 0,
+      "spilled": [],
+      "copy_commands": 0,
+      "payload_bytes": 0,
+      "fetched_per_layer": []
+    },
+    "profiled_thread_ms": {
+      "native": 9.205871874999998,
+      "other_python": 0.8619948749999998,
+      "runner_python": 3.0782973750000004
+    }
+  }
+]
