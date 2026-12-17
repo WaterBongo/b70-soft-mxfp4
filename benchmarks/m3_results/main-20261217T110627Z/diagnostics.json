@@ -1,0 +1,102 @@
+[
+  {
+    "batch": 1,
+    "prompt_tokens": 128,
+    "prefill": {
+      "kernels": 1211,
+      "max_spill": 0,
+      "spilled": [],
+      "copy_commands": 0,
+      "payload_bytes": 0,
+      "fetched_per_layer": []
+    },
+    "decode": {
+      "kernels": 971,
+      "max_spill": 0,
+      "spilled": [],
+      "copy_commands": 0,
+      "payload_bytes": 0,
+      "fetched_per_layer": []
+    },
+    "profiled_thread_ms": {
+      "native": 7.714789000000003,
+      "other_python": 0.71383675,
+      "runner_python": 2.589108500000001
+    }
+  },
+  {
+    "batch": 8,
+    "prompt_tokens": 128,
+    "prefill": {
+      "kernels": 1979,
+      "max_spill": 0,
+      "spilled": [],
+      "copy_commands": 0,
+      "payload_bytes": 0,
+      "fetched_per_layer": []
+    },
+    "decode": {
+      "kernels": 1067,
+      "max_spill": 0,
+      "spilled": [],
+      "copy_commands": 0,
+      "payload_bytes": 0,
+      "fetched_per_layer": []
+    },
+    "profiled_thread_ms": {
+      "native": 8.043979125000002,
+      "other_python": 0.7396505,
+      "runner_python": 2.6422197499999998
+    }
+  },
+  {
+    "batch": 1,
+    "prompt_tokens": 512,
+    "prefill": {
+      "kernels": 1595,
+      "max_spill": 0,
+      "spilled": [],
+      "copy_commands": 0,
+      "payload_bytes": 0,
+      "fetched_per_layer": []
+    },
+    "decode": {
+      "kernels": 971,
+      "max_spill": 0,
+      "spilled": [],
+      "copy_commands": 0,
+      "payload_bytes": 0,
+      "fetched_per_layer": []
+    },
+    "profiled_thread_ms": {
+      "native": 7.5856975,
+      "other_python": 0.715538,
+      "runner_python": 2.5999478750000002
+    }
+  },
+  {
+    "batch": 1,
+    "prompt_tokens": 2048,
+    "prefill": {
+      "kernels": 3035,
+      "max_spill": 0,
+      "spilled": [],
+      "copy_commands": 0,
+      "payload_bytes": 0,
+      "fetched_per_layer": []
+    },
+    "decode": {
+      "kernels": 971,
+      "max_spill": 0,
+      "spilled": [],
+      "copy_commands": 0,
+      "payload_bytes": 0,
+      "fetched_per_layer": []
+    },
+    "profiled_thread_ms": {
+      "native": 7.589960624999999,
+      "other_python": 0.7127606250000001,
+      "runner_python": 2.5951210000000007
+    }
+  }
+]

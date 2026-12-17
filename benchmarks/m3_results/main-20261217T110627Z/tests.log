@@ -1,0 +1,19 @@
+7af6b631b03a8534103fc97270404ca1a794f72e
+verifier/mxfp4_verifier.py: OK
+verifier/m2_moe_verifier.py: OK
+verifier/m2_baselines.py: OK
+verifier/mxfp4_verifier.py: OK
+verifier/m2b_offload.py: OK
+verifier/m2b_trace.cpp: OK
+verifier/m2b_pcie.py: OK
+verifier/m2_moe_verifier.py: OK
+verifier/m2_baselines.py: OK
+verifier/mxfp4_verifier.py: OK
+verifier/m3_model_verifier.py: OK
+verifier/m3_timing.py: OK
+verifier/M3_MODEL.sha256: OK
+verifier/M2B_VERIFIER.sha256: OK
+GT0 idle residency before run 100.0%
+........................................................................ [ 90%]
+........                                                                 [100%]
+80 passed in 7.27s

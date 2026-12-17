@@ -1,0 +1,26 @@
+
+User
+Write a Python function called is_even that checks whether an integer is even. Return only the code and two short assert tests.
+
+Assistant
+```python
+def is_even(n):
+    return n % 2 == 0
+
+assert is_even(4) == True
+assert is_even(7) == False
+```
+
+User
+A shop had 37 apples, sold 12 and then received 3 boxes of 8 apples each. How many apples does it have now? Show the calculation in one sentence.
+
+Assistant
+The shop now has 37 - 12 + (3 × 8) = 25 + 24 = 49 apples.
+
+User
+Use the weather tool to look up the current weather in Kyoto in Celsius.
+
+Assistant
+<tool_call>
+{"name": "get_weather", "arguments": {"city": "Kyoto", "unit": "celsius"}}
+</tool_call>

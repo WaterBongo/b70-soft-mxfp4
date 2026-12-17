@@ -1,0 +1,4 @@
+1 128 0 0 325877760 Counter({'native': 22.418978625000005, 'runner_python': 8.795718250000002, 'other_python': 5.356205500000001})
+8 128 0 0 1827422208 Counter({'native': 49.58446087499999, 'runner_python': 18.1781085, 'other_python': 16.5929305})
+1 512 0 0 721944576 Counter({'native': 19.448692625000003, 'runner_python': 7.552721624999999, 'other_python': 4.6301101250000025})
+1 2048 0 0 814694400 Counter({'native': 19.768520374999998, 'runner_python': 7.683496, 'other_python': 4.7508735})

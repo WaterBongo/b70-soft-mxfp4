@@ -1,0 +1,5 @@
+resident top1 1.0 worst local 2.7620208129519597e-05
+-offload top1 1.0 worst local 2.770417086139787e-05
+examples ['f9ee738fbd', '560c59cca4', 'd1d223b701']
+examples-offload ['f9ee738fbd', '560c59cca4', 'd1d223b701']
+PASS 7af6b631b03a8534103fc97270404ca1a794f72e

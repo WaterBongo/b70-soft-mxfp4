@@ -1,0 +1,25 @@
+Candidate complete 8 128
+Candidate complete 1 2048
+8 128 {'layer': 7, 'hidden_cos': 0.9993470311164856, 'min_token_cos': 0.9759390354156494, 'cached_last5_cos': 0.9996461272239685, 'cached_last5_min': 0.9977988600730896}
+1 2048 {'layer': 7, 'hidden_cos': 0.9996037483215332, 'min_token_cos': 0.9863463640213013, 'cached_last5_cos': 0.9996304512023926, 'cached_last5_min': 0.9984973669052124}
+8 128 {'layer': 15, 'hidden_cos': 0.9985077381134033, 'min_token_cos': 0.9868027567863464, 'cached_last5_cos': 0.9994837045669556, 'cached_last5_min': 0.997647762298584}
+1 2048 {'layer': 15, 'hidden_cos': 0.9984143972396851, 'min_token_cos': 0.9603627920150757, 'cached_last5_cos': 0.9996975064277649, 'cached_last5_min': 0.999394953250885}
+8 128 {'layer': 23, 'hidden_cos': 0.9935184717178345, 'min_token_cos': 0.1699848771095276, 'cached_last5_cos': 0.9994254112243652, 'cached_last5_min': 0.9984638690948486}
+1 2048 {'layer': 23, 'hidden_cos': 0.9918739795684814, 'min_token_cos': 0.14523020386695862, 'cached_last5_cos': 0.9996119737625122, 'cached_last5_min': 0.9993475079536438}
+8 128 {'layer': 31, 'hidden_cos': 0.9937211275100708, 'min_token_cos': 0.7729541063308716, 'cached_last5_cos': 0.9990772604942322, 'cached_last5_min': 0.9876910448074341}
+1 2048 {'layer': 31, 'hidden_cos': 0.9859455823898315, 'min_token_cos': 0.6591033339500427, 'cached_last5_cos': 0.9996373057365417, 'cached_last5_min': 0.9995288848876953}
+8 128 {'layer': 39, 'hidden_cos': 0.9921070337295532, 'min_token_cos': 0.7291530966758728, 'cached_last5_cos': 0.9991340041160583, 'cached_last5_min': 0.9880310893058777}
+1 2048 {'layer': 39, 'hidden_cos': 0.9715219140052795, 'min_token_cos': 0.5915048122406006, 'cached_last5_cos': 0.99953693151474, 'cached_last5_min': 0.9994319081306458}
+8 128 {'layer': 47, 'hidden_cos': 0.9978524446487427, 'min_token_cos': 0.9380834102630615, 'cached_last5_cos': 0.999451756477356, 'cached_last5_min': 0.9965349435806274}
+1 2048 {'layer': 47, 'hidden_cos': 0.9885742664337158, 'min_token_cos': 0.6988008618354797, 'cached_last5_cos': 0.999606728553772, 'cached_last5_min': 0.9994559288024902}
+8 128 full_vs_reference {'cosine': 0.999819721887972, 'top1': 1.0, 'top5_overlap': 0.925, 'kl': 0.005072472108499624}
+8 128 prefix_vs_reference {'cosine': 0.9995887468350819, 'top1': 1.0, 'top5_overlap': 0.925, 'kl': 0.007321180912073018}
+8 128 cached4_vs_reference {'cosine': 0.9998308820293333, 'top1': 1.0, 'top5_overlap': 0.95, 'kl': 0.003317593348571959}
+8 128 cached1_vs_reference {'cosine': 0.9997836603452204, 'top1': 1.0, 'top5_overlap': 0.875, 'kl': 0.004477320712609104}
+8 128 cached1_vs_full {'cosine': 0.9999309134487036, 'top1': 1.0, 'top5_overlap': 0.95, 'kl': 0.001483973356540293}
+1 2048 full_vs_reference {'cosine': 0.9997267976315604, 'top1': 1.0, 'top5_overlap': 1.0, 'kl': 0.007370450421554448}
+1 2048 prefix_vs_reference {'cosine': 0.9998750555308078, 'top1': 1.0, 'top5_overlap': 1.0, 'kl': 0.0005177170142408136}
+1 2048 cached4_vs_reference {'cosine': 0.9999529915664014, 'top1': 1.0, 'top5_overlap': 1.0, 'kl': 0.00019307686889813398}
+1 2048 cached1_vs_reference {'cosine': 0.9998240835640345, 'top1': 1.0, 'top5_overlap': 1.0, 'kl': 0.005006205547485282}
+1 2048 cached1_vs_full {'cosine': 0.9999008871424289, 'top1': 1.0, 'top5_overlap': 1.0, 'kl': 0.005086469865337126}
+PASS context False
