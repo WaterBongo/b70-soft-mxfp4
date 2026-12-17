@@ -4,7 +4,7 @@
 #include <torch/csrc/utils/pybind.h>
 #include <sycl/sycl.hpp>
 
-void OP(sycl::queue&, const void*, const uint8_t*, const uint8_t*, void*,
+void MXFP4_ENTRYPOINT(sycl::queue&, const void*, const uint8_t*, const uint8_t*, void*,
         int, int, int, int);
 
 static at::Tensor gemm(const at::Tensor& a, const at::Tensor& w, const at::Tensor& s) {
@@ -31,7 +31,7 @@ static at::Tensor gemm(const at::Tensor& a, const at::Tensor& w, const at::Tenso
     auto out = at::empty({m, n}, a.options());
 #endif
     auto& queue = c10::xpu::getCurrentXPUStream(a.get_device()).queue();
-    OP(queue, a.data_ptr(), w.data_ptr<uint8_t>(), s.data_ptr<uint8_t>(),
+    MXFP4_ENTRYPOINT(queue, a.data_ptr(), w.data_ptr<uint8_t>(), s.data_ptr<uint8_t>(),
        out.data_ptr(), m, n, k, a.scalar_type() == at::kHalf);
     return out;
 }

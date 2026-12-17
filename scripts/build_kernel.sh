@@ -19,7 +19,7 @@ export IGC_DumpToCustomDir="$(mktemp -d "$PWD/$target/igc.XXXXXXXX")"
 echo "$IGC_DumpToCustomDir" > "$target/dump_path"
 flags=(-std=c++20 -O3 -fPIC -fsycl -fsycl-targets=spir64_gen)
 icpx -std=c++20 -O3 -fPIC -fsycl -fsycl-host-only -I"$torch_dir/include" \
-    $(python -m pybind11 --includes) -DOP="$op" -DMODULE_NAME="_$op" "${defs[@]}" \
+    $(python -m pybind11 --includes) -DMXFP4_ENTRYPOINT="$op" -DMODULE_NAME="_$op" "${defs[@]}" \
     -c csrc/binding.cpp -o "$target/binding.o"
 icpx "${flags[@]}" -c "csrc/$op.cpp" -o "$target/kernel.o"
 icpx "${flags[@]}" -shared -Xs "-device bmg_g31 -options -ze-opt-large-register-file" \
