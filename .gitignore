@@ -1,0 +1,6 @@
+.venv/
+deps/
+__pycache__/
+*.pyc
+build/
+scripts/gate0_dpas_smoke
