@@ -212,10 +212,14 @@ class Engine:
             return result
 
         # The synchronous ID read already waited for the previous reader.
-        # Start the first two uploads before CPU plan construction. When
-        # hits lead the list, they can run during the first cache fill.
+        # With at most two batches, routing copies queued behind both
+        # weight transfers can serialize all compute. Submit the small
+        # metadata first in that case. Longer pipelines can hide much of
+        # the CPU planning work by starting both windows immediately.
         released = [None, None, None]
-        ready = [self._transfer(batch, released) for batch in batches[:2]]
+        ready = []
+        if len(batches) > 2:
+            ready = [self._transfer(batch, released) for batch in batches[:2]]
         positions, descriptors = [], []
         jobs = [_Batch(self.device, self._banks[index].slots, entries,
                        assignments, positions, descriptors)
@@ -224,6 +228,8 @@ class Engine:
             self.device, non_blocking=True)
         table = torch.tensor(descriptors, dtype=torch.int32, pin_memory=True).to(
             self.device, non_blocking=True)
+        if not ready:
+            ready = [self._transfer(batch, released) for batch in batches]
         a = x.index_select(0, order // ids.shape[1])
         output = torch.empty(a.shape, device=self.device, dtype=torch.float32)
         for i, plan in enumerate(jobs):
