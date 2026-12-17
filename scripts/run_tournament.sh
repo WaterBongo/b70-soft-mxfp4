@@ -107,6 +107,7 @@ for name in "${names[@]}"; do
             # Each probe must have exactly one recorded kernel launch.
             awk '/^probe /{if (n && seen!=1) exit 1; n++; seen=0} /^ZE_METADATA spill=/{seen++} END{if (!n || seen!=1) exit 1}' "$dir/spill.log"
         fi
+        [[ -z $(git -C "$tree" status --porcelain -- csrc mxfp4_xpu scripts/build_kernel.sh) ]]
         [[ $(git -C "$tree" rev-parse HEAD) == "$(cat "$dir/commit.txt")" ]]
     )
     rc=$?
@@ -123,6 +124,10 @@ for name in "${names[@]}"; do
 done
 if [[ $mode == score ]]; then
     python scripts/scoreboard.py "$round" > "$round/scoreboard.md"
-    cp "$round/scoreboard.md" benchmarks/m1_scoreboard.md
+    if [[ ${names[0]} == combined ]]; then
+        cp "$round/scoreboard.md" benchmarks/m1_combined.md
+    else
+        cp "$round/scoreboard.md" benchmarks/m1_scoreboard.md
+    fi
 fi
 exit "$failures"
