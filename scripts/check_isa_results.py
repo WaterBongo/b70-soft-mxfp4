@@ -21,7 +21,7 @@ def load(path):
     return json.loads(path.read_text())
 
 
-def inventory():
+def inventory(root):
     # Read archived assembly directly. No extraction or compiler is needed.
     tables = {"m5": [], "isa": []}
     counts = Counter()
@@ -45,6 +45,15 @@ def inventory():
         assert {r["unit"] for r in rows} == set(UNITS)
     final = tables["isa"]
     assert {r["grf"] for r in final} == {"128"}
+    for unit in UNITS:
+        log = (root / f"{unit}-igc.log").read_text()
+        n = len({r["kernel"] for r in final if r["unit"] == unit})
+        assert re.findall(r"grf_count:\s+(\d+)", log) == ["128"] * n
+    with (TRIALS / "head/assembly.csv").open() as file:
+        for entry in csv.DictReader(file):
+            version = "isa" if entry["version"] == "fast" else "m5"
+            kernel, = [r for r in tables[version] if r["sha256"] == entry["sha256"]]
+            assert kernel["length"] == entry["loop"] and kernel["igc"] == entry["kernel"]
     bf = [r for r in final if r["unit"] in ("decode", "prefill", "moe", "dynamic")
           and int(r["dpas"]) and "ILb1" in r["kernel"]]
     assert len(bf) == 58 and all(r["mul"] == r["macl"] == "0" for r in bf)
@@ -69,13 +78,22 @@ def dense(root):
 
     validate(m1)
     launches = 0
+    seeds = set()
     for mode in ("score", "audit"):
         assert (root / f"dense-{mode}.status").read_text().strip() == "PASS"
         log = (root / f"m1-{mode}.log").read_text()
         assert log.count("ALL 9 MXFP4") == 4 and log.count("Fresh gate") == (3 if mode == "audit" else 0)
+        seed, = set(re.findall(r"^Additional full oracle.*seed=(\d+)", log, re.M))
+        assert seed not in seeds
+        seeds.add(seed)
         for kind in ("fused", "bucketed"):
             stem = root / f"m2-{kind}-{mode}"
             log = stem.with_suffix(".log").read_text()
+            seed, = re.findall(r"^Device .*B70.* seed (\d+) backend ", log, re.M)
+            if mode == "audit":
+                assert seed not in seeds
+            seeds.add(seed)
+            assert len(re.findall(r"^OK \S+/edge/", log, re.M)) == 6
             rows = load(stem.with_suffix(".json"))
             assert len(rows) == 28 and log.rstrip().endswith("28 full cases")
             assert all(r["max_rel"] <= .001 and r["spill"] == 0 for r in rows)
@@ -92,6 +110,16 @@ def dense(root):
     assert len(pairs_info) == 12 and len(set(entry[3] for entry in pairs_info)) == 6
     commits = {"isa": (root / "commit.txt").read_text().strip(),
                "m5": (TRIALS / "control/commit.txt").read_text().strip()}
+    control, replay = [load(root / f"component/dense-{tag}.json") for tag in ("m5", "isa")]
+    assert (control["commit"], replay["commit"]) == (commits["m5"], commits["isa"])
+    assert control["seed"] == replay["seed"] and control["rows"] == replay["rows"]
+    assert str(replay["seed"]) not in seeds
+    rows = replay["rows"]
+    assert len(rows) == len(shapes)
+    assert {(r["m"], r["n"], r["k"], r["dtype"]) for r in rows} == {
+        (m, n, k, "torch." + dt) for m, n, k, dt in shapes}
+    assert all(re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) for r in rows)
+    print(f"All {sum(r['m'] * r['n'] for r in rows):,} dense output values match M5 by SHA-256")
     for index, (i, tag, commit, seed) in enumerate(pairs_info):
         assert int(i) == index // 2 + 1 and commits[tag] == commit
         assert tag == ("m5", "isa", "isa", "m5")[index % 4]
@@ -115,6 +143,11 @@ def components(root):
         assert new["seed"] == old["seed"]
         for b in ("1", "8", "16"):
             assert new["rows"][b]["sha256"] == old["rows"][b]["sha256"]
+            for trial in (old, new):
+                row = trial["rows"][b]
+                assert len(row["ns"]) == 31 and min(row["ns"]) > 0
+                assert row["median_ns"] == median(row["ns"])
+                assert row["GB_s"] == round(head["bytes"] / row["median_ns"], 2)
             if index == 1:
                 assert head["seed"] == old["seed"]
                 assert head["rows"][b]["sha256"] == old["rows"][b]["sha256"]
@@ -122,7 +155,14 @@ def components(root):
     old, trial = [load(TRIALS / f"mxfp8/{t}.json") for t in ("m5", "isa")]
     new = load(root / "component/mxfp8.json")
     assert old["seed"] == trial["seed"] == new["seed"]
+    counts = load(TRIALS / "mxfp8/count.json")
     for kind in ("qkv", "o"):
+        layers = counts[kind]["layers"]
+        assert len(layers) == 48
+        assert counts[kind]["total"] == {k: sum(r[k] for r in layers) for k in layers[0]}
+        for r in layers:
+            assert r["weights"] == 256 * r["groups"]
+            assert r["misses"] == r["zero_only"] + r["sub_only"] + r["both"]
         for b in ("1", "4", "8", "9", "16", "128", "512"):
             assert new[kind][b]["sha256"] == old[kind][b]["sha256"] == trial[kind][b]["sha256"]
     for label in ("pair", "final"):
@@ -136,21 +176,42 @@ def components(root):
 
 
 def same_outputs(root):
+    assert int(re.search(r"(\d+) passed", (root / "tests.log").read_text())[1]) >= 113
+    assert load(root / "traffic.json") == load(M5 / "traffic.json")
     for mode in ("serial", "prefill", "batches"):
         before, after = [load(d / f"{mode}.json") for d in (M5, root)]
         for b in (("8", "16") if mode == "batches" else (None,)):
             hashes = [(r[b] if b else r)["corpus"]["logit_hash"] for r in (before, after)]
             assert hashes[0] == hashes[1], (mode, b)
-    wins = 0
+    wins = tokens = suffix = 0
+    comparison = {}
     for mode in ("b1", "b8", "b16", "code"):
-        old, new = [{(r["prompt"], r["tg"], r["k"]): r for r in load(d / f"{mode}.json")["rows"]}
-                    for d in (M5, root)]
-        assert old.keys() == new.keys()
+        assert load(root / f"baseline/{mode}.json") == load(M5 / f"baseline/{mode}.json")
+        base, old, new = [
+            {(r["prompt"], r["tg"], r["k"]): r for r in load(d / f"{mode}.json")["rows"]}
+            for d in (root / "baseline", M5, root)]
+        assert base.keys() == old.keys() == new.keys()
         for key, v in new.items():
             assert all(old[key][k] == v[k] for k in ("first", "output_with_suffix_hash", "prompt_hash"))
-            wins += v["tokens_per_s"] > old[key]["tokens_per_s"]
+            rates = [r["tokens_per_s"] for r in (base[key], old[key], v)]
+            gain = 100 * (rates[2] / rates[1] - 1)
+            comparison[(mode, *key)] = [*(f"{r:.6f}" for r in rates), f"{gain:.4f}"]
+            wins += gain > 0
+            if v["k"]:
+                tokens += v["tg"] * len(v["trials"])
+                suffix += 2 * len(v["trials"])
+    with (root / "comparison.csv").open() as file:
+        for mode, p, n, k, *values in list(csv.reader(file))[1:]:
+            assert comparison.pop((mode, int(p), int(n), int(k))) == values
+    assert not comparison
     assert (root / "live.json").is_file()
     assert load(root / "ending.json") == load(M5 / "ending.json")
+    for path in (M5, root):
+        rows = load(path / "live.json")["rows"]
+        edits = [r for r in rows if r["prompt"] == 512 and r["k"] == 8]
+        assert len(edits) == 3 and all(r["post_first"] == 454 for r in edits)
+        print(f"{path} 512 k=8 through EOS {454e9 / median(r['ns'] for r in edits):.3f} tok/s")
+    print(f"{tokens:,} speculative tokens plus {suffix} suffix IDs, zero mismatches")
     print(f"Exact M5 corpus logits and generated outputs, {wins}/36 throughput improvements")
 
 
@@ -160,7 +221,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, nargs="?", default=Path("benchmarks/isa_results"))
     output = parser.parse_args().root
-    inventory()
+    inventory(output)
     dense(output)
     components(output)
     check_m5(output)

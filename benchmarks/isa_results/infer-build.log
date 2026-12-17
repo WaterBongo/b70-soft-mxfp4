@@ -1,0 +1,29 @@
+In file included from mxfp4_infer/fused.cpp:2:
+In file included from /home/gato/b70-mxfp4/.venv/lib/python3.12/site-packages/pybind11/include/pybind11/pybind11.h:12:
+In file included from /home/gato/b70-mxfp4/.venv/lib/python3.12/site-packages/pybind11/include/pybind11/detail/class.h:12:
+In file included from /home/gato/b70-mxfp4/.venv/lib/python3.12/site-packages/pybind11/include/pybind11/attr.h:13:
+In file included from /home/gato/b70-mxfp4/.venv/lib/python3.12/site-packages/pybind11/include/pybind11/detail/common.h:12:
+In file included from /home/gato/b70-mxfp4/.venv/lib/python3.12/site-packages/pybind11/include/pybind11/conduit/wrap_include_python_h.h:44:
+In file included from /home/gato/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12:
+/home/gato/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: '_POSIX_C_SOURCE' macro redefined [-Wmacro-redefined]
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^
+/usr/include/features.h:319:10: note: previous definition is here
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^
+In file included from mxfp4_infer/fused.cpp:2:
+In file included from /home/gato/b70-mxfp4/.venv/lib/python3.12/site-packages/pybind11/include/pybind11/pybind11.h:12:
+In file included from /home/gato/b70-mxfp4/.venv/lib/python3.12/site-packages/pybind11/include/pybind11/detail/class.h:12:
+In file included from /home/gato/b70-mxfp4/.venv/lib/python3.12/site-packages/pybind11/include/pybind11/attr.h:13:
+In file included from /home/gato/b70-mxfp4/.venv/lib/python3.12/site-packages/pybind11/include/pybind11/detail/common.h:12:
+In file included from /home/gato/b70-mxfp4/.venv/lib/python3.12/site-packages/pybind11/include/pybind11/conduit/wrap_include_python_h.h:44:
+In file included from /home/gato/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12:
+/home/gato/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1898:9: warning: '_XOPEN_SOURCE' macro redefined [-Wmacro-redefined]
+ 1898 | #define _XOPEN_SOURCE 700
+      |         ^
+/usr/include/features.h:234:10: note: previous definition is here
+  234 | # define _XOPEN_SOURCE  800
+      |          ^
+2 warnings generated.
+Compilation from IR - skipping loading of FCL
+Build succeeded.

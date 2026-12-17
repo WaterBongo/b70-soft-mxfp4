@@ -1,0 +1,931 @@
+{
+ "rows": [
+  {
+   "mode": "b1",
+   "prompt": 128,
+   "batch": 1,
+   "k": 0,
+   "tg": 128,
+   "totals": {
+    "calls": 128,
+    "target_tokens": 128,
+    "unique_expert_bytes": 123211874304,
+    "expert_tile_bytes": 123211874304,
+    "attention": 119587995648,
+    "router": 3221225472,
+    "head": 79658221568,
+    "norm_parameters": 54001664,
+    "embedding_rows": 524288,
+    "kv_min_read": 2422210560,
+    "kv_write": 12582912,
+    "unique_matrix_bytes": 325679316992,
+    "issued_matrix_bytes": 325679316992
+   },
+   "target_lengths": {
+    "1": 128
+   }
+  },
+  {
+   "mode": "b1",
+   "prompt": 128,
+   "batch": 1,
+   "k": 0,
+   "tg": 512,
+   "totals": {
+    "calls": 512,
+    "target_tokens": 512,
+    "unique_expert_bytes": 492847497216,
+    "expert_tile_bytes": 492847497216,
+    "attention": 478351982592,
+    "router": 12884901888,
+    "head": 318632886272,
+    "norm_parameters": 216006656,
+    "embedding_rows": 2097152,
+    "kv_min_read": 19352518656,
+    "kv_write": 50331648,
+    "unique_matrix_bytes": 1302717267968,
+    "issued_matrix_bytes": 1302717267968
+   },
+   "target_lengths": {
+    "1": 512
+   }
+  },
+  {
+   "mode": "b1",
+   "prompt": 512,
+   "batch": 1,
+   "k": 0,
+   "tg": 128,
+   "totals": {
+    "calls": 128,
+    "target_tokens": 128,
+    "unique_expert_bytes": 123211874304,
+    "expert_tile_bytes": 123211874304,
+    "attention": 119587995648,
+    "router": 3221225472,
+    "head": 79658221568,
+    "norm_parameters": 54001664,
+    "embedding_rows": 524288,
+    "kv_min_read": 7254048768,
+    "kv_write": 12582912,
+    "unique_matrix_bytes": 325679316992,
+    "issued_matrix_bytes": 325679316992
+   },
+   "target_lengths": {
+    "1": 128
+   }
+  },
+  {
+   "mode": "b1",
+   "prompt": 512,
+   "batch": 1,
+   "k": 0,
+   "tg": 512,
+   "totals": {
+    "calls": 512,
+    "target_tokens": 512,
+    "unique_expert_bytes": 492847497216,
+    "expert_tile_bytes": 492847497216,
+    "attention": 478351982592,
+    "router": 12884901888,
+    "head": 318632886272,
+    "norm_parameters": 216006656,
+    "embedding_rows": 2097152,
+    "kv_min_read": 38679871488,
+    "kv_write": 50331648,
+    "unique_matrix_bytes": 1302717267968,
+    "issued_matrix_bytes": 1302717267968
+   },
+   "target_lengths": {
+    "1": 512
+   }
+  },
+  {
+   "mode": "b1",
+   "prompt": 2048,
+   "batch": 1,
+   "k": 0,
+   "tg": 128,
+   "totals": {
+    "calls": 128,
+    "target_tokens": 128,
+    "unique_expert_bytes": 123211874304,
+    "expert_tile_bytes": 123211874304,
+    "attention": 119587995648,
+    "router": 3221225472,
+    "head": 79658221568,
+    "norm_parameters": 54001664,
+    "embedding_rows": 524288,
+    "kv_min_read": 26581401600,
+    "kv_write": 12582912,
+    "unique_matrix_bytes": 325679316992,
+    "issued_matrix_bytes": 325679316992
+   },
+   "target_lengths": {
+    "1": 128
+   }
+  },
+  {
+   "mode": "b1",
+   "prompt": 2048,
+   "batch": 1,
+   "k": 0,
+   "tg": 512,
+   "totals": {
+    "calls": 512,
+    "target_tokens": 512,
+    "unique_expert_bytes": 492847497216,
+    "expert_tile_bytes": 492847497216,
+    "attention": 478351982592,
+    "router": 12884901888,
+    "head": 318632886272,
+    "norm_parameters": 216006656,
+    "embedding_rows": 2097152,
+    "kv_min_read": 115989282816,
+    "kv_write": 50331648,
+    "unique_matrix_bytes": 1302717267968,
+    "issued_matrix_bytes": 1302717267968
+   },
+   "target_lengths": {
+    "1": 512
+   }
+  },
+  {
+   "mode": "b8",
+   "prompt": 128,
+   "batch": 8,
+   "k": 0,
+   "tg": 128,
+   "totals": {
+    "calls": 128,
+    "target_tokens": 1024,
+    "unique_expert_bytes": 586289184768,
+    "expert_tile_bytes": 586289184768,
+    "attention": 119587995648,
+    "router": 3221225472,
+    "head": 79658221568,
+    "norm_parameters": 54001664,
+    "embedding_rows": 4194304,
+    "kv_min_read": 19377684480,
+    "kv_write": 100663296,
+    "unique_matrix_bytes": 788756627456,
+    "issued_matrix_bytes": 788756627456
+   },
+   "target_lengths": {
+    "1": 128
+   }
+  },
+  {
+   "mode": "b8",
+   "prompt": 128,
+   "batch": 8,
+   "k": 0,
+   "tg": 512,
+   "totals": {
+    "calls": 512,
+    "target_tokens": 4096,
+    "unique_expert_bytes": 2576404611072,
+    "expert_tile_bytes": 2576404611072,
+    "attention": 478351982592,
+    "router": 12884901888,
+    "head": 318632886272,
+    "norm_parameters": 216006656,
+    "embedding_rows": 16777216,
+    "kv_min_read": 154820149248,
+    "kv_write": 402653184,
+    "unique_matrix_bytes": 3386274381824,
+    "issued_matrix_bytes": 3386274381824
+   },
+   "target_lengths": {
+    "1": 512
+   }
+  },
+  {
+   "mode": "b8",
+   "prompt": 512,
+   "batch": 8,
+   "k": 0,
+   "tg": 128,
+   "totals": {
+    "calls": 128,
+    "target_tokens": 1024,
+    "unique_expert_bytes": 582877495296,
+    "expert_tile_bytes": 582877495296,
+    "attention": 119587995648,
+    "router": 3221225472,
+    "head": 79658221568,
+    "norm_parameters": 54001664,
+    "embedding_rows": 4194304,
+    "kv_min_read": 58032390144,
+    "kv_write": 100663296,
+    "unique_matrix_bytes": 785344937984,
+    "issued_matrix_bytes": 785344937984
+   },
+   "target_lengths": {
+    "1": 128
+   }
+  },
+  {
+   "mode": "b8",
+   "prompt": 512,
+   "batch": 8,
+   "k": 0,
+   "tg": 512,
+   "totals": {
+    "calls": 512,
+    "target_tokens": 4096,
+    "unique_expert_bytes": 2598674595840,
+    "expert_tile_bytes": 2598674595840,
+    "attention": 478351982592,
+    "router": 12884901888,
+    "head": 318632886272,
+    "norm_parameters": 216006656,
+    "embedding_rows": 16777216,
+    "kv_min_read": 309438971904,
+    "kv_write": 402653184,
+    "unique_matrix_bytes": 3408544366592,
+    "issued_matrix_bytes": 3408544366592
+   },
+   "target_lengths": {
+    "1": 512
+   }
+  },
+  {
+   "mode": "b8",
+   "prompt": 2048,
+   "batch": 8,
+   "k": 0,
+   "tg": 128,
+   "totals": {
+    "calls": 128,
+    "target_tokens": 1024,
+    "unique_expert_bytes": 581975064576,
+    "expert_tile_bytes": 581975064576,
+    "attention": 119587995648,
+    "router": 3221225472,
+    "head": 79658221568,
+    "norm_parameters": 54001664,
+    "embedding_rows": 4194304,
+    "kv_min_read": 212651212800,
+    "kv_write": 100663296,
+    "unique_matrix_bytes": 784442507264,
+    "issued_matrix_bytes": 784442507264
+   },
+   "target_lengths": {
+    "1": 128
+   }
+  },
+  {
+   "mode": "b8",
+   "prompt": 2048,
+   "batch": 8,
+   "k": 0,
+   "tg": 512,
+   "totals": {
+    "calls": 512,
+    "target_tokens": 4096,
+    "unique_expert_bytes": 2574349074432,
+    "expert_tile_bytes": 2574349074432,
+    "attention": 478351982592,
+    "router": 12884901888,
+    "head": 318632886272,
+    "norm_parameters": 216006656,
+    "embedding_rows": 16777216,
+    "kv_min_read": 927914262528,
+    "kv_write": 402653184,
+    "unique_matrix_bytes": 3384218845184,
+    "issued_matrix_bytes": 3384218845184
+   },
+   "target_lengths": {
+    "1": 512
+   }
+  },
+  {
+   "mode": "b16",
+   "prompt": 128,
+   "batch": 16,
+   "k": 0,
+   "tg": 128,
+   "totals": {
+    "calls": 128,
+    "target_tokens": 2048,
+    "unique_expert_bytes": 820896104448,
+    "expert_tile_bytes": 834131755008,
+    "attention": 119587995648,
+    "router": 3221225472,
+    "head": 79658221568,
+    "norm_parameters": 54001664,
+    "embedding_rows": 8388608,
+    "kv_min_read": 38755368960,
+    "kv_write": 201326592,
+    "unique_matrix_bytes": 1023363547136,
+    "issued_matrix_bytes": 1036599197696
+   },
+   "target_lengths": {
+    "1": 128
+   }
+  },
+  {
+   "mode": "b16",
+   "prompt": 128,
+   "batch": 16,
+   "k": 0,
+   "tg": 512,
+   "totals": {
+    "calls": 512,
+    "target_tokens": 8192,
+    "unique_expert_bytes": 3695644311552,
+    "expert_tile_bytes": 3716194664448,
+    "attention": 478351982592,
+    "router": 12884901888,
+    "head": 318632886272,
+    "norm_parameters": 216006656,
+    "embedding_rows": 33554432,
+    "kv_min_read": 309640298496,
+    "kv_write": 805306368,
+    "unique_matrix_bytes": 4505514082304,
+    "issued_matrix_bytes": 4526064435200
+   },
+   "target_lengths": {
+    "1": 512
+   }
+  },
+  {
+   "mode": "b16",
+   "prompt": 512,
+   "batch": 16,
+   "k": 0,
+   "tg": 128,
+   "totals": {
+    "calls": 128,
+    "target_tokens": 2048,
+    "unique_expert_bytes": 774363267072,
+    "expert_tile_bytes": 789940224000,
+    "attention": 119587995648,
+    "router": 3221225472,
+    "head": 79658221568,
+    "norm_parameters": 54001664,
+    "embedding_rows": 8388608,
+    "kv_min_read": 116064780288,
+    "kv_write": 201326592,
+    "unique_matrix_bytes": 976830709760,
+    "issued_matrix_bytes": 992407666688
+   },
+   "target_lengths": {
+    "1": 128
+   }
+  },
+  {
+   "mode": "b16",
+   "prompt": 512,
+   "batch": 16,
+   "k": 0,
+   "tg": 512,
+   "totals": {
+    "calls": 512,
+    "target_tokens": 8192,
+    "unique_expert_bytes": 3624352284672,
+    "expert_tile_bytes": 3652102029312,
+    "attention": 478351982592,
+    "router": 12884901888,
+    "head": 318632886272,
+    "norm_parameters": 216006656,
+    "embedding_rows": 33554432,
+    "kv_min_read": 618877943808,
+    "kv_write": 805306368,
+    "unique_matrix_bytes": 4434222055424,
+    "issued_matrix_bytes": 4461971800064
+   },
+   "target_lengths": {
+    "1": 512
+   }
+  },
+  {
+   "mode": "b16",
+   "prompt": 2048,
+   "batch": 16,
+   "k": 0,
+   "tg": 128,
+   "totals": {
+    "calls": 128,
+    "target_tokens": 2048,
+    "unique_expert_bytes": 782800994304,
+    "expert_tile_bytes": 798398005248,
+    "attention": 119587995648,
+    "router": 3221225472,
+    "head": 79658221568,
+    "norm_parameters": 54001664,
+    "embedding_rows": 8388608,
+    "kv_min_read": 425302425600,
+    "kv_write": 201326592,
+    "unique_matrix_bytes": 985268436992,
+    "issued_matrix_bytes": 1000865447936
+   },
+   "target_lengths": {
+    "1": 128
+   }
+  },
+  {
+   "mode": "b16",
+   "prompt": 2048,
+   "batch": 16,
+   "k": 0,
+   "tg": 512,
+   "totals": {
+    "calls": 512,
+    "target_tokens": 8192,
+    "unique_expert_bytes": 3687507394560,
+    "expert_tile_bytes": 3713244217344,
+    "attention": 478351982592,
+    "router": 12884901888,
+    "head": 318632886272,
+    "norm_parameters": 216006656,
+    "embedding_rows": 33554432,
+    "kv_min_read": 1855828525056,
+    "kv_write": 805306368,
+    "unique_matrix_bytes": 4497377165312,
+    "issued_matrix_bytes": 4523113988096
+   },
+   "target_lengths": {
+    "1": 512
+   }
+  },
+  {
+   "mode": "code",
+   "prompt": 128,
+   "batch": 1,
+   "k": 0,
+   "tg": 128,
+   "totals": {
+    "calls": 128,
+    "target_tokens": 128,
+    "unique_expert_bytes": 123211874304,
+    "expert_tile_bytes": 123211874304,
+    "attention": 119587995648,
+    "router": 3221225472,
+    "head": 79658221568,
+    "norm_parameters": 54001664,
+    "embedding_rows": 524288,
+    "kv_min_read": 2422210560,
+    "kv_write": 12582912,
+    "unique_matrix_bytes": 325679316992,
+    "issued_matrix_bytes": 325679316992
+   },
+   "target_lengths": {
+    "1": 128
+   }
+  },
+  {
+   "mode": "code",
+   "prompt": 128,
+   "batch": 1,
+   "k": 4,
+   "tg": 128,
+   "totals": {
+    "calls": 34,
+    "target_tokens": 146,
+    "unique_expert_bytes": 90706821120,
+    "expert_tile_bytes": 90706821120,
+    "attention": 31765561344,
+    "router": 855638016,
+    "head": 21159215104,
+    "norm_parameters": 14344192,
+    "embedding_rows": 598016,
+    "kv_min_read": 645758976,
+    "kv_write": 14352384,
+    "unique_matrix_bytes": 144487235584,
+    "issued_matrix_bytes": 144487235584
+   },
+   "target_lengths": {
+    "2": 2,
+    "5": 27,
+    "1": 4,
+    "3": 1
+   }
+  },
+  {
+   "mode": "code",
+   "prompt": 128,
+   "batch": 1,
+   "k": 8,
+   "tg": 128,
+   "totals": {
+    "calls": 25,
+    "target_tokens": 177,
+    "unique_expert_bytes": 85084176384,
+    "expert_tile_bytes": 85450162176,
+    "attention": 23357030400,
+    "router": 629145600,
+    "head": 15558246400,
+    "norm_parameters": 10547200,
+    "embedding_rows": 724992,
+    "kv_min_read": 473726976,
+    "kv_write": 17399808,
+    "unique_matrix_bytes": 124628598784,
+    "issued_matrix_bytes": 124994584576
+   },
+   "target_lengths": {
+    "2": 2,
+    "9": 18,
+    "1": 4,
+    "7": 1
+   }
+  },
+  {
+   "mode": "code",
+   "prompt": 128,
+   "batch": 1,
+   "k": 0,
+   "tg": 512,
+   "totals": {
+    "calls": 512,
+    "target_tokens": 512,
+    "unique_expert_bytes": 492847497216,
+    "expert_tile_bytes": 492847497216,
+    "attention": 478351982592,
+    "router": 12884901888,
+    "head": 318632886272,
+    "norm_parameters": 216006656,
+    "embedding_rows": 2097152,
+    "kv_min_read": 19352518656,
+    "kv_write": 50331648,
+    "unique_matrix_bytes": 1302717267968,
+    "issued_matrix_bytes": 1302717267968
+   },
+   "target_lengths": {
+    "1": 512
+   }
+  },
+  {
+   "mode": "code",
+   "prompt": 128,
+   "batch": 1,
+   "k": 4,
+   "tg": 512,
+   "totals": {
+    "calls": 127,
+    "target_tokens": 604,
+    "unique_expert_bytes": 366324203520,
+    "expert_tile_bytes": 366324203520,
+    "attention": 118653714432,
+    "router": 3196059648,
+    "head": 79035891712,
+    "norm_parameters": 53579776,
+    "embedding_rows": 2473984,
+    "kv_min_read": 4719968256,
+    "kv_write": 59375616,
+    "unique_matrix_bytes": 567209869312,
+    "issued_matrix_bytes": 567209869312
+   },
+   "target_lengths": {
+    "2": 3,
+    "5": 118,
+    "1": 5,
+    "3": 1
+   }
+  },
+  {
+   "mode": "code",
+   "prompt": 128,
+   "batch": 1,
+   "k": 8,
+   "tg": 512,
+   "totals": {
+    "calls": 85,
+    "target_tokens": 702,
+    "unique_expert_bytes": 329146564608,
+    "expert_tile_bytes": 330146758656,
+    "attention": 79413903360,
+    "router": 2139095040,
+    "head": 52898037760,
+    "norm_parameters": 35860480,
+    "embedding_rows": 2875392,
+    "kv_min_read": 3095396352,
+    "kv_write": 69009408,
+    "unique_matrix_bytes": 463597600768,
+    "issued_matrix_bytes": 464597794816
+   },
+   "target_lengths": {
+    "2": 3,
+    "9": 76,
+    "1": 5,
+    "7": 1
+   }
+  },
+  {
+   "mode": "code",
+   "prompt": 512,
+   "batch": 1,
+   "k": 0,
+   "tg": 128,
+   "totals": {
+    "calls": 128,
+    "target_tokens": 128,
+    "unique_expert_bytes": 123211874304,
+    "expert_tile_bytes": 123211874304,
+    "attention": 119587995648,
+    "router": 3221225472,
+    "head": 79658221568,
+    "norm_parameters": 54001664,
+    "embedding_rows": 524288,
+    "kv_min_read": 7254048768,
+    "kv_write": 12582912,
+    "unique_matrix_bytes": 325679316992,
+    "issued_matrix_bytes": 325679316992
+   },
+   "target_lengths": {
+    "1": 128
+   }
+  },
+  {
+   "mode": "code",
+   "prompt": 512,
+   "batch": 1,
+   "k": 4,
+   "tg": 128,
+   "totals": {
+    "calls": 35,
+    "target_tokens": 172,
+    "unique_expert_bytes": 104210694144,
+    "expert_tile_bytes": 104210694144,
+    "attention": 32699842560,
+    "router": 880803840,
+    "head": 21781544960,
+    "norm_parameters": 14766080,
+    "embedding_rows": 704512,
+    "kv_min_read": 1987510272,
+    "kv_write": 16908288,
+    "unique_matrix_bytes": 159572885504,
+    "issued_matrix_bytes": 159572885504
+   },
+   "target_lengths": {
+    "2": 1,
+    "5": 34
+   }
+  },
+  {
+   "mode": "code",
+   "prompt": 512,
+   "batch": 1,
+   "k": 8,
+   "tg": 128,
+   "totals": {
+    "calls": 25,
+    "target_tokens": 210,
+    "unique_expert_bytes": 97460011008,
+    "expert_tile_bytes": 97685618688,
+    "attention": 23357030400,
+    "router": 629145600,
+    "head": 15558246400,
+    "norm_parameters": 10547200,
+    "embedding_rows": 860160,
+    "kv_min_read": 1428357120,
+    "kv_write": 20643840,
+    "unique_matrix_bytes": 137004433408,
+    "issued_matrix_bytes": 137230041088
+   },
+   "target_lengths": {
+    "2": 1,
+    "9": 23,
+    "1": 1
+   }
+  },
+  {
+   "mode": "code",
+   "prompt": 512,
+   "batch": 1,
+   "k": 0,
+   "tg": 512,
+   "totals": {
+    "calls": 512,
+    "target_tokens": 512,
+    "unique_expert_bytes": 492847497216,
+    "expert_tile_bytes": 492847497216,
+    "attention": 478351982592,
+    "router": 12884901888,
+    "head": 318632886272,
+    "norm_parameters": 216006656,
+    "embedding_rows": 2097152,
+    "kv_min_read": 38679871488,
+    "kv_write": 50331648,
+    "unique_matrix_bytes": 1302717267968,
+    "issued_matrix_bytes": 1302717267968
+   },
+   "target_lengths": {
+    "1": 512
+   }
+  },
+  {
+   "mode": "code",
+   "prompt": 512,
+   "batch": 1,
+   "k": 4,
+   "tg": 512,
+   "totals": {
+    "calls": 167,
+    "target_tokens": 676,
+    "unique_expert_bytes": 420063952896,
+    "expert_tile_bytes": 420063952896,
+    "attention": 156024963072,
+    "router": 4202692608,
+    "head": 103929085952,
+    "norm_parameters": 70455296,
+    "embedding_rows": 2768896,
+    "kv_min_read": 13313900544,
+    "kv_write": 66453504,
+    "unique_matrix_bytes": 684220694528,
+    "issued_matrix_bytes": 684220694528
+   },
+   "target_lengths": {
+    "2": 21,
+    "5": 122,
+    "1": 24
+   }
+  },
+  {
+   "mode": "code",
+   "prompt": 512,
+   "batch": 1,
+   "k": 8,
+   "tg": 512,
+   "totals": {
+    "calls": 128,
+    "target_tokens": 813,
+    "unique_expert_bytes": 394475028480,
+    "expert_tile_bytes": 395432607744,
+    "attention": 119587995648,
+    "router": 3221225472,
+    "head": 79658221568,
+    "norm_parameters": 54001664,
+    "embedding_rows": 3330048,
+    "kv_min_read": 10481762304,
+    "kv_write": 79921152,
+    "unique_matrix_bytes": 596942471168,
+    "issued_matrix_bytes": 597900050432
+   },
+   "target_lengths": {
+    "2": 21,
+    "9": 83,
+    "1": 24
+   }
+  },
+  {
+   "mode": "code",
+   "prompt": 2048,
+   "batch": 1,
+   "k": 0,
+   "tg": 128,
+   "totals": {
+    "calls": 128,
+    "target_tokens": 128,
+    "unique_expert_bytes": 123211874304,
+    "expert_tile_bytes": 123211874304,
+    "attention": 119587995648,
+    "router": 3221225472,
+    "head": 79658221568,
+    "norm_parameters": 54001664,
+    "embedding_rows": 524288,
+    "kv_min_read": 26581401600,
+    "kv_write": 12582912,
+    "unique_matrix_bytes": 325679316992,
+    "issued_matrix_bytes": 325679316992
+   },
+   "target_lengths": {
+    "1": 128
+   }
+  },
+  {
+   "mode": "code",
+   "prompt": 2048,
+   "batch": 1,
+   "k": 4,
+   "tg": 128,
+   "totals": {
+    "calls": 39,
+    "target_tokens": 191,
+    "unique_expert_bytes": 116057604096,
+    "expert_tile_bytes": 116057604096,
+    "attention": 36436967424,
+    "router": 981467136,
+    "head": 24270864384,
+    "norm_parameters": 16453632,
+    "embedding_rows": 782336,
+    "kv_min_read": 8107819008,
+    "kv_write": 18776064,
+    "unique_matrix_bytes": 177746903040,
+    "issued_matrix_bytes": 177746903040
+   },
+   "target_lengths": {
+    "2": 1,
+    "5": 37,
+    "4": 1
+   }
+  },
+  {
+   "mode": "code",
+   "prompt": 2048,
+   "batch": 1,
+   "k": 8,
+   "tg": 128,
+   "totals": {
+    "calls": 29,
+    "target_tokens": 254,
+    "unique_expert_bytes": 117797289984,
+    "expert_tile_bytes": 118042951680,
+    "attention": 27094155264,
+    "router": 729808896,
+    "head": 18047565824,
+    "norm_parameters": 12234752,
+    "embedding_rows": 1040384,
+    "kv_min_read": 6036455424,
+    "kv_write": 24969216,
+    "unique_matrix_bytes": 163668819968,
+    "issued_matrix_bytes": 163914481664
+   },
+   "target_lengths": {
+    "2": 1,
+    "9": 28
+   }
+  },
+  {
+   "mode": "code",
+   "prompt": 2048,
+   "batch": 1,
+   "k": 0,
+   "tg": 512,
+   "totals": {
+    "calls": 512,
+    "target_tokens": 512,
+    "unique_expert_bytes": 492847497216,
+    "expert_tile_bytes": 492847497216,
+    "attention": 478351982592,
+    "router": 12884901888,
+    "head": 318632886272,
+    "norm_parameters": 216006656,
+    "embedding_rows": 2097152,
+    "kv_min_read": 115989282816,
+    "kv_write": 50331648,
+    "unique_matrix_bytes": 1302717267968,
+    "issued_matrix_bytes": 1302717267968
+   },
+   "target_lengths": {
+    "1": 512
+   }
+  },
+  {
+   "mode": "code",
+   "prompt": 2048,
+   "batch": 1,
+   "k": 4,
+   "tg": 512,
+   "totals": {
+    "calls": 143,
+    "target_tokens": 708,
+    "unique_expert_bytes": 424854355968,
+    "expert_tile_bytes": 424854355968,
+    "attention": 133602213888,
+    "router": 3598712832,
+    "head": 88993169408,
+    "norm_parameters": 60329984,
+    "embedding_rows": 2899968,
+    "kv_min_read": 32305545216,
+    "kv_write": 69599232,
+    "unique_matrix_bytes": 651048452096,
+    "issued_matrix_bytes": 651048452096
+   },
+   "target_lengths": {
+    "2": 2,
+    "5": 140,
+    "4": 1
+   }
+  },
+  {
+   "mode": "code",
+   "prompt": 2048,
+   "batch": 1,
+   "k": 8,
+   "tg": 512,
+   "totals": {
+    "calls": 101,
+    "target_tokens": 891,
+    "unique_expert_bytes": 405940912128,
+    "expert_tile_bytes": 406893477888,
+    "attention": 94362402816,
+    "router": 2541748224,
+    "head": 62855315456,
+    "norm_parameters": 42610688,
+    "embedding_rows": 3649536,
+    "kv_min_read": 22801219584,
+    "kv_write": 87588864,
+    "unique_matrix_bytes": 565700378624,
+    "issued_matrix_bytes": 566652944384
+   },
+   "target_lengths": {
+    "2": 2,
+    "9": 98,
+    "5": 1
+   }
+  }
+ ],
+ "passed": true
+}

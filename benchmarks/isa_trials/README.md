@@ -18,6 +18,26 @@ scripts/run_isa.sh
 python scripts/isa_inventory.py build > "$M5_OUTPUT/asm.csv"
 # M5_CONTROL points to a separate prepared checkout at 433dc17.
 scripts/isa_dense_pairs.sh "$M5_CONTROL" "$M5_OUTPUT" "$M5_OUTPUT/pairs"
+
+# A separate cross-build check covers all 29 dense shapes.
+(
+  set -eo pipefail
+  source scripts/idle.sh
+  unset PYTHONPATH PYTHONOPTIMIZE
+  export OMP_NUM_THREADS=4
+  exec 9>/tmp/b70-mxfp4-gpu.lock
+  flock 9
+  for f in verifier/*VERIFIER.sha256 scripts/*.sha256 "$M5_OUTPUT/native.sha256"; do
+    sha256sum -c --quiet "$f"
+  done
+  (cd "$M5_CONTROL" && sha256sum -c --quiet benchmarks/m5_results/native.sha256)
+  mkdir -p "$M5_OUTPUT/component"
+  seed=$(python -c 'import secrets; print(secrets.randbits(31))')
+  idle
+  python scripts/isa_dense_parity.py "$M5_CONTROL" "$seed" >"$M5_OUTPUT/component/dense-m5.json"
+  idle
+  python scripts/isa_dense_parity.py "$PWD" "$seed" >"$M5_OUTPUT/component/dense-isa.json"
+)
 ```
 
 The [paired log](control/paired.log) and [all twelve scores](control/pairs/) alternate M5-first and ISA-first, using a new correctness seed for each pair. Each score is the full 29-shape M1 run. Results in [first](control/first/) document the discarded two-block FP16 prefetch schedule. Its M1 and M2 runs passed but the M=2048 FP16 median regressed. We stopped that earlier suite after the batch parity gate, then rebuilt and restarted all gates. The subsequent [sweep](control/first/choices.log) and [repeat trials](control/first/confirm.log) identified `p1w16`, a one-block lookahead with sixteen column subgroups.

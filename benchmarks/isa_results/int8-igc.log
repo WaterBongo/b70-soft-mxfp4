@@ -1,0 +1,12 @@
+  - name:            _ZTSN12_GLOBAL__N_112MatrixKernelIZZNS_6launchILi32ELi16EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi1EEEE_EE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112MatrixKernelIZZNS_6launchILi32ELi4EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi1EEEE_EE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112MatrixKernelIZZNS_6launchILi64ELi1EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi1EEEE_EE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112MatrixKernelIZZNS_6launchILi32ELi16EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi1EEEE_EE
+  - name:            _ZTSN12_GLOBAL__N_112MatrixKernelIZZNS_6launchILi32ELi4EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi1EEEE_EE
+  - name:            _ZTSN12_GLOBAL__N_112MatrixKernelIZZNS_6launchILi64ELi1EEEvRN4sycl3_V15queueEPKvPKhS9_PviiiENKUlRNS3_7handlerEE_clESC_EUlNS3_7nd_itemILi1EEEE_EE

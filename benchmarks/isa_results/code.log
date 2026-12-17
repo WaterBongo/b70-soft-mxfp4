@@ -1,0 +1,47 @@
+verifier/m5_speed_verifier.py: OK
+verifier/M4_VERIFIER.sha256: OK
+scripts/M4_BANDWIDTH.sha256: OK
+scripts/M4_LIVE.sha256: OK
+scripts/M4_MATH.sha256: OK
+scripts/idle.sh: OK
+mxfp4_infer/speculate.py: OK
+benchmarks/m4_results/reference.json: OK
+verifier/m4_eval_verifier.py: OK
+verifier/m4_reference.py: OK
+verifier/m4_spec_eval.py: OK
+verifier/m4_tasks.py: OK
+verifier/M3_VERIFIER.sha256: OK
+scripts/m3_diagnostics.py: OK
+scripts/m4_corpus.sh: OK
+verifier/m3_model_verifier.py: OK
+verifier/m3_timing.py: OK
+verifier/M3_MODEL.sha256: OK
+verifier/M2B_VERIFIER.sha256: OK
+verifier/m2b_offload.py: OK
+verifier/m2b_trace.cpp: OK
+verifier/m2b_pcie.py: OK
+verifier/m2_moe_verifier.py: OK
+verifier/m2_baselines.py: OK
+verifier/mxfp4_verifier.py: OK
+verifier/m2_moe_verifier.py: OK
+verifier/m2_baselines.py: OK
+verifier/mxfp4_verifier.py: OK
+verifier/mxfp4_verifier.py: OK
+code 128 128 0 160.466
+code 128 128 4 371.535
+code 128 128 8 435.215
+code 128 512 0 159.42
+code 128 512 4 376.318
+code 128 512 8 465.073
+code 512 128 0 158.415
+code 512 128 4 331.333
+code 512 128 8 387.011
+code 512 512 0 157.48
+code 512 512 4 302.309
+code 512 512 8 345.951
+code 2048 128 0 151.418
+code 2048 128 4 272.399
+code 2048 128 8 288.923
+code 2048 512 0 150.506
+code 2048 512 4 295.045
+code 2048 512 8 329.644

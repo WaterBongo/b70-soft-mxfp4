@@ -1,0 +1,32 @@
+  - name:            _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi1ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi4ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi8ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi16ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi1ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi4ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi8ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_112DecodeKernelILb0ELi16ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi1ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi4ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi8ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi16ELi16EEE
+      grf_count:       128
+      simd_size:       16
+  - name:            _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi1ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi4ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi8ELi16EEE
+  - name:            _ZTSN12_GLOBAL__N_112DecodeKernelILb1ELi16ELi16EEE

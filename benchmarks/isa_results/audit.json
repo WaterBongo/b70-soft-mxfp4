@@ -1,0 +1,9103 @@
+{
+ "mode": "audit",
+ "baseline": false,
+ "seed": 728690864,
+ "complete": true,
+ "passed": true,
+ "commit": "fba3d77ff8709c5161e23b65f7e3cb8b836b027b",
+ "device": "Intel(R) Arc(TM) Pro B70 Graphics",
+ "torch": "2.16.0+xpu",
+ "weight_bytes": {
+  "attention": 934281216,
+  "router": 25165824,
+  "all_experts": 15401484288,
+  "norms": 421888,
+  "head": 622329856,
+  "embedding": 622329856
+ },
+ "transcripts": {
+  "seed": 728690864,
+  "audit": true,
+  "steps_after_first": 48,
+  "suffix_probe": 2,
+  "continue_after_eos": true,
+  "warmups": 1,
+  "measured_reps": 0,
+  "coverage": {
+   "4": {
+    "verification_calls": 165,
+    "rejected_blocks": 110
+   },
+   "8": {
+    "verification_calls": 155,
+    "rejected_blocks": 110
+   }
+  },
+  "mismatches": [],
+  "cases": [
+   {
+    "category": "code",
+    "novel": true,
+    "index": 0,
+    "prompt": "Rewrite the following code to replace only the factor 8448\nwith 5206 in the second function. Print both functions, without commentary.\n\ndef first_price(units, fee):\n    return units * 8448 + fee\n\ndef second_price(units, fee):\n    return units * 8448 + fee",
+    "prompt_ids": [
+     151644,
+     872,
+     198,
+     58465,
+     1247,
+     279,
+     2701,
+     2038,
+     311,
+     8290,
+     1172,
+     279,
+     8168,
+     220,
+     23,
+     19,
+     19,
+     23,
+     198,
+     4197,
+     220,
+     20,
+     17,
+     15,
+     21,
+     304,
+     279,
+     2086,
+     729,
+     13,
+     8213,
+     2176,
+     5746,
+     11,
+     2041,
+     30610,
+     382,
+     750,
+     1156,
+     9040,
+     83065,
+     11,
+     11060,
+     982,
+     262,
+     470,
+     8153,
+     353,
+     220,
+     23,
+     19,
+     19,
+     23,
+     488,
+     11060,
+     271,
+     750,
+     2086,
+     9040,
+     83065,
+     11,
+     11060,
+     982,
+     262,
+     470,
+     8153,
+     353,
+     220,
+     23,
+     19,
+     19,
+     23,
+     488,
+     11060,
+     151645,
+     198,
+     151644,
+     77091,
+     198
+    ],
+    "trials": [
+     {
+      "k": 0,
+      "first": 750,
+      "token_ids": [
+       1156,
+       9040,
+       83065,
+       11,
+       11060,
+       982,
+       262,
+       470,
+       8153,
+       353,
+       220,
+       23,
+       19,
+       19,
+       23,
+       488,
+       11060,
+       271,
+       750,
+       2086,
+       9040,
+       83065,
+       11,
+       11060,
+       982,
+       262,
+       470,
+       8153,
+       353,
+       220,
+       20,
+       17,
+       15,
+       21,
+       488,
+       11060,
+       151645,
+       198,
+       151643,
+       33975,
+       25,
+       93213,
+       279,
+       2701,
+       2038,
+       311,
+       8290,
+       1172
+      ],
+      "suffix": [
+       279,
+       8168
+      ],
+      "metrics": {},
+      "transcript": [],
+      "rep": -1
+     },
+     {
+      "k": 4,
+      "first": 750,
+      "token_ids": [
+       1156,
+       9040,
+       83065,
+       11,
+       11060,
+       982,
+       262,
+       470,
+       8153,
+       353,
+       220,
+       23,
+       19,
+       19,
+       23,
+       488,
+       11060,
+       271,
+       750,
+       2086,
+       9040,
+       83065,
+       11,
+       11060,
+       982,
+       262,
+       470,
+       8153,
+       353,
+       220,
+       20,
+       17,
+       15,
+       21,
+       488,
+       11060,
+       151645,
+       198,
+       151643,
+       33975,
+       25,
+       93213,
+       279,
+       2701,
+       2038,
+       311,
+       8290,
+       1172
+      ],
+      "suffix": [
+       279,
+       8168
+      ],
+      "metrics": {
+       "proposed": 42,
+       "accepted": 31,
+       "verification_calls": 13,
+       "rejected_blocks": 6,
+       "replayed": 4,
+       "iterations": 17,
+       "acceptance": 0.7380952380952381
+      },
+      "transcript": [
+       {
+        "proposed": [
+         2086
+        ],
+        "accepted": 0,
+        "emitted": [
+         1156
+        ],
+        "position": 80,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         9040,
+         83065,
+         11,
+         11060
+        ],
+        "accepted": 4,
+        "emitted": [
+         9040,
+         83065,
+         11,
+         11060,
+         982
+        ],
+        "position": 85,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         262,
+         470,
+         8153,
+         353
+        ],
+        "accepted": 4,
+        "emitted": [
+         262,
+         470,
+         8153,
+         353,
+         220
+        ],
+        "position": 90,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         23,
+         19,
+         19,
+         23
+        ],
+        "accepted": 4,
+        "emitted": [
+         23,
+         19,
+         19,
+         23,
+         488
+        ],
+        "position": 95,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         11060,
+         151645,
+         198,
+         151644
+        ],
+        "accepted": 1,
+        "emitted": [
+         11060,
+         271
+        ],
+        "position": 97,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         750,
+         2086,
+         9040,
+         83065
+        ],
+        "accepted": 4,
+        "emitted": [
+         750,
+         2086,
+         9040,
+         83065,
+         11
+        ],
+        "position": 102,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         11060,
+         982,
+         262,
+         470
+        ],
+        "accepted": 4,
+        "emitted": [
+         11060,
+         982,
+         262,
+         470,
+         8153
+        ],
+        "position": 107,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         353,
+         220,
+         23,
+         19
+        ],
+        "accepted": 2,
+        "emitted": [
+         353,
+         220,
+         20
+        ],
+        "position": 110,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         17,
+         15,
+         21,
+         304
+        ],
+        "accepted": 3,
+        "emitted": [
+         17,
+         15,
+         21,
+         488
+        ],
+        "position": 114,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         11060
+        ],
+        "accepted": 1,
+        "emitted": [
+         11060,
+         151645
+        ],
+        "position": 116,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         198,
+         151644,
+         77091,
+         198
+        ],
+        "accepted": 1,
+        "emitted": [
+         198,
+         151643
+        ],
+        "position": 118,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         33975
+        ],
+        "position": 119,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         25
+        ],
+        "position": 120,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         93213
+        ],
+        "position": 121,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 122,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         2086
+        ],
+        "accepted": 0,
+        "emitted": [
+         2701
+        ],
+        "position": 123,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         2038,
+         311,
+         8290
+        ],
+        "accepted": 3,
+        "emitted": [
+         2038,
+         311,
+         8290,
+         1172
+        ],
+        "position": 127,
+        "replayed": 0
+       }
+      ],
+      "rep": -1
+     },
+     {
+      "k": 8,
+      "first": 750,
+      "token_ids": [
+       1156,
+       9040,
+       83065,
+       11,
+       11060,
+       982,
+       262,
+       470,
+       8153,
+       353,
+       220,
+       23,
+       19,
+       19,
+       23,
+       488,
+       11060,
+       271,
+       750,
+       2086,
+       9040,
+       83065,
+       11,
+       11060,
+       982,
+       262,
+       470,
+       8153,
+       353,
+       220,
+       20,
+       17,
+       15,
+       21,
+       488,
+       11060,
+       151645,
+       198,
+       151643,
+       33975,
+       25,
+       93213,
+       279,
+       2701,
+       2038,
+       311,
+       8290,
+       1172
+      ],
+      "suffix": [
+       279,
+       8168
+      ],
+      "metrics": {
+       "proposed": 54,
+       "accepted": 34,
+       "verification_calls": 10,
+       "rejected_blocks": 6,
+       "replayed": 4,
+       "iterations": 14,
+       "acceptance": 0.6296296296296297
+      },
+      "transcript": [
+       {
+        "proposed": [
+         2086
+        ],
+        "accepted": 0,
+        "emitted": [
+         1156
+        ],
+        "position": 80,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         9040,
+         83065,
+         11,
+         11060,
+         982,
+         262,
+         470,
+         8153
+        ],
+        "accepted": 8,
+        "emitted": [
+         9040,
+         83065,
+         11,
+         11060,
+         982,
+         262,
+         470,
+         8153,
+         353
+        ],
+        "position": 89,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         220,
+         23,
+         19,
+         19,
+         23,
+         488,
+         11060,
+         151645
+        ],
+        "accepted": 7,
+        "emitted": [
+         220,
+         23,
+         19,
+         19,
+         23,
+         488,
+         11060,
+         271
+        ],
+        "position": 97,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         750,
+         2086,
+         9040,
+         83065,
+         11,
+         11060,
+         982,
+         262
+        ],
+        "accepted": 8,
+        "emitted": [
+         750,
+         2086,
+         9040,
+         83065,
+         11,
+         11060,
+         982,
+         262,
+         470
+        ],
+        "position": 106,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         8153,
+         353,
+         220,
+         23,
+         19,
+         19,
+         23,
+         488
+        ],
+        "accepted": 3,
+        "emitted": [
+         8153,
+         353,
+         220,
+         20
+        ],
+        "position": 110,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         17,
+         15,
+         21,
+         304,
+         279,
+         2086,
+         729,
+         13
+        ],
+        "accepted": 3,
+        "emitted": [
+         17,
+         15,
+         21,
+         488
+        ],
+        "position": 114,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         11060
+        ],
+        "accepted": 1,
+        "emitted": [
+         11060,
+         151645
+        ],
+        "position": 116,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         198,
+         151644,
+         77091,
+         198,
+         750,
+         1156,
+         9040,
+         83065
+        ],
+        "accepted": 1,
+        "emitted": [
+         198,
+         151643
+        ],
+        "position": 118,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         33975
+        ],
+        "position": 119,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         25
+        ],
+        "position": 120,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         93213
+        ],
+        "position": 121,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 122,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         2086
+        ],
+        "accepted": 0,
+        "emitted": [
+         2701
+        ],
+        "position": 123,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         2038,
+         311,
+         8290
+        ],
+        "accepted": 3,
+        "emitted": [
+         2038,
+         311,
+         8290,
+         1172
+        ],
+        "position": 127,
+        "replayed": 0
+       }
+      ],
+      "rep": -1
+     }
+    ],
+    "summary": {}
+   },
+   {
+    "category": "rag",
+    "novel": true,
+    "index": 1,
+    "prompt": "Note A says parcel 8448 left warehouse 5206 on Tuesday. Note B says parcel 8448 arrived at warehouse 9906 on Thursday. Summarize the journey in order and quote both notes verbatim.",
+    "prompt_ids": [
+     151644,
+     872,
+     198,
+     9112,
+     362,
+     2727,
+     29309,
+     220,
+     23,
+     19,
+     19,
+     23,
+     2115,
+     30112,
+     220,
+     20,
+     17,
+     15,
+     21,
+     389,
+     7589,
+     13,
+     7036,
+     425,
+     2727,
+     29309,
+     220,
+     23,
+     19,
+     19,
+     23,
+     11465,
+     518,
+     30112,
+     220,
+     24,
+     24,
+     15,
+     21,
+     389,
+     7794,
+     13,
+     8116,
+     5612,
+     551,
+     279,
+     11618,
+     304,
+     1973,
+     323,
+     12641,
+     2176,
+     8388,
+     2739,
+     54748,
+     13,
+     151645,
+     198,
+     151644,
+     77091,
+     198
+    ],
+    "trials": [
+     {
+      "k": 0,
+      "first": 785,
+      "token_ids": [
+       11618,
+       315,
+       29309,
+       220,
+       23,
+       19,
+       19,
+       23,
+       11,
+       304,
+       1973,
+       11,
+       374,
+       438,
+       11017,
+       1447,
+       16,
+       13,
+       1913,
+       7589,
+       11,
+       29309,
+       220,
+       23,
+       19,
+       19,
+       23,
+       2115,
+       30112,
+       220,
+       20,
+       17,
+       15,
+       21,
+       13,
+       2303,
+       17,
+       13,
+       1913,
+       7794,
+       11,
+       29309,
+       220,
+       23,
+       19,
+       19,
+       23,
+       11465
+      ],
+      "suffix": [
+       518,
+       30112
+      ],
+      "metrics": {},
+      "transcript": [],
+      "rep": -1
+     },
+     {
+      "k": 4,
+      "first": 785,
+      "token_ids": [
+       11618,
+       315,
+       29309,
+       220,
+       23,
+       19,
+       19,
+       23,
+       11,
+       304,
+       1973,
+       11,
+       374,
+       438,
+       11017,
+       1447,
+       16,
+       13,
+       1913,
+       7589,
+       11,
+       29309,
+       220,
+       23,
+       19,
+       19,
+       23,
+       2115,
+       30112,
+       220,
+       20,
+       17,
+       15,
+       21,
+       13,
+       2303,
+       17,
+       13,
+       1913,
+       7794,
+       11,
+       29309,
+       220,
+       23,
+       19,
+       19,
+       23,
+       11465
+      ],
+      "suffix": [
+       518,
+       30112
+      ],
+      "metrics": {
+       "proposed": 37,
+       "accepted": 19,
+       "verification_calls": 19,
+       "rejected_blocks": 13,
+       "replayed": 10,
+       "iterations": 29,
+       "acceptance": 0.5135135135135135
+      },
+      "transcript": [
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         11618
+        ],
+        "position": 62,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         304
+        ],
+        "accepted": 0,
+        "emitted": [
+         315
+        ],
+        "position": 63,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         29309
+        ],
+        "position": 64,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         220
+        ],
+        "accepted": 1,
+        "emitted": [
+         220,
+         23
+        ],
+        "position": 66,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         19,
+         19,
+         23,
+         11465
+        ],
+        "accepted": 3,
+        "emitted": [
+         19,
+         19,
+         23,
+         11
+        ],
+        "position": 70,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         304
+        ],
+        "position": 71,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1973
+        ],
+        "accepted": 1,
+        "emitted": [
+         1973,
+         11
+        ],
+        "position": 73,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         304
+        ],
+        "accepted": 0,
+        "emitted": [
+         374
+        ],
+        "position": 74,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         438
+        ],
+        "position": 75,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         11017
+        ],
+        "position": 76,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1447
+        ],
+        "position": 77,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         16
+        ],
+        "position": 78,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         13
+        ],
+        "position": 79,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         151645
+        ],
+        "accepted": 0,
+        "emitted": [
+         1913
+        ],
+        "position": 80,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         7589
+        ],
+        "position": 81,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         13
+        ],
+        "accepted": 0,
+        "emitted": [
+         11
+        ],
+        "position": 82,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         374
+        ],
+        "accepted": 0,
+        "emitted": [
+         29309
+        ],
+        "position": 83,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         220
+        ],
+        "accepted": 1,
+        "emitted": [
+         220,
+         23
+        ],
+        "position": 85,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         19,
+         19,
+         23,
+         11
+        ],
+        "accepted": 3,
+        "emitted": [
+         19,
+         19,
+         23,
+         2115
+        ],
+        "position": 89,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         30112,
+         220,
+         20,
+         17
+        ],
+        "accepted": 4,
+        "emitted": [
+         30112,
+         220,
+         20,
+         17,
+         15
+        ],
+        "position": 94,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         21,
+         389,
+         7589,
+         13
+        ],
+        "accepted": 1,
+        "emitted": [
+         21,
+         13
+        ],
+        "position": 96,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         1913
+        ],
+        "accepted": 0,
+        "emitted": [
+         2303
+        ],
+        "position": 97,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         17
+        ],
+        "position": 98,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         15
+        ],
+        "accepted": 0,
+        "emitted": [
+         13
+        ],
+        "position": 99,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         2303
+        ],
+        "accepted": 0,
+        "emitted": [
+         1913
+        ],
+        "position": 100,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         7589,
+         11,
+         29309,
+         220
+        ],
+        "accepted": 0,
+        "emitted": [
+         7794
+        ],
+        "position": 101,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         13
+        ],
+        "accepted": 0,
+        "emitted": [
+         11
+        ],
+        "position": 102,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         29309
+        ],
+        "accepted": 1,
+        "emitted": [
+         29309,
+         220
+        ],
+        "position": 104,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         23,
+         19,
+         19,
+         23
+        ],
+        "accepted": 4,
+        "emitted": [
+         23,
+         19,
+         19,
+         23,
+         11465
+        ],
+        "position": 109,
+        "replayed": 0
+       }
+      ],
+      "rep": -1
+     },
+     {
+      "k": 8,
+      "first": 785,
+      "token_ids": [
+       11618,
+       315,
+       29309,
+       220,
+       23,
+       19,
+       19,
+       23,
+       11,
+       304,
+       1973,
+       11,
+       374,
+       438,
+       11017,
+       1447,
+       16,
+       13,
+       1913,
+       7589,
+       11,
+       29309,
+       220,
+       23,
+       19,
+       19,
+       23,
+       2115,
+       30112,
+       220,
+       20,
+       17,
+       15,
+       21,
+       13,
+       2303,
+       17,
+       13,
+       1913,
+       7794,
+       11,
+       29309,
+       220,
+       23,
+       19,
+       19,
+       23,
+       11465
+      ],
+      "suffix": [
+       518,
+       30112
+      ],
+      "metrics": {
+       "proposed": 49,
+       "accepted": 20,
+       "verification_calls": 18,
+       "rejected_blocks": 13,
+       "replayed": 10,
+       "iterations": 28,
+       "acceptance": 0.40816326530612246
+      },
+      "transcript": [
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         11618
+        ],
+        "position": 62,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         304
+        ],
+        "accepted": 0,
+        "emitted": [
+         315
+        ],
+        "position": 63,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         29309
+        ],
+        "position": 64,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         220
+        ],
+        "accepted": 1,
+        "emitted": [
+         220,
+         23
+        ],
+        "position": 66,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         19,
+         19,
+         23,
+         11465,
+         518,
+         30112,
+         220,
+         24
+        ],
+        "accepted": 3,
+        "emitted": [
+         19,
+         19,
+         23,
+         11
+        ],
+        "position": 70,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         304
+        ],
+        "position": 71,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1973
+        ],
+        "accepted": 1,
+        "emitted": [
+         1973,
+         11
+        ],
+        "position": 73,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         304
+        ],
+        "accepted": 0,
+        "emitted": [
+         374
+        ],
+        "position": 74,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         438
+        ],
+        "position": 75,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         11017
+        ],
+        "position": 76,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1447
+        ],
+        "position": 77,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         16
+        ],
+        "position": 78,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         13
+        ],
+        "position": 79,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         151645
+        ],
+        "accepted": 0,
+        "emitted": [
+         1913
+        ],
+        "position": 80,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         7589
+        ],
+        "position": 81,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         13
+        ],
+        "accepted": 0,
+        "emitted": [
+         11
+        ],
+        "position": 82,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         374
+        ],
+        "accepted": 0,
+        "emitted": [
+         29309
+        ],
+        "position": 83,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         220
+        ],
+        "accepted": 1,
+        "emitted": [
+         220,
+         23
+        ],
+        "position": 85,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         19,
+         19,
+         23,
+         11,
+         304,
+         1973,
+         11,
+         374
+        ],
+        "accepted": 3,
+        "emitted": [
+         19,
+         19,
+         23,
+         2115
+        ],
+        "position": 89,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         30112,
+         220,
+         20,
+         17,
+         15,
+         21,
+         389,
+         7589
+        ],
+        "accepted": 6,
+        "emitted": [
+         30112,
+         220,
+         20,
+         17,
+         15,
+         21,
+         13
+        ],
+        "position": 96,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         1913
+        ],
+        "accepted": 0,
+        "emitted": [
+         2303
+        ],
+        "position": 97,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         17
+        ],
+        "position": 98,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         15
+        ],
+        "accepted": 0,
+        "emitted": [
+         13
+        ],
+        "position": 99,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         2303
+        ],
+        "accepted": 0,
+        "emitted": [
+         1913
+        ],
+        "position": 100,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         7589,
+         11,
+         29309,
+         220,
+         23,
+         19,
+         19,
+         23
+        ],
+        "accepted": 0,
+        "emitted": [
+         7794
+        ],
+        "position": 101,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         13
+        ],
+        "accepted": 0,
+        "emitted": [
+         11
+        ],
+        "position": 102,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         29309
+        ],
+        "accepted": 1,
+        "emitted": [
+         29309,
+         220
+        ],
+        "position": 104,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         23,
+         19,
+         19,
+         23
+        ],
+        "accepted": 4,
+        "emitted": [
+         23,
+         19,
+         19,
+         23,
+         11465
+        ],
+        "position": 109,
+        "replayed": 0
+       }
+      ],
+      "rep": -1
+     }
+    ],
+    "summary": {}
+   },
+   {
+    "category": "general",
+    "novel": true,
+    "index": 2,
+    "prompt": "A factory made 8448 pens on Monday and 9906 pens on Tuesday. It shipped 5206 on Wednesday. Calculate the net change in inventory over these three days and explain the arithmetic.",
+    "prompt_ids": [
+     151644,
+     872,
+     198,
+     32,
+     8633,
+     1865,
+     220,
+     23,
+     19,
+     19,
+     23,
+     22601,
+     389,
+     7014,
+     323,
+     220,
+     24,
+     24,
+     15,
+     21,
+     22601,
+     389,
+     7589,
+     13,
+     1084,
+     27259,
+     220,
+     20,
+     17,
+     15,
+     21,
+     389,
+     7920,
+     13,
+     20517,
+     279,
+     4179,
+     2297,
+     304,
+     15444,
+     916,
+     1493,
+     2326,
+     2849,
+     323,
+     10339,
+     279,
+     34784,
+     13,
+     151645,
+     198,
+     151644,
+     77091,
+     198
+    ],
+    "trials": [
+     {
+      "k": 0,
+      "first": 1249,
+      "token_ids": [
+       11047,
+       279,
+       3070,
+       4711,
+       2297,
+       304,
+       15444,
+       334,
+       916,
+       279,
+       2326,
+       2849,
+       320,
+       35239,
+       11,
+       7589,
+       11,
+       323,
+       7920,
+       701,
+       582,
+       1184,
+       311,
+       1447,
+       16,
+       13,
+       3070,
+       2212,
+       279,
+       22601,
+       1865,
+       334,
+       389,
+       7014,
+       323,
+       7589,
+       320,
+       574,
+       12703,
+       15444,
+       4292,
+       17,
+       13,
+       3070,
+       3136,
+       2144,
+       279,
+       22601
+      ],
+      "suffix": [
+       27259,
+       334
+      ],
+      "metrics": {},
+      "transcript": [],
+      "rep": -1
+     },
+     {
+      "k": 4,
+      "first": 1249,
+      "token_ids": [
+       11047,
+       279,
+       3070,
+       4711,
+       2297,
+       304,
+       15444,
+       334,
+       916,
+       279,
+       2326,
+       2849,
+       320,
+       35239,
+       11,
+       7589,
+       11,
+       323,
+       7920,
+       701,
+       582,
+       1184,
+       311,
+       1447,
+       16,
+       13,
+       3070,
+       2212,
+       279,
+       22601,
+       1865,
+       334,
+       389,
+       7014,
+       323,
+       7589,
+       320,
+       574,
+       12703,
+       15444,
+       4292,
+       17,
+       13,
+       3070,
+       3136,
+       2144,
+       279,
+       22601
+      ],
+      "suffix": [
+       27259,
+       334
+      ],
+      "metrics": {
+       "proposed": 29,
+       "accepted": 4,
+       "verification_calls": 23,
+       "rejected_blocks": 20,
+       "replayed": 21,
+       "iterations": 44,
+       "acceptance": 0.13793103448275862
+      },
+      "transcript": [
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         11047
+        ],
+        "position": 55,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 56,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         34784
+        ],
+        "accepted": 0,
+        "emitted": [
+         3070
+        ],
+        "position": 57,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         4711
+        ],
+        "position": 58,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         2297
+        ],
+        "position": 59,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         304
+        ],
+        "accepted": 1,
+        "emitted": [
+         304,
+         15444
+        ],
+        "position": 61,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         916,
+         1493,
+         2326,
+         2849
+        ],
+        "accepted": 0,
+        "emitted": [
+         334
+        ],
+        "position": 62,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         916
+        ],
+        "position": 63,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1493
+        ],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 64,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         3070
+        ],
+        "accepted": 0,
+        "emitted": [
+         2326
+        ],
+        "position": 65,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         2849
+        ],
+        "accepted": 1,
+        "emitted": [
+         2849,
+         320
+        ],
+        "position": 67,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         35239
+        ],
+        "position": 68,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         11
+        ],
+        "position": 69,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         7589
+        ],
+        "position": 70,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         13
+        ],
+        "accepted": 0,
+        "emitted": [
+         11
+        ],
+        "position": 71,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         7589
+        ],
+        "accepted": 0,
+        "emitted": [
+         323
+        ],
+        "position": 72,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         10339
+        ],
+        "accepted": 0,
+        "emitted": [
+         7920
+        ],
+        "position": 73,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         13
+        ],
+        "accepted": 0,
+        "emitted": [
+         701
+        ],
+        "position": 74,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         582
+        ],
+        "position": 75,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1184
+        ],
+        "position": 76,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         311
+        ],
+        "position": 77,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1447
+        ],
+        "position": 78,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         16
+        ],
+        "position": 79,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         13
+        ],
+        "position": 80,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         151645
+        ],
+        "accepted": 0,
+        "emitted": [
+         3070
+        ],
+        "position": 81,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         4711
+        ],
+        "accepted": 0,
+        "emitted": [
+         2212
+        ],
+        "position": 82,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 83,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         2326
+        ],
+        "accepted": 0,
+        "emitted": [
+         22601
+        ],
+        "position": 84,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         389
+        ],
+        "accepted": 0,
+        "emitted": [
+         1865
+        ],
+        "position": 85,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         220
+        ],
+        "accepted": 0,
+        "emitted": [
+         334
+        ],
+        "position": 86,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         916
+        ],
+        "accepted": 0,
+        "emitted": [
+         389
+        ],
+        "position": 87,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         7920
+        ],
+        "accepted": 0,
+        "emitted": [
+         7014
+        ],
+        "position": 88,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         323,
+         220,
+         24,
+         24
+        ],
+        "accepted": 1,
+        "emitted": [
+         323,
+         7589
+        ],
+        "position": 90,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         11
+        ],
+        "accepted": 0,
+        "emitted": [
+         320
+        ],
+        "position": 91,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         35239
+        ],
+        "accepted": 0,
+        "emitted": [
+         574
+        ],
+        "position": 92,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         12703
+        ],
+        "position": 93,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         15444
+        ],
+        "position": 94,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         334
+        ],
+        "accepted": 0,
+        "emitted": [
+         4292
+        ],
+        "position": 95,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         17
+        ],
+        "position": 96,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         15
+        ],
+        "accepted": 0,
+        "emitted": [
+         13
+        ],
+        "position": 97,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         3070
+        ],
+        "accepted": 1,
+        "emitted": [
+         3070,
+         3136
+        ],
+        "position": 99,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         2144
+        ],
+        "position": 100,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 101,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         22601
+        ],
+        "position": 102,
+        "replayed": 1
+       }
+      ],
+      "rep": -1
+     },
+     {
+      "k": 8,
+      "first": 1249,
+      "token_ids": [
+       11047,
+       279,
+       3070,
+       4711,
+       2297,
+       304,
+       15444,
+       334,
+       916,
+       279,
+       2326,
+       2849,
+       320,
+       35239,
+       11,
+       7589,
+       11,
+       323,
+       7920,
+       701,
+       582,
+       1184,
+       311,
+       1447,
+       16,
+       13,
+       3070,
+       2212,
+       279,
+       22601,
+       1865,
+       334,
+       389,
+       7014,
+       323,
+       7589,
+       320,
+       574,
+       12703,
+       15444,
+       4292,
+       17,
+       13,
+       3070,
+       3136,
+       2144,
+       279,
+       22601
+      ],
+      "suffix": [
+       27259,
+       334
+      ],
+      "metrics": {
+       "proposed": 37,
+       "accepted": 4,
+       "verification_calls": 23,
+       "rejected_blocks": 20,
+       "replayed": 21,
+       "iterations": 44,
+       "acceptance": 0.10810810810810811
+      },
+      "transcript": [
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         11047
+        ],
+        "position": 55,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 56,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         34784
+        ],
+        "accepted": 0,
+        "emitted": [
+         3070
+        ],
+        "position": 57,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         4711
+        ],
+        "position": 58,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         2297
+        ],
+        "position": 59,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         304
+        ],
+        "accepted": 1,
+        "emitted": [
+         304,
+         15444
+        ],
+        "position": 61,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         916,
+         1493,
+         2326,
+         2849,
+         323,
+         10339,
+         279,
+         34784
+        ],
+        "accepted": 0,
+        "emitted": [
+         334
+        ],
+        "position": 62,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         916
+        ],
+        "position": 63,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1493
+        ],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 64,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         3070
+        ],
+        "accepted": 0,
+        "emitted": [
+         2326
+        ],
+        "position": 65,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         2849
+        ],
+        "accepted": 1,
+        "emitted": [
+         2849,
+         320
+        ],
+        "position": 67,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         35239
+        ],
+        "position": 68,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         11
+        ],
+        "position": 69,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         7589
+        ],
+        "position": 70,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         13
+        ],
+        "accepted": 0,
+        "emitted": [
+         11
+        ],
+        "position": 71,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         7589
+        ],
+        "accepted": 0,
+        "emitted": [
+         323
+        ],
+        "position": 72,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         10339
+        ],
+        "accepted": 0,
+        "emitted": [
+         7920
+        ],
+        "position": 73,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         13
+        ],
+        "accepted": 0,
+        "emitted": [
+         701
+        ],
+        "position": 74,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         582
+        ],
+        "position": 75,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1184
+        ],
+        "position": 76,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         311
+        ],
+        "position": 77,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1447
+        ],
+        "position": 78,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         16
+        ],
+        "position": 79,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         13
+        ],
+        "position": 80,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         151645
+        ],
+        "accepted": 0,
+        "emitted": [
+         3070
+        ],
+        "position": 81,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         4711
+        ],
+        "accepted": 0,
+        "emitted": [
+         2212
+        ],
+        "position": 82,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 83,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         2326
+        ],
+        "accepted": 0,
+        "emitted": [
+         22601
+        ],
+        "position": 84,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         389
+        ],
+        "accepted": 0,
+        "emitted": [
+         1865
+        ],
+        "position": 85,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         220
+        ],
+        "accepted": 0,
+        "emitted": [
+         334
+        ],
+        "position": 86,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         916
+        ],
+        "accepted": 0,
+        "emitted": [
+         389
+        ],
+        "position": 87,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         7920
+        ],
+        "accepted": 0,
+        "emitted": [
+         7014
+        ],
+        "position": 88,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         323,
+         220,
+         24,
+         24,
+         15,
+         21,
+         22601,
+         389
+        ],
+        "accepted": 1,
+        "emitted": [
+         323,
+         7589
+        ],
+        "position": 90,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         11
+        ],
+        "accepted": 0,
+        "emitted": [
+         320
+        ],
+        "position": 91,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         35239
+        ],
+        "accepted": 0,
+        "emitted": [
+         574
+        ],
+        "position": 92,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         12703
+        ],
+        "position": 93,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         15444
+        ],
+        "position": 94,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         334
+        ],
+        "accepted": 0,
+        "emitted": [
+         4292
+        ],
+        "position": 95,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         17
+        ],
+        "position": 96,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         15
+        ],
+        "accepted": 0,
+        "emitted": [
+         13
+        ],
+        "position": 97,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         3070
+        ],
+        "accepted": 1,
+        "emitted": [
+         3070,
+         3136
+        ],
+        "position": 99,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         2144
+        ],
+        "position": 100,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 101,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         22601
+        ],
+        "position": 102,
+        "replayed": 1
+       }
+      ],
+      "rep": -1
+     }
+    ],
+    "summary": {}
+   },
+   {
+    "category": "code",
+    "novel": false,
+    "index": 0,
+    "prompt": "Edit this Python function. Rename the variable subtotal to amount\neverywhere, keeping the rest of the code unchanged. Return only the edited code.\n\ndef invoice_total(entries, tax_rate, discount):\n    subtotal = sum(item.price * item.quantity for item in entries)\n    if subtotal > 100:\n        subtotal -= discount\n    tax = round(subtotal * tax_rate, 2)\n    return subtotal + tax",
+    "prompt_ids": [
+     151644,
+     872,
+     198,
+     4036,
+     419,
+     13027,
+     729,
+     13,
+     63708,
+     279,
+     3890,
+     90381,
+     311,
+     3311,
+     198,
+     29015,
+     2870,
+     11,
+     10282,
+     279,
+     2732,
+     315,
+     279,
+     2038,
+     34857,
+     13,
+     3411,
+     1172,
+     279,
+     19138,
+     2038,
+     382,
+     750,
+     24615,
+     10784,
+     72009,
+     11,
+     3742,
+     9246,
+     11,
+     11089,
+     982,
+     262,
+     90381,
+     284,
+     2629,
+     5393,
+     18057,
+     353,
+     1509,
+     34292,
+     369,
+     1509,
+     304,
+     10695,
+     340,
+     262,
+     421,
+     90381,
+     861,
+     220,
+     16,
+     15,
+     15,
+     510,
+     286,
+     90381,
+     5982,
+     11089,
+     198,
+     262,
+     3742,
+     284,
+     4778,
+     10624,
+     5035,
+     353,
+     3742,
+     9246,
+     11,
+     220,
+     17,
+     340,
+     262,
+     470,
+     90381,
+     488,
+     3742,
+     151645,
+     198,
+     151644,
+     77091,
+     198
+    ],
+    "trials": [
+     {
+      "k": 0,
+      "first": 750,
+      "token_ids": [
+       24615,
+       10784,
+       72009,
+       11,
+       3742,
+       9246,
+       11,
+       11089,
+       982,
+       262,
+       3311,
+       284,
+       2629,
+       5393,
+       18057,
+       353,
+       1509,
+       34292,
+       369,
+       1509,
+       304,
+       10695,
+       340,
+       262,
+       421,
+       3311,
+       861,
+       220,
+       16,
+       15,
+       15,
+       510,
+       286,
+       3311,
+       5982,
+       11089,
+       198,
+       262,
+       3742,
+       284,
+       4778,
+       33989,
+       353,
+       3742,
+       9246,
+       11,
+       220,
+       17
+      ],
+      "suffix": [
+       340,
+       262
+      ],
+      "metrics": {},
+      "transcript": [],
+      "rep": -1
+     },
+     {
+      "k": 4,
+      "first": 750,
+      "token_ids": [
+       24615,
+       10784,
+       72009,
+       11,
+       3742,
+       9246,
+       11,
+       11089,
+       982,
+       262,
+       3311,
+       284,
+       2629,
+       5393,
+       18057,
+       353,
+       1509,
+       34292,
+       369,
+       1509,
+       304,
+       10695,
+       340,
+       262,
+       421,
+       3311,
+       861,
+       220,
+       16,
+       15,
+       15,
+       510,
+       286,
+       3311,
+       5982,
+       11089,
+       198,
+       262,
+       3742,
+       284,
+       4778,
+       33989,
+       353,
+       3742,
+       9246,
+       11,
+       220,
+       17
+      ],
+      "suffix": [
+       340,
+       262
+      ],
+      "metrics": {
+       "proposed": 39,
+       "accepted": 31,
+       "verification_calls": 16,
+       "rejected_blocks": 7,
+       "replayed": 1,
+       "iterations": 17,
+       "acceptance": 0.7948717948717948
+      },
+      "transcript": [
+       {
+        "proposed": [
+         24615
+        ],
+        "accepted": 1,
+        "emitted": [
+         24615,
+         10784
+        ],
+        "position": 95,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         72009,
+         11,
+         3742,
+         9246
+        ],
+        "accepted": 4,
+        "emitted": [
+         72009,
+         11,
+         3742,
+         9246,
+         11
+        ],
+        "position": 100,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         11089,
+         982,
+         262,
+         90381
+        ],
+        "accepted": 3,
+        "emitted": [
+         11089,
+         982,
+         262,
+         3311
+        ],
+        "position": 104,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         198
+        ],
+        "accepted": 0,
+        "emitted": [
+         284
+        ],
+        "position": 105,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         4778
+        ],
+        "accepted": 0,
+        "emitted": [
+         2629
+        ],
+        "position": 106,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         5393,
+         18057,
+         353,
+         1509
+        ],
+        "accepted": 4,
+        "emitted": [
+         5393,
+         18057,
+         353,
+         1509,
+         34292
+        ],
+        "position": 111,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         369,
+         1509,
+         304,
+         10695
+        ],
+        "accepted": 4,
+        "emitted": [
+         369,
+         1509,
+         304,
+         10695,
+         340
+        ],
+        "position": 116,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         262,
+         421,
+         90381,
+         861
+        ],
+        "accepted": 2,
+        "emitted": [
+         262,
+         421,
+         3311
+        ],
+        "position": 119,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         284
+        ],
+        "accepted": 0,
+        "emitted": [
+         861
+        ],
+        "position": 120,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         220
+        ],
+        "accepted": 1,
+        "emitted": [
+         220,
+         16
+        ],
+        "position": 122,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         15,
+         15,
+         510,
+         286
+        ],
+        "accepted": 4,
+        "emitted": [
+         15,
+         15,
+         510,
+         286,
+         3311
+        ],
+        "position": 127,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         861
+        ],
+        "accepted": 0,
+        "emitted": [
+         5982
+        ],
+        "position": 128,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         11089
+        ],
+        "accepted": 1,
+        "emitted": [
+         11089,
+         198
+        ],
+        "position": 130,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         262,
+         3742,
+         284,
+         4778
+        ],
+        "accepted": 4,
+        "emitted": [
+         262,
+         3742,
+         284,
+         4778,
+         33989
+        ],
+        "position": 135,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         353
+        ],
+        "position": 136,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1509
+        ],
+        "accepted": 0,
+        "emitted": [
+         3742
+        ],
+        "position": 137,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         9246,
+         11,
+         220
+        ],
+        "accepted": 3,
+        "emitted": [
+         9246,
+         11,
+         220,
+         17
+        ],
+        "position": 141,
+        "replayed": 0
+       }
+      ],
+      "rep": -1
+     },
+     {
+      "k": 8,
+      "first": 750,
+      "token_ids": [
+       24615,
+       10784,
+       72009,
+       11,
+       3742,
+       9246,
+       11,
+       11089,
+       982,
+       262,
+       3311,
+       284,
+       2629,
+       5393,
+       18057,
+       353,
+       1509,
+       34292,
+       369,
+       1509,
+       304,
+       10695,
+       340,
+       262,
+       421,
+       3311,
+       861,
+       220,
+       16,
+       15,
+       15,
+       510,
+       286,
+       3311,
+       5982,
+       11089,
+       198,
+       262,
+       3742,
+       284,
+       4778,
+       33989,
+       353,
+       3742,
+       9246,
+       11,
+       220,
+       17
+      ],
+      "suffix": [
+       340,
+       262
+      ],
+      "metrics": {
+       "proposed": 51,
+       "accepted": 33,
+       "verification_calls": 14,
+       "rejected_blocks": 8,
+       "replayed": 1,
+       "iterations": 15,
+       "acceptance": 0.6470588235294118
+      },
+      "transcript": [
+       {
+        "proposed": [
+         24615
+        ],
+        "accepted": 1,
+        "emitted": [
+         24615,
+         10784
+        ],
+        "position": 95,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         72009,
+         11,
+         3742,
+         9246,
+         11,
+         11089,
+         982,
+         262
+        ],
+        "accepted": 8,
+        "emitted": [
+         72009,
+         11,
+         3742,
+         9246,
+         11,
+         11089,
+         982,
+         262,
+         3311
+        ],
+        "position": 104,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         198
+        ],
+        "accepted": 0,
+        "emitted": [
+         284
+        ],
+        "position": 105,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         4778
+        ],
+        "accepted": 0,
+        "emitted": [
+         2629
+        ],
+        "position": 106,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         5393,
+         18057,
+         353,
+         1509,
+         34292,
+         369,
+         1509,
+         304
+        ],
+        "accepted": 8,
+        "emitted": [
+         5393,
+         18057,
+         353,
+         1509,
+         34292,
+         369,
+         1509,
+         304,
+         10695
+        ],
+        "position": 115,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         340,
+         262,
+         421,
+         90381,
+         861,
+         220,
+         16,
+         15
+        ],
+        "accepted": 3,
+        "emitted": [
+         340,
+         262,
+         421,
+         3311
+        ],
+        "position": 119,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         284
+        ],
+        "accepted": 0,
+        "emitted": [
+         861
+        ],
+        "position": 120,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         220
+        ],
+        "accepted": 1,
+        "emitted": [
+         220,
+         16
+        ],
+        "position": 122,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         15,
+         15,
+         510,
+         286,
+         90381,
+         5982,
+         11089,
+         198
+        ],
+        "accepted": 4,
+        "emitted": [
+         15,
+         15,
+         510,
+         286,
+         3311
+        ],
+        "position": 127,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         861
+        ],
+        "accepted": 0,
+        "emitted": [
+         5982
+        ],
+        "position": 128,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         11089
+        ],
+        "accepted": 1,
+        "emitted": [
+         11089,
+         198
+        ],
+        "position": 130,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         262,
+         3742,
+         284,
+         4778,
+         10624,
+         5035,
+         353,
+         3742
+        ],
+        "accepted": 4,
+        "emitted": [
+         262,
+         3742,
+         284,
+         4778,
+         33989
+        ],
+        "position": 135,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         353
+        ],
+        "position": 136,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1509
+        ],
+        "accepted": 0,
+        "emitted": [
+         3742
+        ],
+        "position": 137,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         9246,
+         11,
+         220
+        ],
+        "accepted": 3,
+        "emitted": [
+         9246,
+         11,
+         220,
+         17
+        ],
+        "position": 141,
+        "replayed": 0
+       }
+      ],
+      "rep": -1
+     }
+    ],
+    "summary": {}
+   },
+   {
+    "category": "code",
+    "novel": false,
+    "index": 1,
+    "prompt": "Change the JavaScript below to skip records with missing email\naddresses. Retain the existing API and return only the revised function.\n\nfunction groupUsersByDomain(users) {\n  const groups = new Map();\n  for (const user of users) {\n    const domain = user.email.split('@')[1];\n    if (!groups.has(domain)) groups.set(domain, []);\n    groups.get(domain).push(user.name);\n  }\n  return groups;\n}",
+    "prompt_ids": [
+     151644,
+     872,
+     198,
+     4072,
+     279,
+     12914,
+     3685,
+     311,
+     10706,
+     7424,
+     448,
+     7402,
+     2551,
+     198,
+     53789,
+     13,
+     10392,
+     466,
+     279,
+     6350,
+     5333,
+     323,
+     470,
+     1172,
+     279,
+     31728,
+     729,
+     382,
+     1688,
+     1874,
+     7137,
+     1359,
+     13636,
+     35438,
+     8,
+     341,
+     220,
+     733,
+     5203,
+     284,
+     501,
+     5027,
+     543,
+     220,
+     369,
+     320,
+     1024,
+     1196,
+     315,
+     3847,
+     8,
+     341,
+     262,
+     733,
+     7947,
+     284,
+     1196,
+     9847,
+     5289,
+     26919,
+     13285,
+     16,
+     935,
+     262,
+     421,
+     1505,
+     16753,
+     6858,
+     41169,
+     593,
+     5203,
+     980,
+     41169,
+     11,
+     42197,
+     262,
+     5203,
+     670,
+     41169,
+     568,
+     9077,
+     4277,
+     2644,
+     317,
+     220,
+     456,
+     220,
+     470,
+     5203,
+     280,
+     92,
+     151645,
+     198,
+     151644,
+     77091,
+     198
+    ],
+    "trials": [
+     {
+      "k": 0,
+      "first": 73594,
+      "token_ids": [
+       14073,
+       198,
+       1688,
+       1874,
+       7137,
+       1359,
+       13636,
+       35438,
+       8,
+       341,
+       220,
+       733,
+       5203,
+       284,
+       501,
+       5027,
+       543,
+       220,
+       369,
+       320,
+       1024,
+       1196,
+       315,
+       3847,
+       8,
+       341,
+       262,
+       421,
+       1505,
+       872,
+       9847,
+       8,
+       3060,
+       280,
+       262,
+       733,
+       7947,
+       284,
+       1196,
+       9847,
+       5289,
+       26919,
+       13285,
+       16,
+       935,
+       262,
+       421,
+       1505
+      ],
+      "suffix": [
+       12204,
+       8
+      ],
+      "metrics": {},
+      "transcript": [],
+      "rep": -1
+     },
+     {
+      "k": 4,
+      "first": 73594,
+      "token_ids": [
+       14073,
+       198,
+       1688,
+       1874,
+       7137,
+       1359,
+       13636,
+       35438,
+       8,
+       341,
+       220,
+       733,
+       5203,
+       284,
+       501,
+       5027,
+       543,
+       220,
+       369,
+       320,
+       1024,
+       1196,
+       315,
+       3847,
+       8,
+       341,
+       262,
+       421,
+       1505,
+       872,
+       9847,
+       8,
+       3060,
+       280,
+       262,
+       733,
+       7947,
+       284,
+       1196,
+       9847,
+       5289,
+       26919,
+       13285,
+       16,
+       935,
+       262,
+       421,
+       1505
+      ],
+      "suffix": [
+       12204,
+       8
+      ],
+      "metrics": {
+       "proposed": 40,
+       "accepted": 29,
+       "verification_calls": 16,
+       "rejected_blocks": 8,
+       "replayed": 3,
+       "iterations": 19,
+       "acceptance": 0.725
+      },
+      "transcript": [
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         14073
+        ],
+        "position": 97,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         198
+        ],
+        "position": 98,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         73594
+        ],
+        "accepted": 0,
+        "emitted": [
+         1688
+        ],
+        "position": 99,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         1874
+        ],
+        "accepted": 1,
+        "emitted": [
+         1874,
+         7137
+        ],
+        "position": 101,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         1359,
+         13636,
+         35438,
+         8
+        ],
+        "accepted": 4,
+        "emitted": [
+         1359,
+         13636,
+         35438,
+         8,
+         341
+        ],
+        "position": 106,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         220,
+         733,
+         5203,
+         284
+        ],
+        "accepted": 4,
+        "emitted": [
+         220,
+         733,
+         5203,
+         284,
+         501
+        ],
+        "position": 111,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         5027,
+         543,
+         220,
+         369
+        ],
+        "accepted": 4,
+        "emitted": [
+         5027,
+         543,
+         220,
+         369,
+         320
+        ],
+        "position": 116,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         1024,
+         1196,
+         315,
+         3847
+        ],
+        "accepted": 4,
+        "emitted": [
+         1024,
+         1196,
+         315,
+         3847,
+         8
+        ],
+        "position": 121,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         341,
+         262,
+         733,
+         7947
+        ],
+        "accepted": 2,
+        "emitted": [
+         341,
+         262,
+         421
+        ],
+        "position": 124,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         1505,
+         16753,
+         6858,
+         41169
+        ],
+        "accepted": 1,
+        "emitted": [
+         1505,
+         872
+        ],
+        "position": 126,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         198
+        ],
+        "accepted": 0,
+        "emitted": [
+         9847
+        ],
+        "position": 127,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         5289
+        ],
+        "accepted": 0,
+        "emitted": [
+         8
+        ],
+        "position": 128,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         341
+        ],
+        "accepted": 0,
+        "emitted": [
+         3060
+        ],
+        "position": 129,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         280
+        ],
+        "position": 130,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         92
+        ],
+        "accepted": 0,
+        "emitted": [
+         262
+        ],
+        "position": 131,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         421
+        ],
+        "accepted": 0,
+        "emitted": [
+         733
+        ],
+        "position": 132,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         7947,
+         284,
+         1196,
+         9847
+        ],
+        "accepted": 4,
+        "emitted": [
+         7947,
+         284,
+         1196,
+         9847,
+         5289
+        ],
+        "position": 137,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         26919,
+         13285,
+         16,
+         935
+        ],
+        "accepted": 4,
+        "emitted": [
+         26919,
+         13285,
+         16,
+         935,
+         262
+        ],
+        "position": 142,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         421
+        ],
+        "accepted": 1,
+        "emitted": [
+         421,
+         1505
+        ],
+        "position": 144,
+        "replayed": 0
+       }
+      ],
+      "rep": -1
+     },
+     {
+      "k": 8,
+      "first": 73594,
+      "token_ids": [
+       14073,
+       198,
+       1688,
+       1874,
+       7137,
+       1359,
+       13636,
+       35438,
+       8,
+       341,
+       220,
+       733,
+       5203,
+       284,
+       501,
+       5027,
+       543,
+       220,
+       369,
+       320,
+       1024,
+       1196,
+       315,
+       3847,
+       8,
+       341,
+       262,
+       421,
+       1505,
+       872,
+       9847,
+       8,
+       3060,
+       280,
+       262,
+       733,
+       7947,
+       284,
+       1196,
+       9847,
+       5289,
+       26919,
+       13285,
+       16,
+       935,
+       262,
+       421,
+       1505
+      ],
+      "suffix": [
+       12204,
+       8
+      ],
+      "metrics": {
+       "proposed": 49,
+       "accepted": 32,
+       "verification_calls": 13,
+       "rejected_blocks": 8,
+       "replayed": 3,
+       "iterations": 16,
+       "acceptance": 0.6530612244897959
+      },
+      "transcript": [
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         14073
+        ],
+        "position": 97,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         198
+        ],
+        "position": 98,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         73594
+        ],
+        "accepted": 0,
+        "emitted": [
+         1688
+        ],
+        "position": 99,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         1874
+        ],
+        "accepted": 1,
+        "emitted": [
+         1874,
+         7137
+        ],
+        "position": 101,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         1359,
+         13636,
+         35438,
+         8,
+         341,
+         220,
+         733,
+         5203
+        ],
+        "accepted": 8,
+        "emitted": [
+         1359,
+         13636,
+         35438,
+         8,
+         341,
+         220,
+         733,
+         5203,
+         284
+        ],
+        "position": 110,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         501,
+         5027,
+         543,
+         220,
+         369,
+         320,
+         1024,
+         1196
+        ],
+        "accepted": 8,
+        "emitted": [
+         501,
+         5027,
+         543,
+         220,
+         369,
+         320,
+         1024,
+         1196,
+         315
+        ],
+        "position": 119,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         3847,
+         8,
+         341,
+         262,
+         733,
+         7947,
+         284,
+         1196
+        ],
+        "accepted": 4,
+        "emitted": [
+         3847,
+         8,
+         341,
+         262,
+         421
+        ],
+        "position": 124,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         1505,
+         16753,
+         6858,
+         41169,
+         593,
+         5203,
+         980,
+         41169
+        ],
+        "accepted": 1,
+        "emitted": [
+         1505,
+         872
+        ],
+        "position": 126,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         198
+        ],
+        "accepted": 0,
+        "emitted": [
+         9847
+        ],
+        "position": 127,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         5289
+        ],
+        "accepted": 0,
+        "emitted": [
+         8
+        ],
+        "position": 128,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         341
+        ],
+        "accepted": 0,
+        "emitted": [
+         3060
+        ],
+        "position": 129,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         280
+        ],
+        "position": 130,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         92
+        ],
+        "accepted": 0,
+        "emitted": [
+         262
+        ],
+        "position": 131,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         421
+        ],
+        "accepted": 0,
+        "emitted": [
+         733
+        ],
+        "position": 132,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         7947,
+         284,
+         1196,
+         9847,
+         5289,
+         26919,
+         13285,
+         16
+        ],
+        "accepted": 8,
+        "emitted": [
+         7947,
+         284,
+         1196,
+         9847,
+         5289,
+         26919,
+         13285,
+         16,
+         935
+        ],
+        "position": 141,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         262,
+         421
+        ],
+        "accepted": 2,
+        "emitted": [
+         262,
+         421,
+         1505
+        ],
+        "position": 144,
+        "replayed": 0
+       }
+      ],
+      "rep": -1
+     }
+    ],
+    "summary": {}
+   },
+   {
+    "category": "rag",
+    "novel": false,
+    "index": 2,
+    "prompt": "Use only these notes to summarize the revised schedule for the\nproject team. Include the new date, who is responsible and the reason for the delay.\n\nOperations memo, May 3. The original plan was to start bridge inspections on June 4.\nOperations memo, May 9. The eastern access road will be closed for resurfacing.\nA crane cannot reach the bridge until the road reopens. The North District\ninspection team will start bridge inspections on June 12 instead. The deadline\nfor submitting the final inspection report remains July 1.",
+    "prompt_ids": [
+     151644,
+     872,
+     198,
+     10253,
+     1172,
+     1493,
+     8388,
+     311,
+     62079,
+     279,
+     31728,
+     9700,
+     369,
+     279,
+     198,
+     4987,
+     2083,
+     13,
+     29734,
+     279,
+     501,
+     2400,
+     11,
+     879,
+     374,
+     8480,
+     323,
+     279,
+     2874,
+     369,
+     279,
+     7626,
+     382,
+     35120,
+     21438,
+     11,
+     3217,
+     220,
+     18,
+     13,
+     576,
+     4024,
+     3119,
+     572,
+     311,
+     1191,
+     14164,
+     56974,
+     389,
+     5534,
+     220,
+     19,
+     624,
+     35120,
+     21438,
+     11,
+     3217,
+     220,
+     24,
+     13,
+     576,
+     23149,
+     2615,
+     5636,
+     686,
+     387,
+     7877,
+     369,
+     592,
+     29363,
+     4527,
+     624,
+     32,
+     72947,
+     4157,
+     5545,
+     279,
+     14164,
+     3080,
+     279,
+     5636,
+     312,
+     24175,
+     13,
+     576,
+     4787,
+     10942,
+     198,
+     53395,
+     2083,
+     686,
+     1191,
+     14164,
+     56974,
+     389,
+     5534,
+     220,
+     16,
+     17,
+     4518,
+     13,
+     576,
+     21428,
+     198,
+     1958,
+     33094,
+     279,
+     1590,
+     25683,
+     1895,
+     8458,
+     5768,
+     220,
+     16,
+     13,
+     151645,
+     198,
+     151644,
+     77091,
+     198
+    ],
+    "trials": [
+     {
+      "k": 0,
+      "first": 785,
+      "token_ids": [
+       14164,
+       56974,
+       11,
+       13214,
+       13537,
+       311,
+       1191,
+       389,
+       5534,
+       220,
+       19,
+       11,
+       614,
+       1012,
+       22706,
+       311,
+       5534,
+       220,
+       16,
+       17,
+       4152,
+       311,
+       279,
+       21955,
+       315,
+       279,
+       23149,
+       2615,
+       5636,
+       369,
+       592,
+       29363,
+       4527,
+       11,
+       892,
+       27934,
+       72947,
+       2615,
+       311,
+       279,
+       14164,
+       13,
+       576,
+       4787,
+       10942,
+       25683,
+       2083,
+       374
+      ],
+      "suffix": [
+       8480,
+       369
+      ],
+      "metrics": {},
+      "transcript": [],
+      "rep": -1
+     },
+     {
+      "k": 4,
+      "first": 785,
+      "token_ids": [
+       14164,
+       56974,
+       11,
+       13214,
+       13537,
+       311,
+       1191,
+       389,
+       5534,
+       220,
+       19,
+       11,
+       614,
+       1012,
+       22706,
+       311,
+       5534,
+       220,
+       16,
+       17,
+       4152,
+       311,
+       279,
+       21955,
+       315,
+       279,
+       23149,
+       2615,
+       5636,
+       369,
+       592,
+       29363,
+       4527,
+       11,
+       892,
+       27934,
+       72947,
+       2615,
+       311,
+       279,
+       14164,
+       13,
+       576,
+       4787,
+       10942,
+       25683,
+       2083,
+       374
+      ],
+      "suffix": [
+       8480,
+       369
+      ],
+      "metrics": {
+       "proposed": 49,
+       "accepted": 10,
+       "verification_calls": 26,
+       "rejected_blocks": 19,
+       "replayed": 12,
+       "iterations": 38,
+       "acceptance": 0.20408163265306123
+      },
+      "transcript": [
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         14164
+        ],
+        "position": 121,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         56974
+        ],
+        "accepted": 1,
+        "emitted": [
+         56974,
+         11
+        ],
+        "position": 123,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         3217
+        ],
+        "accepted": 0,
+        "emitted": [
+         13214
+        ],
+        "position": 124,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         13537
+        ],
+        "position": 125,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         311
+        ],
+        "position": 126,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1191
+        ],
+        "accepted": 1,
+        "emitted": [
+         1191,
+         389
+        ],
+        "position": 128,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         5534
+        ],
+        "accepted": 1,
+        "emitted": [
+         5534,
+         220
+        ],
+        "position": 130,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         16,
+         17,
+         4518,
+         13
+        ],
+        "accepted": 0,
+        "emitted": [
+         19
+        ],
+        "position": 131,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         624,
+         35120,
+         21438,
+         11
+        ],
+        "accepted": 0,
+        "emitted": [
+         11
+        ],
+        "position": 132,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         13214
+        ],
+        "accepted": 0,
+        "emitted": [
+         614
+        ],
+        "position": 133,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1012
+        ],
+        "position": 134,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         22706
+        ],
+        "position": 135,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         311
+        ],
+        "position": 136,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1191
+        ],
+        "accepted": 0,
+        "emitted": [
+         5534
+        ],
+        "position": 137,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         220
+        ],
+        "accepted": 1,
+        "emitted": [
+         220,
+         16
+        ],
+        "position": 139,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         17,
+         4518,
+         13,
+         576
+        ],
+        "accepted": 1,
+        "emitted": [
+         17,
+         4152
+        ],
+        "position": 141,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         311
+        ],
+        "position": 142,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         5534
+        ],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 143,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         1590
+        ],
+        "accepted": 0,
+        "emitted": [
+         21955
+        ],
+        "position": 144,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         315
+        ],
+        "position": 145,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 146,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         21955
+        ],
+        "accepted": 0,
+        "emitted": [
+         23149
+        ],
+        "position": 147,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         2615
+        ],
+        "accepted": 1,
+        "emitted": [
+         2615,
+         5636
+        ],
+        "position": 149,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         686,
+         387,
+         7877,
+         369
+        ],
+        "accepted": 0,
+        "emitted": [
+         369
+        ],
+        "position": 150,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         592
+        ],
+        "accepted": 1,
+        "emitted": [
+         592,
+         29363
+        ],
+        "position": 152,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         4527,
+         624,
+         32,
+         72947
+        ],
+        "accepted": 1,
+        "emitted": [
+         4527,
+         11
+        ],
+        "position": 154,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         614
+        ],
+        "accepted": 0,
+        "emitted": [
+         892
+        ],
+        "position": 155,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         27934
+        ],
+        "position": 156,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         72947
+        ],
+        "position": 157,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         4157
+        ],
+        "accepted": 0,
+        "emitted": [
+         2615
+        ],
+        "position": 158,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         5636
+        ],
+        "accepted": 0,
+        "emitted": [
+         311
+        ],
+        "position": 159,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         279
+        ],
+        "accepted": 1,
+        "emitted": [
+         279,
+         14164
+        ],
+        "position": 161,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         3080,
+         279,
+         5636,
+         312
+        ],
+        "accepted": 0,
+        "emitted": [
+         13
+        ],
+        "position": 162,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         151645
+        ],
+        "accepted": 0,
+        "emitted": [
+         576
+        ],
+        "position": 163,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         21428,
+         198,
+         1958,
+         33094
+        ],
+        "accepted": 0,
+        "emitted": [
+         4787
+        ],
+        "position": 164,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         10942,
+         198,
+         53395
+        ],
+        "accepted": 1,
+        "emitted": [
+         10942,
+         25683
+        ],
+        "position": 166,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         1895
+        ],
+        "accepted": 0,
+        "emitted": [
+         2083
+        ],
+        "position": 167,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         374
+        ],
+        "position": 168,
+        "replayed": 1
+       }
+      ],
+      "rep": -1
+     },
+     {
+      "k": 8,
+      "first": 785,
+      "token_ids": [
+       14164,
+       56974,
+       11,
+       13214,
+       13537,
+       311,
+       1191,
+       389,
+       5534,
+       220,
+       19,
+       11,
+       614,
+       1012,
+       22706,
+       311,
+       5534,
+       220,
+       16,
+       17,
+       4152,
+       311,
+       279,
+       21955,
+       315,
+       279,
+       23149,
+       2615,
+       5636,
+       369,
+       592,
+       29363,
+       4527,
+       11,
+       892,
+       27934,
+       72947,
+       2615,
+       311,
+       279,
+       14164,
+       13,
+       576,
+       4787,
+       10942,
+       25683,
+       2083,
+       374
+      ],
+      "suffix": [
+       8480,
+       369
+      ],
+      "metrics": {
+       "proposed": 71,
+       "accepted": 10,
+       "verification_calls": 26,
+       "rejected_blocks": 19,
+       "replayed": 12,
+       "iterations": 38,
+       "acceptance": 0.14084507042253522
+      },
+      "transcript": [
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         14164
+        ],
+        "position": 121,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         56974
+        ],
+        "accepted": 1,
+        "emitted": [
+         56974,
+         11
+        ],
+        "position": 123,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         3217
+        ],
+        "accepted": 0,
+        "emitted": [
+         13214
+        ],
+        "position": 124,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         13537
+        ],
+        "position": 125,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         311
+        ],
+        "position": 126,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1191
+        ],
+        "accepted": 1,
+        "emitted": [
+         1191,
+         389
+        ],
+        "position": 128,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         5534
+        ],
+        "accepted": 1,
+        "emitted": [
+         5534,
+         220
+        ],
+        "position": 130,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         16,
+         17,
+         4518,
+         13,
+         576,
+         21428,
+         198,
+         1958
+        ],
+        "accepted": 0,
+        "emitted": [
+         19
+        ],
+        "position": 131,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         624,
+         35120,
+         21438,
+         11,
+         3217,
+         220,
+         24,
+         13
+        ],
+        "accepted": 0,
+        "emitted": [
+         11
+        ],
+        "position": 132,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         13214
+        ],
+        "accepted": 0,
+        "emitted": [
+         614
+        ],
+        "position": 133,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1012
+        ],
+        "position": 134,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         22706
+        ],
+        "position": 135,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         311
+        ],
+        "position": 136,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1191
+        ],
+        "accepted": 0,
+        "emitted": [
+         5534
+        ],
+        "position": 137,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         220
+        ],
+        "accepted": 1,
+        "emitted": [
+         220,
+         16
+        ],
+        "position": 139,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         17,
+         4518,
+         13,
+         576,
+         21428,
+         198,
+         1958,
+         33094
+        ],
+        "accepted": 1,
+        "emitted": [
+         17,
+         4152
+        ],
+        "position": 141,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         311
+        ],
+        "position": 142,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         5534
+        ],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 143,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         1590
+        ],
+        "accepted": 0,
+        "emitted": [
+         21955
+        ],
+        "position": 144,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         315
+        ],
+        "position": 145,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 146,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         21955
+        ],
+        "accepted": 0,
+        "emitted": [
+         23149
+        ],
+        "position": 147,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         2615
+        ],
+        "accepted": 1,
+        "emitted": [
+         2615,
+         5636
+        ],
+        "position": 149,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         686,
+         387,
+         7877,
+         369,
+         592,
+         29363,
+         4527,
+         624
+        ],
+        "accepted": 0,
+        "emitted": [
+         369
+        ],
+        "position": 150,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         592
+        ],
+        "accepted": 1,
+        "emitted": [
+         592,
+         29363
+        ],
+        "position": 152,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         4527,
+         624,
+         32,
+         72947,
+         4157,
+         5545,
+         279,
+         14164
+        ],
+        "accepted": 1,
+        "emitted": [
+         4527,
+         11
+        ],
+        "position": 154,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         614
+        ],
+        "accepted": 0,
+        "emitted": [
+         892
+        ],
+        "position": 155,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         27934
+        ],
+        "position": 156,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         72947
+        ],
+        "position": 157,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         4157
+        ],
+        "accepted": 0,
+        "emitted": [
+         2615
+        ],
+        "position": 158,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         5636
+        ],
+        "accepted": 0,
+        "emitted": [
+         311
+        ],
+        "position": 159,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         279
+        ],
+        "accepted": 1,
+        "emitted": [
+         279,
+         14164
+        ],
+        "position": 161,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         3080,
+         279,
+         5636,
+         312,
+         24175,
+         13
+        ],
+        "accepted": 0,
+        "emitted": [
+         13
+        ],
+        "position": 162,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         151645
+        ],
+        "accepted": 0,
+        "emitted": [
+         576
+        ],
+        "position": 163,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         21428,
+         198,
+         1958,
+         33094
+        ],
+        "accepted": 0,
+        "emitted": [
+         4787
+        ],
+        "position": 164,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         10942,
+         198,
+         53395
+        ],
+        "accepted": 1,
+        "emitted": [
+         10942,
+         25683
+        ],
+        "position": 166,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         1895
+        ],
+        "accepted": 0,
+        "emitted": [
+         2083
+        ],
+        "position": 167,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         374
+        ],
+        "position": 168,
+        "replayed": 1
+       }
+      ],
+      "rep": -1
+     }
+    ],
+    "summary": {}
+   },
+   {
+    "category": "rag",
+    "novel": false,
+    "index": 3,
+    "prompt": "Write a two-sentence answer citing the document labels. What can\na visitor borrow, how long can they keep it and where must they return it?\n\n[Handbook A] Residents may check out six items for three weeks at any branch.\n[Handbook B] Visitors may borrow two books for seven days from the central\nlibrary. They must return the books to the central library circulation desk.\n[Handbook C] Residents may renew an item once if nobody else has requested it.",
+    "prompt_ids": [
+     151644,
+     872,
+     198,
+     7985,
+     264,
+     1378,
+     1331,
+     18380,
+     4226,
+     32164,
+     279,
+     2197,
+     9201,
+     13,
+     3555,
+     646,
+     198,
+     64,
+     20181,
+     17193,
+     11,
+     1246,
+     1293,
+     646,
+     807,
+     2506,
+     432,
+     323,
+     1380,
+     1969,
+     807,
+     470,
+     432,
+     1939,
+     58,
+     2314,
+     2190,
+     362,
+     60,
+     63248,
+     1231,
+     1779,
+     700,
+     4743,
+     3589,
+     369,
+     2326,
+     5555,
+     518,
+     894,
+     8870,
+     624,
+     58,
+     2314,
+     2190,
+     425,
+     60,
+     68840,
+     1231,
+     17193,
+     1378,
+     6467,
+     369,
+     8094,
+     2849,
+     504,
+     279,
+     8622,
+     198,
+     18065,
+     13,
+     2379,
+     1969,
+     470,
+     279,
+     6467,
+     311,
+     279,
+     8622,
+     6733,
+     34755,
+     18010,
+     624,
+     58,
+     2314,
+     2190,
+     356,
+     60,
+     63248,
+     1231,
+     13873,
+     458,
+     1509,
+     3055,
+     421,
+     18581,
+     770,
+     702,
+     11223,
+     432,
+     13,
+     151645,
+     198,
+     151644,
+     77091,
+     198
+    ],
+    "trials": [
+     {
+      "k": 0,
+      "first": 32,
+      "token_ids": [
+       20181,
+       1231,
+       17193,
+       1378,
+       6467,
+       369,
+       8094,
+       2849,
+       504,
+       279,
+       8622,
+       6733,
+       323,
+       1969,
+       470,
+       1105,
+       311,
+       279,
+       8622,
+       6733,
+       34755,
+       18010,
+       13,
+       508,
+       2314,
+       2190,
+       425,
+       60,
+       151645,
+       198,
+       151643,
+       33975,
+       25,
+       9645,
+       264,
+       1378,
+       1331,
+       18380,
+       4226,
+       32164,
+       279,
+       2197,
+       9201,
+       13,
+       3555,
+       646,
+       198,
+       64
+      ],
+      "suffix": [
+       20181,
+       17193
+      ],
+      "metrics": {},
+      "transcript": [],
+      "rep": -1
+     },
+     {
+      "k": 4,
+      "first": 32,
+      "token_ids": [
+       20181,
+       1231,
+       17193,
+       1378,
+       6467,
+       369,
+       8094,
+       2849,
+       504,
+       279,
+       8622,
+       6733,
+       323,
+       1969,
+       470,
+       1105,
+       311,
+       279,
+       8622,
+       6733,
+       34755,
+       18010,
+       13,
+       508,
+       2314,
+       2190,
+       425,
+       60,
+       151645,
+       198,
+       151643,
+       33975,
+       25,
+       9645,
+       264,
+       1378,
+       1331,
+       18380,
+       4226,
+       32164,
+       279,
+       2197,
+       9201,
+       13,
+       3555,
+       646,
+       198,
+       64
+      ],
+      "suffix": [
+       20181,
+       17193
+      ],
+      "metrics": {
+       "proposed": 37,
+       "accepted": 24,
+       "verification_calls": 16,
+       "rejected_blocks": 8,
+       "replayed": 8,
+       "iterations": 24,
+       "acceptance": 0.6486486486486487
+      },
+      "transcript": [
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         20181
+        ],
+        "position": 107,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         17193
+        ],
+        "accepted": 0,
+        "emitted": [
+         1231
+        ],
+        "position": 108,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         13873
+        ],
+        "accepted": 0,
+        "emitted": [
+         17193
+        ],
+        "position": 109,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         1378,
+         6467,
+         369,
+         8094
+        ],
+        "accepted": 4,
+        "emitted": [
+         1378,
+         6467,
+         369,
+         8094,
+         2849
+        ],
+        "position": 114,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         504,
+         279,
+         8622,
+         198
+        ],
+        "accepted": 3,
+        "emitted": [
+         504,
+         279,
+         8622,
+         6733
+        ],
+        "position": 118,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         34755,
+         18010,
+         624,
+         58
+        ],
+        "accepted": 0,
+        "emitted": [
+         323
+        ],
+        "position": 119,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         1380
+        ],
+        "accepted": 0,
+        "emitted": [
+         1969
+        ],
+        "position": 120,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         470
+        ],
+        "accepted": 1,
+        "emitted": [
+         470,
+         1105
+        ],
+        "position": 122,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         311
+        ],
+        "position": 123,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         279
+        ],
+        "accepted": 1,
+        "emitted": [
+         279,
+         8622
+        ],
+        "position": 125,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         6733,
+         34755,
+         18010,
+         624
+        ],
+        "accepted": 3,
+        "emitted": [
+         6733,
+         34755,
+         18010,
+         13
+        ],
+        "position": 129,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         151645
+        ],
+        "accepted": 0,
+        "emitted": [
+         508
+        ],
+        "position": 130,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         2314
+        ],
+        "position": 131,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         2190
+        ],
+        "accepted": 1,
+        "emitted": [
+         2190,
+         425
+        ],
+        "position": 133,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         60,
+         68840,
+         1231,
+         17193
+        ],
+        "accepted": 1,
+        "emitted": [
+         60,
+         151645
+        ],
+        "position": 135,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         198
+        ],
+        "accepted": 1,
+        "emitted": [
+         198,
+         151643
+        ],
+        "position": 137,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         33975
+        ],
+        "position": 138,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         25
+        ],
+        "position": 139,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         9645
+        ],
+        "position": 140,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         264
+        ],
+        "position": 141,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1378
+        ],
+        "accepted": 1,
+        "emitted": [
+         1378,
+         1331
+        ],
+        "position": 143,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         18380,
+         4226,
+         32164,
+         279
+        ],
+        "accepted": 4,
+        "emitted": [
+         18380,
+         4226,
+         32164,
+         279,
+         2197
+        ],
+        "position": 148,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         9201,
+         13,
+         3555,
+         646
+        ],
+        "accepted": 4,
+        "emitted": [
+         9201,
+         13,
+         3555,
+         646,
+         198
+        ],
+        "position": 153,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         64
+        ],
+        "position": 154,
+        "replayed": 1
+       }
+      ],
+      "rep": -1
+     },
+     {
+      "k": 8,
+      "first": 32,
+      "token_ids": [
+       20181,
+       1231,
+       17193,
+       1378,
+       6467,
+       369,
+       8094,
+       2849,
+       504,
+       279,
+       8622,
+       6733,
+       323,
+       1969,
+       470,
+       1105,
+       311,
+       279,
+       8622,
+       6733,
+       34755,
+       18010,
+       13,
+       508,
+       2314,
+       2190,
+       425,
+       60,
+       151645,
+       198,
+       151643,
+       33975,
+       25,
+       9645,
+       264,
+       1378,
+       1331,
+       18380,
+       4226,
+       32164,
+       279,
+       2197,
+       9201,
+       13,
+       3555,
+       646,
+       198,
+       64
+      ],
+      "suffix": [
+       20181,
+       17193
+      ],
+      "metrics": {
+       "proposed": 50,
+       "accepted": 26,
+       "verification_calls": 15,
+       "rejected_blocks": 7,
+       "replayed": 7,
+       "iterations": 22,
+       "acceptance": 0.52
+      },
+      "transcript": [
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         20181
+        ],
+        "position": 107,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         17193
+        ],
+        "accepted": 0,
+        "emitted": [
+         1231
+        ],
+        "position": 108,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         13873
+        ],
+        "accepted": 0,
+        "emitted": [
+         17193
+        ],
+        "position": 109,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         1378,
+         6467,
+         369,
+         8094,
+         2849,
+         504,
+         279,
+         8622
+        ],
+        "accepted": 8,
+        "emitted": [
+         1378,
+         6467,
+         369,
+         8094,
+         2849,
+         504,
+         279,
+         8622,
+         6733
+        ],
+        "position": 118,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         34755,
+         18010,
+         624,
+         58,
+         2314,
+         2190,
+         356,
+         60
+        ],
+        "accepted": 0,
+        "emitted": [
+         323
+        ],
+        "position": 119,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         1380
+        ],
+        "accepted": 0,
+        "emitted": [
+         1969
+        ],
+        "position": 120,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         470
+        ],
+        "accepted": 1,
+        "emitted": [
+         470,
+         1105
+        ],
+        "position": 122,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         311
+        ],
+        "position": 123,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         279
+        ],
+        "accepted": 1,
+        "emitted": [
+         279,
+         8622
+        ],
+        "position": 125,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         6733,
+         34755,
+         18010,
+         624,
+         58,
+         2314,
+         2190,
+         356
+        ],
+        "accepted": 3,
+        "emitted": [
+         6733,
+         34755,
+         18010,
+         13
+        ],
+        "position": 129,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         151645
+        ],
+        "accepted": 0,
+        "emitted": [
+         508
+        ],
+        "position": 130,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         2314
+        ],
+        "position": 131,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         2190
+        ],
+        "accepted": 1,
+        "emitted": [
+         2190,
+         425
+        ],
+        "position": 133,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         60,
+         68840,
+         1231,
+         17193,
+         1378,
+         6467,
+         369,
+         8094
+        ],
+        "accepted": 1,
+        "emitted": [
+         60,
+         151645
+        ],
+        "position": 135,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         198
+        ],
+        "accepted": 1,
+        "emitted": [
+         198,
+         151643
+        ],
+        "position": 137,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         33975
+        ],
+        "position": 138,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         25
+        ],
+        "position": 139,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         9645
+        ],
+        "position": 140,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         264
+        ],
+        "position": 141,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1378
+        ],
+        "accepted": 1,
+        "emitted": [
+         1378,
+         1331
+        ],
+        "position": 143,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         18380,
+         4226,
+         32164,
+         279,
+         2197,
+         9201,
+         13,
+         3555
+        ],
+        "accepted": 8,
+        "emitted": [
+         18380,
+         4226,
+         32164,
+         279,
+         2197,
+         9201,
+         13,
+         3555,
+         646
+        ],
+        "position": 152,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         198
+        ],
+        "accepted": 1,
+        "emitted": [
+         198,
+         64
+        ],
+        "position": 154,
+        "replayed": 0
+       }
+      ],
+      "rep": -1
+     }
+    ],
+    "summary": {}
+   },
+   {
+    "category": "general",
+    "novel": false,
+    "index": 4,
+    "prompt": "Why is the sky blue during the day but red at sunset? Explain to a curious twelve-year-old using one everyday analogy.",
+    "prompt_ids": [
+     151644,
+     872,
+     198,
+     10234,
+     374,
+     279,
+     12884,
+     6303,
+     2337,
+     279,
+     1899,
+     714,
+     2518,
+     518,
+     42984,
+     30,
+     81917,
+     311,
+     264,
+     22208,
+     29235,
+     4666,
+     6284,
+     1667,
+     825,
+     17778,
+     55103,
+     13,
+     151645,
+     198,
+     151644,
+     77091,
+     198
+    ],
+    "trials": [
+     {
+      "k": 0,
+      "first": 51057,
+      "token_ids": [
+       279,
+       12884,
+       374,
+       1075,
+       264,
+       2409,
+       8991,
+       315,
+       3015,
+       448,
+       13673,
+       6303,
+       3594,
+       38763,
+       19057,
+       304,
+       432,
+       13,
+       11954,
+       279,
+       1899,
+       11,
+       39020,
+       374,
+       1075,
+       264,
+       78415,
+       47925,
+       1526,
+       279,
+       3015,
+       13,
+       576,
+       6303,
+       3594,
+       38763,
+       320,
+       8206,
+       4009,
+       13673,
+       18730,
+       304,
+       279,
+       3720,
+       8,
+       44477,
+       279,
+       6303
+      ],
+      "suffix": [
+       3100,
+       304
+      ],
+      "metrics": {},
+      "transcript": [],
+      "rep": -1
+     },
+     {
+      "k": 4,
+      "first": 51057,
+      "token_ids": [
+       279,
+       12884,
+       374,
+       1075,
+       264,
+       2409,
+       8991,
+       315,
+       3015,
+       448,
+       13673,
+       6303,
+       3594,
+       38763,
+       19057,
+       304,
+       432,
+       13,
+       11954,
+       279,
+       1899,
+       11,
+       39020,
+       374,
+       1075,
+       264,
+       78415,
+       47925,
+       1526,
+       279,
+       3015,
+       13,
+       576,
+       6303,
+       3594,
+       38763,
+       320,
+       8206,
+       4009,
+       13673,
+       18730,
+       304,
+       279,
+       3720,
+       8,
+       44477,
+       279,
+       6303
+      ],
+      "suffix": [
+       3100,
+       304
+      ],
+      "metrics": {
+       "proposed": 30,
+       "accepted": 2,
+       "verification_calls": 18,
+       "rejected_blocks": 16,
+       "replayed": 28,
+       "iterations": 46,
+       "acceptance": 0.06666666666666667
+      },
+      "transcript": [
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 34,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1899
+        ],
+        "accepted": 0,
+        "emitted": [
+         12884
+        ],
+        "position": 35,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         6303,
+         2337,
+         279,
+         1899
+        ],
+        "accepted": 0,
+        "emitted": [
+         374
+        ],
+        "position": 36,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         279
+        ],
+        "accepted": 0,
+        "emitted": [
+         1075
+        ],
+        "position": 37,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         264
+        ],
+        "position": 38,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         22208
+        ],
+        "accepted": 0,
+        "emitted": [
+         2409
+        ],
+        "position": 39,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         8991
+        ],
+        "position": 40,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         315
+        ],
+        "position": 41,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         3015
+        ],
+        "position": 42,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         448
+        ],
+        "position": 43,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         13673
+        ],
+        "position": 44,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         6303
+        ],
+        "position": 45,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         2337
+        ],
+        "accepted": 0,
+        "emitted": [
+         3594
+        ],
+        "position": 46,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         38763
+        ],
+        "position": 47,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         19057
+        ],
+        "position": 48,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         304
+        ],
+        "position": 49,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         432
+        ],
+        "position": 50,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         13
+        ],
+        "position": 51,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         151645
+        ],
+        "accepted": 0,
+        "emitted": [
+         11954
+        ],
+        "position": 52,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 53,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         12884
+        ],
+        "accepted": 0,
+        "emitted": [
+         1899
+        ],
+        "position": 54,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         714,
+         2518,
+         518,
+         42984
+        ],
+        "accepted": 0,
+        "emitted": [
+         11
+        ],
+        "position": 55,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         39020
+        ],
+        "position": 56,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         374
+        ],
+        "position": 57,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1075
+        ],
+        "accepted": 1,
+        "emitted": [
+         1075,
+         264
+        ],
+        "position": 59,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         2409,
+         8991,
+         315,
+         3015
+        ],
+        "accepted": 0,
+        "emitted": [
+         78415
+        ],
+        "position": 60,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         47925
+        ],
+        "position": 61,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1526
+        ],
+        "position": 62,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 63,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1899
+        ],
+        "accepted": 0,
+        "emitted": [
+         3015
+        ],
+        "position": 64,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         448
+        ],
+        "accepted": 0,
+        "emitted": [
+         13
+        ],
+        "position": 65,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         11954
+        ],
+        "accepted": 0,
+        "emitted": [
+         576
+        ],
+        "position": 66,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         6303
+        ],
+        "position": 67,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         3594
+        ],
+        "accepted": 1,
+        "emitted": [
+         3594,
+         38763
+        ],
+        "position": 69,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         19057,
+         304,
+         432,
+         13
+        ],
+        "accepted": 0,
+        "emitted": [
+         320
+        ],
+        "position": 70,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         8206
+        ],
+        "position": 71,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         4009
+        ],
+        "position": 72,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         13673
+        ],
+        "position": 73,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         6303
+        ],
+        "accepted": 0,
+        "emitted": [
+         18730
+        ],
+        "position": 74,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         304
+        ],
+        "position": 75,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         432
+        ],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 76,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         3015
+        ],
+        "accepted": 0,
+        "emitted": [
+         3720
+        ],
+        "position": 77,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         8
+        ],
+        "position": 78,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         44477
+        ],
+        "position": 79,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 80,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         6303
+        ],
+        "position": 81,
+        "replayed": 1
+       }
+      ],
+      "rep": -1
+     },
+     {
+      "k": 8,
+      "first": 51057,
+      "token_ids": [
+       279,
+       12884,
+       374,
+       1075,
+       264,
+       2409,
+       8991,
+       315,
+       3015,
+       448,
+       13673,
+       6303,
+       3594,
+       38763,
+       19057,
+       304,
+       432,
+       13,
+       11954,
+       279,
+       1899,
+       11,
+       39020,
+       374,
+       1075,
+       264,
+       78415,
+       47925,
+       1526,
+       279,
+       3015,
+       13,
+       576,
+       6303,
+       3594,
+       38763,
+       320,
+       8206,
+       4009,
+       13673,
+       18730,
+       304,
+       279,
+       3720,
+       8,
+       44477,
+       279,
+       6303
+      ],
+      "suffix": [
+       3100,
+       304
+      ],
+      "metrics": {
+       "proposed": 46,
+       "accepted": 2,
+       "verification_calls": 18,
+       "rejected_blocks": 16,
+       "replayed": 28,
+       "iterations": 46,
+       "acceptance": 0.043478260869565216
+      },
+      "transcript": [
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 34,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1899
+        ],
+        "accepted": 0,
+        "emitted": [
+         12884
+        ],
+        "position": 35,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         6303,
+         2337,
+         279,
+         1899,
+         714,
+         2518,
+         518,
+         42984
+        ],
+        "accepted": 0,
+        "emitted": [
+         374
+        ],
+        "position": 36,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         279
+        ],
+        "accepted": 0,
+        "emitted": [
+         1075
+        ],
+        "position": 37,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         264
+        ],
+        "position": 38,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         22208
+        ],
+        "accepted": 0,
+        "emitted": [
+         2409
+        ],
+        "position": 39,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         8991
+        ],
+        "position": 40,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         315
+        ],
+        "position": 41,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         3015
+        ],
+        "position": 42,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         448
+        ],
+        "position": 43,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         13673
+        ],
+        "position": 44,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         6303
+        ],
+        "position": 45,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         2337
+        ],
+        "accepted": 0,
+        "emitted": [
+         3594
+        ],
+        "position": 46,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         38763
+        ],
+        "position": 47,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         19057
+        ],
+        "position": 48,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         304
+        ],
+        "position": 49,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         432
+        ],
+        "position": 50,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         13
+        ],
+        "position": 51,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         151645
+        ],
+        "accepted": 0,
+        "emitted": [
+         11954
+        ],
+        "position": 52,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 53,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         12884
+        ],
+        "accepted": 0,
+        "emitted": [
+         1899
+        ],
+        "position": 54,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         714,
+         2518,
+         518,
+         42984,
+         30,
+         81917,
+         311,
+         264
+        ],
+        "accepted": 0,
+        "emitted": [
+         11
+        ],
+        "position": 55,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         39020
+        ],
+        "position": 56,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         374
+        ],
+        "position": 57,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1075
+        ],
+        "accepted": 1,
+        "emitted": [
+         1075,
+         264
+        ],
+        "position": 59,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         2409,
+         8991,
+         315,
+         3015,
+         448,
+         13673,
+         6303,
+         3594
+        ],
+        "accepted": 0,
+        "emitted": [
+         78415
+        ],
+        "position": 60,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         47925
+        ],
+        "position": 61,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1526
+        ],
+        "position": 62,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 63,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1899
+        ],
+        "accepted": 0,
+        "emitted": [
+         3015
+        ],
+        "position": 64,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         448
+        ],
+        "accepted": 0,
+        "emitted": [
+         13
+        ],
+        "position": 65,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         11954
+        ],
+        "accepted": 0,
+        "emitted": [
+         576
+        ],
+        "position": 66,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         6303
+        ],
+        "position": 67,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         3594
+        ],
+        "accepted": 1,
+        "emitted": [
+         3594,
+         38763
+        ],
+        "position": 69,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         19057,
+         304,
+         432,
+         13,
+         11954,
+         279,
+         1899,
+         11
+        ],
+        "accepted": 0,
+        "emitted": [
+         320
+        ],
+        "position": 70,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         8206
+        ],
+        "position": 71,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         4009
+        ],
+        "position": 72,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         13673
+        ],
+        "position": 73,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         6303
+        ],
+        "accepted": 0,
+        "emitted": [
+         18730
+        ],
+        "position": 74,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         304
+        ],
+        "position": 75,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         432
+        ],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 76,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         3015
+        ],
+        "accepted": 0,
+        "emitted": [
+         3720
+        ],
+        "position": 77,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         8
+        ],
+        "position": 78,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         44477
+        ],
+        "position": 79,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 80,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         6303
+        ],
+        "position": 81,
+        "replayed": 1
+       }
+      ],
+      "rep": -1
+     }
+    ],
+    "summary": {}
+   },
+   {
+    "category": "general",
+    "novel": false,
+    "index": 5,
+    "prompt": "A community garden has 72 square meters. One third is reserved for herbs and the rest is divided among six families equally. How much area does each family receive? Explain each calculation.",
+    "prompt_ids": [
+     151644,
+     872,
+     198,
+     32,
+     3942,
+     13551,
+     702,
+     220,
+     22,
+     17,
+     9334,
+     20044,
+     13,
+     3776,
+     4843,
+     374,
+     4591,
+     369,
+     41293,
+     323,
+     279,
+     2732,
+     374,
+     17779,
+     4221,
+     4743,
+     8521,
+     18308,
+     13,
+     2585,
+     1753,
+     3082,
+     1558,
+     1817,
+     2997,
+     5258,
+     30,
+     81917,
+     1817,
+     21937,
+     13,
+     151645,
+     198,
+     151644,
+     77091,
+     198
+    ],
+    "trials": [
+     {
+      "k": 0,
+      "first": 1654,
+      "token_ids": [
+       525,
+       2661,
+       1447,
+       12,
+       10657,
+       3082,
+       315,
+       279,
+       3942,
+       13551,
+       25,
+       3070,
+       22,
+       17,
+       9334,
+       20044,
+       1019,
+       12,
+       3776,
+       4843,
+       374,
+       4591,
+       369,
+       3070,
+       1923,
+       1279,
+       1019,
+       12,
+       576,
+       3070,
+       43436,
+       3082,
+       334,
+       374,
+       17779,
+       3070,
+       25310,
+       745,
+       4221,
+       4743,
+       8521,
+       56177,
+       1654,
+       1184,
+       311,
+       1477,
+       3070,
+       5158
+      ],
+      "suffix": [
+       1753,
+       3082
+      ],
+      "metrics": {},
+      "transcript": [],
+      "rep": -1
+     },
+     {
+      "k": 4,
+      "first": 1654,
+      "token_ids": [
+       525,
+       2661,
+       1447,
+       12,
+       10657,
+       3082,
+       315,
+       279,
+       3942,
+       13551,
+       25,
+       3070,
+       22,
+       17,
+       9334,
+       20044,
+       1019,
+       12,
+       3776,
+       4843,
+       374,
+       4591,
+       369,
+       3070,
+       1923,
+       1279,
+       1019,
+       12,
+       576,
+       3070,
+       43436,
+       3082,
+       334,
+       374,
+       17779,
+       3070,
+       25310,
+       745,
+       4221,
+       4743,
+       8521,
+       56177,
+       1654,
+       1184,
+       311,
+       1477,
+       3070,
+       5158
+      ],
+      "suffix": [
+       1753,
+       3082
+      ],
+      "metrics": {
+       "proposed": 30,
+       "accepted": 8,
+       "verification_calls": 18,
+       "rejected_blocks": 13,
+       "replayed": 22,
+       "iterations": 40,
+       "acceptance": 0.26666666666666666
+      },
+      "transcript": [
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         525
+        ],
+        "position": 47,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         2661
+        ],
+        "position": 48,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1447
+        ],
+        "position": 49,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         12
+        ],
+        "position": 50,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         10657
+        ],
+        "position": 51,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         3082
+        ],
+        "position": 52,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1558
+        ],
+        "accepted": 0,
+        "emitted": [
+         315
+        ],
+        "position": 53,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 54,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         2732
+        ],
+        "accepted": 0,
+        "emitted": [
+         3942
+        ],
+        "position": 55,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         13551
+        ],
+        "accepted": 1,
+        "emitted": [
+         13551,
+         25
+        ],
+        "position": 57,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         3070
+        ],
+        "position": 58,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         22
+        ],
+        "position": 59,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         17
+        ],
+        "accepted": 1,
+        "emitted": [
+         17,
+         9334
+        ],
+        "position": 61,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         20044,
+         13,
+         3776,
+         4843
+        ],
+        "accepted": 1,
+        "emitted": [
+         20044,
+         1019
+        ],
+        "position": 63,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         12
+        ],
+        "position": 64,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         10657
+        ],
+        "accepted": 0,
+        "emitted": [
+         3776
+        ],
+        "position": 65,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         4843
+        ],
+        "accepted": 1,
+        "emitted": [
+         4843,
+         374
+        ],
+        "position": 67,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         4591,
+         369,
+         41293,
+         323
+        ],
+        "accepted": 2,
+        "emitted": [
+         4591,
+         369,
+         3070
+        ],
+        "position": 70,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         22
+        ],
+        "accepted": 0,
+        "emitted": [
+         1923
+        ],
+        "position": 71,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1279
+        ],
+        "position": 72,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1019
+        ],
+        "position": 73,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         12
+        ],
+        "accepted": 1,
+        "emitted": [
+         12,
+         576
+        ],
+        "position": 75,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         3070
+        ],
+        "position": 76,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1923
+        ],
+        "accepted": 0,
+        "emitted": [
+         43436
+        ],
+        "position": 77,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         3082
+        ],
+        "position": 78,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         315
+        ],
+        "accepted": 0,
+        "emitted": [
+         334
+        ],
+        "position": 79,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         374
+        ],
+        "position": 80,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         4591
+        ],
+        "accepted": 0,
+        "emitted": [
+         17779
+        ],
+        "position": 81,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         4221,
+         4743,
+         8521,
+         18308
+        ],
+        "accepted": 0,
+        "emitted": [
+         3070
+        ],
+        "position": 82,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         43436
+        ],
+        "accepted": 0,
+        "emitted": [
+         25310
+        ],
+        "position": 83,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         745
+        ],
+        "position": 84,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         4221
+        ],
+        "position": 85,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         4743
+        ],
+        "accepted": 1,
+        "emitted": [
+         4743,
+         8521
+        ],
+        "position": 87,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         18308,
+         13,
+         2585,
+         1753
+        ],
+        "accepted": 0,
+        "emitted": [
+         56177
+        ],
+        "position": 88,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1654
+        ],
+        "position": 89,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         525
+        ],
+        "accepted": 0,
+        "emitted": [
+         1184
+        ],
+        "position": 90,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         311
+        ],
+        "position": 91,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1477
+        ],
+        "position": 92,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         3070
+        ],
+        "position": 93,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         5158
+        ],
+        "position": 94,
+        "replayed": 1
+       }
+      ],
+      "rep": -1
+     },
+     {
+      "k": 8,
+      "first": 1654,
+      "token_ids": [
+       525,
+       2661,
+       1447,
+       12,
+       10657,
+       3082,
+       315,
+       279,
+       3942,
+       13551,
+       25,
+       3070,
+       22,
+       17,
+       9334,
+       20044,
+       1019,
+       12,
+       3776,
+       4843,
+       374,
+       4591,
+       369,
+       3070,
+       1923,
+       1279,
+       1019,
+       12,
+       576,
+       3070,
+       43436,
+       3082,
+       334,
+       374,
+       17779,
+       3070,
+       25310,
+       745,
+       4221,
+       4743,
+       8521,
+       56177,
+       1654,
+       1184,
+       311,
+       1477,
+       3070,
+       5158
+      ],
+      "suffix": [
+       1753,
+       3082
+      ],
+      "metrics": {
+       "proposed": 44,
+       "accepted": 8,
+       "verification_calls": 18,
+       "rejected_blocks": 13,
+       "replayed": 22,
+       "iterations": 40,
+       "acceptance": 0.18181818181818182
+      },
+      "transcript": [
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         525
+        ],
+        "position": 47,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         2661
+        ],
+        "position": 48,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1447
+        ],
+        "position": 49,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         12
+        ],
+        "position": 50,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         10657
+        ],
+        "position": 51,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         3082
+        ],
+        "position": 52,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1558
+        ],
+        "accepted": 0,
+        "emitted": [
+         315
+        ],
+        "position": 53,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         279
+        ],
+        "position": 54,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         2732
+        ],
+        "accepted": 0,
+        "emitted": [
+         3942
+        ],
+        "position": 55,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         13551
+        ],
+        "accepted": 1,
+        "emitted": [
+         13551,
+         25
+        ],
+        "position": 57,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         3070
+        ],
+        "position": 58,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         22
+        ],
+        "position": 59,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         17
+        ],
+        "accepted": 1,
+        "emitted": [
+         17,
+         9334
+        ],
+        "position": 61,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         20044,
+         13,
+         3776,
+         4843,
+         374,
+         4591,
+         369,
+         41293
+        ],
+        "accepted": 1,
+        "emitted": [
+         20044,
+         1019
+        ],
+        "position": 63,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         12
+        ],
+        "position": 64,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         10657
+        ],
+        "accepted": 0,
+        "emitted": [
+         3776
+        ],
+        "position": 65,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         4843
+        ],
+        "accepted": 1,
+        "emitted": [
+         4843,
+         374
+        ],
+        "position": 67,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         4591,
+         369,
+         41293,
+         323,
+         279,
+         2732,
+         374,
+         17779
+        ],
+        "accepted": 2,
+        "emitted": [
+         4591,
+         369,
+         3070
+        ],
+        "position": 70,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         22
+        ],
+        "accepted": 0,
+        "emitted": [
+         1923
+        ],
+        "position": 71,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1279
+        ],
+        "position": 72,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1019
+        ],
+        "position": 73,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         12
+        ],
+        "accepted": 1,
+        "emitted": [
+         12,
+         576
+        ],
+        "position": 75,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         3070
+        ],
+        "position": 76,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         1923
+        ],
+        "accepted": 0,
+        "emitted": [
+         43436
+        ],
+        "position": 77,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         3082
+        ],
+        "position": 78,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         315
+        ],
+        "accepted": 0,
+        "emitted": [
+         334
+        ],
+        "position": 79,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         374
+        ],
+        "position": 80,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         4591
+        ],
+        "accepted": 0,
+        "emitted": [
+         17779
+        ],
+        "position": 81,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         4221,
+         4743,
+         8521,
+         18308,
+         13,
+         2585,
+         1753,
+         3082
+        ],
+        "accepted": 0,
+        "emitted": [
+         3070
+        ],
+        "position": 82,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         43436
+        ],
+        "accepted": 0,
+        "emitted": [
+         25310
+        ],
+        "position": 83,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         745
+        ],
+        "position": 84,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         4221
+        ],
+        "position": 85,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         4743
+        ],
+        "accepted": 1,
+        "emitted": [
+         4743,
+         8521
+        ],
+        "position": 87,
+        "replayed": 0
+       },
+       {
+        "proposed": [
+         18308,
+         13,
+         2585,
+         1753,
+         3082,
+         1558
+        ],
+        "accepted": 0,
+        "emitted": [
+         56177
+        ],
+        "position": 88,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1654
+        ],
+        "position": 89,
+        "replayed": 1
+       },
+       {
+        "proposed": [
+         525
+        ],
+        "accepted": 0,
+        "emitted": [
+         1184
+        ],
+        "position": 90,
+        "replayed": 0
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         311
+        ],
+        "position": 91,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         1477
+        ],
+        "position": 92,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         3070
+        ],
+        "position": 93,
+        "replayed": 1
+       },
+       {
+        "proposed": [],
+        "accepted": 0,
+        "emitted": [
+         5158
+        ],
+        "position": 94,
+        "replayed": 1
+       }
+      ],
+      "rep": -1
+     }
+    ],
+    "summary": {}
+   }
+  ],
+  "passed": true
+ },
+ "equivalence": [
+  {
+   "batch": 1,
+   "prefix": 127,
+   "rows": 1,
+   "hash": "220dde27afee4d537cac96d85d6546f825153b90e828931b74e103807541bc42"
+  },
+  {
+   "batch": 1,
+   "prefix": 127,
+   "rows": 2,
+   "hash": "ef07c21884152d2f016e29dd5777e2839d81a70118433ee8d2e05713abe70e70"
+  },
+  {
+   "batch": 1,
+   "prefix": 127,
+   "rows": 3,
+   "hash": "f0e707473127d7982595ab0d585dd9bda2e751b2312f4bcae357ef296da851ad"
+  },
+  {
+   "batch": 1,
+   "prefix": 127,
+   "rows": 4,
+   "hash": "eba282f8a18d74ca768ddc8f3b8f8abf4c6f0557635938143e76280908a718c7"
+  },
+  {
+   "batch": 1,
+   "prefix": 127,
+   "rows": 5,
+   "hash": "432e3a7e64f826aa63ef50a851226d4677fc5f089d53f4962fcd4edaed833081"
+  },
+  {
+   "batch": 1,
+   "prefix": 127,
+   "rows": 6,
+   "hash": "59a2de634b157af3df4d76ac0121045d196d0f4bfaab99018c582a7bfcf9fe16"
+  },
+  {
+   "batch": 1,
+   "prefix": 127,
+   "rows": 7,
+   "hash": "01d817564513f71b4ae4ce468c88220ec4b6f8dc99e97cbd273fb79ed17fb7ab"
+  },
+  {
+   "batch": 1,
+   "prefix": 127,
+   "rows": 8,
+   "hash": "c62e0898d1b189c3efae550403e6424c4453609fb2496688b73db5afdf137adc"
+  },
+  {
+   "batch": 1,
+   "prefix": 127,
+   "rows": 9,
+   "hash": "c146325915ca0bb2842dbd0cb4b5b0bf50be7b7b36b0bd86f54911074a4e0b7f"
+  },
+  {
+   "batch": 1,
+   "prefix": 512,
+   "rows": 1,
+   "hash": "0334e6b55d71f1dc204118d5a631267c8ac81714f9031d8a0be8d9cc4de12282"
+  },
+  {
+   "batch": 1,
+   "prefix": 512,
+   "rows": 2,
+   "hash": "c3769e2930a94d8525c33df529200f0559c201f50a3cd663a8b11a7509a50b04"
+  },
+  {
+   "batch": 1,
+   "prefix": 512,
+   "rows": 3,
+   "hash": "b555ccb2d31312157fda61ea81752183a332490b8f06768f29abebce817bc810"
+  },
+  {
+   "batch": 1,
+   "prefix": 512,
+   "rows": 4,
+   "hash": "680fa6a78f6dcc9fe2a3100c34c53d96623b884e7a4206bafd3fd9e5a0cf5086"
+  },
+  {
+   "batch": 1,
+   "prefix": 512,
+   "rows": 5,
+   "hash": "5d82b354f360158211657805992cc6df641787aba527f52536eabda0425c0150"
+  },
+  {
+   "batch": 1,
+   "prefix": 512,
+   "rows": 6,
+   "hash": "bbedb919c092230af2c7185983b460abb3e74b21d9258535c821b4452aa80328"
+  },
+  {
+   "batch": 1,
+   "prefix": 512,
+   "rows": 7,
+   "hash": "2a9eb66f499d74537445dd7da711fa811848a19ab7e98b4eb2a4e70782c96cd6"
+  },
+  {
+   "batch": 1,
+   "prefix": 512,
+   "rows": 8,
+   "hash": "56a4856229ebf67be2ca579e5374801320284dd62c3a234e08d9f42f3919d413"
+  },
+  {
+   "batch": 1,
+   "prefix": 512,
+   "rows": 9,
+   "hash": "989d3f55b5bdc8e7206a5f092e6f5b31b863bfa1cafa0d5d0dedd86caae9a437"
+  },
+  {
+   "batch": 1,
+   "prefix": 2048,
+   "rows": 1,
+   "hash": "76cffeb15a93e87fa6708252d99de47aebd38ca1be8616697566e9845ef83858"
+  },
+  {
+   "batch": 1,
+   "prefix": 2048,
+   "rows": 2,
+   "hash": "35157c0900763b0393f9107907283061115e6c7d2e21ef2846d8c413be7fbb8d"
+  },
+  {
+   "batch": 1,
+   "prefix": 2048,
+   "rows": 3,
+   "hash": "8f7769b09c1efe4eacdb50f6df65de1eb6e3ba56c59633991bcaf5c9045a78cf"
+  },
+  {
+   "batch": 1,
+   "prefix": 2048,
+   "rows": 4,
+   "hash": "17b5634b2840c4cb47a2b6242cf8ec3ad32f669ef80b6c6a9672c1737309f11a"
+  },
+  {
+   "batch": 1,
+   "prefix": 2048,
+   "rows": 5,
+   "hash": "efa32a60e72b315a1b7d798d4bba33024330eada2ec7e9df38823b31162ed9b2"
+  },
+  {
+   "batch": 1,
+   "prefix": 2048,
+   "rows": 6,
+   "hash": "2fb1607189da43ba12ce9531e44083a2bf8b8f29c44e9dbf4c051d51b00fab74"
+  },
+  {
+   "batch": 1,
+   "prefix": 2048,
+   "rows": 7,
+   "hash": "fcf01805d4651a5341bb0cdc98efd0d4f1e167384d62bb7146eb1c4f20a3bb42"
+  },
+  {
+   "batch": 1,
+   "prefix": 2048,
+   "rows": 8,
+   "hash": "3ac7fd4f407d054f4935d6a407cc259f18b72ee2ff32fb15057a7e053f7cc4ba"
+  },
+  {
+   "batch": 1,
+   "prefix": 2048,
+   "rows": 9,
+   "hash": "332628a2f98b3544ca898a47123f842bb934314d26f2454e1a20097851a4f3b9"
+  },
+  {
+   "batch": 8,
+   "prefix": 127,
+   "rows": 1,
+   "hash": "53a88317eb139e46c6e476b9420dc0b8b9b54d08eb70d84f1cd56235f76df1d3"
+  },
+  {
+   "batch": 8,
+   "prefix": 512,
+   "rows": 1,
+   "hash": "7c2f713307b13ad6fb0343a1de950ad9ab6b90cf4529dbdc3f53b51172e6dbac"
+  },
+  {
+   "batch": 8,
+   "prefix": 2048,
+   "rows": 1,
+   "hash": "76f281700a98dfb30d60c6fd4c9f9e85da6fd144d60a4f8eeb61143606a737bd"
+  },
+  {
+   "batch": 16,
+   "prefix": 127,
+   "rows": 1,
+   "hash": "1507be2334902b0aec9c595968400d2c7de13ff0c4307a5d8332e1b00e16197c"
+  },
+  {
+   "batch": 16,
+   "prefix": 512,
+   "rows": 1,
+   "hash": "9cd10220a4a6ef70f4e5cb284930862ae9b4f567ca9d67b8e950a02b1408ae1a"
+  },
+  {
+   "batch": 16,
+   "prefix": 2048,
+   "rows": 1,
+   "hash": "615bd334b7e2d0542963217be11a7faac1ca498644997dc35ac61ab10e5bd700"
+  }
+ ],
+ "peak_allocated": 22504564224,
+ "peak_reserved": 22563258368
+}

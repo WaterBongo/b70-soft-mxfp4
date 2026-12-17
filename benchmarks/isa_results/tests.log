@@ -1,0 +1,30 @@
+...........GQA prefix seed 1507982507 1 1 0
+.GQA prefix seed 872187783 1 2 1
+.GQA prefix seed 1338464537 1 3 6
+.GQA prefix seed 1414529567 1 4 31
+.GQA prefix seed 488227092 1 5 126
+.GQA prefix seed 782670863 1 6 255
+.GQA prefix seed 1553547892 1 7 510
+.GQA prefix seed 1380547792 1 8 2048
+.GQA prefix seed 1528685740 1 9 2553
+.GQA prefix seed 1697960901 8 1 0
+.GQA prefix seed 284133528 8 1 127
+.GQA prefix seed 570830646 8 1 128
+.GQA prefix seed 156737643 16 1 512
+.GQA prefix seed 1404807183 16 1 2561
+.....................................................MXFP8 projection seed 142023034
+.MXFP8 projection seed 561474112
+..native seed 383428446
+.native seed 251737041
+.................................layer prefix seed 2009573651
+identical at all layers and head 2 31
+identical at all layers and head 3 64
+identical at all layers and head 4 127
+identical at all layers and head 5 128
+identical at all layers and head 6 129
+identical at all layers and head 7 250
+identical at all layers and head 8 255
+identical at all layers and head 9 287
+.native KV seed 1535958310
+.
+116 passed in 14.78s

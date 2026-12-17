@@ -1,0 +1,670 @@
+{
+ "mode": "code",
+ "baseline": false,
+ "seed": 42317,
+ "complete": true,
+ "passed": true,
+ "commit": "fba3d77ff8709c5161e23b65f7e3cb8b836b027b",
+ "device": "Intel(R) Arc(TM) Pro B70 Graphics",
+ "torch": "2.16.0+xpu",
+ "weight_bytes": {
+  "attention": 934281216,
+  "router": 25165824,
+  "all_experts": 15401484288,
+  "norms": 421888,
+  "head": 622329856,
+  "embedding": 622329856
+ },
+ "rows": [
+  {
+   "batch": 1,
+   "prompt": 128,
+   "tg": 128,
+   "k": 0,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 797678901
+    },
+    {
+     "rep": 1,
+     "ns": 797648555
+    },
+    {
+     "rep": 2,
+     "ns": 797682506
+    }
+   ],
+   "prompt_hash": "3e5fcca2fee6ce31c5129cfe11e9517db8918e293bc2db0d764641fdf7d8c751",
+   "first": [
+    750
+   ],
+   "output_with_suffix_hash": "f614237cc6f37b1e1113cf299ac50041e3b808b202ca555fb4ab39dba1f21bfb",
+   "tokens_per_s": 160.46557059430108
+  },
+  {
+   "batch": 1,
+   "prompt": 128,
+   "tg": 128,
+   "k": 4,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 344516659,
+     "proposed": 112,
+     "accepted": 94,
+     "calls": 34,
+     "groups": 30,
+     "rejected": 6
+    },
+    {
+     "rep": 1,
+     "ns": 344452463,
+     "proposed": 112,
+     "accepted": 94,
+     "calls": 34,
+     "groups": 30,
+     "rejected": 6
+    },
+    {
+     "rep": 2,
+     "ns": 344516749,
+     "proposed": 112,
+     "accepted": 94,
+     "calls": 34,
+     "groups": 30,
+     "rejected": 6
+    }
+   ],
+   "prompt_hash": "3e5fcca2fee6ce31c5129cfe11e9517db8918e293bc2db0d764641fdf7d8c751",
+   "first": [
+    750
+   ],
+   "output_with_suffix_hash": "f614237cc6f37b1e1113cf299ac50041e3b808b202ca555fb4ab39dba1f21bfb",
+   "tokens_per_s": 371.5350089935709
+  },
+  {
+   "batch": 1,
+   "prompt": 128,
+   "tg": 128,
+   "k": 8,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 294009678,
+     "proposed": 152,
+     "accepted": 103,
+     "calls": 25,
+     "groups": 21,
+     "rejected": 8
+    },
+    {
+     "rep": 1,
+     "ns": 294107485,
+     "proposed": 152,
+     "accepted": 103,
+     "calls": 25,
+     "groups": 21,
+     "rejected": 8
+    },
+    {
+     "rep": 2,
+     "ns": 294153514,
+     "proposed": 152,
+     "accepted": 103,
+     "calls": 25,
+     "groups": 21,
+     "rejected": 8
+    }
+   ],
+   "prompt_hash": "3e5fcca2fee6ce31c5129cfe11e9517db8918e293bc2db0d764641fdf7d8c751",
+   "first": [
+    750
+   ],
+   "output_with_suffix_hash": "f614237cc6f37b1e1113cf299ac50041e3b808b202ca555fb4ab39dba1f21bfb",
+   "tokens_per_s": 435.21503711474736
+  },
+  {
+   "batch": 1,
+   "prompt": 128,
+   "tg": 512,
+   "k": 0,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 3211734700
+    },
+    {
+     "rep": 1,
+     "ns": 3211639097
+    },
+    {
+     "rep": 2,
+     "ns": 3211564995
+    }
+   ],
+   "prompt_hash": "3e5fcca2fee6ce31c5129cfe11e9517db8918e293bc2db0d764641fdf7d8c751",
+   "first": [
+    750
+   ],
+   "output_with_suffix_hash": "81db76ef4960ef395885782911c63bd1633eb3ede6387ec9103b729ff659a7b8",
+   "tokens_per_s": 159.42015417556115
+  },
+  {
+   "batch": 1,
+   "prompt": 128,
+   "tg": 512,
+   "k": 4,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 1360378215,
+     "proposed": 477,
+     "accepted": 385,
+     "calls": 127,
+     "groups": 122,
+     "rejected": 32
+    },
+    {
+     "rep": 1,
+     "ns": 1360550585,
+     "proposed": 477,
+     "accepted": 385,
+     "calls": 127,
+     "groups": 122,
+     "rejected": 32
+    },
+    {
+     "rep": 2,
+     "ns": 1360588882,
+     "proposed": 477,
+     "accepted": 385,
+     "calls": 127,
+     "groups": 122,
+     "rejected": 32
+    }
+   ],
+   "prompt_hash": "3e5fcca2fee6ce31c5129cfe11e9517db8918e293bc2db0d764641fdf7d8c751",
+   "first": [
+    750
+   ],
+   "output_with_suffix_hash": "81db76ef4960ef395885782911c63bd1633eb3ede6387ec9103b729ff659a7b8",
+   "tokens_per_s": 376.3182388400502
+  },
+  {
+   "batch": 1,
+   "prompt": 128,
+   "tg": 512,
+   "k": 8,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 1100700613,
+     "proposed": 617,
+     "accepted": 427,
+     "calls": 85,
+     "groups": 80,
+     "rejected": 35
+    },
+    {
+     "rep": 1,
+     "ns": 1100948416,
+     "proposed": 617,
+     "accepted": 427,
+     "calls": 85,
+     "groups": 80,
+     "rejected": 35
+    },
+    {
+     "rep": 2,
+     "ns": 1100902678,
+     "proposed": 617,
+     "accepted": 427,
+     "calls": 85,
+     "groups": 80,
+     "rejected": 35
+    }
+   ],
+   "prompt_hash": "3e5fcca2fee6ce31c5129cfe11e9517db8918e293bc2db0d764641fdf7d8c751",
+   "first": [
+    750
+   ],
+   "output_with_suffix_hash": "81db76ef4960ef395885782911c63bd1633eb3ede6387ec9103b729ff659a7b8",
+   "tokens_per_s": 465.0728990233231
+  },
+  {
+   "batch": 1,
+   "prompt": 512,
+   "tg": 128,
+   "k": 0,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 808083281
+    },
+    {
+     "rep": 1,
+     "ns": 808006837
+    },
+    {
+     "rep": 2,
+     "ns": 807919655
+    }
+   ],
+   "prompt_hash": "4f3d4a465322140b49b8e3fda2b8a6f1e344cb711654ea0d077c6ea7a575463d",
+   "first": [
+    750
+   ],
+   "output_with_suffix_hash": "6815c0104d7bed9b6dbad5e7832c50d3151c145911e1b81817c12972aec00d90",
+   "tokens_per_s": 158.41450113868282
+  },
+  {
+   "batch": 1,
+   "prompt": 512,
+   "tg": 128,
+   "k": 4,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 386301854,
+     "proposed": 137,
+     "accepted": 93,
+     "calls": 35,
+     "groups": 35,
+     "rejected": 12
+    },
+    {
+     "rep": 1,
+     "ns": 386318479,
+     "proposed": 137,
+     "accepted": 93,
+     "calls": 35,
+     "groups": 35,
+     "rejected": 12
+    },
+    {
+     "rep": 2,
+     "ns": 386364999,
+     "proposed": 137,
+     "accepted": 93,
+     "calls": 35,
+     "groups": 35,
+     "rejected": 12
+    }
+   ],
+   "prompt_hash": "4f3d4a465322140b49b8e3fda2b8a6f1e344cb711654ea0d077c6ea7a575463d",
+   "first": [
+    750
+   ],
+   "output_with_suffix_hash": "6815c0104d7bed9b6dbad5e7832c50d3151c145911e1b81817c12972aec00d90",
+   "tokens_per_s": 331.33284312811764
+  },
+  {
+   "batch": 1,
+   "prompt": 512,
+   "tg": 128,
+   "k": 8,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 330739853,
+     "proposed": 185,
+     "accepted": 103,
+     "calls": 25,
+     "groups": 24,
+     "rejected": 12
+    },
+    {
+     "rep": 1,
+     "ns": 330769527,
+     "proposed": 185,
+     "accepted": 103,
+     "calls": 25,
+     "groups": 24,
+     "rejected": 12
+    },
+    {
+     "rep": 2,
+     "ns": 330734555,
+     "proposed": 185,
+     "accepted": 103,
+     "calls": 25,
+     "groups": 24,
+     "rejected": 12
+    }
+   ],
+   "prompt_hash": "4f3d4a465322140b49b8e3fda2b8a6f1e344cb711654ea0d077c6ea7a575463d",
+   "first": [
+    750
+   ],
+   "output_with_suffix_hash": "6815c0104d7bed9b6dbad5e7832c50d3151c145911e1b81817c12972aec00d90",
+   "tokens_per_s": 387.01111716343416
+  },
+  {
+   "batch": 1,
+   "prompt": 512,
+   "tg": 512,
+   "k": 0,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 3251256307
+    },
+    {
+     "rep": 1,
+     "ns": 3251215185
+    },
+    {
+     "rep": 2,
+     "ns": 3251158541
+    }
+   ],
+   "prompt_hash": "4f3d4a465322140b49b8e3fda2b8a6f1e344cb711654ea0d077c6ea7a575463d",
+   "first": [
+    750
+   ],
+   "output_with_suffix_hash": "6a8b2f8e0fef13a176264041b5005c38a62afe1caf841959c3385bc8d0deddff",
+   "tokens_per_s": 157.47957943915668
+  },
+  {
+   "batch": 1,
+   "prompt": 512,
+   "tg": 512,
+   "k": 4,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 1693415265,
+     "proposed": 509,
+     "accepted": 345,
+     "calls": 167,
+     "groups": 143,
+     "rejected": 61
+    },
+    {
+     "rep": 1,
+     "ns": 1693629518,
+     "proposed": 509,
+     "accepted": 345,
+     "calls": 167,
+     "groups": 143,
+     "rejected": 61
+    },
+    {
+     "rep": 2,
+     "ns": 1693673304,
+     "proposed": 509,
+     "accepted": 345,
+     "calls": 167,
+     "groups": 143,
+     "rejected": 61
+    }
+   ],
+   "prompt_hash": "4f3d4a465322140b49b8e3fda2b8a6f1e344cb711654ea0d077c6ea7a575463d",
+   "first": [
+    750
+   ],
+   "output_with_suffix_hash": "6a8b2f8e0fef13a176264041b5005c38a62afe1caf841959c3385bc8d0deddff",
+   "tokens_per_s": 302.30932713349176
+  },
+  {
+   "batch": 1,
+   "prompt": 512,
+   "tg": 512,
+   "k": 8,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 1479978735,
+     "proposed": 685,
+     "accepted": 384,
+     "calls": 128,
+     "groups": 104,
+     "rejected": 60
+    },
+    {
+     "rep": 1,
+     "ns": 1480117544,
+     "proposed": 685,
+     "accepted": 384,
+     "calls": 128,
+     "groups": 104,
+     "rejected": 60
+    },
+    {
+     "rep": 2,
+     "ns": 1479919987,
+     "proposed": 685,
+     "accepted": 384,
+     "calls": 128,
+     "groups": 104,
+     "rejected": 60
+    }
+   ],
+   "prompt_hash": "4f3d4a465322140b49b8e3fda2b8a6f1e344cb711654ea0d077c6ea7a575463d",
+   "first": [
+    750
+   ],
+   "output_with_suffix_hash": "6a8b2f8e0fef13a176264041b5005c38a62afe1caf841959c3385bc8d0deddff",
+   "tokens_per_s": 345.9509166528666
+  },
+  {
+   "batch": 1,
+   "prompt": 2048,
+   "tg": 128,
+   "k": 0,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 845223984
+    },
+    {
+     "rep": 1,
+     "ns": 845360140
+    },
+    {
+     "rep": 2,
+     "ns": 845341431
+    }
+   ],
+   "prompt_hash": "3275ad36344eb41fe50096395e3c6a7f2a9158186dbc0b8d0c9739db34e88d8a",
+   "first": [
+    750
+   ],
+   "output_with_suffix_hash": "6815c0104d7bed9b6dbad5e7832c50d3151c145911e1b81817c12972aec00d90",
+   "tokens_per_s": 151.4181078863979
+  },
+  {
+   "batch": 1,
+   "prompt": 2048,
+   "tg": 128,
+   "k": 4,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 469871792,
+     "proposed": 152,
+     "accepted": 89,
+     "calls": 39,
+     "groups": 39,
+     "rejected": 16
+    },
+    {
+     "rep": 1,
+     "ns": 469898351,
+     "proposed": 152,
+     "accepted": 89,
+     "calls": 39,
+     "groups": 39,
+     "rejected": 16
+    },
+    {
+     "rep": 2,
+     "ns": 469978032,
+     "proposed": 152,
+     "accepted": 89,
+     "calls": 39,
+     "groups": 39,
+     "rejected": 16
+    }
+   ],
+   "prompt_hash": "3275ad36344eb41fe50096395e3c6a7f2a9158186dbc0b8d0c9739db34e88d8a",
+   "first": [
+    750
+   ],
+   "output_with_suffix_hash": "6815c0104d7bed9b6dbad5e7832c50d3151c145911e1b81817c12972aec00d90",
+   "tokens_per_s": 272.39933855396737
+  },
+  {
+   "batch": 1,
+   "prompt": 2048,
+   "tg": 128,
+   "k": 8,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 442996039,
+     "proposed": 225,
+     "accepted": 99,
+     "calls": 29,
+     "groups": 29,
+     "rejected": 17
+    },
+    {
+     "rep": 1,
+     "ns": 443024011,
+     "proposed": 225,
+     "accepted": 99,
+     "calls": 29,
+     "groups": 29,
+     "rejected": 17
+    },
+    {
+     "rep": 2,
+     "ns": 443046294,
+     "proposed": 225,
+     "accepted": 99,
+     "calls": 29,
+     "groups": 29,
+     "rejected": 17
+    }
+   ],
+   "prompt_hash": "3275ad36344eb41fe50096395e3c6a7f2a9158186dbc0b8d0c9739db34e88d8a",
+   "first": [
+    750
+   ],
+   "output_with_suffix_hash": "6815c0104d7bed9b6dbad5e7832c50d3151c145911e1b81817c12972aec00d90",
+   "tokens_per_s": 288.92339201001005
+  },
+  {
+   "batch": 1,
+   "prompt": 2048,
+   "tg": 512,
+   "k": 0,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 3401851160
+    },
+    {
+     "rep": 1,
+     "ns": 3401978762
+    },
+    {
+     "rep": 2,
+     "ns": 3401414734
+    }
+   ],
+   "prompt_hash": "3275ad36344eb41fe50096395e3c6a7f2a9158186dbc0b8d0c9739db34e88d8a",
+   "first": [
+    750
+   ],
+   "output_with_suffix_hash": "311f9b374c0b95f4a1351f579ea9f9323e0a02b8168322dff52568b18aff307e",
+   "tokens_per_s": 150.50629081608614
+  },
+  {
+   "batch": 1,
+   "prompt": 2048,
+   "tg": 512,
+   "k": 4,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 1735328993,
+     "proposed": 565,
+     "accepted": 369,
+     "calls": 143,
+     "groups": 143,
+     "rejected": 55
+    },
+    {
+     "rep": 1,
+     "ns": 1735459630,
+     "proposed": 565,
+     "accepted": 369,
+     "calls": 143,
+     "groups": 143,
+     "rejected": 55
+    },
+    {
+     "rep": 2,
+     "ns": 1735243434,
+     "proposed": 565,
+     "accepted": 369,
+     "calls": 143,
+     "groups": 143,
+     "rejected": 55
+    }
+   ],
+   "prompt_hash": "3275ad36344eb41fe50096395e3c6a7f2a9158186dbc0b8d0c9739db34e88d8a",
+   "first": [
+    750
+   ],
+   "output_with_suffix_hash": "311f9b374c0b95f4a1351f579ea9f9323e0a02b8168322dff52568b18aff307e",
+   "tokens_per_s": 295.0449177448855
+  },
+  {
+   "batch": 1,
+   "prompt": 2048,
+   "tg": 512,
+   "k": 8,
+   "trials": [
+    {
+     "rep": 0,
+     "ns": 1553315841,
+     "proposed": 790,
+     "accepted": 411,
+     "calls": 101,
+     "groups": 101,
+     "rejected": 56
+    },
+    {
+     "rep": 1,
+     "ns": 1553191493,
+     "proposed": 790,
+     "accepted": 411,
+     "calls": 101,
+     "groups": 101,
+     "rejected": 56
+    },
+    {
+     "rep": 2,
+     "ns": 1552885563,
+     "proposed": 790,
+     "accepted": 411,
+     "calls": 101,
+     "groups": 101,
+     "rejected": 56
+    }
+   ],
+   "prompt_hash": "3275ad36344eb41fe50096395e3c6a7f2a9158186dbc0b8d0c9739db34e88d8a",
+   "first": [
+    750
+   ],
+   "output_with_suffix_hash": "311f9b374c0b95f4a1351f579ea9f9323e0a02b8168322dff52568b18aff307e",
+   "tokens_per_s": 329.64383484425895
+  }
+ ],
+ "peak_allocated": 18258945024,
+ "peak_reserved": 18593349632
+}
