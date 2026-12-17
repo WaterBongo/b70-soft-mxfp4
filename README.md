@@ -28,6 +28,8 @@ sc = torch.full((n, k // 32), 127, device="xpu", dtype=torch.uint8)
 packed = mx.repack_mxfp4(qw, sc)
 a = torch.randn((8, k), device="xpu", dtype=torch.bfloat16)
 y = mx.gemm_w4a16(a, packed)
+out = torch.empty((8, n), device=a.device, dtype=a.dtype)
+mx.gemm_w4a16(a, packed, out=out)  # Reuse a disjoint contiguous [M,N] buffer.
 a8 = torch.randint(-128, 128, (256, k), device="xpu", dtype=torch.int8)
 z = mx.gemm_w4a8(a8, packed)
 torch.xpu.synchronize()

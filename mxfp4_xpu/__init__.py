@@ -33,9 +33,15 @@ def repack_mxfp4(qweights: torch.Tensor, scales: torch.Tensor) -> Packed:
 repack_mxfp4_xpu = repack_mxfp4
 
 
-def gemm_w4a16(a: torch.Tensor, packed: Packed) -> torch.Tensor:
+def gemm_w4a16(a: torch.Tensor, packed: Packed, *,
+               out: torch.Tensor | None = None) -> torch.Tensor:
     """Return BF16 or FP16 on the current XPU stream, accumulating in FP32."""
     op = _decode if a.size(0) <= 16 else _prefill
+    if out is not None:
+        if not isinstance(out, torch.Tensor):
+            raise TypeError("out must be a tensor")
+        op.gemm_out(a, packed.words, packed.scales, out)
+        return out
     return op.gemm(a, packed.words, packed.scales)
 
 

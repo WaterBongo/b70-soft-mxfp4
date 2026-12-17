@@ -77,3 +77,32 @@ def test_each_position_and_code(dtype):
         got = mx.gemm(a[:rows], p)
         torch.xpu.synchronize()
         torch.testing.assert_close(got.float(), expected[:rows], rtol=0, atol=0)
+
+
+@pytest.mark.parametrize("dtype", [torch.float16, torch.bfloat16])
+@pytest.mark.parametrize("m", [1, 16, 17, 64, 513])
+def test_out(m, dtype):
+    n = 4096 if m == 513 else 96
+    with torch.xpu.stream(torch.xpu.Stream()):
+        q = torch.randint(256, (n, 48), dtype=torch.uint8, device="xpu")
+        s = torch.full((n, 3), 124, dtype=torch.uint8, device="xpu")
+        p = mx.repack_mxfp4(q, s)
+        a = torch.randn((m, 96), dtype=dtype, device="xpu")
+        out = torch.full((m, n), float("nan"), device="xpu", dtype=dtype)
+        ptr = out.data_ptr()
+        version = out._version
+        for _ in range(2):
+            ref = mx.gemm_w4a16(a, p)
+            assert mx.gemm_w4a16(a, p, out=out) is out
+            torch.xpu.synchronize()
+            torch.testing.assert_close(out, ref, rtol=0, atol=0)
+            a.neg_()
+        assert out._version == version + 2 and out.data_ptr() == ptr
+        noncontig = torch.empty((m, 2 * n), device="xpu", dtype=dtype)[:, ::2]
+        for bad in (out.float(), out.cpu(), out[:, :-1], noncontig, a):
+            with pytest.raises(RuntimeError):
+                mx.gemm_w4a16(a, p, out=bad)
+        if m == 1:
+            for raw in p:
+                with pytest.raises(RuntimeError, match="overlap"):
+                    mx.gemm_w4a16(a, p, out=raw.view(dtype).flatten()[:n].view(1, n))
