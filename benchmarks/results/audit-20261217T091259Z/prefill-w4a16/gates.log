@@ -1,0 +1,6 @@
+[Gate 1 VERIFIER] ALL 9 MXFP4 (torch.bfloat16) cases PASSED (rel_l2 <= 0.001)
+Additional full oracle, zero and reuse checks passed dtype=torch.bfloat16 seed=2004283252
+Fresh gate on non-default stream passed dtype=torch.bfloat16 seed=2004283352
+[Gate 1 VERIFIER] ALL 9 MXFP4 (torch.float16) cases PASSED (rel_l2 <= 0.001)
+Additional full oracle, zero and reuse checks passed dtype=torch.float16 seed=2004283252
+Fresh gate on non-default stream passed dtype=torch.float16 seed=2004283352
