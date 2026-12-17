@@ -1,0 +1,43 @@
+a68c191bbeb02d49fb166713bc5d2cf2b3ffa134
+verifier/mxfp4_verifier.py: OK
+verifier/m2_moe_verifier.py: OK
+verifier/m2_baselines.py: OK
+verifier/mxfp4_verifier.py: OK
+verifier/m2b_offload.py: OK
+verifier/m2b_trace.cpp: OK
+verifier/m2b_pcie.py: OK
+verifier/m2_moe_verifier.py: OK
+verifier/m2_baselines.py: OK
+verifier/mxfp4_verifier.py: OK
+GT0 idle residency before run 100.0%
+available host bytes 128355827712 XPU capacity bytes 34242297856
+pinned layer 0 bytes 2566914048
+pinned layer 1 bytes 2566914048
+pinned layer 2 bytes 2566914048
+pinned layer 3 bytes 2566914048
+pinned layer 4 bytes 2566914048
+pinned layer 5 bytes 2566914048
+pinned layer 6 bytes 2566914048
+pinned layer 7 bytes 2566914048
+pinned layer 8 bytes 2566914048
+pinned layer 9 bytes 2566914048
+pinned layer 10 bytes 2566914048
+pinned layer 11 bytes 2566914048
+pinned layer 12 bytes 2566914048
+pinned layer 13 bytes 2566914048
+total pinned bytes 35936796672 XPU arena bytes 3376414720
+verified cold and warm layer 0 max rel_l2 8.736150221011485e-07
+verified cold and warm layer 1 max rel_l2 1.5712982985860435e-06
+verified cold and warm layer 2 max rel_l2 8.18104854261037e-06
+verified cold and warm layer 3 max rel_l2 5.139324002811918e-06
+verified cold and warm layer 4 max rel_l2 4.473995431908406e-05
+verified cold and warm layer 5 max rel_l2 4.983541657566093e-06
+verified cold and warm layer 6 max rel_l2 1.7072381524485536e-05
+verified cold and warm layer 7 max rel_l2 3.0342118407133967e-05
+verified cold and warm layer 8 max rel_l2 4.7996247303672135e-05
+verified cold and warm layer 9 max rel_l2 4.337272230259259e-07
+verified cold and warm layer 10 max rel_l2 1.6452437989755708e-07
+verified cold and warm layer 11 max rel_l2 2.0017612314404687e-06
+verified cold and warm layer 12 max rel_l2 6.0439074331952725e-06
+verified cold and warm layer 13 max rel_l2 5.378037712944206e-06
+PASS outputs 28 max rel_l2 4.7996247303672135e-05 peak XPU allocator bytes including reference 3659966976
