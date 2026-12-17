@@ -50,7 +50,7 @@ for name in "$@"; do
     tree=$root
     case "$name" in
         pcie|route-host) ;;
-        route-direct|route-device|offload-serial|offload-double|offload-lru|offload-hot)
+        route-direct|route-device|offload-serial|offload-double|offload-lru|offload-hot|offload-copy|offload-dma)
             if (( ! merged )); then tree="$HOME/b70-mxfp4-wt/$name"; fi ;;
         *) echo "Unknown contender" >&2; exit 2 ;;
     esac
@@ -67,8 +67,17 @@ for name in "$@"; do
     set +e
     (
         set -e
-        paths=(csrc scripts/build_dynamic.sh mxfp4_dynamic mxfp4_offload mxfp4_moe mxfp4_xpu)
+        paths=(csrc scripts/build_offload.sh scripts/build_dynamic.sh mxfp4_dynamic mxfp4_offload mxfp4_moe mxfp4_xpu)
         [[ -z $(git -C "$tree" status --porcelain -- "${paths[@]}") ]]
+        policy=$name
+        case $name in
+            offload-copy) policy=offload-lru ;;
+            offload-dma) policy=offload-hot ;;
+        esac
+        echo "strategy=$name policy=$policy" >> "$dir/preflight.log"
+        if [[ $name == offload-* && -f "$tree/scripts/build_offload.sh" ]]; then
+            "$tree/scripts/build_offload.sh" > "$dir/build.log" 2>&1
+        fi
         if [[ $name == route-* && $name != route-host && -f "$tree/scripts/build_dynamic.sh" ]]; then
             "$tree/scripts/build_dynamic.sh" > "$dir/build.log" 2>&1
             dump=$(cat "$tree/build/dynamic/dump_path")
@@ -81,7 +90,7 @@ for name in "$@"; do
         if [[ $name == pcie ]]; then
             python -u verifier/m2b_pcie.py --output "$dir/results.json" --pageable > "$dir/gates.log" 2>&1
         else
-            python -u verifier/m2b_offload.py "$name" "$tree" "$dir/results.json" "${opts[@]}" > "$dir/gates.log" 2>&1
+            python -u verifier/m2b_offload.py "$policy" "$tree" "$dir/results.json" "${opts[@]}" > "$dir/gates.log" 2>&1
         fi
         [[ $(git -C "$tree" rev-parse HEAD) == "$(cat "$dir/commit.txt")" ]]
         [[ -z $(git -C "$tree" status --porcelain -- "${paths[@]}") ]]
