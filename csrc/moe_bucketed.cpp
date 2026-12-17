@@ -126,7 +126,7 @@ void launch(sycl::queue &q, const uint16_t *x, const Words *w, const uint8_t *s,
 }
 }  // namespace
 
-void grouped(sycl::queue &q, const uint16_t *x, const uint8_t *w, const uint8_t *s,
+void grouped_bucketed(sycl::queue &q, const uint16_t *x, const uint8_t *w, const uint8_t *s,
              void *y, int *meta, int *, int, int n, int k, int tiles,
              int mode, bool bf, bool fused) {
   if (fused) throw std::invalid_argument("bucketed schedule provides grouped linear only");
