@@ -1,10 +1,21 @@
 """Stream expert rows from a pinned MXFP4 bank with a protected LRU cache."""
 from collections import OrderedDict
+from functools import lru_cache
 
 import torch
 
 import mxfp4_moe as moe
 from mxfp4_xpu import Packed
+from ._copy_queue import CopyQueue
+
+
+@lru_cache(maxsize=None)
+def _copy_engine(device):
+    # PyTorch borrows the sycl::queue pointer and may retain the stream in
+    # allocator records. Keep one native queue alive per device.
+    queue = CopyQueue(torch.xpu.current_stream(device).sycl_queue)
+    stream = torch.xpu.get_stream_from_external(queue.ptr, device=device)
+    return queue, stream
 
 
 class _Bank:
@@ -48,7 +59,7 @@ class Engine:
         caps = [cache_slots, chunk, chunk]
         views = self._memory.split([cap * stride for cap in caps])
         self._banks = [_Bank(buf, cap, sizes, h, inter) for cap, buf in zip(caps, views)]
-        self._copy = torch.xpu.Stream(device=self.device)
+        self._native, self._copy = _copy_engine(self.device)
         self._memory.record_stream(self._copy)
         # Also orders potential reuse of a cached allocator block on first use.
         self._done = torch.xpu.current_stream(self.device).record_event()
