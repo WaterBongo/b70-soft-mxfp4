@@ -51,6 +51,17 @@ inline float half_scale(unsigned e) {
 }
 
 namespace {
+template<class F>
+struct Narrow {
+    F body;
+    auto get(sycl::ext::oneapi::experimental::properties_tag) const {
+        return sycl::ext::oneapi::experimental::properties{
+            sycl::ext::intel::experimental::grf_size<128>,
+            sycl::ext::oneapi::experimental::sub_group_size<16>};
+    }
+    void operator()(sycl::nd_item<1> it) const { body(it); }
+};
+
 template<int rows, int stripes>
 void launch(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
             void* out, int m, int n, int k) {
@@ -62,7 +73,7 @@ void launch(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
     q.submit([&](sycl::handler& handler) {
         sycl::local_accessor<float> partial(stripes == 1 ? 1 : rows * threads, handler);
         handler.parallel_for(sycl::nd_range<1>(tiles * threads, threads),
-            [=](sycl::nd_item<1> it) [[sycl::reqd_sub_group_size(16)]] {
+            Narrow{[=](sycl::nd_item<1> it) {
             (void)a; (void)k;  // Retain the same SYCL capture on the host and device.
             int tile = it.get_group_linear_id();
             int lane = it.get_sub_group().get_local_linear_id();
@@ -121,13 +132,14 @@ void launch(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
                     dst[(r + i) * n + c * 16 + lane] = x;
                 }
             }
-        });
+        }});
     });
 }
 }
 
 void int8(sycl::queue& q, const void* a, const uint8_t* w, const uint8_t* s,
           void* out, int m, int n, int k, int) {
-    if (m <= 64) launch<32, 8>(q, a, w, s, out, m, n, k);
+    if (m <= 32) launch<32, 16>(q, a, w, s, out, m, n, k);
+    else if (m <= 64) launch<32, 4>(q, a, w, s, out, m, n, k);
     else launch<64, 1>(q, a, w, s, out, m, n, k);
 }
