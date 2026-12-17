@@ -14,6 +14,10 @@ unset PYTHONPATH PYTHONOPTIMIZE ONEDNN_VERBOSE MKL_VERBOSE MXFP4_MOE_BACKEND
 lock=a1669a25c034e7b81e0874e8cf4a9dadcb01b976
 verify() (
     cd "$1" || exit 1
+    if [[ "$1" == "$root" ]]; then
+        lock=898039a643b854447b0e520fcc87426ae1d62d44
+        sha256sum -c verifier/M2B_VERIFIER.sha256 || exit 1
+    fi
     sha256sum -c verifier/VERIFIER.sha256 &&
     sha256sum -c verifier/M2_VERIFIER.sha256 &&
     git merge-base --is-ancestor "$lock" HEAD &&
