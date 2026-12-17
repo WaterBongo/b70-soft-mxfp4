@@ -56,7 +56,8 @@ def extra_gate(fn, dtype, seed):
     for i, (m, n, k) in enumerate([(1, 16, 32), (4, 32, 160), (8, 128, 544),
                                   (15, 48, 96), (16, 80, 1024), (17, 96, 224),
                                   (31, 96, 512), (32, 128, 512), (33, 48, 736),
-                                  (65, 80, 128), (257, 112, 512)]):
+                                  (65, 80, 128), (257, 112, 512),
+                                  (512, 4096, 96)]):
         a, qw, sc = inputs(m, n, k, dtype, seed + i)
         p = mx.repack_mxfp4(qw, sc)
         got = fn(a, p)
@@ -73,6 +74,20 @@ def extra_gate(fn, dtype, seed):
         torch.testing.assert_close(got, snapshot, rtol=0, atol=0)
         torch.testing.assert_close(fn(a, p), snapshot, rtol=0, atol=0)
     print(f"Additional full oracle, zero and reuse checks passed {dtype=} {seed=}")
+
+
+def fresh_gate(fn, dtype, seed):
+    # Repeat the entire shape matrix with new inputs in an independent stream.
+    # Keep the original locked verifier and its deterministic seeds intact.
+    cases = [(1,128,256), (4,256,512), (15,192,512), (17,384,768),
+             (33,512,1024), (64,128,256), (96,96,512), (256,1024,1024)]
+    with torch.xpu.stream(torch.xpu.Stream()):
+        for i, (m, n, k) in enumerate(cases):
+            a, qw, sc = inputs(m, n, k, dtype, seed + i)
+            got = fn(a, mx.repack_mxfp4(qw, sc))
+            expected = locked.gemm_mxfp4_ref(a.float() if dtype == torch.int8 else a, qw, sc)
+            check(got, expected)
+    print(f"Fresh gate on non-default stream passed {dtype=} {seed=}")
 
 
 def test_codes(fn, dtype):
@@ -171,6 +186,8 @@ if __name__ == "__main__":
                 locked.verify_mxfp4_gemm(gate_a16, dtype=dtype)
             extra_gate(fn, dtype, args.seed)
             test_codes(fn, dtype)
+            if args.mode == "audit":
+                fresh_gate(fn, dtype, args.seed + 100)
         if args.mode == "score":
             flush = torch.empty(locked.L2_FLUSH_BYTES, device="xpu", dtype=torch.uint8)
             results = [r for job in jobs for r in score(*job, flush)]
