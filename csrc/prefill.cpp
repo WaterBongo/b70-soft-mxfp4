@@ -31,18 +31,20 @@ namespace {
 // Expand two consecutive K entries in parallel to one DPAS VNNI pair.
 // Both conversions use only integer operations in the unpack loop.
 template <bool BF>
-inline i32x4 expand(uint32_t word) {
+inline i32x4 expand(uint32_t word, unsigned e) {
   i32x4 b;
   if constexpr (BF) {
-    // BF16 magnitudes are 0, 0x3f00, 0x3f80, 0x3fc0, 0x4000,
-    // 0x4040, 0x4080, 0x40c0. Add 0x3f00 for every nonzero
-    // magnitude. Drop bit zero only for the E2M1 subnormal 0.5.
+    // For E8M0 <= 246 make DPAS weights 1/256 of nominal: even
+    // 32 * 6 * max_bf16 / 256 fits FP32. Undo this in block_scale.
+    // Larger exponents cannot be biased up by 8 in FP32. Preserve
+    // the original bias there. Drop bit zero only for magnitude 0.5.
+    unsigned nonzero_bias = (e <= 246 ? 0x3b00u : 0x3f00u) >> 3;
     unsigned x = word & 0x77777777u;
     unsigned nz = x + 0x77777777u;  // nibble sums fit in four bits
     unsigned mag = x & (0x66666666u | (x >> 1) | (x >> 2));
 #pragma unroll
     for (int j = 0; j < 4; ++j) {
-      unsigned bias = ((nz >> (4*j)) & 0x00080008u) * (0x3f00u >> 3);
+      unsigned bias = ((nz >> (4*j)) & 0x00080008u) * nonzero_bias;
       unsigned low = ((mag >> (4*j)) & 0x00070007u) << 6;
       b[j] = ((word << (12 - 4*j)) & 0x80008000u) | (bias + low);
     }
@@ -62,8 +64,11 @@ inline i32x8 join(i32x4 lo, i32x4 hi) {
   return __builtin_shufflevector(lo, hi, 0, 1, 2, 3, 4, 5, 6, 7);
 }
 
+template <bool BF>
 inline float block_scale(unsigned scale) {
-  // E8M0 includes a finite 2^-127 at 0, and a NaN at 255.
+  // E8M0 0 is finite: 2^-127 becomes 2^-119 after compensation.
+  // Code 255 retains its NaN semantics.
+  if constexpr (BF) scale += (scale <= 246 ? 8 : 0);
   return sycl::bit_cast<float>(scale == 0 ? 0x00400000u :
                                scale == 255 ? 0x7fc00000u : scale << 23);
 }
@@ -197,12 +202,13 @@ void run_wide(sycl::queue &q, const void *a, const uint8_t *w, const uint8_t *s,
     for (int t = 0; t < groups; ++t) {
       int li = base + t * 16, ri = li + groups * 16;
       u32x4 l = weights[li], r = weights[ri];
-      float sl = block_scale(s[li]), sr = block_scale(s[ri]);
+      unsigned le = s[li], re = s[ri];
+      float sl = block_scale<BF>(le), sr = block_scale<BF>(re);
       prefetch_a<64>(a, m, k, t + 3, row + (col % 4) * 16);
-      i32x8 l0 = join(expand<BF>(l[0]), expand<BF>(l[1]));
-      i32x8 l1 = join(expand<BF>(l[2]), expand<BF>(l[3]));
-      i32x8 r0 = join(expand<BF>(r[0]), expand<BF>(r[1]));
-      i32x8 r1 = join(expand<BF>(r[2]), expand<BF>(r[3]));
+      i32x8 l0 = join(expand<BF>(l[0], le), expand<BF>(l[1], le));
+      i32x8 l1 = join(expand<BF>(l[2], le), expand<BF>(l[3], le));
+      i32x8 r0 = join(expand<BF>(r[0], re), expand<BF>(r[1], re));
+      i32x8 r1 = join(expand<BF>(r[2], re), expand<BF>(r[3], re));
       wide_mad<BF>(a, m, k, t, row, left, right, l0, l1, r0, r1, sl, sr);
     }
 #pragma unroll
@@ -253,9 +259,9 @@ void run(sycl::queue &q, const void *a, const uint8_t *w, const uint8_t *s,
         unsigned e = s[base + t * 16];
         // Each column subgroup prefetches a different panel of A.
         prefetch_a<Rows>(a, m, k, t + 3 * split, row + (lx / 16) * (Rows / 4));
-        i32x8 b0 = join(expand<BF>(word[0]), expand<BF>(word[1]));
-        i32x8 b1 = join(expand<BF>(word[2]), expand<BF>(word[3]));
-        float scale = block_scale(e);
+        i32x8 b0 = join(expand<BF>(word[0], e), expand<BF>(word[1], e));
+        i32x8 b1 = join(expand<BF>(word[2], e), expand<BF>(word[3], e));
+        float scale = block_scale<BF>(e);
         block_mad<BF, Rows>(a, m, k, t, row, b0, b1, scale, acc);
       }
       if (split > 1) {
@@ -293,7 +299,9 @@ void run(sycl::queue &q, const void *a, const uint8_t *w, const uint8_t *s,
 
 void prefill(sycl::queue &q, const void *a, const uint8_t *w, const uint8_t *s,
              void *out, int m, int n, int k, int dtype) {
-  if (m >= 128 && n % 32 == 0) {
+  // Share an activation panel across twice as many columns only when
+  // enough independent tiles remain to occupy all Xe cores.
+  if (m >= 128 && n % 32 == 0 && m * n >= 2048 * 64 * 16) {
     if (dtype == 0) run_wide<true>(q, a, w, s, out, m, n, k);
     else run_wide<false>(q, a, w, s, out, m, n, k);
   } else if (m >= 128) {
