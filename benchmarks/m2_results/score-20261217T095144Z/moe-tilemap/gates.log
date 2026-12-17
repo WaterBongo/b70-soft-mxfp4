@@ -1,0 +1,246 @@
+Device Intel(R) Arc(TM) Pro B70 Graphics seed 20261217 backend moe-tilemap
+probe moe-tilemap/edge/edges61/bf16/gate_up launches 1 max_spill 0 metadata_sha256 81a37069c8a5c918
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/edge/edges61/bf16/down launches 1 max_spill 0 metadata_sha256 81a37069c8a5c918
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/edge/edges61/bf16/layer launches 9 max_spill 0 metadata_sha256 1ea2fc891b852717
+OK moe-tilemap/edge/edges61/bf16 active 5 rows 61 max_rel_l2 3.597635256369358e-08
+probe moe-tilemap/edge/edges61/fp16/gate_up launches 1 max_spill 0 metadata_sha256 965d5640a20dd8c5
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/edge/edges61/fp16/down launches 1 max_spill 0 metadata_sha256 965d5640a20dd8c5
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/edge/edges61/fp16/layer launches 9 max_spill 0 metadata_sha256 7d0beb2120c1448a
+OK moe-tilemap/edge/edges61/fp16 active 5 rows 61 max_rel_l2 8.851317261360236e-07
+probe moe-tilemap/edge/single19/bf16/gate_up launches 1 max_spill 0 metadata_sha256 81a37069c8a5c918
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/edge/single19/bf16/down launches 1 max_spill 0 metadata_sha256 81a37069c8a5c918
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/edge/single19/bf16/layer launches 9 max_spill 0 metadata_sha256 1ea2fc891b852717
+OK moe-tilemap/edge/single19/bf16 active 1 rows 19 max_rel_l2 2.6646068462810035e-08
+probe moe-tilemap/edge/single19/fp16/gate_up launches 1 max_spill 0 metadata_sha256 965d5640a20dd8c5
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/edge/single19/fp16/down launches 1 max_spill 0 metadata_sha256 965d5640a20dd8c5
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/edge/single19/fp16/layer launches 9 max_spill 0 metadata_sha256 7d0beb2120c1448a
+OK moe-tilemap/edge/single19/fp16 active 1 rows 19 max_rel_l2 6.416019914468052e-06
+probe moe-tilemap/edge/zero19/bf16/gate_up launches 1 max_spill 0 metadata_sha256 81a37069c8a5c918
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/edge/zero19/bf16/down launches 1 max_spill 0 metadata_sha256 81a37069c8a5c918
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/edge/zero19/bf16/layer launches 9 max_spill 0 metadata_sha256 1ea2fc891b852717
+OK moe-tilemap/edge/zero19/bf16 active 10 rows 152 max_rel_l2 0.0
+probe moe-tilemap/edge/zero19/fp16/gate_up launches 1 max_spill 0 metadata_sha256 965d5640a20dd8c5
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/edge/zero19/fp16/down launches 1 max_spill 0 metadata_sha256 965d5640a20dd8c5
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/edge/zero19/fp16/layer launches 9 max_spill 0 metadata_sha256 7d0beb2120c1448a
+OK moe-tilemap/edge/zero19/fp16 active 10 rows 152 max_rel_l2 0.0
+probe moe-tilemap/small/decode1/bf16/gate_up launches 1 max_spill 0 metadata_sha256 a09aa0359c278ee4
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi1ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/decode1/bf16/down launches 1 max_spill 0 metadata_sha256 a09aa0359c278ee4
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi1ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/decode1/bf16/layer launches 9 max_spill 0 metadata_sha256 99a22423b5792ed9
+OK moe-tilemap/small/decode1/bf16 active 8 rows 8 max_rel_l2 1.6793330814834917e-06
+median_us moe-tilemap/small/decode1/bf16 59.949999922537245 unique_GB/s 223.0082404883208
+probe moe-tilemap/small/decode1/fp16/gate_up launches 1 max_spill 0 metadata_sha256 7fc599e7397b0f05
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi1ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/decode1/fp16/down launches 1 max_spill 0 metadata_sha256 7fc599e7397b0f05
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi1ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/decode1/fp16/layer launches 9 max_spill 0 metadata_sha256 72642e595533fe21
+OK moe-tilemap/small/decode1/fp16 active 8 rows 8 max_rel_l2 1.0305810064892285e-05
+median_us moe-tilemap/small/decode1/fp16 60.151000070618466 unique_GB/s 222.26303776003934
+probe moe-tilemap/small/decode8/bf16/gate_up launches 1 max_spill 0 metadata_sha256 c180c17b078c3a79
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi4ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/decode8/bf16/down launches 1 max_spill 0 metadata_sha256 c180c17b078c3a79
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi4ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/decode8/bf16/layer launches 9 max_spill 0 metadata_sha256 4c880dfb15b17191
+OK moe-tilemap/small/decode8/bf16 active 37 rows 64 max_rel_l2 1.0809289960889146e-06
+median_us moe-tilemap/small/decode8/bf16 169.01399976632092 unique_GB/s 365.8467114291758
+probe moe-tilemap/small/decode8/fp16/gate_up launches 1 max_spill 0 metadata_sha256 14863cb967ef3310
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi4ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/decode8/fp16/down launches 1 max_spill 0 metadata_sha256 14863cb967ef3310
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi4ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/decode8/fp16/layer launches 9 max_spill 0 metadata_sha256 bf7a7599b2b3260a
+OK moe-tilemap/small/decode8/fp16 active 37 rows 64 max_rel_l2 4.755851932713995e-06
+median_us moe-tilemap/small/decode8/fp16 158.95900014584186 unique_GB/s 388.98845578588947
+probe moe-tilemap/small/spec4/bf16/gate_up launches 1 max_spill 0 metadata_sha256 467b53c4e2884628
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi4ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/spec4/bf16/down launches 1 max_spill 0 metadata_sha256 467b53c4e2884628
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi4ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/spec4/bf16/layer launches 9 max_spill 0 metadata_sha256 d8ce37b586e76bbc
+OK moe-tilemap/small/spec4/bf16 active 12 rows 32 max_rel_l2 4.357777470431756e-06
+probe moe-tilemap/small/spec4/bf16/naive launches 37 max_spill 0 metadata_sha256 4f2a8b6e9fb63b96
+median_us moe-tilemap/small/spec4/bf16 67.74200028303312 unique_GB/s 296.03519111057005
+probe moe-tilemap/small/spec4/fp16/gate_up launches 1 max_spill 0 metadata_sha256 1d5bafe13cd7ca4a
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi4ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/spec4/fp16/down launches 1 max_spill 0 metadata_sha256 1d5bafe13cd7ca4a
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi4ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/spec4/fp16/layer launches 9 max_spill 0 metadata_sha256 ffb56353e580dfe0
+OK moe-tilemap/small/spec4/fp16 active 12 rows 32 max_rel_l2 7.808523150742985e-06
+probe moe-tilemap/small/spec4/fp16/naive launches 37 max_spill 0 metadata_sha256 e5c6818b5f44d4c7
+median_us moe-tilemap/small/spec4/fp16 64.12599941540975 unique_GB/s 312.72831897854104
+probe moe-tilemap/small/spec8/bf16/gate_up launches 1 max_spill 0 metadata_sha256 11e9fe9c03a8e0df
+ZE_METADATA spill=0 private=0 local=2048 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi8ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/spec8/bf16/down launches 1 max_spill 0 metadata_sha256 d61891e8cee8e50e
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi8ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/spec8/bf16/layer launches 9 max_spill 0 metadata_sha256 b541aa8c1d010ed2
+OK moe-tilemap/small/spec8/bf16 active 21 rows 64 max_rel_l2 5.113527095090831e-06
+probe moe-tilemap/small/spec8/bf16/naive launches 73 max_spill 0 metadata_sha256 e73051554f1f44db
+median_us moe-tilemap/small/spec8/bf16 98.27699977904558 unique_GB/s 357.0980807198266
+probe moe-tilemap/small/spec8/fp16/gate_up launches 1 max_spill 0 metadata_sha256 877609bd04c0dede
+ZE_METADATA spill=0 private=0 local=2048 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi8ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/spec8/fp16/down launches 1 max_spill 0 metadata_sha256 9d4b17479427f2e8
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi8ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/spec8/fp16/layer launches 9 max_spill 0 metadata_sha256 913341096e2ef81c
+OK moe-tilemap/small/spec8/fp16 active 21 rows 64 max_rel_l2 1.681295907474123e-05
+probe moe-tilemap/small/spec8/fp16/naive launches 73 max_spill 0 metadata_sha256 b86abf056679d27e
+median_us moe-tilemap/small/spec8/fp16 93.92099946126109 unique_GB/s 373.6600781646833
+probe moe-tilemap/small/spec16/bf16/gate_up launches 1 max_spill 0 metadata_sha256 81a37069c8a5c918
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/spec16/bf16/down launches 1 max_spill 0 metadata_sha256 46c07a8ad2aef5cb
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/spec16/bf16/layer launches 9 max_spill 0 metadata_sha256 51b17e6a980a6045
+OK moe-tilemap/small/spec16/bf16 active 29 rows 128 max_rel_l2 1.0550669685471803e-05
+probe moe-tilemap/small/spec16/bf16/naive launches 145 max_spill 0 metadata_sha256 d534c1c93b1c9deb
+median_us moe-tilemap/small/spec16/bf16 122.17299990879837 unique_GB/s 396.68234418552447
+probe moe-tilemap/small/spec16/fp16/gate_up launches 1 max_spill 0 metadata_sha256 965d5640a20dd8c5
+ZE_METADATA spill=0 private=0 local=4096 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/spec16/fp16/down launches 1 max_spill 0 metadata_sha256 2a7a1eaf57ddbd3f
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/spec16/fp16/layer launches 9 max_spill 0 metadata_sha256 ce2f69a203904468
+OK moe-tilemap/small/spec16/fp16 active 29 rows 128 max_rel_l2 1.236961361428257e-05
+probe moe-tilemap/small/spec16/fp16/naive launches 145 max_spill 0 metadata_sha256 79703e29c4ccb0d0
+median_us moe-tilemap/small/spec16/fp16 119.99999969702912 unique_GB/s 403.8656010196626
+probe moe-tilemap/small/prefill256/bf16/gate_up launches 1 max_spill 0 metadata_sha256 46c07a8ad2aef5cb
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/prefill256/bf16/down launches 1 max_spill 0 metadata_sha256 46c07a8ad2aef5cb
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/prefill256/bf16/layer launches 9 max_spill 0 metadata_sha256 bc4104c78f2cf2e1
+OK moe-tilemap/small/prefill256/bf16 active 64 rows 2048 max_rel_l2 5.308464460540563e-05
+median_us moe-tilemap/small/prefill256/bf16 536.0760005714837 unique_GB/s 199.51415822752912
+probe moe-tilemap/small/prefill256/fp16/gate_up launches 1 max_spill 0 metadata_sha256 2a7a1eaf57ddbd3f
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/prefill256/fp16/down launches 1 max_spill 0 metadata_sha256 2a7a1eaf57ddbd3f
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/prefill256/fp16/layer launches 9 max_spill 0 metadata_sha256 6f02bf1c2aec9f88
+OK moe-tilemap/small/prefill256/fp16 active 64 rows 2048 max_rel_l2 9.072659850062337e-06
+median_us moe-tilemap/small/prefill256/fp16 477.6679998030886 unique_GB/s 223.91023062899436
+probe moe-tilemap/small/prefill1024/bf16/gate_up launches 1 max_spill 0 metadata_sha256 46c07a8ad2aef5cb
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/prefill1024/bf16/down launches 1 max_spill 0 metadata_sha256 46c07a8ad2aef5cb
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/prefill1024/bf16/layer launches 9 max_spill 0 metadata_sha256 bc4104c78f2cf2e1
+OK moe-tilemap/small/prefill1024/bf16 active 64 rows 8192 max_rel_l2 1.8372411432210356e-05
+median_us moe-tilemap/small/prefill1024/bf16 2176.412000153505 unique_GB/s 49.14269540530762
+probe moe-tilemap/small/prefill1024/fp16/gate_up launches 1 max_spill 0 metadata_sha256 2a7a1eaf57ddbd3f
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/prefill1024/fp16/down launches 1 max_spill 0 metadata_sha256 2a7a1eaf57ddbd3f
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/small/prefill1024/fp16/layer launches 9 max_spill 0 metadata_sha256 6f02bf1c2aec9f88
+OK moe-tilemap/small/prefill1024/fp16 active 64 rows 8192 max_rel_l2 1.0914560334640555e-05
+median_us moe-tilemap/small/prefill1024/fp16 1805.3040002996568 unique_GB/s 59.24473217931546
+probe moe-tilemap/large/decode1/bf16/gate_up launches 1 max_spill 0 metadata_sha256 a09aa0359c278ee4
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi1ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/decode1/bf16/down launches 1 max_spill 0 metadata_sha256 c606308675d9387c
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi1ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/decode1/bf16/layer launches 9 max_spill 0 metadata_sha256 457f32ed6034d8e1
+OK moe-tilemap/large/decode1/bf16 active 8 rows 8 max_rel_l2 2.937687349913176e-05
+median_us moe-tilemap/large/decode1/bf16 178.67899987322744 unique_GB/s 448.93951755333984
+probe moe-tilemap/large/decode1/fp16/gate_up launches 1 max_spill 0 metadata_sha256 7fc599e7397b0f05
+ZE_METADATA spill=0 private=0 local=1024 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi1ELi4EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/decode1/fp16/down launches 1 max_spill 0 metadata_sha256 fc1ffe5d970bd2e7
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi1ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/decode1/fp16/layer launches 9 max_spill 0 metadata_sha256 7635584746b6c4dc
+OK moe-tilemap/large/decode1/fp16 active 8 rows 8 max_rel_l2 2.8729018595186062e-06
+median_us moe-tilemap/large/decode1/fp16 187.66300036077155 unique_GB/s 427.4474128932668
+probe moe-tilemap/large/decode8/bf16/gate_up launches 1 max_spill 0 metadata_sha256 c180c17b078c3a79
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi4ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/decode8/bf16/down launches 1 max_spill 0 metadata_sha256 c180c17b078c3a79
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi4ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/decode8/bf16/layer launches 9 max_spill 0 metadata_sha256 4c880dfb15b17191
+OK moe-tilemap/large/decode8/bf16 active 51 rows 64 max_rel_l2 3.957557419198565e-05
+median_us moe-tilemap/large/decode8/bf16 979.6519998417352 unique_GB/s 521.99904464301
+probe moe-tilemap/large/decode8/fp16/gate_up launches 1 max_spill 0 metadata_sha256 14863cb967ef3310
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi4ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/decode8/fp16/down launches 1 max_spill 0 metadata_sha256 14863cb967ef3310
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi4ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/decode8/fp16/layer launches 9 max_spill 0 metadata_sha256 bf7a7599b2b3260a
+OK moe-tilemap/large/decode8/fp16 active 51 rows 64 max_rel_l2 1.325491120951483e-05
+median_us moe-tilemap/large/decode8/fp16 975.8070000316366 unique_GB/s 524.0558921830041
+probe moe-tilemap/large/spec4/bf16/gate_up launches 1 max_spill 0 metadata_sha256 c180c17b078c3a79
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi4ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/spec4/bf16/down launches 1 max_spill 0 metadata_sha256 c180c17b078c3a79
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi4ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/spec4/bf16/layer launches 9 max_spill 0 metadata_sha256 4c880dfb15b17191
+OK moe-tilemap/large/spec4/bf16 active 14 rows 32 max_rel_l2 7.690136953897309e-06
+probe moe-tilemap/large/spec4/bf16/naive launches 37 max_spill 0 metadata_sha256 986f9e351df2a663
+median_us moe-tilemap/large/spec4/bf16 337.4369998709881 unique_GB/s 416.0128025488331
+probe moe-tilemap/large/spec4/fp16/gate_up launches 1 max_spill 0 metadata_sha256 14863cb967ef3310
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi4ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/spec4/fp16/down launches 1 max_spill 0 metadata_sha256 14863cb967ef3310
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi4ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/spec4/fp16/layer launches 9 max_spill 0 metadata_sha256 bf7a7599b2b3260a
+OK moe-tilemap/large/spec4/fp16 active 14 rows 32 max_rel_l2 8.64393041410949e-06
+probe moe-tilemap/large/spec4/fp16/naive launches 37 max_spill 0 metadata_sha256 0f3eb759cb93e650
+median_us moe-tilemap/large/spec4/fp16 329.8560004623141 unique_GB/s 425.5739225700038
+probe moe-tilemap/large/spec8/bf16/gate_up launches 1 max_spill 0 metadata_sha256 d61891e8cee8e50e
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi8ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/spec8/bf16/down launches 1 max_spill 0 metadata_sha256 d61891e8cee8e50e
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi8ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/spec8/bf16/layer launches 9 max_spill 0 metadata_sha256 0d2492673c197fe7
+OK moe-tilemap/large/spec8/bf16 active 22 rows 64 max_rel_l2 3.27162015310023e-05
+probe moe-tilemap/large/spec8/bf16/naive launches 73 max_spill 0 metadata_sha256 3eb5f17c0a04c9d2
+median_us moe-tilemap/large/spec8/bf16 501.9250002078479 unique_GB/s 439.4962910965814
+probe moe-tilemap/large/spec8/fp16/gate_up launches 1 max_spill 0 metadata_sha256 9d4b17479427f2e8
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi8ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/spec8/fp16/down launches 1 max_spill 0 metadata_sha256 9d4b17479427f2e8
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi8ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/spec8/fp16/layer launches 9 max_spill 0 metadata_sha256 2672ef15b8b567b4
+OK moe-tilemap/large/spec8/fp16 active 22 rows 64 max_rel_l2 1.269743461307371e-05
+probe moe-tilemap/large/spec8/fp16/naive launches 73 max_spill 0 metadata_sha256 30a463d532eef629
+median_us moe-tilemap/large/spec8/fp16 489.0059999524965 unique_GB/s 451.10729934076306
+probe moe-tilemap/large/spec16/bf16/gate_up launches 1 max_spill 0 metadata_sha256 46c07a8ad2aef5cb
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/spec16/bf16/down launches 1 max_spill 0 metadata_sha256 46c07a8ad2aef5cb
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/spec16/bf16/layer launches 9 max_spill 0 metadata_sha256 bc4104c78f2cf2e1
+OK moe-tilemap/large/spec16/bf16 active 33 rows 128 max_rel_l2 3.726137583726086e-05
+probe moe-tilemap/large/spec16/bf16/naive launches 145 max_spill 0 metadata_sha256 958ab2a446e7f624
+median_us moe-tilemap/large/spec16/bf16 717.9290005296934 unique_GB/s 460.8969184360374
+probe moe-tilemap/large/spec16/fp16/gate_up launches 1 max_spill 0 metadata_sha256 2a7a1eaf57ddbd3f
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/spec16/fp16/down launches 1 max_spill 0 metadata_sha256 2a7a1eaf57ddbd3f
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/spec16/fp16/layer launches 9 max_spill 0 metadata_sha256 6f02bf1c2aec9f88
+OK moe-tilemap/large/spec16/fp16 active 33 rows 128 max_rel_l2 1.6616419088677503e-05
+probe moe-tilemap/large/spec16/fp16/naive launches 145 max_spill 0 metadata_sha256 c25e6370e3f29e19
+median_us moe-tilemap/large/spec16/fp16 689.4859998283209 unique_GB/s 479.9100548559224
+probe moe-tilemap/large/prefill256/bf16/gate_up launches 1 max_spill 0 metadata_sha256 46c07a8ad2aef5cb
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/prefill256/bf16/down launches 1 max_spill 0 metadata_sha256 46c07a8ad2aef5cb
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/prefill256/bf16/layer launches 9 max_spill 0 metadata_sha256 bc4104c78f2cf2e1
+OK moe-tilemap/large/prefill256/bf16 active 244 rows 2048 max_rel_l2 3.344309516251087e-05
+median_us moe-tilemap/large/prefill256/bf16 5306.287999701453 unique_GB/s 461.0737208643127
+probe moe-tilemap/large/prefill256/fp16/gate_up launches 1 max_spill 0 metadata_sha256 2a7a1eaf57ddbd3f
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/prefill256/fp16/down launches 1 max_spill 0 metadata_sha256 2a7a1eaf57ddbd3f
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/prefill256/fp16/layer launches 9 max_spill 0 metadata_sha256 6f02bf1c2aec9f88
+OK moe-tilemap/large/prefill256/fp16 active 244 rows 2048 max_rel_l2 1.5992363842087798e-05
+median_us moe-tilemap/large/prefill256/fp16 5048.078999607242 unique_GB/s 484.6576196985731
+probe moe-tilemap/large/prefill1024/bf16/gate_up launches 1 max_spill 0 metadata_sha256 46c07a8ad2aef5cb
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/prefill1024/bf16/down launches 1 max_spill 0 metadata_sha256 46c07a8ad2aef5cb
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb1ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/prefill1024/bf16/layer launches 9 max_spill 0 metadata_sha256 bc4104c78f2cf2e1
+OK moe-tilemap/large/prefill1024/bf16 active 256 rows 8192 max_rel_l2 2.8727947210427374e-05
+median_us moe-tilemap/large/prefill1024/bf16 11106.107000159682 unique_GB/s 231.12635669394265
+probe moe-tilemap/large/prefill1024/fp16/gate_up launches 1 max_spill 0 metadata_sha256 2a7a1eaf57ddbd3f
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/prefill1024/fp16/down launches 1 max_spill 0 metadata_sha256 2a7a1eaf57ddbd3f
+ZE_METADATA spill=0 private=0 local=0 simd=16 name=_ZTSN12_GLOBAL__N_18SmallGRFIZZNS_7projectILb0ELi16ELi1EEEvRN4sycl3_V15queueEPKtPKDv4_jPKhPfPKiiiiENKUlRNS3_7handlerEE_clESH_EUlNS3_7nd_itemILi1EEEE_EE
+probe moe-tilemap/large/prefill1024/fp16/layer launches 9 max_spill 0 metadata_sha256 6f02bf1c2aec9f88
+OK moe-tilemap/large/prefill1024/fp16 active 256 rows 8192 max_rel_l2 1.5947101928759366e-05
+median_us moe-tilemap/large/prefill1024/fp16 8915.58500006795 unique_GB/s 287.91313727371073
+PASS moe-tilemap 28 full cases
