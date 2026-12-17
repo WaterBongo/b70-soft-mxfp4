@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/gato/b70-mxfp4/scripts/score.py", line 166, in <module>
+    locked.verify_mxfp4_gemm(gate_a8, dtype=dt)
+  File "/home/gato/b70-mxfp4/verifier/mxfp4_verifier.py", line 83, in verify_mxfp4_gemm
+    torch.testing.assert_close(out, ref, rtol=rtol, atol=atol)
+  File "/home/gato/b70-mxfp4/.venv/lib/python3.12/site-packages/torch/testing/_comparison.py", line 1689, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 128 / 128 (100.0%)
+Greatest absolute difference: 3840.0 at index (0, 14) (up to 0.02 allowed)
+Greatest relative difference: 3152.0 at index (0, 8) (up to 0.02 allowed)
+verifier/mxfp4_verifier.py: OK

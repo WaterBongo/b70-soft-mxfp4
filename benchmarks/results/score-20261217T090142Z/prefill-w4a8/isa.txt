@@ -1,0 +1,6 @@
+//.kernel _ZTSZ6launchILi16EEvRN4sycl3_V15queueEPKvPKhS7_PviiiiEUlNS1_7nd_itemILi1EEEE_
+//.thread_config numGRF=256, numAcc=8, numSWSB=32
+//.instCount 581
+//.kernel _ZTSZ6launchILi64EEvRN4sycl3_V15queueEPKvPKhS7_PviiiiEUlNS1_7nd_itemILi1EEEE_
+//.thread_config numGRF=256, numAcc=8, numSWSB=32
+//.instCount 1325

@@ -101,7 +101,7 @@ for name in "${names[@]}"; do
         seed=$(python -c 'import secrets; print(secrets.randbits(32))')
         verify_tree "$tree"
         idle
-        python -u scripts/score.py "$tree" "$op" "$mode" "$dir/scores.json" --seed "$seed" | tee "$dir/gates.log"
+        python -u scripts/score.py "$tree" "$op" "$mode" "$dir/scores.json" --seed "$seed" 2>&1 | tee "$dir/gates.log"
         if [[ $mode == score ]]; then
             ZE_ENABLE_TRACING_LAYER=1 python -u scripts/score.py "$tree" "$op" trace /dev/null 2> "$dir/spill.log"
             # Each probe must have exactly one recorded kernel launch.

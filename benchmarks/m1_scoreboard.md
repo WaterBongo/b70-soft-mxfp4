@@ -1,13 +1,13 @@
-# Intel Arc Pro B70 MXFP4 · score-20261217T085919Z
+# Intel Arc Pro B70 MXFP4 · score-20261217T090142Z
 
 Only Gate 1 passes receive scores. W4A16 checks BF16 and FP16. W4A8 checks exact activation planes and native INT8.
 
 | Contender | Commit | Gate 1 | GRFs | Shape goals met | ≥111 T/s at M ≥ 256 |
 | --- | --- | --- | --- | --- | --- |
-| decode-esimd | `817d975a71f8` | PASS | 256 | 0/14 | — |
+| decode-esimd | `8dbfc7314ac7` | PASS | 256 | 0/14 | — |
 | decode-triton | `792c5a8f0383` | PASS | 256 (requested) | 0/14 | — |
-| prefill-w4a16 | `65422abe3653` | PASS | 256 | 0/10 | 0/6 |
-| prefill-w4a8 | `a38b9892fb9e` | PASS | 256 | 0/5 | 0/3 |
+| prefill-w4a16 | `7f36b5504996` | PASS | 256 | 0/10 | 0/6 |
+| prefill-w4a8 | `4e5423af1643` | FAIL | 256 | No score | No score |
 
 Each cell gives median latency, speedup vs direct oneMKL BF16, effective bandwidth, throughput and peak Level Zero spill allocation per launch. T/s means TFLOPS for floating inputs and TOPS for INT8, counting 2MNK operations. Medians use 30 synchronized samples with a 64 MiB flush before each.
 
@@ -17,25 +17,25 @@ The goal requires both ≥456 GB/s (75% of peak) and ≥3× speedup.
 
 | M×N×K | Goal | decode-esimd BF16 | decode-triton BF16 | decode-esimd FP16 | decode-triton FP16 |
 | --- | --- | --- | --- | --- | --- |
-| 1×4096×4096 | 456 GB/s + 3× | **33.320 µs** · 2.077×<br>267.986 GB/s · 1.007 T/s<br>Spill 0 B · Miss | **56.255 µs** · 1.230×<br>158.729 GB/s · 0.596 T/s<br>Spill 0 B · Miss | **29.565 µs** · 2.341×<br>302.022 GB/s · 1.135 T/s<br>Spill 0 B · Miss | **53.430 µs** · 1.295×<br>167.121 GB/s · 0.628 T/s<br>Spill 0 B · Miss |
-| 1×4096×14336 | 456 GB/s + 3× | **82.694 µs** · 2.531×<br>377.682 GB/s · 1.420 T/s<br>Spill 0 B · Miss | **142.023 µs** · 1.474×<br>219.908 GB/s · 0.827 T/s<br>Spill 0 B · Miss | **82.734 µs** · 2.530×<br>377.499 GB/s · 1.419 T/s<br>Spill 0 B · Miss | **136.335 µs** · 1.535×<br>229.083 GB/s · 0.861 T/s<br>Spill 0 B · Miss |
-| 1×8192×28672 | 456 GB/s + 3× | **297.346 µs** · 2.669×<br>419.896 GB/s · 1.580 T/s<br>Spill 0 B · Miss | **503.477 µs** · 1.577×<br>247.984 GB/s · 0.933 T/s<br>Spill 0 B · Miss | **297.697 µs** · 2.666×<br>419.401 GB/s · 1.578 T/s<br>Spill 0 B · Miss | **485.370 µs** · 1.635×<br>257.235 GB/s · 0.968 T/s<br>Spill 0 B · Miss |
-| 8×4096×4096 | 456 GB/s + 3× | **35.994 µs** · 1.929×<br>251.263 GB/s · 7.458 T/s<br>Spill 0 B · Miss | **58.418 µs** · 1.188×<br>154.815 GB/s · 4.595 T/s<br>Spill 0 B · Miss | **36.174 µs** · 1.919×<br>250.013 GB/s · 7.421 T/s<br>Spill 0 B · Miss | **56.596 µs** · 1.227×<br>159.799 GB/s · 4.743 T/s<br>Spill 0 B · Miss |
-| 8×8192×28672 | 456 GB/s + 3× | **383.946 µs** · 2.072×<br>326.531 GB/s · 9.788 T/s<br>Spill 0 B · Miss | **519.771 µs** · 1.531×<br>241.203 GB/s · 7.230 T/s<br>Spill 0 B · Miss | **390.717 µs** · 2.037×<br>320.873 GB/s · 9.618 T/s<br>Spill 0 B · Miss | **508.595 µs** · 1.565×<br>246.503 GB/s · 7.389 T/s<br>Spill 0 B · Miss |
-| 16×4096×14336 | 456 GB/s + 3× | **135.413 µs** · 1.552×<br>234.726 GB/s · 13.876 T/s<br>Spill 0 B · Miss | **166.260 µs** · 1.264×<br>191.176 GB/s · 11.302 T/s<br>Spill 0 B · Miss | **135.363 µs** · 1.553×<br>234.813 GB/s · 13.882 T/s<br>Spill 0 B · Miss | **202.614 µs** · 1.037×<br>156.874 GB/s · 9.274 T/s<br>Spill 0 B · Miss |
-| 16×8192×28672 | 456 GB/s + 3× | **535.574 µs** · 1.490×<br>235.187 GB/s · 14.034 T/s<br>Spill 0 B · Miss | **602.827 µs** · 1.323×<br>208.949 GB/s · 12.468 T/s<br>Spill 0 B · Miss | **536.397 µs** · 1.487×<br>234.826 GB/s · 14.012 T/s<br>Spill 0 B · Miss | **882.386 µs** · 0.904×<br>142.750 GB/s · 8.518 T/s<br>Spill 0 B · Miss |
+| 1×4096×4096 | 456 GB/s + 3× | **33.060 µs** · 2.093×<br>270.093 GB/s · 1.015 T/s<br>Spill 0 B · Miss | **59.810 µs** · 1.157×<br>149.294 GB/s · 0.561 T/s<br>Spill 0 B · Miss | **29.454 µs** · 2.350×<br>303.160 GB/s · 1.139 T/s<br>Spill 0 B · Miss | **53.981 µs** · 1.282×<br>165.415 GB/s · 0.622 T/s<br>Spill 0 B · Miss |
+| 1×4096×14336 | 456 GB/s + 3× | **83.676 µs** · 2.502×<br>373.249 GB/s · 1.404 T/s<br>Spill 0 B · Miss | **140.572 µs** · 1.489×<br>222.178 GB/s · 0.835 T/s<br>Spill 0 B · Miss | **82.674 µs** · 2.532×<br>377.773 GB/s · 1.421 T/s<br>Spill 0 B · Miss | **135.804 µs** · 1.541×<br>229.978 GB/s · 0.865 T/s<br>Spill 0 B · Miss |
+| 1×8192×28672 | 456 GB/s + 3× | **296.866 µs** · 2.674×<br>420.575 GB/s · 1.582 T/s<br>Spill 0 B · Miss | **502.365 µs** · 1.580×<br>248.533 GB/s · 0.935 T/s<br>Spill 0 B · Miss | **297.257 µs** · 2.670×<br>420.021 GB/s · 1.580 T/s<br>Spill 0 B · Miss | **486.150 µs** · 1.633×<br>256.823 GB/s · 0.966 T/s<br>Spill 0 B · Miss |
+| 8×4096×4096 | 456 GB/s + 3× | **30.466 µs** · 2.279×<br>296.854 GB/s · 8.811 T/s<br>Spill 0 B · Miss | **57.897 µs** · 1.199×<br>156.208 GB/s · 4.636 T/s<br>Spill 0 B · Miss | **30.455 µs** · 2.280×<br>296.962 GB/s · 8.814 T/s<br>Spill 0 B · Miss | **56.635 µs** · 1.226×<br>159.689 GB/s · 4.740 T/s<br>Spill 0 B · Miss |
+| 8×8192×28672 | 456 GB/s + 3× | **302.184 µs** · 2.633×<br>414.881 GB/s · 12.436 T/s<br>Spill 0 B · Miss | **520.402 µs** · 1.529×<br>240.911 GB/s · 7.222 T/s<br>Spill 0 B · Miss | **302.534 µs** · 2.630×<br>414.401 GB/s · 12.422 T/s<br>Spill 0 B · Miss | **508.644 µs** · 1.564×<br>246.480 GB/s · 7.388 T/s<br>Spill 0 B · Miss |
+| 16×4096×14336 | 456 GB/s + 3× | **86.420 µs** · 2.432×<br>367.796 GB/s · 21.743 T/s<br>Spill 0 B · Miss | **166.239 µs** · 1.264×<br>191.200 GB/s · 11.303 T/s<br>Spill 0 B · Miss | **86.610 µs** · 2.426×<br>366.989 GB/s · 21.696 T/s<br>Spill 0 B · Miss | **202.695 µs** · 1.037×<br>156.812 GB/s · 9.270 T/s<br>Spill 0 B · Miss |
+| 16×8192×28672 | 456 GB/s + 3× | **309.255 µs** · 2.580×<br>407.302 GB/s · 24.304 T/s<br>Spill 0 B · Miss | **604.389 µs** · 1.320×<br>208.409 GB/s · 12.436 T/s<br>Spill 0 B · Miss | **309.475 µs** · 2.578×<br>407.012 GB/s · 24.287 T/s<br>Spill 0 B · Miss | **882.437 µs** · 0.904×<br>142.741 GB/s · 8.518 T/s<br>Spill 0 B · Miss |
 
 ## Prefill and small batches
 
 The goal is ≥1.5× speedup through M=64 and ≥70% of direct oneMKL BF16 throughput for M≥256. The 111 T/s threshold is reported separately.
 
-| M×N×K | Goal | prefill-w4a16 BF16 | prefill-w4a16 FP16 | prefill-w4a8 INT8 |
-| --- | --- | --- | --- | --- |
-| 32×4096×14336 | 1.5× | **333.151 µs** · 0.633×<br>97.178 GB/s · 11.280 T/s<br>Spill 0 B · Miss | **329.836 µs** · 0.639×<br>98.154 GB/s · 11.394 T/s<br>Spill 0 B · Miss | **332.470 µs** · 0.634×<br>96.785 GB/s · 11.304 T/s<br>Spill 0 B · Miss |
-| 64×8192×8192 | 1.5× | **387.172 µs** · 0.632×<br>97.499 GB/s · 22.186 T/s<br>Spill 0 B · Miss | **389.846 µs** · 0.628×<br>96.830 GB/s · 22.034 T/s<br>Spill 0 B · Miss | **202.485 µs** · 1.208×<br>189.017 GB/s · 42.423 T/s<br>Spill 0 B · Miss |
-| 256×4096×14336 | 76.219 T/s | **692.711 µs** · 0.399×<br>58.657 GB/s · 43.402 T/s<br>Spill 0 B · Miss · <111 | **702.566 µs** · 0.393×<br>57.834 GB/s · 42.793 T/s<br>Spill 0 B · Miss · <111 | **659.591 µs** · 0.419×<br>59.218 GB/s · 45.581 T/s<br>Spill 0 B · Miss · <111 |
-| 512×8192×8192 | 95.833 T/s | **1554.757 µs** · 0.323×<br>33.722 GB/s · 44.199 T/s<br>Spill 0 B · Miss · <111 | **1548.447 µs** · 0.324×<br>33.859 GB/s · 44.380 T/s<br>Spill 0 B · Miss · <111 | **1496.910 µs** · 0.335×<br>37.827 GB/s · 45.908 T/s<br>Spill 0 B · Miss · <111 |
-| 2048×4096×4096 | 118.537 T/s | **1297.461 µs** · 0.313×<br>32.731 GB/s · 52.965 T/s<br>Spill 0 B · Miss · <111 | **1305.242 µs** · 0.311×<br>32.536 GB/s · 52.649 T/s<br>Spill 0 B · Miss · <111 | **1320.855 µs** · 0.307×<br>38.502 GB/s · 52.027 T/s<br>Spill 0 B · Miss · <111 |
+| M×N×K | Goal | prefill-w4a16 BF16 | prefill-w4a16 FP16 |
+| --- | --- | --- | --- |
+| 32×4096×14336 | 1.5× | **553.061 µs** · 0.381×<br>58.537 GB/s · 6.795 T/s<br>Spill 0 B · Miss | **549.967 µs** · 0.383×<br>58.867 GB/s · 6.833 T/s<br>Spill 0 B · Miss |
+| 64×8192×8192 | 1.5× | **550.788 µs** · 0.444×<br>68.536 GB/s · 15.596 T/s<br>Spill 0 B · Miss | **551.399 µs** · 0.444×<br>68.460 GB/s · 15.578 T/s<br>Spill 0 B · Miss |
+| 256×4096×14336 | 76.219 T/s | **774.424 µs** · 0.357×<br>52.468 GB/s · 38.822 T/s<br>Spill 0 B · Miss · <111 | **772.000 µs** · 0.358×<br>52.633 GB/s · 38.944 T/s<br>Spill 0 B · Miss · <111 |
+| 512×8192×8192 | 95.833 T/s | **1837.462 µs** · 0.273×<br>28.533 GB/s · 37.399 T/s<br>Spill 0 B · Miss · <111 | **1839.515 µs** · 0.273×<br>28.501 GB/s · 37.357 T/s<br>Spill 0 B · Miss · <111 |
+| 2048×4096×4096 | 118.537 T/s | **1398.642 µs** · 0.290×<br>30.363 GB/s · 49.133 T/s<br>Spill 0 B · Miss · <111 | **1400.545 µs** · 0.290×<br>30.322 GB/s · 49.066 T/s<br>Spill 0 B · Miss · <111 |
 
 ## Dense references
 

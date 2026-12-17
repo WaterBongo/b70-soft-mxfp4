@@ -1,0 +1,8 @@
+csrc/int8.cpp:78:28: warning: AVX vector argument of type 'int8v' (vector of 8 'int' values) without 'avx' enabled changes the ABI [-Wpsabi]
+   78 |                 auto dot = intel_sub_group_i8_i8_matrix_mad_k32(
+      |                            ^
+csrc/int8.cpp:78:28: warning: AVX vector argument of type 'int8v' (vector of 8 'int' values) without 'avx' enabled changes the ABI [-Wpsabi]
+2 warnings generated.
+warning: Undefined function _Z36intel_sub_group_i8_i8_matrix_mad_k32Dv8_sDv8_iS0_ found in /tmp/icpx-8b97087e65/binding-4f80b4.bc. This may result in runtime errors.
+Compilation from IR - skipping loading of FCL
+Build succeeded.
