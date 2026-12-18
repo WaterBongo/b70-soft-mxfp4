@@ -1,0 +1,713 @@
+{
+  "layers": [
+    {
+      "layer": 0,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 1,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 2,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 3,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 4,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 5,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 6,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 7,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 8,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 9,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 10,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 11,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 12,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 13,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 14,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 15,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 16,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 17,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 18,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 19,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 20,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 21,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 22,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 23,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 24,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 25,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 26,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 27,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 28,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 29,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 30,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 31,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 32,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 33,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 34,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 35,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 36,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 37,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 38,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    },
+    {
+      "layer": 39,
+      "state": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "state_bf16_differences": 0,
+      "pre": {
+        "cosine": 1.0,
+        "rel_l2": 0.0,
+        "passed": true
+      },
+      "changed_route_tokens": [],
+      "replaced_experts": 0
+    }
+  ],
+  "all_prompt_logits": {
+    "cosine": 0.999999999999952,
+    "rel_l2": 3.068795303434621e-07,
+    "passed": true
+  },
+  "changed_top1": 0,
+  "final_prompt_logits": {
+    "cosine": 0.9999999999999564,
+    "rel_l2": 2.954680388645996e-07,
+    "passed": true
+  },
+  "xe_vs_cpu": {
+    "cosine": 0.9971320370635606,
+    "rel_l2": 0.07570710272921527,
+    "passed": false
+  },
+  "xe_vs_gpu": {
+    "cosine": 0.997132037190744,
+    "rel_l2": 0.07570710106570981,
+    "passed": false
+  },
+  "final_ids": {
+    "xe": 18844,
+    "cpu": 18844,
+    "gpu": 18844
+  },
+  "cpu_digest": "53c47dd77066b1d1b1e2b183e66bb7147dd501b54e5920973bc583c0c72937c7",
+  "gpu_digest": "14f09b2dd11f399d2aca7d4a76c1bab76a6c7582afa8ef8c3171cb2cc846828a",
+  "hybrid": false,
+  "counters": {
+    "tier0": 0,
+    "tier1": 0,
+    "tier2": 5498,
+    "expert_read_bytes": 103410958336,
+    "expert_h2d_bytes": 103365918720,
+    "engram_rows": 6144,
+    "engram_read_bytes": 51945472,
+    "host_pool_bytes": 107210342400,
+    "store_device_bytes": 20455096320,
+    "pinned_window_bytes": 451215360,
+    "arena_bytes": 9957703104,
+    "attention_bytes": 34496512,
+    "process_read_bytes": 103462903808,
+    "nvme_read_bytes": 12929500883968
+  },
+  "hashes": {
+    "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+    "binaries.digest": "1044771cea2ac0cd9be3d1cd371a91be99cb6e25515ab48e6251bf2996ce5820"
+  },
+  "trace": {
+    "launches": 2073,
+    "distinct": 29,
+    "compiled": 39,
+    "grf": 128,
+    "spill": 0,
+    "unseen": [
+      "_ZTSN3dsv12_GLOBAL__N_114DsvIndexScoresE",
+      "_ZTSN3dsv12_GLOBAL__N_117DsvPairProjectionILi1ELi8EEE",
+      "_ZTSN3dsv12_GLOBAL__N_19DsvExpertILb0ELi1ELi4EEE",
+      "_ZTSN3dsv12_GLOBAL__N_19DsvExpertILb1ELi1ELi8EEE",
+      "_ZTSN3dsv12_GLOBAL__N_19DsvLinearILNS0_4TypeE0ELi1ELi8EEE",
+      "_ZTSN3dsv12_GLOBAL__N_19DsvLinearILNS0_4TypeE1ELi1ELi8EEE",
+      "_ZTSN3dsv12_GLOBAL__N_19DsvLinearILNS0_4TypeE2ELi1ELi1EEE",
+      "_ZTSN3dsv12_GLOBAL__N_19DsvLinearILNS0_4TypeE3ELi1ELi16EEE",
+      "_ZTSN3dsv12_GLOBAL__N_19DsvSelectILb0EEE",
+      "_ZTSN3dsv12_GLOBAL__N_19DsvSelectILb1EEE"
+    ],
+    "passed": false
+  }
+}

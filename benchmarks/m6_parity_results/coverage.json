@@ -1,0 +1,11 @@
+{
+  "launches": 731193,
+  "distinct": 39,
+  "compiled": 39,
+  "grf": 128,
+  "spill": 0,
+  "unseen": [],
+  "passed": true,
+  "mode": "coverage",
+  "hybrid": false
+}

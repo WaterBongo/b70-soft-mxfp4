@@ -1,0 +1,53 @@
+{
+  "revision": "af54ae12c44184c882c3675c7eaee80c9848268b",
+  "hashes": {
+    "/home/gato/b70-mxfp4-wt/m6-dsv41/scripts/m6_ppl_stock.cc": "adf0bdb4f6da50b1c77b0b43941dbe69461a87f13811f9aaa5410478084e7fcc",
+    "/home/gato/b70-integration/dsv41-real/stock/deepseek_v41_model.o": "a3c0bd40f2025b021f1f165bd9e87044ce3c683a07f1863fcaf31ac13396e40b",
+    "/home/gato/b70-integration/dsv41-real/stock/deepseek_v41_engram.o": "00c3fa510bf9bed795b8c7601515c2f9d7bdc6faf1ba21522a85d7973c09b07b",
+    "/home/gato/b70-integration/dsv41-real/stock/l0_runtime.o": "4a7a8967b99bcce30cf2c3001201190d1fe1d141e6b347fd73569efbc77c4684",
+    "/home/gato/b70-integration/dsv41-real/stock/safetensors.o": "d850c8b414a046ade2f3fcfea840a86d781df09eff2f3c9dd76b4298aef9b826"
+  },
+  "driver": "91f5b3a6393090ecaa48fca3969e6ae37f5ed8e1344deb5a96a0358572a093aa",
+  "input": "c5325a222d44f6a17dd964b6ad0a93bebf8677738250baaec89fbdff67020c5c",
+  "cold": {
+    "files": 53,
+    "bytes": 510311068323,
+    "resident_before": 13399379968,
+    "resident_after": 0
+  },
+  "idle_before": 0.9992179801140053,
+  "wall_s": 71.09547495798324,
+  "idle_after": 1,
+  "spill_bytes": 0,
+  "kernels": [
+    "dsv41_act_quant_fp8",
+    "dsv41_argmax_rows",
+    "dsv41_bf16_linear_xmx",
+    "dsv41_candidate_blocks",
+    "dsv41_compress_pool",
+    "dsv41_embed_expand",
+    "dsv41_engram_dequant",
+    "dsv41_engram_inject",
+    "dsv41_fp4_qdq",
+    "dsv41_fp8_linear",
+    "dsv41_hc_mix_sinkhorn_x4",
+    "dsv41_hc_mix_split_p1",
+    "dsv41_hc_mix_split_p2",
+    "dsv41_hc_post",
+    "dsv41_hc_pre",
+    "dsv41_indexer_score_xmx",
+    "dsv41_ix_q_tiles",
+    "dsv41_moe_combine",
+    "dsv41_moe_fp4_linear",
+    "dsv41_rmsnorm_bf16",
+    "dsv41_rope",
+    "dsv41_router_mt_logits",
+    "dsv41_router_mt_topk",
+    "dsv41_sparse_attn",
+    "dsv41_sparse_attn_split",
+    "dsv41_sparse_attn_split_s2",
+    "dsv41_swiglu",
+    "dsv41_topk_sorted"
+  ],
+  "logits": "483fd17d04b0573dbe35f4ee481c70f137fc0ea1324dfb91f33f2034a2b4bd6c"
+}

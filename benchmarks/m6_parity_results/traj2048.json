@@ -1,0 +1,31 @@
+{
+  "teacher_forced": {
+    "cosine": 0.992397316123475,
+    "rel_l2": 0.12469239474564163,
+    "passed": false,
+    "ndiff": 0,
+    "logit_bit_differences": 16677113,
+    "first": {
+      "cosine": 0.9982182301699596,
+      "rel_l2": 0.05966886077219335,
+      "passed": false
+    },
+    "rows": 129,
+    "p": 2048
+  },
+  "passed": false,
+  "trace": {
+    "launches": 239599,
+    "distinct": 37,
+    "compiled": 39,
+    "grf": 128,
+    "spill": 0,
+    "unseen": [
+      "_ZTSN3dsv12_GLOBAL__N_19DsvLinearILNS0_4TypeE2ELi8ELi1EEE",
+      "_ZTSN3dsv12_GLOBAL__N_19DsvSelectILb1EEE"
+    ],
+    "passed": false
+  },
+  "mode": "trajectory",
+  "hybrid": false
+}
