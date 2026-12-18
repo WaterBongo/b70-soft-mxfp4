@@ -13,6 +13,8 @@ import sys
 from pathlib import Path
 
 from bench_m6 import ROOT, check_digests
+from m6_ppl import score_captures
+from m6_ppl_stock import sha, verify_objects
 
 sys.path.insert(0, str(ROOT))
 from verifier.m6_dsv41_verifier import audit, require
@@ -22,7 +24,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def summarize(folder):
+def summarize(folder, cpu_dir=None, stock_dir=None):
     identity = check_digests()
 
     def result(key):
@@ -79,6 +81,18 @@ def summarize(folder):
         require(audit([path]) == row["trace"], key)
         traces.append(path)
     ppl = result("ppl")
+    args = argparse.Namespace(
+        baseline=Path.home() / "b70-integration/dsv41-real",
+        model=Path.home() / "b70-mxfp4/models/DeepSeek-V4.1-Flash",
+        corpus=Path.home() / "b70-mxfp4/models/m4-corpus/test.txt",
+        cpu=cpu_dir or folder / "cpu",
+        stock=stock_dir or folder / "stock",
+        m6=folder / "ppl_capture",
+    )
+    _, _, _, objects = verify_objects(args.baseline)
+    stock = read(args.stock / "result.json")
+    require(objects == stock["hashes"], "stock object provenance")
+    require(ppl == score_captures(args), "PPL differs from replay of raw captures")
     capture = read(folder / "ppl_capture/result.json")
     require(capture["hashes"] == identity, "PPL build")
     require(
@@ -124,6 +138,11 @@ def summarize(folder):
     checks["zero_spill"] = union["passed"] and union["spill"] == 0 and union["grf"] == 128
     return {
         "hashes": identity,
+        "provenance": {
+            "stock_revision": stock["revision"],
+            "relinked_driver_sha256": sha(args.baseline / "driver/stock"),
+            "raw_scores_recomputed": True,
+        },
         "checks": checks,
         "passed": all(checks.values()),
         "seeds": seeds,
@@ -140,8 +159,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--cpu", type=Path)
+    parser.add_argument("--stock", type=Path)
     args = parser.parse_args()
-    report = summarize(args.folder)
+    report = summarize(args.folder, args.cpu, args.stock)
     with args.out.open("x") as stream:
         json.dump(report, stream, allow_nan=False, indent=2)
         stream.write("\n")

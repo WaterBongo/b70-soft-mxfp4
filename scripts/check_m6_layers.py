@@ -77,11 +77,13 @@ def main():
         results.update(trace=audit([log]), hashes=hashes)
         if check_digests() != hashes:
             raise RuntimeError("changed build")
+        results["passed"] = all(
+            x["passed"] and x["pre"]["passed"] and not x["changed_routes"]
+            for x in results["with_sources"].values()
+        )
         with a.out.open("x") as f:
             json.dump(results, f, indent=2, allow_nan=False)
-        if not all(
-            x["passed"] and x["pre"]["passed"] for x in results["with_sources"].values()
-        ):
+        if not results["passed"]:
             raise RuntimeError("supplementary replay failed")
 
 

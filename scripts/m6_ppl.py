@@ -109,6 +109,27 @@ def main():
     parser.add_argument("--m6", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     a = parser.parse_args()
+    report = score_captures(a)
+    with a.out.open("x") as f:
+        json.dump(report, f, allow_nan=False, indent=2)
+        f.write("\n")
+    for name, score in report["engines"].items():
+        print(
+            name, "PPL", score["ppl"], "correct top1", score["top1_correct"], "/", ROWS
+        )
+    print(
+        json.dumps(
+            {
+                "comparisons": report["comparisons"],
+                "stock_last_vs_archived": report["stock_last_vs_archived"],
+            },
+            indent=2,
+        )
+    )
+
+
+def score_captures(a):
+    """Recompute scores from all raw rows, validating each input first."""
     subprocess.run(
         ["sha256sum", "--quiet", "-c", "verifier/M6_VERIFIER.sha256"],
         cwd=ROOT,
@@ -167,16 +188,7 @@ def main():
         "comparisons": pairs,
         "stock_last_vs_archived": boundary,
     }
-    with a.out.open("x") as f:
-        json.dump(report, f, allow_nan=False, indent=2)
-        f.write("\n")
-    for name, score in scores.items():
-        print(
-            name, "PPL", score["ppl"], "correct top1", score["top1_correct"], "/", ROWS
-        )
-    print(
-        json.dumps({"comparisons": pairs, "stock_last_vs_archived": boundary}, indent=2)
-    )
+    return report
 
 
 if __name__ == "__main__":

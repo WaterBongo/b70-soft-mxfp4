@@ -8,6 +8,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -18,6 +19,43 @@ from scripts.bench_m6 import LOCK, idle, save
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_objects(base):
+    """Relink the frozen audit driver to verify every cached host object."""
+    revision = (base / "stock.revision").read_text().strip()
+    if revision != "af54ae12c44184c882c3675c7eaee80c9848268b":
+        raise RuntimeError("wrong xe-serve build")
+    subprocess.run(
+        ["sha256sum", "--quiet", "-c", "protocol.digest"], cwd=base, check=True
+    )
+    stock = base / "stock"
+    objects = [
+        stock / f"{name}.o"
+        for name in (
+            "deepseek_v41_model",
+            "deepseek_v41_engram",
+            "l0_runtime",
+            "safetensors",
+        )
+    ]
+    archive = base / "driver"
+    with tempfile.TemporaryDirectory() as tmp:
+        output = Path(tmp) / "stock"
+        subprocess.run(
+            [
+                "g++", "-std=c++20", "-O3", "-DNDEBUG", "-Wall", "-Wextra",
+                "-I../stock/src", "driver.cc", *objects, "-lze_loader",
+                "-pthread", "-o", output,
+            ],
+            check=True,
+            cwd=archive,
+        )
+        if sha(output) != sha(archive / "stock"):
+            raise RuntimeError("relinked xe-serve driver differs from frozen stock")
+    driver = ROOT / "scripts/m6_ppl_stock.cc"
+    hashes = {str(p): sha(p) for p in [driver, *objects]}
+    return revision, driver, objects, hashes
 
 
 def main():
@@ -35,23 +73,7 @@ def main():
     base, model, out = a.baseline.resolve(), a.model.resolve(), a.out.resolve()
     stock = base / "stock"
     out.mkdir(parents=True, exist_ok=False)
-    revision = (base / "stock.revision").read_text().strip()
-    if revision != "af54ae12c44184c882c3675c7eaee80c9848268b":
-        raise RuntimeError("wrong xe-serve build")
-    subprocess.run(
-        ["sha256sum", "--quiet", "-c", "protocol.digest"], cwd=base, check=True
-    )
-    driver = ROOT / "scripts/m6_ppl_stock.cc"
-    objects = [
-        stock / f"{name}.o"
-        for name in (
-            "deepseek_v41_model",
-            "deepseek_v41_engram",
-            "l0_runtime",
-            "safetensors",
-        )
-    ]
-    hashes = {str(p): sha(p) for p in [driver, *objects]}
+    revision, driver, objects, hashes = verify_objects(base)
     binary = out / "stock"
     subprocess.run(
         [
