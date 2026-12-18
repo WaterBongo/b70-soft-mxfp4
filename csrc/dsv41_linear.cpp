@@ -64,11 +64,14 @@ inline Pairs expansion(Words x, float s) {
 // DPAS rounds a group of products together. Near a BF16 midpoint,
 // even one low bit can change the next block's quantized activation.
 // Re-evaluate only the ambiguous outputs in the CPU K-panel order.
-// The eight-ULP window is a heuristic. Cancellation can exceed it.
+// Allow more ULPs when cancellation produces a small result. This
+// bounds replay cost, not FP error. The cutoffs are heuristic.
 inline float refine(float approximate, const U16 *a, const Pairs *panel, const uint8_t *scale,
                     int blocks) {
-  const auto frac = sycl::bit_cast<unsigned>(approximate) & 65535u;
-  if (frac < 32760 || frac > 32776)
+  const unsigned bits = sycl::bit_cast<unsigned>(approximate);
+  const int exponent = (bits >> 23) & 255;
+  const int radius = 1 << sycl::clamp(126 - exponent, 3, 9);
+  if (sycl::abs(int(bits & 65535u) - 32768) > unsigned(radius))
     return approximate;
   float total = 0.f, part = 0.f;
   int end = blocks == 8 ? 4 : 6;
@@ -86,7 +89,7 @@ inline float refine(float approximate, const U16 *a, const Pairs *panel, const u
     if (j + 1 == end) {
       total += part;
       part = 0.f;
-      end += (blocks - end == 8 ? 4 : 6);
+      end += 6;
     }
   }
   return total + part;
@@ -120,7 +123,8 @@ void matrix(sycl::queue &q, const U16 *x, const Weight &w, void *out, int rows, 
           const auto plain = weights + unsigned(uint16_t(col)) * unsigned(uint16_t(blocks * 2));
           unsigned scale_begin = unsigned(uint16_t(col / 32)) * unsigned(blocks);
           // Keep the reference K-panel boundaries when prefill consumes
-          // consecutive 32-value blocks. Each panel starts at zero.
+          // consecutive 32-value blocks. Long K uses full 192-element panels
+          // followed by the remainder, including 192 + 64 for K=4096.
           Vec<float, R> total{};
           int stop = (blocks == 8 ? 4 : 6);
           for (int block = part; block < blocks; block += S) {
@@ -153,7 +157,7 @@ void matrix(sycl::queue &q, const U16 *x, const Weight &w, void *out, int rows, 
               if (block + 1 == stop) {
                 total += sum;
                 sum = {};
-                stop += (blocks - stop == 8 ? 4 : 6);
+                stop += 6;
               }
             }
           }

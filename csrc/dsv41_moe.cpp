@@ -28,7 +28,8 @@ template <int R> inline Vec<float, R> dot32(Words raw, Vec<U16, R> a, Vec<U16, R
 inline float refine_expert(float previous, const U16 *x, const Words *w, const uint8_t *scales,
                            int blocks, bool tail) {
   unsigned bits = sycl::bit_cast<unsigned>(previous) & 0xffff;
-  if (bits < 32760 || bits > 32776)
+  // Use a 64-ULP radius for the routed dot products.
+  if (bits < 32768 - 64 || bits > 32768 + 64)
     return previous;
   float total = 0.f;
   Vec<float, 4> sum{};
