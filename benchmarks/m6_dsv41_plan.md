@@ -66,3 +66,27 @@ measure through the first host-visible token, then the next 64 and 128
 steps. Preserve the shared GPU lock, monitor memory and collect warm
 continuations separately. Report raw results and any failed gates. A
 verified tag requires passed correctness, spill and performance checks.
+
+## Allocation measured after implementation
+
+The plan above records the pre-optimization budget at commit `7a0914d`.
+The timed build changed the split as follows.
+
+| Region | Bytes | Detail |
+|---|---:|---|
+| Dense GPU tensors | 9,846,687,168 | Excludes 40 unused vision router biases, 61,440 bytes |
+| Decoder scratch | 716,226,560 | Includes activation staging, residuals, logits and expert workspaces |
+| Attention arena | 244,989,952 | Includes window, compressed KV and index storage |
+| VRAM expert bank | 20,455,096,320 | 1,088 slots |
+| **Tracked GPU total** | **31,263,000,000** | Before driver overhead |
+| Host cache | 107,210,342,400 | 5,700 lazily populated direct-read slots |
+| Pinned DMA buffers | 451,215,360 | Two windows of 12 experts each |
+
+Linux refused direct reads into native SYCL host USM. Importing anonymous
+pages allowed direct I/O and BCS on smaller banks, but large imports
+triggered a Xe driver VM error. The measured engine therefore copies
+from a pageable bank to two small pinned windows. A dedicated reader
+issues io_uring reads, another worker schedules Level Zero copies on a
+copy-only queue, and compute handles shared and resident experts. The
+three recency lists promote repeated hits and keep first touches on
+probation. The [audit](m6_dsv41_audit.md) records observed residency.
