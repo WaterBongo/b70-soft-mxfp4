@@ -61,6 +61,37 @@ inline Pairs expansion(Words x, float s) {
   return b;
 }
 
+// DPAS rounds a group of products together. Near a BF16 midpoint,
+// even one low bit can change the next block's quantized activation.
+// Re-evaluate only the ambiguous outputs in the CPU K-panel order.
+// The eight-ULP window is a heuristic. Cancellation can exceed it.
+inline float refine(float approximate, const U16 *a, const Pairs *panel, const uint8_t *scale,
+                    int blocks) {
+  const auto frac = sycl::bit_cast<unsigned>(approximate) & 65535u;
+  if (frac < 32760 || frac > 32776)
+    return approximate;
+  float total = 0.f, part = 0.f;
+  int end = blocks == 8 ? 4 : 6;
+  for (int j = 0; j < blocks; ++j) {
+    float factor = sycl::bit_cast<float>((unsigned(scale[j]) + 8) << 23);
+    auto raw = panel[16 * j];
+#pragma unroll
+    for (int half = 0; half < 2; ++half) {
+      auto b = sycl::bit_cast<Vec<U16, 16>>(expansion(half ? raw.hi : raw.lo, factor));
+      auto x = reinterpret_cast<const Vec<U16, 16> *>(a)[j * 2 + half];
+#pragma unroll
+      for (int k = 0; k < 16; ++k)
+        part = sycl::fma(bf(x[k]), bf(b[k]), part);
+    }
+    if (j + 1 == end) {
+      total += part;
+      part = 0.f;
+      end += (blocks - end == 8 ? 4 : 6);
+    }
+  }
+  return total + part;
+}
+
 enum class Type { FP8, Plain, Logit, Router };
 template <Type T, int R, int S> class DsvLinear;
 template <Type T, int R, int S>
@@ -88,6 +119,10 @@ void matrix(sycl::queue &q, const U16 *x, const Weight &w, void *out, int rows, 
           const Pairs *panel = weights + panel_begin * (T == Type::FP8 ? 16 : 32) + lane;
           const auto plain = weights + unsigned(uint16_t(col)) * unsigned(uint16_t(blocks * 2));
           unsigned scale_begin = unsigned(uint16_t(col / 32)) * unsigned(blocks);
+          // Keep the reference K-panel boundaries when prefill consumes
+          // consecutive 32-value blocks. Each panel starts at zero.
+          Vec<float, R> total{};
+          int stop = (blocks == 8 ? 4 : 6);
           for (int block = part; block < blocks; block += S) {
             Pairs lo, hi;
             if constexpr (T == Type::FP8) {
@@ -114,7 +149,16 @@ void matrix(sycl::queue &q, const U16 *x, const Weight &w, void *out, int rows, 
             }
             sum = dpas<true, R>(sum, v0, lo);
             sum = dpas<true, R>(sum, v1, hi);
+            if constexpr (T == Type::FP8 && S == 1) {
+              if (block + 1 == stop) {
+                total += sum;
+                sum = {};
+                stop += (blocks - stop == 8 ? 4 : 6);
+              }
+            }
           }
+          if constexpr (T == Type::FP8 && S == 1)
+            sum += total;
           if constexpr (S > 1) {
 #pragma unroll
             for (int i = 0; i < R; ++i)
@@ -130,9 +174,11 @@ void matrix(sycl::queue &q, const U16 *x, const Weight &w, void *out, int rows, 
                 sum[i] += tmp[i * W + j * 16 + lane];
             }
           }
-#pragma unroll
+#pragma unroll 1
           for (int i = 0; i < R; ++i)
             if (first + i < rows) {
+              if constexpr (T == Type::FP8 && S == 1)
+                sum[i] = refine(sum[i], base + i * stride, panel, scale + scale_begin, blocks);
               const int offset = (first + i) * n + col;
               if constexpr (T == Type::Logit || T == Type::Router)
                 static_cast<float *>(out)[offset] = sum[i];
@@ -187,10 +233,45 @@ void head(sycl::queue &q, const U16 *x, const Weight &w, float *y, int rows) {
   else
     matrix<Type::Logit, 8, 1>(q, x, w, y, rows, 1);
 }
+// A one-ulp shift at the router can move a SwiGLU input across two
+// quantization boundaries. Use ordered FP32 products for prefill, sharing
+// the packed sixteen-channel panel across four rows.
+class DsvGateRows;
 void project_gate(sycl::queue &q, const U16 *x, const Weight &w, float *y, int rows) {
-  if (rows == 1)
+  if (rows == 1) {
     matrix<Type::Router, 1, 16>(q, x, w, y, rows, 1);
-  else
-    matrix<Type::Router, 8, 1>(q, x, w, y, rows, 1);
+    return;
+  }
+  constexpr int R = 4;
+  int n = w.n, k = w.k;
+  const auto packed = static_cast<const Pairs *>(w.data);
+  q.parallel_for<DsvGateRows>(
+      sycl::nd_range<1>(size_t((rows + R - 1) / R) * n, 16), SmallGRF{[=](sycl::nd_item<1> it) {
+        int tid = it.get_global_linear_id(), col = tid % n, first = tid / n * R;
+        int lane = it.get_local_linear_id();
+        auto base = packed + (col - lane) * (k / 16) + lane;
+        Vec<float, R> total{};
+        for (int lo = 0; lo < k;) {
+          const int hi = lo + ((k - lo == 256) ? 128 : sycl::min(k - lo, 192));
+          Vec<float, R> part{};
+          for (int j = lo; j < hi; j += 16) {
+            auto v = sycl::bit_cast<Vec<U16, 16>>(base[j]);
+#pragma unroll
+            for (int r = 0; r < R; ++r) {
+              auto a = reinterpret_cast<const Vec<U16, 16> *>(
+                  x + sycl::min(first + r, rows - 1) * k + j)[0];
+#pragma unroll
+              for (int z = 0; z < 16; ++z)
+                part[r] = sycl::fma(bf(v[z]), bf(a[z]), part[r]);
+            }
+          }
+          total += part;
+          lo = hi;
+        }
+#pragma unroll
+        for (int r = 0; r < R; ++r)
+          if (first + r < rows)
+            y[(first + r) * n + col] = total[r];
+      }});
 }
 } // namespace dsv

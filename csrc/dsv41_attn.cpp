@@ -2,6 +2,7 @@
 // BF16 storage for the quantized/dequantized rolling and compressed caches.
 #include "dsv41_attn.hpp"
 #include "dpas.hpp"
+#include "dsv41_math.hpp"
 #include <algorithm>
 #include <bit>
 #include <cmath>
@@ -47,34 +48,6 @@ inline float e2(float x) {
   const float a = sycl::fabs(x);
   const float step = a >= 4.f ? 2.f : (a >= 2.f ? 1.f : 0.5f);
   return sycl::clamp(sycl::rint(x / step) * step, -6.f, 6.f);
-}
-
-// Each entry contains the cosine and sine of an adjacent-pair rotation.
-std::vector<float> rotations(const AttentionConfig &c) {
-  const int r = c.rope;
-  auto boundary = [&](double turns) {
-    return r * std::log(c.original_ctx / (turns * 2 * std::acos(-1.0))) /
-           (2 * std::log(double(c.compress_theta)));
-  };
-  const float lo = c.original_ctx ? std::max(0., std::floor(boundary(c.beta_fast))) : 0;
-  const float hi = c.original_ctx ? std::min(double(r - 1), std::ceil(boundary(c.beta_slow))) : 0;
-  std::vector<float> table(size_t(2) * c.capacity * r);
-  for (int mode = 0; mode < 2; ++mode) {
-    for (int j = 0; j < r / 2; ++j) {
-      const float theta = mode ? c.compress_theta : c.theta;
-      const float freq = 1.f / std::pow(theta, float(2 * j) / r);
-      const float ramp = (mode && c.original_ctx)
-                             ? std::clamp((j - lo) / std::max(1e-3f, hi - lo), 0.f, 1.f)
-                             : 0.f;
-      const float f = (freq / c.factor) * ramp + freq * (1 - ramp);
-      for (int t = 0; t < c.capacity; ++t) {
-        const int off = (mode * c.capacity + t) * r + 2 * j;
-        table[off] = std::cos(t * f);
-        table[off + 1] = std::sin(t * f);
-      }
-    }
-  }
-  return table;
 }
 
 enum class Kind { Query, Window, Index, Latent, Output };
@@ -225,8 +198,8 @@ void pool_pairs(sycl::queue &q, const U *x, U *latent, float *work, float *tail,
           tail[d + col] = base[d];
         } else {
           const float mx = sycl::fmax(base[d], base[3 * d]);
-          const float a = sycl::exp(base[d] - mx);
-          const float b = sycl::exp(base[3 * d] - mx);
+          const float a = exp32(base[d] - mx);
+          const float b = exp32(base[3 * d] - mx);
           const float inv = 1.f / (a + b);
           latent[i] = bf(base[0] * (a * inv) + base[2 * d] * (b * inv));
         }
@@ -238,13 +211,19 @@ class DsvIndexScores;
 // Monotonic BF16 encoding, reserving 0 for masked positions and 65535 for
 // the candidate block pinned by the causal boundary. Give ±0 the same key.
 inline U order_key(float value) {
-  const U bits = value == 0.f ? U(0) : bf(value);
+  const U bits = bf(value);
+  if ((bits & 0x7fffu) == 0)
+    return 0x8000;
   return (bits & 0x8000u) ? U(~bits) : U(bits ^ 0x8000u);
 }
 
 void index_scores(sycl::queue &q, const U *query, const U *keys, const U *weights, U *scores,
                   int rows, int start, int ratio, int count, int heads, int d) {
   constexpr int dim = 128;
+  // The reference reduces a strided [rows,heads,count] BF16 tensor.
+  // Full column groups use a 16-head cascade, tail columns four
+  // interleaved sums. The score is rounded once before stable ranking.
+  const int full_cols = count < 16 ? count & ~3 : count & ~31;
   const float scale = 1.f / std::sqrt(float(heads * d));
   q.parallel_for<DsvIndexScores>(
       sycl::nd_range<1>(size_t(rows) * count * 16, 16), SmallGRF{[=](sycl::nd_item<1> it) {
@@ -257,7 +236,8 @@ void index_scores(sycl::queue &q, const U *query, const U *keys, const U *weight
 #pragma unroll
         for (int j = 0; j < 8; ++j)
           key[j] = keys[col * dim + lane + 16 * j];
-        float sum = 0.f;
+        float sum = 0.f, first = 0.f;
+        float s0 = 0.f, s1 = 0.f, s2 = 0.f, s3 = 0.f;
         for (int h = 0; h < heads; ++h) {
           const int p = row * heads + h;
           float dot = 0.f;
@@ -266,8 +246,21 @@ void index_scores(sycl::queue &q, const U *query, const U *keys, const U *weight
             dot = sycl::fma(val(query[p * dim + lane + 16 * j]), val(key[j]), dot);
           dot = sycl::reduce_over_group(sg, dot, sycl::plus<float>());
           const float weight = rounded(val(weights[p]) * scale);
-          sum += rounded(sycl::fmax(0.f, rounded(dot)) * weight);
+          const float term = rounded(sycl::fmax(0.f, rounded(dot)) * weight);
+          sum += term;
+          if (h == 15) {
+            first = sum;
+            sum = 0.f;
+          }
+          const float next = s0 + term;
+          s0 = s1;
+          s1 = s2;
+          s2 = s3;
+          s3 = next;
         }
+        sum += first;
+        if (col >= full_cols && heads == 32)
+          sum = ((s0 + s1) + s2) + s3;
         if (lane == 0)
           scores[i] = order_key(sum);
       }});
@@ -383,10 +376,22 @@ struct DsvKV {
 void sparse(sycl::queue &q, U *query, const DsvKV &kv, const float *sink, int rows, int start,
             int heads) {
   constexpr int threads = 128;
-  const float sc = 1.f / std::sqrt(float(kv.dim));
+  const int end = start + rows;
+  const int cols = end + (kv.ratio ? end / kv.ratio : 0);
+  const int width = cols + 1; // include the attention sink
+  // CPU GEMM accumulates 192-wide panels, then halves a short final
+  // pair. Preserve dense panel boundaries across masked-out positions.
+  const int tail = cols > 192 ? ((cols - 192) / 192) * 192 : 0;
+  const int half = (cols - tail) / 2;
+  const int fm = (cols & 15) >= 12 ? cols : cols & ~15;
+  const float divisor = std::sqrt(float(kv.dim));
+  using Eight = Vec<U, 8>;
   q.submit([&](sycl::handler &h) {
-    sycl::local_accessor<float, 1> weights(kv.window + kv.topk, h);
+    // The inverse sum must not alias a sink still being read by another lane.
+    sycl::local_accessor<float, 1> dense(width + 1, h);
+    sycl::local_accessor<int, 1> offsets(kv.window + kv.topk, h);
     sycl::local_accessor<uintptr_t, 1> addresses(kv.window + kv.topk, h);
+    sycl::local_accessor<Eight, 1> qvec(kv.dim / 8, h);
     h.parallel_for<DsvSparse>(
         sycl::nd_range<1>(size_t(rows) * heads * threads, threads),
         SmallGRF{[=](sycl::nd_item<1> it) {
@@ -398,63 +403,104 @@ void sparse(sycl::queue &q, U *query, const DsvKV &kv, const float *sink, int ro
           const auto group = it.get_group();
           const int lane = sg.get_local_linear_id(), lid = it.get_local_linear_id();
           U *out = query + line * kv.dim;
-          // Resolve irregular, shared positions just once. The reductions
-          // below have the same shape for window keys and compressed keys.
-          for (int j = lid; j < count; j += threads)
-            addresses[j] = reinterpret_cast<uintptr_t>(kv.get(row, j, pos, start, win));
+          if (lid < kv.dim / 8)
+            qvec[lid] = reinterpret_cast<const Eight *>(out)[lid];
+          for (int j = lid; j < width; j += threads)
+            dense[j] = 0.f;
           sycl::group_barrier(group);
           float mx = sink[head];
-          auto score_keys = [&]<int D>() {
-            using Quad = Vec<U, 4>;
-            Quad a[D / 64];
+          // One lane owns a sparse score. Keep its original dense column
+          // so zero-masked positions consume the same lanes during softmax.
+          for (int j = lid; j < count; j += threads) {
+            const int col =
+                j < win ? pos + 1 - win + j
+                        : end + (kv.indices ? kv.indices[row * kv.topk + j - win] : j - win);
+            const auto *key = reinterpret_cast<const Eight *>(kv.get(row, j, pos, start, win));
+            addresses[j] = reinterpret_cast<uintptr_t>(key);
+            int panel = col / 192;
+            if (cols > 192 && col >= tail)
+              panel = tail / 192 + (col >= tail + half) + (col >= tail + 2 * half);
+            offsets[j] = col | (panel << 16);
+            float score = 0.f;
+            if (col < fm) {
+              // 192-element panels, FMA in ascending K order.
+              for (int block = 0; block < kv.dim / 8; block += 24) {
+                float partial = 0.f;
+                for (int i = block; i < sycl::min(block + 24, kv.dim / 8); ++i) {
+                  const Eight a = qvec[i], b = key[i];
 #pragma unroll
-            for (int i = 0; i < D / 64; ++i)
-              a[i] = reinterpret_cast<const Quad *>(out)[lane + 16 * i];
-            for (int j = sg.get_group_linear_id(); j < count; j += threads / 16) {
-              const auto *key = reinterpret_cast<const Quad *>(addresses[j]);
-              float score = 0.f;
-#pragma unroll
-              for (int i = 0; i < D / 64; ++i) {
-                const auto b = key[lane + 16 * i];
-#pragma unroll
-                for (int k = 0; k < 4; ++k)
-                  score = sycl::fma(val(a[i][k]), val(b[k]), score);
+                  for (int k = 0; k < 8; ++k)
+                    partial = sycl::fma(val(a[k]), val(b[k]), partial);
+                }
+                score += partial;
               }
-              score = sycl::reduce_over_group(sg, score, sycl::plus<float>()) * sc;
-              mx = sycl::fmax(mx, score);
-              if (!lane)
-                weights[j] = score;
+            } else {
+              // Narrow rightmost panel uses four non-fused chains.
+              Vec<float, 4> v{};
+              for (int i = 0; i < kv.dim / 8; ++i) {
+                const Eight a = qvec[i], b = key[i];
+#pragma unroll
+                for (int k = 0; k < 8; ++k)
+                  v[k & 3] += val(a[k]) * val(b[k]);
+              }
+              score = (v[0] + v[2]) + (v[1] + v[3]);
             }
-          };
-          if (kv.dim == 512)
-            score_keys.template operator()<512>();
-          else
-            score_keys.template operator()<128>();
+            score /= divisor;
+            mx = sycl::fmax(mx, score);
+            dense[col] = score;
+          }
           mx = sycl::reduce_over_group(group, mx, sycl::maximum<float>());
           sycl::group_barrier(group);
-          float z = 0;
           for (int j = lid; j < count; j += threads) {
-            const float e = sycl::exp(weights[j] - mx);
-            weights[j] = e;
-            z += e;
+            const int col = offsets[j] & 0xffff;
+            dense[col] = exp32(dense[col] - mx);
           }
-          z = sycl::reduce_over_group(group, z, sycl::plus<float>()) + sycl::exp(sink[head] - mx);
+          if (!lid)
+            dense[cols] = exp32(sink[head] - mx);
+          sycl::group_barrier(group);
+          // CPU softmax: scalar for short rows, otherwise AVX512
+          // lane accumulation then a 16-way horizontal reduction.
+          if (lid < 16) {
+            float z = 0.f;
+            if (width < 16) {
+              for (int j = 0; j < width; ++j)
+                z += dense[j];
+            } else {
+              for (int j = lane; j < width; j += 16)
+                z += dense[j];
+#pragma unroll
+              for (int k = 8; k; k >>= 1)
+                z += sycl::permute_group_by_xor(sg, z, k);
+            }
+            if (!lane)
+              dense[width] = 1.f / z;
+          }
+          sycl::group_barrier(group);
+          const float inv = dense[width];
+          for (int j = lid; j < count; j += threads)
+            dense[offsets[j] & 0xffff] *= inv;
           sycl::group_barrier(group);
           auto accumulate = [&]<int D>() {
             constexpr int width = D / threads;
             using Data = Vec<U, width>;
-            Vec<float, width> y{};
-#pragma unroll 4
+            Vec<float, width> y{}, panel{};
+            int current = 0;
             for (int j = 0; j < count; ++j) {
+              const int col = offsets[j] & 0xffff, panel_id = offsets[j] >> 16;
+              if (panel_id != current) {
+                y += panel;
+                panel = Vec<float, width>{};
+                current = panel_id;
+              }
               const Data v = reinterpret_cast<const Data *>(addresses[j])[lid];
 #pragma unroll
               for (int k = 0; k < width; ++k)
-                y[k] = sycl::fma(weights[j], val(v[k]), y[k]);
+                panel[k] = sycl::fma(dense[col], val(v[k]), panel[k]);
             }
             Data result;
 #pragma unroll
             for (int k = 0; k < width; ++k)
-              result[k] = bf(y[k] / z);
+              result[k] = bf(y[k] + panel[k]);
             reinterpret_cast<Data *>(out)[lid] = result;
           };
           if (kv.dim == 512)
@@ -540,8 +586,9 @@ struct AttentionState::Impl {
     candidates = arena.alloc<uint8_t>(m * div_up(c.capacity, c.candidate_block_size));
     work = arena.alloc<float>((m + 1) * 2 * c.dim);
     freqs = arena.alloc<float>(n * c.rope * 2);
-    const auto lut = rotations(c);
-    q.memcpy(freqs, lut.data(), lut.size() * sizeof(float)).wait_and_throw();
+    require(c.rotations != nullptr, "missing rotation tables");
+    q.memcpy(freqs, c.rotations, n * c.rope * 2 * sizeof(float)).wait_and_throw();
+    c.rotations = nullptr;
 
     U *pool = nullptr, *keys = nullptr;
     int shared_ratio = 0;

@@ -62,7 +62,7 @@ class Decoder {
   int h, inter, vocab, max_rows, cap, force;
   bool hybrid;
   U16 *scratch, *x, *reduced, *delta, *sg, *su, *shared, *xq, *intermediate, *down, *eg_x, *eg_y;
-  uint8_t *eg_data, *eg_scales;
+  uint8_t *eg_data, *eg_scales, *sqrt_adjust;
   float *logits, *mix, *pre, *next, *scores;
   int *gpu_ids, *assign;
   Tile *tiles;
@@ -185,7 +185,7 @@ class Decoder {
     q.memcpy(eg_scales, scales.data(), rows * 192);
     eg_unpack(q, eg_data, eg_scales, eg_x, rows * 6144);
     linear(q, eg_x, l.eg, eg_y, rows);
-    eg_gate(q, x, eg_y, l.egq, l.egk, rows, h);
+    eg_gate(q, x, eg_y, l.egq, l.egk, rows, h, sqrt_adjust);
   }
   void launch(int tier, const vector<Entry> &entries, bool decode) {
     if (entries.empty())
@@ -198,8 +198,13 @@ class Decoder {
       auto &input = buckets[e];
       int begin = ids.size();
       ids.insert(ids.end(), input.begin(), input.end());
-      for (int j = 0; j < int(input.size()); j += tile)
-        tasks.push_back({slot, begin + j, std::min(tile, int(input.size()) - j)});
+      // The CPU switches to the four-way tail for expert batches
+      // shorter than 12 rows. Base this on the whole expert assignment,
+      // independent of the device tile size and cache tier.
+      int count = int(input.size());
+      int panel_rows = count < 12 ? count & ~3 : count;
+      for (int j = 0; j < count; j += tile)
+        tasks.push_back({slot, begin + j, std::min(tile, count - j), panel_rows - j});
     }
     q.memcpy(tiles, tasks.data(), tasks.size() * sizeof(Tile));
     q.memcpy(assign, ids.data(), ids.size() * sizeof(int));
@@ -209,7 +214,7 @@ class Decoder {
   void experts(int i, const Layer &l, int rows) {
     bool decode = rows == 1, cpu = decode && hybrid;
     project_gate(q, reduced, l.gate, scores, rows);
-    route(q, scores, l.bias, routes, rows);
+    route(q, scores, l.bias, routes, rows, sqrt_adjust);
     if (cpu)
       q.memcpy(cpu_x.data(), reduced, h * 2);
     q.memcpy(choices.data(), routes, rows * 6 * sizeof(Route)).wait_and_throw();
@@ -255,7 +260,8 @@ class Decoder {
 public:
   Decoder(py::dict c, const Descriptors &tensors, Meta data, const vector<string> &files,
           const Store::Rows &ex, const Store::Rows &eg, int m, int capacity, int vs, int hs,
-          int tier, bool cpu)
+          int tier, bool cpu, py::array_t<uint8_t, py::array::c_style> adjust,
+          py::array_t<float, py::array::c_style> rotations)
       : meta(std::move(data)), max_rows(m), cap(capacity), force(tier), hybrid(cpu) {
     auto get = [&](const char *key) { return c[key].cast<int>(); };
     auto list = [&](const char *key) { return c[key].cast<vector<int>>(); };
@@ -278,6 +284,11 @@ public:
                        get("candidate_source_layer_id"),
                        get("candidate_block_size"),
                        get("candidate_topk_blocks")};
+    if (adjust.size() != 1 << 22 || rotations.size() != 2 * capacity * ac.rope)
+      throw std::invalid_argument("invalid math table length");
+    sqrt_adjust = arena.alloc<uint8_t>(adjust.size());
+    q.memcpy(sqrt_adjust, adjust.data(), adjust.size()).wait_and_throw();
+    ac.rotations = rotations.data();
     scratch = arena.alloc<U16>(m * std::max(ac.dim * ac.heads, 6144));
     load(tensors);
     for (int i = 0; i < get("num_hidden_layers"); ++i)
@@ -382,7 +393,9 @@ PYBIND11_MODULE(_engine, m) {
   using namespace dsv;
   py::class_<Decoder>(m, "Decoder")
       .def(py::init<py::dict, const Descriptors &, Meta, const vector<string> &,
-                    const Store::Rows &, const Store::Rows &, int, int, int, int, int, bool>())
+                    const Store::Rows &, const Store::Rows &, int, int, int, int, int, bool,
+                    py::array_t<uint8_t, py::array::c_style>,
+                    py::array_t<float, py::array::c_style>>())
       .def("stats", &Decoder::stats)
       .def("run", &Decoder::run);
 }

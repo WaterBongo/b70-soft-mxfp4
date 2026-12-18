@@ -10,9 +10,7 @@ struct AttentionConfig {
   int index_heads, index_dim, topk, window;
   int capacity, max_prefill;
   int candidate_source = -1, candidate_block_size = 8, candidate_topk_blocks = 2048;
-  float eps = 1e-20f, theta = 10000.f, compress_theta = 160000.f;
-  float factor = 16.f, beta_fast = 32.f, beta_slow = 1.f;
-  int original_ctx = 65536;
+  const float *rotations = nullptr;
 };
 
 struct AttentionWeights {

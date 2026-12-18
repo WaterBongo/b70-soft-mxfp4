@@ -1,12 +1,63 @@
 """Single-sequence V4.1 text inference on a B70 with a local checkpoint."""
 
 import json
+import math
+from functools import lru_cache
 from pathlib import Path
 
 import torch
 from safetensors.torch import load_file
 
 from .storage import layout, _header
+
+
+@lru_cache(maxsize=1)
+def _sqrt_rounding():
+    """Pack the host vector sqrt error over the two normalized binades.
+
+    For a positive normal x, sqrt(4*x) = 2*sqrt(x). Enumerate every
+    mantissa in [1, 4) without using any model data. Each two-bit entry
+    encodes a signed correction to a correctly rounded FP32 square root.
+    """
+    packed = torch.empty(1 << 22, dtype=torch.uint8, device="cpu")
+    for start in range(0, 1 << 24, 1 << 20):
+        lo = (127 << 23) + start
+        x = torch.arange(lo, lo + (1 << 20), device="cpu", dtype=torch.int32)
+        v = x.view(torch.float32)
+        baseline = v.double().sqrt().float().view(torch.int32)
+        delta = v.sqrt().view(torch.int32) - baseline
+        if delta.abs().max().item() > 1:
+            raise RuntimeError("unexpected host vector sqrt rounding")
+        d = (delta & 3).byte().view(-1, 4)
+        packed[start >> 2 : (start + len(x)) >> 2] = (
+            d[:, 0] | (d[:, 1] << 2) | (d[:, 2] << 4) | (d[:, 3] << 6)
+        )
+    return packed.numpy()
+
+
+def _rotations(config, capacity):
+    """Build the two RoPE tables once using the host tensor math library."""
+    width = config["qk_rope_head_dim"]
+    pairs = torch.arange(width // 2, dtype=torch.float32, device="cpu")
+    pos = torch.arange(capacity, dtype=torch.float32, device="cpu")
+    tables = []
+    for key in ("rope_theta", "compress_rope_theta"):
+        theta = config[key]
+        freq = 1 / (theta ** (pairs * (2 / width)))
+        if key == "compress_rope_theta":
+            spec = config["rope_scaling"]
+
+            def boundary(beta):
+                ratio = spec["original_max_position_embeddings"] / (math.tau * beta)
+                return width * math.log(ratio) / (2 * math.log(theta))
+
+            lo = max(0, math.floor(boundary(spec["beta_fast"])))
+            hi = min(width - 1, math.ceil(boundary(spec["beta_slow"])))
+            native = 1 - ((pairs - lo) / max(hi - lo, 0.001)).clamp(0, 1)
+            freq = native * freq + (1 - native) * (freq / spec["factor"])
+        angles = torch.outer(pos, freq)
+        tables.append(torch.stack((angles.cos(), angles.sin()), dim=-1))
+    return torch.stack(tables).numpy()
 
 
 def _inventory(root, c):
@@ -195,6 +246,8 @@ class Engine:
             hslots,
             force,
             cpu_cold,
+            _sqrt_rounding(),
+            _rotations(c, capacity),
         )
 
     def stats(self):
