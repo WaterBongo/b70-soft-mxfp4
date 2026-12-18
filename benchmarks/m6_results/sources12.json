@@ -1,0 +1,160 @@
+{
+  "control": {
+    "0": {
+      "cosine": 0.9999999365741429,
+      "rel_l2": 6.479104597403057e-05,
+      "passed": true,
+      "pre": {
+        "cosine": 0.9999999999998257,
+        "rel_l2": 8.12660531089001e-07,
+        "passed": true
+      },
+      "changed_routes": 0,
+      "ratio": 0,
+      "cached_rows": 0
+    },
+    "1": {
+      "cosine": 0.9999998237391863,
+      "rel_l2": 0.00035670014845276283,
+      "passed": true,
+      "pre": {
+        "cosine": 0.9999999999475395,
+        "rel_l2": 6.436475575276433e-06,
+        "passed": true
+      },
+      "changed_routes": 0,
+      "ratio": 0,
+      "cached_rows": 0
+    },
+    "14": {
+      "cosine": 0.9999979260928541,
+      "rel_l2": 9.308403199218308e-05,
+      "passed": true,
+      "pre": {
+        "cosine": 0.9999999999652349,
+        "rel_l2": 9.541187785677564e-06,
+        "passed": true
+      },
+      "changed_routes": 0,
+      "ratio": 2,
+      "cached_rows": 4
+    },
+    "39": {
+      "cosine": 0.9929363750272491,
+      "rel_l2": 0.0012749959081134934,
+      "passed": false,
+      "pre": {
+        "cosine": 0.9999378486542905,
+        "rel_l2": 0.012484912973858115,
+        "passed": false
+      },
+      "changed_routes": 4,
+      "ratio": 1,
+      "cached_rows": 4
+    }
+  },
+  "with_sources": {
+    "0": {
+      "cosine": 0.9999999365741429,
+      "rel_l2": 6.479104597403057e-05,
+      "passed": true,
+      "pre": {
+        "cosine": 0.9999999999998257,
+        "rel_l2": 8.12660531089001e-07,
+        "passed": true
+      },
+      "changed_routes": 0,
+      "ratio": 0,
+      "cached_rows": 0
+    },
+    "1": {
+      "cosine": 0.9999998237391863,
+      "rel_l2": 0.00035670014845276283,
+      "passed": true,
+      "pre": {
+        "cosine": 0.9999999999475395,
+        "rel_l2": 6.436475575276433e-06,
+        "passed": true
+      },
+      "changed_routes": 0,
+      "ratio": 0,
+      "cached_rows": 0
+    },
+    "14": {
+      "cosine": 0.9999979260928541,
+      "rel_l2": 9.308403199218308e-05,
+      "passed": true,
+      "pre": {
+        "cosine": 0.9999999999652349,
+        "rel_l2": 9.541187785677564e-06,
+        "passed": true
+      },
+      "changed_routes": 0,
+      "ratio": 2,
+      "cached_rows": 4
+    },
+    "20": {
+      "cosine": 0.9999992303876227,
+      "rel_l2": 5.3335157906979474e-05,
+      "passed": true,
+      "pre": {
+        "cosine": 0.9999999999514648,
+        "rel_l2": 3.1422759359073266e-05,
+        "passed": true
+      },
+      "changed_routes": 0,
+      "ratio": 1,
+      "cached_rows": 8
+    },
+    "36": {
+      "cosine": 0.9999977355757321,
+      "rel_l2": 3.53069932871612e-05,
+      "passed": true,
+      "pre": {
+        "cosine": 0.9999999990156246,
+        "rel_l2": 5.247868409506196e-05,
+        "passed": true
+      },
+      "changed_routes": 0,
+      "ratio": 1,
+      "cached_rows": 8
+    },
+    "39": {
+      "cosine": 0.9999999929794223,
+      "rel_l2": 5.672471438193052e-05,
+      "passed": true,
+      "pre": {
+        "cosine": 0.9999999999878436,
+        "rel_l2": 9.385192939194046e-06,
+        "passed": true
+      },
+      "changed_routes": 0,
+      "ratio": 1,
+      "cached_rows": 8
+    }
+  },
+  "trace": {
+    "launches": 2073,
+    "distinct": 29,
+    "compiled": 39,
+    "grf": 128,
+    "spill": 0,
+    "unseen": [
+      "_ZTSN3dsv12_GLOBAL__N_114DsvIndexScoresE",
+      "_ZTSN3dsv12_GLOBAL__N_117DsvPairProjectionILi1ELi8EEE",
+      "_ZTSN3dsv12_GLOBAL__N_19DsvExpertILb0ELi1ELi4EEE",
+      "_ZTSN3dsv12_GLOBAL__N_19DsvExpertILb1ELi1ELi8EEE",
+      "_ZTSN3dsv12_GLOBAL__N_19DsvLinearILNS0_4TypeE0ELi1ELi8EEE",
+      "_ZTSN3dsv12_GLOBAL__N_19DsvLinearILNS0_4TypeE1ELi1ELi8EEE",
+      "_ZTSN3dsv12_GLOBAL__N_19DsvLinearILNS0_4TypeE2ELi1ELi1EEE",
+      "_ZTSN3dsv12_GLOBAL__N_19DsvLinearILNS0_4TypeE3ELi1ELi16EEE",
+      "_ZTSN3dsv12_GLOBAL__N_19DsvSelectILb0EEE",
+      "_ZTSN3dsv12_GLOBAL__N_19DsvSelectILb1EEE"
+    ],
+    "passed": false
+  },
+  "hashes": {
+    "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+    "binaries.digest": "3580a49d3b59ba9ba71d8bb5f23cf20d992eeb0fab70107eced5e24d514f8cbf"
+  }
+}

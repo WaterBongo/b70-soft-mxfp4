@@ -1,0 +1,13 @@
+{
+  "elapsed_s": 288.45318018700345,
+  "peak_rss_gib": 4.618213653564453,
+  "threads": 8,
+  "logits_digest": "53c47dd77066b1d1b1e2b183e66bb7147dd501b54e5920973bc583c0c72937c7",
+  "gold_id": 18844,
+  "cpu_id": 18844,
+  "xe_row0": {
+    "cosine": 0.9971320370635606,
+    "rel_l2": 0.07570710272921527,
+    "passed": false
+  }
+}

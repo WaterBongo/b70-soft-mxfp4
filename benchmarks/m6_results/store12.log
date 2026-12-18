@@ -1,0 +1,45 @@
+Store check output /home/gato/b70-mxfp4-wt/m6-dsv41/build/m6/store.fcNIp3xB
+.......                                                                  [100%]
+7 passed in 0.01s
+GT0 idle residency before run 93.5%
+Fixture seed 773026635
+seed 284742628
+layer 0 hot/warm/cold 0/0/384 19.9397 ms
+layer 0 hot/warm/cold 6/0/0 0.003916 ms
+layer 1 hot/warm/cold 0/0/384 19.4252 ms
+layer 0 hot/warm/cold 0/6/0 0.064847 ms
+layer 2 hot/warm/cold 0/0/11 1.92982 ms
+layer 0 hot/warm/cold 6/367/11 1.92531 ms
+PASS 12 373 790 47722496 60162048 520 4395008 47185920 20054016 1253376
+seed 1911488685
+layer 0 hot/warm/cold 384/0/0 0.009995 ms
+layer 0 hot/warm/cold 6/0/0 0.002774 ms
+layer 1 hot/warm/cold 384/0/0 0.009744 ms
+layer 0 hot/warm/cold 6/0/0 0.002434 ms
+layer 2 hot/warm/cold 11/0/0 0.002745 ms
+layer 0 hot/warm/cold 384/0/0 0.00614 ms
+PASS 1175 0 0 115998720 100270080 520 4407296 23592960 100270080 1253376
+seed 1530055967
+layer 0 hot/warm/cold 0/384/0 2.48016 ms
+layer 0 hot/warm/cold 0/6/0 0.063175 ms
+layer 1 hot/warm/cold 0/384/0 1.76844 ms
+layer 0 hot/warm/cold 0/6/0 0.058828 ms
+layer 2 hot/warm/cold 0/11/0 0.078358 ms
+layer 0 hot/warm/cold 0/384/0 1.71276 ms
+PASS 0 1175 0 115998720 61363200 520 4386816 117964800 20054016 1253376
+seed 3651484734
+layer 0 hot/warm/cold 0/0/384 10.1166 ms
+layer 0 hot/warm/cold 0/0/6 0.259219 ms
+layer 1 hot/warm/cold 0/0/384 8.4773 ms
+layer 0 hot/warm/cold 0/0/6 0.318589 ms
+layer 2 hot/warm/cold 0/0/11 0.312249 ms
+layer 0 hot/warm/cold 0/0/384 8.80908 ms
+PASS 0 0 1175 70991872 60788736 520 4386816 23592960 20054016 1253376
+seed 2323186332
+layer 0 hot/warm/cold 0/0/384 1047.27 ms
+layer 0 hot/warm/cold 6/0/0 0.009084 ms
+layer 1 hot/warm/cold 0/0/384 1027.71 ms
+layer 0 hot/warm/cold 0/6/0 5.09175 ms
+layer 2 hot/warm/cold 0/0/11 32.6662 ms
+layer 0 hot/warm/cold 6/367/11 213.517 ms
+PASS 12 373 790 14858977280 21658337280 520 4366336 14445182976 7219445760 451215360

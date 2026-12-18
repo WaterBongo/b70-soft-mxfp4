@@ -1,0 +1,35 @@
+{
+  "old": {
+    "unequal_vectors": 18,
+    "bf16_diff": 421,
+    "max_l2": 0.0006207838887348771,
+    "max_abs": 0.0009765625
+  },
+  "new": {
+    "unequal_vectors": 1,
+    "bf16_diff": 403,
+    "max_l2": 0.0006207838887348771,
+    "max_abs": 0.0009765625
+  },
+  "mid": {
+    "unequal_vectors": 1,
+    "bf16_diff": 1,
+    "max_l2": 0.00015021277067717165,
+    "max_abs": 0.00048828125
+  },
+  "experts": 36,
+  "n": 574,
+  "elements": 2938880,
+  "threads": 8,
+  "samples": 288,
+  "median_us": [
+    99.785,
+    324.247
+  ],
+  "trace": {
+    "launches": 2296,
+    "distinct": 3,
+    "grf": 128,
+    "spill": 0
+  }
+}
