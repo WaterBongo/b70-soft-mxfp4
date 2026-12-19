@@ -110,21 +110,37 @@ void matrix(sycl::queue &q, const U16 *x, const Weight &w, void *out, int rows, 
               lo = streamed[block * 32];
               hi = streamed[block * 32 + 16];
             }
-            const auto a = load_a<R>(base, rows - first, stride, 0, block, lane);
-            Vec<U16, R> v0, v1;
-#pragma unroll
-            for (int r = 0; r < R; ++r) {
-              v0[r] = a[r];
-              v1[r] = a[R + r];
-            }
-            sum = dpas<true, R>(sum, v0, lo);
-            sum = dpas<true, R>(sum, v1, hi);
             if constexpr (T == Type::FP8 && S == 1) {
+              // Accumulate each prefill dot in increasing K order. Reuse
+              // each expanded weight across the rows of this tile.
+#pragma unroll
+              for (int half = 0; half < 2; ++half) {
+                const auto b = sycl::bit_cast<Vec<U16, 16>>(half ? hi : lo);
+#pragma unroll
+                for (int r = 0; r < R; ++r) {
+                  const int offset = sycl::min(r, rows - first - 1) * stride;
+                  const auto a =
+                      reinterpret_cast<const Vec<U16, 16> *>(base + offset)[2 * block + half];
+#pragma unroll
+                  for (int j = 0; j < 16; ++j)
+                    sum[r] = sycl::fma(bf(a[j]), bf(b[j]), sum[r]);
+                }
+              }
               if (block + 1 == stop) {
                 total += sum;
                 sum = {};
                 stop += 6;
               }
+            } else {
+              const auto a = load_a<R>(base, rows - first, stride, 0, block, lane);
+              Vec<U16, R> v0, v1;
+#pragma unroll
+              for (int r = 0; r < R; ++r) {
+                v0[r] = a[r];
+                v1[r] = a[R + r];
+              }
+              sum = dpas<true, R>(sum, v0, lo);
+              sum = dpas<true, R>(sum, v1, hi);
             }
           }
           if constexpr (T == Type::FP8 && S == 1)
@@ -181,7 +197,7 @@ void fp8_linear(sycl::queue &q, const U16 *xq, const Weight &w, U16 *y, int m, i
   if (m == 1)
     matrix<Type::FP8, 1, 8>(q, xq, w, y, m, groups);
   else
-    matrix<Type::FP8, 8, 1>(q, xq, w, y, m, groups);
+    matrix<Type::FP8, 4, 1>(q, xq, w, y, m, groups);
 }
 void linear(sycl::queue &q, const U16 *x, const Weight &w, U16 *y, int m, int groups) {
   if (!m)

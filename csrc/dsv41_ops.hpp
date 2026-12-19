@@ -5,8 +5,10 @@ using U16 = uint16_t;
 struct Mix {
   const float *matrix, *base, *scale;
 };
+inline constexpr int ExpertRows = 4;
 struct Tile {
   int slot, first, count;
+  bool tail;
 };
 struct Route {
   int expert;

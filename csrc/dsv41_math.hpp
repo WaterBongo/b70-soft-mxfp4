@@ -23,30 +23,35 @@ inline float exp32(float x) {
   return (p * pow2(upper)) * pow2(k - upper);
 }
 
-// log1p(t) for nonnegative t <= exp(20). Keep the low part of 1+t
-// through range reduction, and sum 2*atanh((m-1)/(m+1)) on a short
-// interval. Avoid a device-library table and its program-scope globals.
+// Positive log1p for router softplus. Use the same degree-seven atanh
+// approximation as SLEEF 3.8 log1pf_u10, the FP32 vector function used
+// by the reference. The input is bounded by exp(20).
 inline float log1p_pos(float t) {
-  float u = 1.f + t;
-  float err = t >= 1.f ? (1.f - (u - t)) : (t - (u - 1.f));
-  // Change binade at 4/3 so 2/3 <= u*2^-k <= 4/3 and |z| <= 1/5.
-  int k = int((sycl::bit_cast<unsigned>(u) + 0x00555555u) >> 23) - 127;
-  float inv = sycl::bit_cast<float>(unsigned(127 - k) << 23);
-  float a = u * inv - 1.f;
-  float den = 2.f + a;
-  float z = a / den;
-  float corr = (sycl::fma(-z, den, a) - z * (a - (den - 2.f))) / den;
-  float v = z * z;
-  float h = 1.f / 13.f;
-  h = sycl::fma(h, v, 1.f / 11.f);
-  h = sycl::fma(h, v, 1.f / 9.f);
-  h = sycl::fma(h, v, 1.f / 7.f);
-  h = sycl::fma(h, v, 1.f / 5.f);
-  h = sycl::fma(h, v, 1.f / 3.f);
-  float high = float(k) * 0.693145751953125f;
-  float low = float(k) * 1.42860676533e-6f + err / u;
-  float s = high + 2.f * z;
-  low += (high - s) + 2.f * z;
-  return s + sycl::fma(2.f * z * v, h, low + 2.f * corr);
+  // Reduce 1+t to [3/4, 3/2). Form the offset from one without losing
+  // small t to the rounding of 1+t.
+  const float scaled = (1.f + t) * (4.f / 3.f);
+  const int k = int(sycl::bit_cast<unsigned>(scaled) >> 23) - 127;
+  const float scale = sycl::bit_cast<float>(unsigned(127 - k) << 23);
+  const float a = sycl::fma(t, scale, scale - 1.f);
+
+  // Carry the low part of z = a/(2+a) through the linear term.
+  const float den = 2.f + a;
+  const float inv = 1.f / den;
+  const float z = a * inv;
+  const float res = sycl::fma(-inv, (2.f - den) + a, sycl::fma(-inv, den, 1.f));
+  const float dz = sycl::fma(z, res, sycl::fma(a, inv, -z));
+  const float zz = z * z;
+  float h = sycl::fma(0x1.35feb8p-2f, zz, 0x1.993394p-2f);
+  h = sycl::fma(h, zz, 0x1.5555b4p-1f);
+  const float tail = (zz * z) * h;
+
+  // Add k*ln(2), 2*z and the odd polynomial with compensated FP32 sums.
+  const float high = float(k) * 0x1.62e43p-1f;
+  const float low = sycl::fma(float(k), -0x1.05c61p-29f,
+                              sycl::fma(float(k), 0x1.62e43p-1f, -high));
+  const float linear = high + 2.f * z;
+  const float result = linear + tail;
+  const float error = ((high - linear) + 2.f * z) + low + 2.f * dz;
+  return result + (error + ((linear - result) + tail));
 }
 } // namespace dsv

@@ -23,6 +23,54 @@ template <int R> inline Vec<float, R> dot32(Words raw, Vec<U16, R> a, Vec<U16, R
   }
   return z;
 }
+
+// Ordered FP32 prefill. Keep the scale inside the dot and round the running
+// sum once per K element. Load a weight stripe once for up to four rows.
+// Short trailing rows use four independent chains and a pairwise reduction.
+template <bool Tail, int R>
+inline Vec<float, R> ordered_dot(const U16 *x, const int *rows, const Words *stripe,
+                                 const uint8_t *scales, int blocks) {
+  static_assert(!Tail || R == 1);
+  Vec<float, R> total{};
+  Vec<float, R> sum[Tail ? 4 : 1] = {};
+  int stop = blocks == 8 ? 4 : 6;
+  const auto weights = stream_weights(stripe);
+  const Vec<U16, 8> *input[R];
+#pragma unroll
+  for (int r = 0; r < R; ++r)
+    input[r] = reinterpret_cast<const Vec<U16, 8> *>(
+        x + uint16_t(rows[r]) * uint16_t(blocks * 32));
+  for (int b = 0; b < blocks; ++b) {
+    const Words word = weights[b * 16];
+    const float scale = e8m0(scales[b]);
+#pragma unroll 1
+    for (int j = 0; j < 4; ++j) {
+      Pairs pairs;
+      unpack<true>(pairs, 0, interleave(word[j]), 0x3f003f00u);
+#pragma unroll
+      for (int r = 0; r < R; ++r) {
+        const auto v = input[r][4 * b + j];
+#pragma unroll
+        for (int k = 0; k < 8; ++k) {
+          const float w = value(U16(pairs[k >> 1] >> (16 * (k & 1)))) * scale;
+          int i = Tail ? (k & 3) : 0;
+          sum[i][r] = sycl::fma(value(v[k]), w, sum[i][r]);
+        }
+      }
+    }
+    if constexpr (!Tail) {
+      if (b + 1 == stop) {
+        total += sum[0];
+        sum[0] = {};
+        stop += (blocks - stop == 8 ? 4 : 6);
+      }
+    }
+  }
+  if constexpr (Tail)
+    return (sum[0] + sum[2]) + (sum[1] + sum[3]);
+  return total + sum[0];
+}
+
 template <bool Gate, int R, int S> class DsvExpert;
 template <bool Gate, int R, int S>
 void dispatch(sycl::queue &q, const U16 *x, const uint8_t *bank, const Route *routes,
@@ -49,38 +97,30 @@ void dispatch(sycl::queue &q, const U16 *x, const uint8_t *bank, const Route *ro
             int pos = t.first + (r < t.count ? r : 0);
             row[r] = Gate ? ids[pos] / 6 : pos;
           }
-          Vec<float, R> panel[P] = {};
-          int stop = blocks == 8 ? 4 : 6;
-          for (int b = part; b < blocks; b += S) {
-            Vec<U16, R> a0, a1;
-#pragma unroll
-            for (int r = 0; r < R; ++r) {
-              int off = row[r] * k + b * 32 + l;
-              a0[r] = x[off];
-              a1[r] = x[off + 16];
-            }
-#pragma unroll
+          if constexpr (S == 1) {
+#pragma unroll 1
             for (int p = 0; p < P; ++p) {
-              int index = (Gate ? 2 * p : 1) * plane + col * blocks + b;
-              int offset = (Gate ? 2 * p : 1) * plane + (col - l) * blocks + b * 16 + l;
-              auto z = dot32<R>(w[offset], a0, a1);
-              if constexpr (S == 1)
-                panel[p] += z * e8m0(scale[index]);
+              const int base = (Gate ? 2 * p : 1) * plane;
+              const auto stripe = reinterpret_cast<const Words *>(ptr) + base +
+                                  (col - l) * blocks + l;
+              const auto sc = scale + base + col * blocks;
+              if (t.tail)
+                acc[p][0] = ordered_dot<true, 1>(x, row, stripe, sc, blocks)[0];
               else
-                acc[p] += z * e8m0(scale[index]);
+                acc[p] = ordered_dot<false, R>(x, row, stripe, sc, blocks);
             }
-            if constexpr (S == 1) {
-              if (b + 1 == stop || b + 1 == blocks) {
+          } else {
+            static_assert(R == 1);
+            for (int b = part; b < blocks; b += S) {
+              int off = row[0] * k + b * 32 + l;
+              Vec<U16, 1> a0{x[off]}, a1{x[off + 16]};
 #pragma unroll
-                for (int p = 0; p < P; ++p) {
-                  acc[p] += panel[p];
-                  panel[p] = {};
-                }
-                stop += (blocks - stop == 8 ? 4 : 6);
+              for (int p = 0; p < P; ++p) {
+                int index = (Gate ? 2 * p : 1) * plane + col * blocks + b;
+                int offset = (Gate ? 2 * p : 1) * plane + (col - l) * blocks + b * 16 + l;
+                acc[p] += dot32<R>(w[offset], a0, a1) * e8m0(scale[index]);
               }
             }
-          }
-          if constexpr (S > 1) {
 #pragma unroll
             for (int p = 0; p < P; ++p)
               tmp[p * W + part * 16 + l] = acc[p][0];
@@ -121,12 +161,12 @@ void routed(sycl::queue &q, const U16 *x, const uint8_t *bank, const Route *rout
   if (decode)
     dispatch<true, 1, 8>(q, x, bank, routes, tiles, ids, gate, nt, h, inter);
   else
-    dispatch<true, 8, 1>(q, x, bank, routes, tiles, ids, gate, nt, h, inter);
+    dispatch<true, ExpertRows, 1>(q, x, bank, routes, tiles, ids, gate, nt, h, inter);
   a8(q, gate, gate, pairs * inter);
   if (decode)
     dispatch<false, 1, 4>(q, gate, bank, routes, tiles, ids, down, nt, h, inter);
   else
-    dispatch<false, 8, 1>(q, gate, bank, routes, tiles, ids, down, nt, h, inter);
+    dispatch<false, ExpertRows, 1>(q, gate, bank, routes, tiles, ids, down, nt, h, inter);
 }
 void combine(sycl::queue &q, const U16 *down, const U16 *shared, const Route *routes, U16 *out,
              int rows, int h) {

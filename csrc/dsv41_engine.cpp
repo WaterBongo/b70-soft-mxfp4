@@ -207,14 +207,18 @@ class Decoder {
     auto &[tasks, ids] = work[wave];
     tasks.clear();
     ids.clear();
-    int tile = decode ? 1 : 8;
     for (auto [e, slot] : entries) {
       auto &input = buckets[e];
       int begin = ids.size();
       ids.insert(ids.end(), input.begin(), input.end());
       int count = int(input.size());
-      for (int j = 0; j < count; j += tile)
-        tasks.push_back({slot, begin + j, std::min(tile, count - j)});
+      // Use the full expert batch to choose the reduction layout, independent
+      // of the cache tier. Small GEMMs have a four-way interleaved tail.
+      const int panel = decode ? 0 : (count < 12 ? count / ExpertRows * ExpertRows : count);
+      for (int j = 0; j < panel; j += ExpertRows)
+        tasks.push_back({slot, begin + j, std::min(ExpertRows, panel - j), false});
+      for (int j = panel; j < count; ++j)
+        tasks.push_back({slot, begin + j, 1, !decode});
     }
     q.memcpy(tiles, tasks.data(), tasks.size() * sizeof(Tile));
     q.memcpy(assign, ids.data(), ids.size() * sizeof(int));
