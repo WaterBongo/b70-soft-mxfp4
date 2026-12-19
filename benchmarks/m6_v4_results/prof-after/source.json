@@ -1,0 +1,21 @@
+{
+  "csrc/dsv41_attn.cpp": "58053e6cbc8888232decc1115689fb7d8f8abe40c89fa1aa2109cceabaf9d6f6",
+  "csrc/dsv41_store.cpp": "53d9d2532afb4ab9996695b5274260eb6b315c64e1fb47e6aee924b9e1545c93",
+  "csrc/dsv41_engine.cpp": "49894d7f8b036134c521b501bb8daa3e7cf106592f5636fc22ed87814a513a71",
+  "csrc/dsv41_cpu.hpp": "e89db3f5bafd2f9a026e0736bbf29b6b2c28a8ed586bb1b6b1aae6c62c10070c",
+  "csrc/dsv41_math.hpp": "9dd4a6d4ff347b160c0346bc2fe62edccdca18295314f29403d5858f7374c13b",
+  "csrc/dsv41_blocks.cpp": "75b8ea72f4350acbdb44555166a17515d669f5c1915f1e4c9cb443346322c075",
+  "csrc/dsv41_cpu.cc": "ea03bc5edb21961a64b96540595b69b70bbe83a87e81aee27eb0154992ce432f",
+  "csrc/dsv41_reduce.hpp": "9892cfb2ff5ddc0b1ab93db8d45c42197bee5285d9cec58375e86df5a1619956",
+  "csrc/dsv41_common.hpp": "627d9e12cade49c904c19f1e834b0150b062d180c4f00bb1bf7f6d9218597a7e",
+  "csrc/dsv41_attn.hpp": "d0ed2c94c5c5f57a054f79a4c51756e6852b14dfe67d0d113064fde457b37afb",
+  "csrc/dsv41_direct.hpp": "9a140deaf376b38bf8cd981d1f7314ee8667820934594989ab848b6543c268f2",
+  "csrc/dsv41_moe.cpp": "ef445649cd8db75fe686f3910b28f8188f198c2527a33944220a3060f169baf0",
+  "csrc/dsv41_linear.cpp": "c7e2e843f0236898014e828536bf10e535de69804b6fcf670ce20c3e5b32bc4d",
+  "csrc/dsv41_ops.hpp": "bbb8ab75cd4d8de8852364245a39fe57cc3ea417613843c790b188e96f19de73",
+  "csrc/dsv41_store.hpp": "9ee3c2fbf9266f937f34682245a897126e62f09ce371334a9d31bbb8b3bfce20",
+  "csrc/dpas.hpp": "d999238bcd3e77ee7323e12737e7f00ff8eafabb4d523ab37757d52b34706270",
+  "mxfp4_infer/dsv41/__init__.py": "390e7dcad88c05afab8f4b9c89072a4a03a2e2d42c06831c85fa1a969e4c2c38",
+  "mxfp4_infer/dsv41/storage.py": "04d6156221d14c1bd3a0e90ee6bc29420f637545f4d672a0c93efbf24eabaf90",
+  "mxfp4_infer/__init__.py": "268c66ca9a29501fa8aa1a5fe5c5748b15a8522fee84be0838df1016d429c7b2"
+}

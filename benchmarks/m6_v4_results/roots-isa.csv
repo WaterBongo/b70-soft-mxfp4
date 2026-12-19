@@ -1,0 +1,3 @@
+kernel,grf,simd,loops,flag_moves,file,sha256,scope,start,end,length,dpas,mad_fp,asr32,stream,mul_acc,macl,goto,jmpi,sync
+_ZTS11M6RootProbeILb0EE,128,16,0,0,OCL_asm8368226c33638f59_simd16_entry_0001.asm,718905c51c96699c9bcaf22a1ac3f0e9ec5c2fb0baa8f2f30f1f1368cc1bec4b,entry,0,51,51,0,0,0,0,0,0,2,0,1
+_ZTS11M6RootProbeILb1EE,128,16,0,0,OCL_asm8368226c33638f59_simd16_entry_0002.asm,63ed085bec0709c6fdb451549bed23eb7c8798499d24a55984c3e4d8d66bc587,entry,0,125,125,0,5,0,0,0,0,7,0,0

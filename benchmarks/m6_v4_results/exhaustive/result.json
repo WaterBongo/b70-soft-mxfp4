@@ -1,0 +1,22 @@
+{
+  "device": "Intel(R) Arc(TM) Pro B70 Graphics",
+  "values": 2139095039,
+  "mismatches": 0,
+  "hashes": {
+    "M6_V4_VERIFIER.sha256": "08f013352ffffe6fbc03765cf37b0711f26c278b7a8f00608ca646ddb7f912ec",
+    "dsv41_reduce.hpp": "9892cfb2ff5ddc0b1ab93db8d45c42197bee5285d9cec58375e86df5a1619956",
+    "binaries.digest": "a6fe9ccee66a16b6c6e626cf85bcf9cfdd63275d93a3b0653e407791b63fdc48"
+  },
+  "oracle_sha256": "7accfaa958f749654dbe4bf8487f426798407c5f4a24a6220f2aacaeed57fbb6",
+  "gt_idle": 1,
+  "trace": {
+    "grf": {
+      "_ZTS11M6RootProbeILb0EE": 128,
+      "_ZTS11M6RootProbeILb1EE": 128
+    },
+    "launches": 256,
+    "spill": 0,
+    "sha256": "aeafa1344492a0056cb7ddd75417187350bcaba7507b702ad0b929ee108e845d"
+  },
+  "passed": true
+}

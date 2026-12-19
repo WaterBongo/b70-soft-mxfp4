@@ -1,0 +1,5 @@
+mini 23 locked launches 26063
+P128 -1.1174400036206389e-06 4 windows -9.722244287413417e-06
+replay [{'residual': 0, 'pre': 0, 'route_slots': 0}, {'residual': 0, 'pre': 0, 'route_slots': 0}, {'residual': 0, 'pre': 0, 'route_slots': 0}, {'residual': 0, 'pre': 0, 'route_slots': 0}]
+profile verified
+Verified 18 free-running trials, 12 fresh processes and 6 warm turns
