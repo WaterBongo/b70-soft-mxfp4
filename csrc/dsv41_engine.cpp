@@ -13,6 +13,8 @@
 #include <map>
 #include <vector>
 #include <memory>
+#include <sycl/ext/oneapi/backend/level_zero.hpp>
+#include <level_zero/ze_api.h>
 namespace py = pybind11;
 namespace dsv {
 using std::string;
@@ -313,10 +315,38 @@ public:
     routes = arena.alloc<Route>(6 * m);
     assign = arena.alloc<int>(6 * m);
     tiles = arena.alloc<Tile>(6 * m);
-    gpu_ids = arena.alloc<int>(m);
+    gpu_ids = arena.alloc<int>(std::max(m, (vocab + 1023) / 1024));
     choices.resize(m * 6);
     cpu_x.resize(h);
     cpu_y.resize(6 * h);
+    if (h > 256) {
+      // Leave headroom for runtime pools, context and desktop residency.
+      auto device = q.get_device();
+      size_t total = device.get_info<sycl::info::device::global_mem_size>();
+      auto native = sycl::get_native<sycl::backend::ext_oneapi_level_zero>(device);
+      uint32_t count = 0;
+      if (zeDeviceGetMemoryProperties(native, &count, nullptr) == ZE_RESULT_SUCCESS && count) {
+        vector<ze_device_memory_properties_t> props(count);
+        for (auto &p : props)
+          p.stype = ZE_STRUCTURE_TYPE_DEVICE_MEMORY_PROPERTIES;
+        if (zeDeviceGetMemoryProperties(native, &count, props.data()) == ZE_RESULT_SUCCESS) {
+          size_t local = 0;
+          for (auto &p : props)
+            local += p.totalSize;
+          if (local)
+            total = local;
+        }
+      }
+      constexpr size_t GiB = size_t(1) << 30;
+      size_t cap_bytes = std::min(59 * GiB / 2, total - std::min(total, GiB));
+      size_t reserved = arena.total + attn->bytes() + GiB + GiB / 16;
+      size_t bytes = size_t(51) * h * inter / 32;
+      int slots = int((cap_bytes - std::min(cap_bytes, reserved)) / bytes);
+      if (vs == 0)
+        vs = slots;
+      if (vs < 384 || vs > slots)
+        throw std::runtime_error("insufficient VRAM for requested expert residency");
+    }
     bank = std::make_unique<Store>(files, ex, eg, h, inter, 384, vs, hs, q);
     if (arena.total + attn->bytes() + bank->stats()[8] > 31675383808ULL)
       throw std::runtime_error("29.5 GiB device budget exceeded");
@@ -330,9 +360,9 @@ public:
     v.push_back(attn->bytes());
     return v;
   }
-  py::dict run(const vector<int> &ids, int start, bool detail) {
+  py::dict run(const vector<int> &ids, int start, bool detail, bool greedy) {
     int m = ids.size();
-    if (start < 0 || (start && start != int(tokens.size())) || m < 1 || m > max_rows ||
+    if ((greedy && detail) || start < 0 || (start && start != int(tokens.size())) || m < 1 || m > max_rows ||
         start > cap - m || (detail && m > 128) || *std::min_element(ids.begin(), ids.end()) < 0 ||
         *std::max_element(ids.begin(), ids.end()) >= vocab)
       throw std::invalid_argument("bad sequence position, length or token id");
@@ -372,7 +402,16 @@ public:
     collapse(q, x + (m - n) * 4 * h, pre + (m - n) * 4, reduced, n, h);
     rms(q, reduced, bf("norm.weight"), reduced, n, h);
     head(q, reduced, weight("head"), logits, n);
-    result["logits"] = capture(logits, {n, vocab});
+    if (greedy) {
+      greedy_token(q, logits, vocab, gpu_ids);
+      int token;
+      q.memcpy(&token, gpu_ids, sizeof(token)).wait_and_throw();
+      if (token < 0 || token >= vocab)
+        throw std::runtime_error("invalid greedy selection");
+      result["token"] = token;
+    } else {
+      result["logits"] = capture(logits, {n, vocab});
+    }
     if (detail) {
       result["inputs"] = inputs;
       result["layers"] = outputs;

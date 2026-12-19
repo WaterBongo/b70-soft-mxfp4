@@ -126,6 +126,38 @@ def _inventory(root, c):
     return dense
 
 
+def _host_slots(h, inter, requested, *, meminfo="/proc/meminfo", cgroup="/sys/fs/cgroup"):
+    """Size the direct I/O bank from available memory, including cgroup v2."""
+    values = {}
+    for line in Path(meminfo).read_text().splitlines():
+        name, _, fields = line.partition(":")
+        if name in ("MemAvailable", "MemTotal"):
+            values[name] = int(fields.split()[0]) * 1024
+    total, available = values["MemTotal"], values["MemAvailable"]
+    root = Path(cgroup)
+    for node in (root, *[root / line[3:].lstrip("/") for line in
+                         Path("/proc/self/cgroup").read_text().splitlines()
+                         if line.startswith("0::/")]):
+        try:
+            limit = (node / "memory.max").read_text().strip()
+            if limit != "max":
+                left = int(limit) - int((node / "memory.current").read_text())
+                total, available = min(total, int(limit)), min(available, left)
+        except FileNotFoundError:
+            continue
+    # Two aligned O_DIRECT regions allow a leading partial page each.
+    def region(n):
+        return ((n + 8190) // 4096) * 4096
+
+    stride = region(3 * h * inter // 2) + region(3 * h * inter // 32)
+    budget = min(total * 85 // 100, available - (8 << 30), 104 << 30)
+    slots = min(budget // stride, 384 * 40)
+    count = slots if requested is None else requested
+    if not 384 <= count <= slots:
+        raise ValueError("insufficient available RAM for requested expert residency")
+    return count
+
+
 class Engine:
     """Start a new sequence at position 0. Later chunks must be consecutive."""
 
@@ -136,8 +168,8 @@ class Engine:
         max_prefill=2048,
         capacity=4096,
         cpu_cold=False,
-        vslots=1088,
-        hslots=5700,
+        vslots=None,
+        hslots=None,
     ):
         from ._engine import Decoder
 
@@ -190,8 +222,11 @@ class Engine:
             raise ValueError("unsupported V4.1 configuration")
         if dims[2] == 5:
             vslots = hslots = 5 * 384
-        elif force in (0, 1) or vslots > 1088 or hslots > 5900:
-            raise ValueError("requested residency exceeds the B70 budget")
+        else:
+            if force in (0, 1) or (vslots is not None and not 384 <= vslots <= 384 * 40):
+                raise ValueError("invalid VRAM residency")
+            vslots = 0 if vslots is None else vslots
+            hslots = _host_slots(dims[0], dims[1], hslots)
         metadata = {
             k.split(".")[-1]: t.reshape(-1).long().tolist()
             for k, t in load_file(root / "engram_meta.safetensors").items()
@@ -227,8 +262,10 @@ class Engine:
     def stats(self):
         return self._decoder.stats()
 
-    def run(self, ids, start=0, detail=False):
-        result = self._decoder.run(list(ids), start, detail)
+    def run(self, ids, start=0, detail=False, *, greedy=False):
+        result = self._decoder.run(list(ids), start, detail, greedy)
+        if greedy:
+            return result
         result["logits"] = torch.from_numpy(result["logits"])
         if detail:
 

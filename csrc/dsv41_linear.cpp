@@ -201,6 +201,39 @@ void head(sycl::queue &q, const U16 *x, const Weight &w, float *y, int rows) {
   else
     matrix<Type::Logit, 8, 1>(q, x, w, y, rows, 1);
 }
+// Each group returns the first index attaining its maximum. A second
+// reduction compares those candidates directly in the original logits.
+// The caller reuses the token input buffer once embedding is complete.
+template <bool Final> class DsvTop1;
+template <bool Final>
+void top1(sycl::queue &q, const float *logits, int count, int *work, int groups) {
+  constexpr int width = 256;
+  q.parallel_for<DsvTop1<Final>>(
+      sycl::nd_range<1>(groups * width, width), SmallGRF{[=](sycl::nd_item<1> it) {
+        int id = 0x7fffffff;
+        float best = -__builtin_inff();
+        for (int t = it.get_global_linear_id(); t < count; t += groups * width) {
+          int i = Final ? work[t] : t;
+          float v = logits[i];
+          if (sycl::isnan(v)) v = __builtin_inff();
+          if (v > best || (v == best && i < id)) {
+            best = v;
+            id = i;
+          }
+        }
+        auto group = it.get_group();
+        float peak = sycl::reduce_over_group(group, best, sycl::maximum<float>());
+        int winner = sycl::reduce_over_group(group, best == peak ? id : 0x7fffffff,
+                                             sycl::minimum<int>());
+        if (it.get_local_linear_id() == 0)
+          work[it.get_group_linear_id()] = winner;
+      }});
+}
+void greedy_token(sycl::queue &q, const float *logits, int vocab, int *work) {
+  int groups = (vocab + 1023) / 1024;
+  top1<false>(q, logits, vocab, work, groups);
+  top1<true>(q, logits, groups, work, 1);
+}
 // A one-ulp shift at the router can move a SwiGLU input across two
 // quantization boundaries. Use ordered FP32 products for prefill, sharing
 // the packed sixteen-channel panel across four rows.

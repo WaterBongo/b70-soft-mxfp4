@@ -15,6 +15,7 @@ struct Route {
 void a8(sycl::queue &, const U16 *, U16 *, int count);
 void pack(sycl::queue &, const void *, void *, int n, int k, bool fp8);
 void head(sycl::queue &, const U16 *, const Weight &, float *, int rows);
+void greedy_token(sycl::queue &, const float *, int, int *);
 void project_gate(sycl::queue &, const U16 *, const Weight &, float *, int rows);
 void hc(sycl::queue &, const U16 *, const Mix &, float *, float *, int rows, int h);
 void collapse(sycl::queue &, const U16 *, const float *, U16 *, int rows, int h);
