@@ -3,10 +3,27 @@
 
 namespace dsv {
 
-// CPU torch.rsqrt computes two separately rounded operations. Compile
-// this translation unit with -fno-fast-math -ffp-contract=off and
-// -foffload-fp32-prec-div -foffload-fp32-prec-sqrt.
-inline float inv_sqrt(float x) { return 1.f / sycl::sqrt(x); }
+// Single-rounded reciprocal root. Requires precise FP32 division and sqrt,
+// contraction off except at the explicit FMAs (see scripts/build_m6.sh).
+inline float inv_sqrt(float x) {
+  const auto bits = sycl::bit_cast<unsigned>(x);
+  if (!bits || bits >= 0x7f800000u)
+    return 1.f / sycl::sqrt(x); // signed zeros, negatives, infinities and NaNs
+
+  // Normalize subnormals by 2^126 without relying on gradual underflow.
+  const bool tiny = bits < 0x00800000u;
+  if (tiny)
+    x = sycl::bit_cast<float>(bits | 0x3f800000u) - 1.f;
+
+  const float y = 1.f / sycl::sqrt(x);
+  const float p = x * y;
+  const float e = sycl::fma(-x, y, p);
+  // p - e = x*y exactly. Recover d = 1 - x*y*y without cancellation,
+  // then include the quadratic term of (1-d)^(-1/2) before rounding.
+  const float d = sycl::fma(e, y, sycl::fma(-p, y, 1.f));
+  const float z = sycl::fma(0.5f * y, sycl::fma(0.75f * d, d, d), y);
+  return tiny ? 0x1p63f * z : z;
+}
 
 // One SIMD16 subgroup per contiguous FP32 row. The reference CPU build
 // accumulates four 8-wide vectors, cascading every 16 iterations. In the
