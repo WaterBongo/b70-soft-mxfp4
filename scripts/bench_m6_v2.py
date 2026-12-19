@@ -129,6 +129,8 @@ def generate(engine, ids, readback, history):
     return {
         "p": len(ids),
         "ttft_s": ttft,
+        # First 32 steps align with the untimed hardware profile.
+        "tg32": 32e9 / (ticks[32] - ticks[0]),
         "tg64": 64e9 / (ticks[64] - ticks[0]),
         "tg128": 128e9 / (ticks[-1] - ticks[0]),
         "ids": generated,
@@ -250,6 +252,7 @@ def summarize(a, archived):
                     row_files = row_files[:1]
                 rows = [json.loads(path.read_bytes()) for path in row_files]
                 values = {k: statistics.median(r[k] for r in rows) for k in METRICS}
+                values["tg32"] = statistics.median(r["tg32"] for r in rows)
                 entry = {
                     "p": p,
                     "mode": mode,
