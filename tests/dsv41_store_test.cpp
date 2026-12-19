@@ -99,7 +99,20 @@ int main(int argc, char **argv) try {
         check(pread(fds[meta[0]], ref.data() + w, a, meta[2]) == ssize_t(a));
         if (t.slot >= 0) {
           q.memcpy(copy.data(), s.device() + t.slot * stride, stride).wait_and_throw();
-          check(ref == copy);
+          // Map each logical 32-value weight group back to its slot in
+          // the interleaved SIMD16 device tile and compare every byte.
+          size_t plane = w / 3;
+          for (int p = 0; p < 3; ++p) {
+            size_t columns = p == 1 ? h : i;
+            size_t blocks = plane / (columns * 16);
+            for (size_t c = 0; c < columns; ++c)
+              for (size_t k = 0; k < blocks; ++k) {
+                size_t packed = (c / 16 * blocks + k) * 16 + c % 16;
+                check(!std::memcmp(ref.data() + p * plane + (c * blocks + k) * 16,
+                                   copy.data() + p * plane + packed * 16, 16));
+              }
+          }
+          check(!std::memcmp(ref.data() + w, copy.data() + w, a));
         } else {
           check(cpu);
           auto x = s.host(l, t.expert);

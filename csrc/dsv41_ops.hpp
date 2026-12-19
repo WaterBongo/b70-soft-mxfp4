@@ -20,7 +20,7 @@ void project_gate(sycl::queue &, const U16 *, const Weight &, float *, int rows)
 void hc(sycl::queue &, const U16 *, const Mix &, float *, float *, int rows, int h);
 void collapse(sycl::queue &, const U16 *, const float *, U16 *, int rows, int h);
 void residual(sycl::queue &, const U16 *, const U16 *, const float *, U16 *, int rows, int h);
-void embed(sycl::queue &, const int *, const U16 *, U16 *, float *, int rows, int h);
+void embed(sycl::queue &, const U16 *, U16 *, float *, int rows, int h);
 void eg_unpack(sycl::queue &, const uint8_t *, const uint8_t *, U16 *, int count);
 void eg_gate(sycl::queue &, U16 *, const U16 *, const U16 *, const U16 *, int rows, int h);
 void route(sycl::queue &, const float *, const float *, Route *, int rows);

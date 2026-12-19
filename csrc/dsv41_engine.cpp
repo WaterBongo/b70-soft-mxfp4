@@ -72,6 +72,9 @@ class Decoder {
   vector<Route> choices;
   vector<uint8_t> raw, scales;
   vector<U16> cpu_x, cpu_y;
+  // Embeddings are only gathered once per token. Keep the table on
+  // the host and spend the recovered device memory on hot experts.
+  vector<U16> embedding, gathered;
   std::array<Schedule, 3> work;
   std::array<vector<int>, 384> buckets;
   const U16 *bf(const string &name) const { return static_cast<const U16 *>(params.at(name).data); }
@@ -95,6 +98,12 @@ class Decoder {
       auto &[dtype, n, k, path, start, len] = desc;
       auto &file = files.try_emplace(path, path, std::ios::binary).first->second;
       file.seekg(start);
+      if (key == "embed.weight") {
+        embedding.resize(len / sizeof(U16));
+        if (!file.read(reinterpret_cast<char *>(embedding.data()), len))
+          throw std::runtime_error("short read " + key);
+        continue;
+      }
       auto dst = arena.alloc<uint8_t>(len);
       bool fp8 = dtype == "F8_E4M3";
       bool panel = fp8 || key == "head.weight" || key.ends_with("ffn.gate.weight");
@@ -226,11 +235,11 @@ class Decoder {
       buckets[e].push_back(j);
     }
     auto plan = bank->begin(i, unique, force, cpu);
-    linear(q, reduced, l.w1, sg, rows);
-    linear(q, reduced, l.w3, su, rows);
+    a8(q, reduced, xq, rows * h);
+    fp8_linear(q, xq, l.w1, sg, rows);
+    fp8_linear(q, xq, l.w3, su, rows);
     shared_silu(q, sg, su, rows * inter);
     linear(q, sg, l.w2, shared, rows);
-    a8(q, reduced, xq, rows * h);
     launch(0, plan.hot, decode);
     bank->ready_warm();
     launch(1, plan.warm, decode);
@@ -315,7 +324,8 @@ public:
     routes = arena.alloc<Route>(6 * m);
     assign = arena.alloc<int>(6 * m);
     tiles = arena.alloc<Tile>(6 * m);
-    gpu_ids = arena.alloc<int>(std::max(m, (vocab + 1023) / 1024));
+    gpu_ids = arena.alloc<int>((vocab + 1023) / 1024);
+    gathered.resize(size_t(m) * h);
     choices.resize(m * 6);
     cpu_x.resize(h);
     cpu_y.resize(6 * h);
@@ -338,8 +348,8 @@ public:
         }
       }
       constexpr size_t GiB = size_t(1) << 30;
-      size_t cap_bytes = std::min(59 * GiB / 2, total - std::min(total, GiB));
-      size_t reserved = arena.total + attn->bytes() + GiB + GiB / 16;
+      size_t cap_bytes = std::min(59 * GiB / 2, total - std::min(total, GiB / 4));
+      size_t reserved = arena.total + attn->bytes() + 3 * GiB / 8;
       size_t bytes = size_t(51) * h * inter / 32;
       int slots = int((cap_bytes - std::min(cap_bytes, reserved)) / bytes);
       if (vs == 0)
@@ -369,8 +379,10 @@ public:
     if (!start)
       tokens.clear();
     tokens.insert(tokens.end(), ids.begin(), ids.end());
-    q.memcpy(gpu_ids, ids.data(), m * sizeof(int));
-    embed(q, gpu_ids, bf("embed.weight"), x, pre, m, h);
+    for (int i = 0; i < m; ++i)
+      std::copy_n(embedding.data() + size_t(ids[i]) * h, h, gathered.data() + size_t(i) * h);
+    q.memcpy(reduced, gathered.data(), size_t(m) * h * sizeof(U16));
+    embed(q, reduced, x, pre, m, h);
     py::dict result;
     py::list inputs, outputs, projections, indices;
     for (int i = 0; i < int(layers.size()); ++i) {

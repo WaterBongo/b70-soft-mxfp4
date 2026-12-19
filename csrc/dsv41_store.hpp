@@ -30,7 +30,9 @@ public:
   Store(const Store &) = delete;
   Store &operator=(const Store &) = delete;
 
-  // Each slot holds contiguous raw bytes (w1,w2,w3,s1,s2,s3), stride 3*H*I*17/32.
+  // Slot order is w1,w2,w3,s1,s2,s3 with stride 3*H*I*17/32.
+  // The device stripes each plane as [N/16,K/32,16,16 bytes].
+  // Scales, host storage, and the checkpoint retain their original layout.
   uint8_t *device() const;
   // Request distinct ids from one layer. The caller has consumed router output on
   // the CPU, so all previous expert compute is complete. Hot slots are ready now.

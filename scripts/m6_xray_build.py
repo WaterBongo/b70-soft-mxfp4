@@ -28,7 +28,7 @@ def instrument(filename, source):
     if filename == "engine":
         wrap(r"q\.memcpy\(choices\.data\(\),[^;]+;", "router_readback")
         wrap(
-            r"linear\(q, reduced, l\.w1,[^;]+;[^{}]*?linear\(q, sg, l\.w2,[^;]+;",
+            r"(?:a8\(q, reduced, xq, rows \* h\);\s*fp8_linear\(q, xq,|linear\(q, reduced,) l\.w1,[^;]+;[^{}]*?linear\(q, sg, l\.w2,[^;]+;",
             "shared_moe",
             " + ".join(weight("l.w" + i) for i in "123"),
         )
@@ -50,7 +50,11 @@ def instrument(filename, source):
         )
     elif filename == "attn":
         for op in ("wq_a", "wq_b", "wkv", "wo_a", "wo_b"):
-            wrap(r"linear\(q, [^,]+, w\." + op + ", [^;]+;", op, weight("w." + op))
+            wrap(
+                r"(?:fp8_)?linear\(q, [^,]+, w\." + op + ", [^;]+;",
+                op,
+                weight("w." + op),
+            )
     elif filename == "store":
         wrap(r"(?<!\.)ring\.read\(batch\);", "expert_read", "batch.size()")
         wrap(r"p\.ring\.read\(batch\);", "engram_read", "batch.size()")

@@ -17,6 +17,55 @@ inline float sum4(sycl::sub_group sg, float v, int delta) {
          sycl::select_from_group(sg, v, base + 2 * delta) +
          sycl::select_from_group(sg, v, base + 3 * delta);
 }
+class DsvRmsDecode;
+class DsvMixDecode;
+
+// Partition the existing CPU order into independent 512-value partials.
+// Each subgroup contributes two consecutive SIMD16 vectors. SG0 merges
+// them in the original 8192-element cascade before the horizontal sum.
+inline void decode_inverse(sycl::nd_item<1> it, const U16 *x, int n,
+                           const sycl::local_accessor<float> &scratch) {
+  auto sg = it.get_sub_group();
+  int lane = sg.get_local_linear_id(), group = sg.get_group_linear_id();
+  int blocks = (n + 511) / 512;
+  for (int block = group; block < blocks; block += sg.get_group_linear_range()) {
+    float a = 0.f, c = 0.f;
+    int base = block * 512 + lane;
+#pragma unroll
+    for (int k = 0; k < 512; k += 32) {
+      if (base + k < n) {
+        float u = f(x[base + k]), v = f(x[base + k + 16]);
+        a += u * u;
+        c += v * v;
+      }
+    }
+    scratch[block * 32 + lane] = a;
+    scratch[block * 32 + lane + 16] = c;
+  }
+  sycl::group_barrier(it.get_group());
+  if (!group) {
+    float u = 0.f, v = 0.f;
+    for (int start = 0; start < blocks; start += 16) {
+      float a = 0.f, c = 0.f;
+#pragma unroll 4
+      for (int k = start; k < sycl::min(start + 16, blocks); ++k) {
+        a += scratch[k * 32 + lane];
+        c += scratch[k * 32 + lane + 16];
+      }
+      u += a;
+      v += c;
+    }
+    float part = u + sycl::permute_group_by_xor(sg, u, 8);
+    part += v;
+    part += sycl::permute_group_by_xor(sg, v, 8);
+    float sum = 0.f;
+#pragma unroll
+    for (int i = 0; i < 8; ++i)
+      sum += sycl::group_broadcast(sg, part, i);
+    if (!lane)
+      scratch[blocks * 32] = inv_sqrt(sum / float(n) + 1.e-20f);
+  }
+}
 class DsvRms;
 class DsvMix;
 class DsvSink;
@@ -31,6 +80,21 @@ class DsvSilu;
 void rms(sycl::queue &q, const U16 *x, const U16 *w, U16 *out, int rows, int h) {
   if (!rows)
     return;
+  if (rows == 1) {
+    q.submit([&](sycl::handler &handler) {
+      sycl::local_accessor<float> scratch(((h + 511) / 512) * 32 + 1, handler);
+      handler.parallel_for<DsvRmsDecode>(sycl::nd_range<1>(256, 256),
+          SmallGRF{[=](sycl::nd_item<1> it) {
+            decode_inverse(it, x, h, scratch);
+            sycl::group_barrier(it.get_group());
+            float inv = scratch[((h + 511) / 512) * 32];
+#pragma unroll 4
+            for (int i = it.get_local_linear_id(); i < h; i += 256)
+              out[i] = b(f(x[i]) * inv * f(w[i]));
+          }});
+    });
+    return;
+  }
   q.parallel_for<DsvRms>(sycl::nd_range<1>(size_t(rows) * 16, 16),
                          SmallGRF{[=](sycl::nd_item<1> it) {
                            int t = it.get_group_linear_id(), l = it.get_local_linear_id();
@@ -43,56 +107,107 @@ void rms(sycl::queue &q, const U16 *x, const U16 *w, U16 *out, int rows, int h) 
 
 void hc(sycl::queue &q, const U16 *x, const Mix &m, float *mix, float *next, int rows, int h) {
   auto fn = m.matrix, scale = m.scale, base = m.base;
-  // Keep the GEMM reduction tree independent of sequence length. The CPU
-  // SGEMM packs in 192-channel panels. A workgroup owns a single output.
-  q.submit([&](sycl::handler &handler) {
-    sycl::local_accessor<float> part(128, handler);
-    handler.parallel_for<DsvMix>(sycl::nd_range<1>(size_t(rows) * 25 * 128, 128),
-                                 SmallGRF{[=](sycl::nd_item<1> it) {
-                                   const int t = it.get_group_linear_id(), r = t / 25, j = t % 25,
-                                             l = it.get_local_linear_id();
-                                   int k = 4 * h;
-                                   auto in = x + r * k;
-                                   if (j == 24) {
-                                     if (l < 16) {
-                                       auto at = [=](int i) { return f(in[i]); };
-                                       float y = row_inv_rms(it.get_sub_group(), k, at);
+  if (rows == 1) {
+    q.submit([&](sycl::handler &handler) {
+      sycl::local_accessor<float> scratch(sycl::max(128, ((4 * h + 511) / 512) * 32 + 1), handler);
+      handler.parallel_for<DsvMixDecode>(sycl::nd_range<1>(25 * 128, 128),
+          SmallGRF{[=](sycl::nd_item<1> it) {
+            const int j = it.get_group_linear_id(), lane = it.get_local_linear_id();
+            const int k = 4 * h;
+            if (j == 24) {
+              decode_inverse(it, x, k, scratch);
+              if (!lane)
+                mix[j] = scratch[((k + 511) / 512) * 32];
+              return;
+            }
+            const float *w = fn + j * k;
+            // Preserve the four independent tail accumulators in the
+            // same order used for multiple tokens. Unroll for load overlap.
+            if (j >= 16) {
+              if (lane < 4) {
+                float acc = 0.f;
+#pragma unroll 32
+                for (int i = lane; i < k; i += 4)
+                  acc += f(x[i]) * w[i];
+                scratch[lane] = acc;
+              }
+              sycl::group_barrier(it.get_group());
+              if (!lane)
+                mix[j] = (scratch[0] + scratch[2]) + (scratch[1] + scratch[3]);
+              return;
+            }
+            float a = 0.f;
+            const int first = lane * 192, last = sycl::min(first + 192, k);
+            for (int i = first; i < last; i += 8) {
+              auto u = *reinterpret_cast<const Vec<U16, 8> *>(x + i);
+              auto v = *reinterpret_cast<const Vec<float, 8> *>(w + i);
+#pragma unroll
+              for (int t = 0; t < 8; ++t)
+                a = sycl::fma(f(u[t]), v[t], a);
+            }
+            scratch[lane] = a;
+            sycl::group_barrier(it.get_group());
+            if (!lane) {
+              float total = 0.f;
+#pragma unroll 8
+              for (int n = 0; n < (k + 191) / 192; ++n)
+                total += scratch[n];
+              mix[j] = total;
+            }
+          }});
+    });
+  } else {
+    // Keep the GEMM reduction tree independent of sequence length. The CPU
+    // SGEMM packs in 192-channel panels. A workgroup owns a single output.
+    q.submit([&](sycl::handler &handler) {
+      sycl::local_accessor<float> part(128, handler);
+      handler.parallel_for<DsvMix>(sycl::nd_range<1>(size_t(rows) * 25 * 128, 128),
+                                   SmallGRF{[=](sycl::nd_item<1> it) {
+                                     const int t = it.get_group_linear_id(), r = t / 25, j = t % 25,
+                                               l = it.get_local_linear_id();
+                                     int k = 4 * h;
+                                     auto in = x + r * k;
+                                     if (j == 24) {
+                                       if (l < 16) {
+                                         auto at = [=](int i) { return f(in[i]); };
+                                         float y = row_inv_rms(it.get_sub_group(), k, at);
+                                         if (!l)
+                                           mix[t] = y;
+                                       }
+                                       return;
+                                     }
+                                     auto w = fn + j * k;
+                                     // The trailing eight columns use four noncontracted sums.
+                                     if (j >= 16) {
+                                       if (l < 4) {
+                                         float a = 0;
+#pragma unroll 8
+                                         for (int i = l; i < k; i += 4)
+                                           a += f(in[i]) * w[i];
+                                         part[l] = a;
+                                       }
+                                       sycl::group_barrier(it.get_group());
                                        if (!l)
-                                         mix[t] = y;
+                                         mix[t] = (part[0] + part[2]) + (part[1] + part[3]);
+                                       return;
                                      }
-                                     return;
-                                   }
-                                   auto w = fn + j * k;
-                                   // The trailing eight columns use four noncontracted sums.
-                                   if (j >= 16) {
-                                     if (l < 4) {
-                                       float a = 0;
+                                     float v = 0;
+                                     int begin = l * 192, end = sycl::min(k, begin + 192);
 #pragma unroll 8
-                                       for (int i = l; i < k; i += 4)
-                                         a += f(in[i]) * w[i];
-                                       part[l] = a;
-                                     }
+                                     for (int i = begin; i < end; ++i)
+                                       v = sycl::fma(f(in[i]), w[i], v);
+                                     part[l] = v;
                                      sycl::group_barrier(it.get_group());
-                                     if (!l)
-                                       mix[t] = (part[0] + part[2]) + (part[1] + part[3]);
-                                     return;
-                                   }
-                                   float v = 0;
-                                   int begin = l * 192, end = sycl::min(k, begin + 192);
-#pragma unroll 8
-                                   for (int i = begin; i < end; ++i)
-                                     v = sycl::fma(f(in[i]), w[i], v);
-                                   part[l] = v;
-                                   sycl::group_barrier(it.get_group());
-                                   if (!l) {
-                                     float a = 0;
+                                     if (!l) {
+                                       float a = 0;
 #pragma unroll 4
-                                     for (int n = 0; n < (k + 191) / 192; ++n)
-                                       a += part[n];
-                                     mix[t] = a;
-                                   }
-                                 }});
-  });
+                                       for (int n = 0; n < (k + 191) / 192; ++n)
+                                         a += part[n];
+                                       mix[t] = a;
+                                     }
+                                   }});
+    });
+  }
   q.parallel_for<DsvSink>(sycl::nd_range<1>(size_t(rows) * 16, 16),
                           SmallGRF{[=](sycl::nd_item<1> it) {
                             auto sg = it.get_sub_group();
@@ -147,13 +262,13 @@ void residual(sycl::queue &q, const U16 *in, const U16 *dx, const float *mix, U1
                                 }
                               }});
 }
-void embed(sycl::queue &q, const int *ids, const U16 *w, U16 *out, float *pre, int rows, int h) {
+void embed(sycl::queue &q, const U16 *w, U16 *out, float *pre, int rows, int h) {
   q.parallel_for<DsvEmbed>(sycl::nd_range<1>(size_t(rows) * h, 128),
                            SmallGRF{[=](sycl::nd_item<1> it) {
                              int i = it.get_global_linear_id(), t = i / h, c = i % h;
                              if (c < 4)
                                pre[t * 4 + c] = c == 0 ? 1.f : 0.f;
-                             U16 val = w[ids[t] * h + c];
+                             U16 val = w[i];
 #pragma unroll
                              for (int j = 0; j < 4; ++j)
                                out[(4 * t + j) * h + c] = val;

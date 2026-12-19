@@ -177,6 +177,12 @@ void pack(sycl::queue &q, const void *x, void *dst, int n, int k, bool fp8) {
   else
     tile<false>(q, x, dst, n, k);
 }
+void fp8_linear(sycl::queue &q, const U16 *xq, const Weight &w, U16 *y, int m, int groups) {
+  if (m == 1)
+    matrix<Type::FP8, 1, 8>(q, xq, w, y, m, groups);
+  else
+    matrix<Type::FP8, 8, 1>(q, xq, w, y, m, groups);
+}
 void linear(sycl::queue &q, const U16 *x, const Weight &w, U16 *y, int m, int groups) {
   if (!m)
     return;
@@ -184,10 +190,7 @@ void linear(sycl::queue &q, const U16 *x, const Weight &w, U16 *y, int m, int gr
     if (!w.scratch)
       throw std::invalid_argument("missing projection scratch");
     a8(q, x, w.scratch, m * w.k * groups);
-    if (m == 1)
-      matrix<Type::FP8, 1, 8>(q, w.scratch, w, y, m, groups);
-    else
-      matrix<Type::FP8, 8, 1>(q, w.scratch, w, y, m, groups);
+    fp8_linear(q, w.scratch, w, y, m, groups);
   } else {
     if (m == 1)
       matrix<Type::Plain, 1, 8>(q, x, w, y, m, groups);

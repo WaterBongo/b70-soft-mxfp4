@@ -636,10 +636,12 @@ struct AttentionState::Impl {
     const int end = start + rows, d = c.dim;
     const float *rot = freqs + (l.ratio ? c.capacity * c.rope : 0);
     linear(q, x, w.wq_a, qr, rows);
+    // Wq_a and Wkv share both input and activation layout. Consume the
+    // scratch before Wq_b overwrites it.
+    fp8_linear(q, w.wq_a.scratch, w.wkv, kv, rows);
     rms(q, qr, w.q_norm, qr, rows, c.q_rank);
     linear(q, qr, w.wq_b, query, rows);
     rotate<Kind::Query>(q, query, query, rot, start, rows, 1, c.heads, d, c.rope);
-    linear(q, x, w.wkv, kv, rows);
     rms(q, kv, w.kv_norm, kv, rows, d);
     rotate<Kind::Window>(q, kv, kv, rot, start, rows, 1, 1, d, c.rope);
     if (l.owns_k) {

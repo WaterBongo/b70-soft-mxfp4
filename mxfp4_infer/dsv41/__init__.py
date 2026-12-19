@@ -126,7 +126,9 @@ def _inventory(root, c):
     return dense
 
 
-def _host_slots(h, inter, requested, *, meminfo="/proc/meminfo", cgroup="/sys/fs/cgroup"):
+def _host_slots(
+    h, inter, requested, *, meminfo="/proc/meminfo", cgroup="/sys/fs/cgroup"
+):
     """Size the direct I/O bank from available memory, including cgroup v2."""
     values = {}
     for line in Path(meminfo).read_text().splitlines():
@@ -135,9 +137,14 @@ def _host_slots(h, inter, requested, *, meminfo="/proc/meminfo", cgroup="/sys/fs
             values[name] = int(fields.split()[0]) * 1024
     total, available = values["MemTotal"], values["MemAvailable"]
     root = Path(cgroup)
-    for node in (root, *[root / line[3:].lstrip("/") for line in
-                         Path("/proc/self/cgroup").read_text().splitlines()
-                         if line.startswith("0::/")]):
+    for node in (
+        root,
+        *[
+            root / line[3:].lstrip("/")
+            for line in Path("/proc/self/cgroup").read_text().splitlines()
+            if line.startswith("0::/")
+        ],
+    ):
         try:
             limit = (node / "memory.max").read_text().strip()
             if limit != "max":
@@ -145,6 +152,7 @@ def _host_slots(h, inter, requested, *, meminfo="/proc/meminfo", cgroup="/sys/fs
                 total, available = min(total, int(limit)), min(available, left)
         except FileNotFoundError:
             continue
+
     # Two aligned O_DIRECT regions allow a leading partial page each.
     def region(n):
         return ((n + 8190) // 4096) * 4096
@@ -223,7 +231,9 @@ class Engine:
         if dims[2] == 5:
             vslots = hslots = 5 * 384
         else:
-            if force in (0, 1) or (vslots is not None and not 384 <= vslots <= 384 * 40):
+            if force in (0, 1) or (
+                vslots is not None and not 384 <= vslots <= 384 * 40
+            ):
                 raise ValueError("invalid VRAM residency")
             vslots = 0 if vslots is None else vslots
             hslots = _host_slots(dims[0], dims[1], hslots)

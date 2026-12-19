@@ -68,11 +68,30 @@ class Pack {
   std::span<const HostExpert> src_;
   uint8_t *dst_ = nullptr;
   size_t weights_ = 0, scales_ = 0;
+  size_t hidden_, intermediate_;
   void stripe(size_t n) {
     for (size_t i = 0; i < src_.size(); ++i) {
       auto *out = dst_ + i * (weights_ + scales_);
-      const size_t w = weights_ / threads, s = scales_ / threads;
-      std::memcpy(out + n * w, src_[i].weights + n * w, w);
+      // Emit one contiguous SIMD16 stripe per DPAS K block. Assign
+      // whole groups of 16 adjacent channels to individual workers.
+      size_t plane = scales_ / 3;
+      for (int p = 0; p < 3; ++p) {
+        size_t blocks = (p == 1 ? intermediate_ : hidden_) / 32;
+        size_t groups = plane / (16 * blocks);
+        size_t start = groups * n / threads;
+        size_t end = groups * (n + 1) / threads;
+        for (size_t g = start; g < end; ++g) {
+          size_t row = p * plane + g * blocks * 16;
+          auto *src = src_[i].weights + row * 16;
+          auto *dst = out + row * 16;
+          for (size_t k = 0; k < blocks; ++k) {
+#pragma unroll
+            for (int col = 0; col < 16; ++col)
+              std::memcpy(dst + (k * 16 + col) * 16, src + (col * blocks + k) * 16, 16);
+          }
+        }
+      }
+      size_t s = scales_ / threads;
       std::memcpy(out + weights_ + n * s, src_[i].scales + n * s, s);
     }
   }
@@ -88,7 +107,7 @@ class Pack {
   }
 
 public:
-  Pack() {
+  Pack(int h, int inter) : hidden_(h), intermediate_(inter) {
     try {
       for (size_t i = 0; i < workers_.size(); ++i)
         workers_[i] = std::thread([this, i] {
@@ -235,6 +254,10 @@ struct Store::Impl {
   Copies copy;
   Pack pack;
   io::Ring ring;
+  static constexpr size_t eg_group = 128, eg_stride = io::page * 4;
+  std::unique_ptr<void, decltype(&free)> eg_pages{
+      aligned_alloc(io::page, eg_group * eg_stride), free};
+  std::vector<io::Read> eg_batch, expert_batch;
   Bank vram, ram;
   std::vector<uint8_t> live;
   std::vector<uint64_t> counters;
@@ -319,9 +342,13 @@ struct Store::Impl {
        int e, int vs, int hs, sycl::queue &q)
       : compute(q), count(e), layers(extents.size() / std::max(e, 1)), weights(3ull * h * i / 2),
         scales(3ull * h * i / 32), wspace(io::aligned(weights + io::page - 1)),
-        hsize(wspace + io::aligned(scales + io::page - 1)), tables(layers), copy(q),
+        hsize(wspace + io::aligned(scales + io::page - 1)), tables(layers), copy(q), pack(h, i),
         vram(std::max(vs, 0), extents.size()), ram(std::max(hs, 0), extents.size()),
         live(extents.size(), 0), counters(9, 0) {
+    if (!eg_pages)
+      throw std::bad_alloc();
+    eg_batch.reserve(eg_group * 2);
+    expert_batch.reserve(group * (2 + (weights + scales) / (1 << 20)));
     require(q.is_in_order(), "expected in-order queue");
     require(h > 0 && i > 0 && h <= 65536 && i <= 65536 && h % 32 == 0 && i % 32 == 0,
             "invalid MXFP4 dimensions");
@@ -384,7 +411,8 @@ struct Store::Impl {
     return {base + x.w % io::page, base + wspace + x.s % io::page};
   }
   void fetch(std::span<const Job> jobs) {
-    std::vector<io::Read> batch;
+    auto &batch = expert_batch;
+    batch.clear();
     for (auto &j : jobs) {
       auto &x = experts[j.key];
       auto *base = host->data + hsize * j.src;
@@ -398,9 +426,12 @@ struct Store::Impl {
       return;
     const size_t stride = weights + scales;
     std::array<HostExpert, group> views;
+    // During decode each miss is an independent contiguous DMA.
+    // Stage the next expert while BCS uploads the previous window.
+    const size_t chunk = jobs.size() <= 6 ? 1 : group;
     bool second = false;
     while (!jobs.empty()) {
-      auto part = jobs.first(std::min<size_t>(group, jobs.size()));
+      auto part = jobs.first(std::min(chunk, jobs.size()));
       uint8_t *buf = pinned->data + second * group * stride;
       for (size_t i = 0; i < part.size(); ++i)
         views[i] = view(part[i].key, part[i].src);
@@ -520,13 +551,9 @@ void Store::engram(int layer, const std::vector<int64_t> &rows, uint8_t *q, uint
   const auto &file = p.files[x.file];
   for (auto r : rows)
     require(r >= 0 && size_t(r) < x.rows, "invalid Engram row");
-  constexpr size_t group = 128;
-  constexpr size_t stride = io::page * 4;
-  std::unique_ptr<void, decltype(&free)> pages(aligned_alloc(io::page, group * stride), free);
-  if (!pages)
-    throw std::bad_alloc();
-  auto *tmp = static_cast<uint8_t *>(pages.get());
-  std::vector<io::Read> batch;
+  constexpr size_t group = Impl::eg_group, stride = Impl::eg_stride;
+  auto *tmp = static_cast<uint8_t *>(p.eg_pages.get());
+  auto &batch = p.eg_batch;
   for (size_t pos = 0; pos < rows.size(); pos += group) {
     size_t n = std::min(group, rows.size() - pos);
     batch.clear();

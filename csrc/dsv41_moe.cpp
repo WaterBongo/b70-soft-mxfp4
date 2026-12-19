@@ -1,4 +1,4 @@
-// Consume unmodified checkpoint bytes in every tier. No packed mirror on disk.
+// Host tiers retain the raw checkpoint. Device weights use a SIMD16 tile.
 #include "dsv41_ops.hpp"
 #include "dpas.hpp"
 #include "dsv41_math.hpp"
@@ -62,7 +62,8 @@ void dispatch(sycl::queue &q, const U16 *x, const uint8_t *bank, const Route *ro
 #pragma unroll
             for (int p = 0; p < P; ++p) {
               int index = (Gate ? 2 * p : 1) * plane + col * blocks + b;
-              auto z = dot32<R>(w[index], a0, a1);
+              int offset = (Gate ? 2 * p : 1) * plane + (col - l) * blocks + b * 16 + l;
+              auto z = dot32<R>(w[offset], a0, a1);
               if constexpr (S == 1)
                 panel[p] += z * e8m0(scale[index]);
               else
