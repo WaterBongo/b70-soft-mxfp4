@@ -61,40 +61,6 @@ inline Pairs expansion(Words x, float s) {
   return b;
 }
 
-// DPAS rounds a group of products together. Near a BF16 midpoint,
-// even one low bit can change the next block's quantized activation.
-// Re-evaluate only the ambiguous outputs in the CPU K-panel order.
-// Allow more ULPs when cancellation produces a small result. This
-// bounds replay cost, not FP error. The cutoffs are heuristic.
-inline float refine(float approximate, const U16 *a, const Pairs *panel, const uint8_t *scale,
-                    int blocks) {
-  const unsigned bits = sycl::bit_cast<unsigned>(approximate);
-  const int exponent = (bits >> 23) & 255;
-  const int radius = 1 << sycl::clamp(126 - exponent, 3, 9);
-  if (sycl::abs(int(bits & 65535u) - 32768) > unsigned(radius))
-    return approximate;
-  float total = 0.f, part = 0.f;
-  int end = blocks == 8 ? 4 : 6;
-  for (int j = 0; j < blocks; ++j) {
-    float factor = sycl::bit_cast<float>((unsigned(scale[j]) + 8) << 23);
-    auto raw = panel[16 * j];
-#pragma unroll
-    for (int half = 0; half < 2; ++half) {
-      auto b = sycl::bit_cast<Vec<U16, 16>>(expansion(half ? raw.hi : raw.lo, factor));
-      auto x = reinterpret_cast<const Vec<U16, 16> *>(a)[j * 2 + half];
-#pragma unroll
-      for (int k = 0; k < 16; ++k)
-        part = sycl::fma(bf(x[k]), bf(b[k]), part);
-    }
-    if (j + 1 == end) {
-      total += part;
-      part = 0.f;
-      end += 6;
-    }
-  }
-  return total + part;
-}
-
 enum class Type { FP8, Plain, Logit, Router };
 template <Type T, int R, int S> class DsvLinear;
 template <Type T, int R, int S>
@@ -181,8 +147,6 @@ void matrix(sycl::queue &q, const U16 *x, const Weight &w, void *out, int rows, 
 #pragma unroll 1
           for (int i = 0; i < R; ++i)
             if (first + i < rows) {
-              if constexpr (T == Type::FP8 && S == 1)
-                sum[i] = refine(sum[i], base + i * stride, panel, scale + scale_begin, blocks);
               const int offset = (first + i) * n + col;
               if constexpr (T == Type::Logit || T == Type::Router)
                 static_cast<float *>(out)[offset] = sum[i];

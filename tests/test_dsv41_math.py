@@ -2,27 +2,8 @@
 
 import torch
 
-from mxfp4_infer.dsv41 import _rotations, _sqrt_rounding
+from mxfp4_infer.dsv41 import _rotations
 from verifier.m6_reference import Reference
-
-
-def test_host_sqrt_rounding():
-    # Sample the whole normal exponent range, including exact powers of two.
-    bits = torch.randint(
-        1 << 23, 255 << 23, (32768,), generator=torch.Generator().manual_seed(6102)
-    ).int()
-    bits[:254] = torch.arange(1, 255, dtype=torch.int32) << 23
-    x = bits.view(torch.float32)
-    packed = torch.from_numpy(_sqrt_rounding())
-    assert packed.shape == (1 << 22,)
-    index = (bits - (127 << 23)) & 0xFFFFFF
-    code = (packed[index >> 2].int() >> (2 * (index & 3))) & 3
-    assert not (code == 2).any()
-    corrected = x.double().sqrt().float().view(torch.int32) + ((code ^ 2) - 2)
-    assert torch.equal(corrected, x.sqrt().view(torch.int32))
-    for n in (1, 4, 8, 13, 16, 52, 384, 512):
-        # Include the four Engram streams for single-token decode.
-        assert torch.equal(corrected[512:512+n], x[512:512+n].sqrt().view(torch.int32))
 
 
 def test_rotation_tables():

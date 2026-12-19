@@ -23,17 +23,6 @@ inline float exp32(float x) {
   return (p * pow2(upper)) * pow2(k - upper);
 }
 
-// Match the vectorized CPU sqrt at the two nonlinearities that use
-// it. RMS instead uses a separately rounded reciprocal square root.
-inline float host_sqrt(float x, const uint8_t *adjust) {
-  unsigned bits = sycl::bit_cast<unsigned>(x);
-  unsigned index = (bits - (127u << 23)) & 0xffffff;
-  unsigned pair = (adjust[index >> 2] >> (2 * (index & 3))) & 3;
-  unsigned delta = (pair ^ 2u) - 2u;
-  unsigned result = sycl::bit_cast<unsigned>(sycl::sqrt(x));
-  return sycl::bit_cast<float>(result + (bits < (1u << 23) ? 0u : delta));
-}
-
 // log1p(t) for nonnegative t <= exp(20). Keep the low part of 1+t
 // through range reduction, and sum 2*atanh((m-1)/(m+1)) on a short
 // interval. Avoid a device-library table and its program-scope globals.

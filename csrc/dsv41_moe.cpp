@@ -23,41 +23,6 @@ template <int R> inline Vec<float, R> dot32(Words raw, Vec<U16, R> a, Vec<U16, R
   }
   return z;
 }
-// At a BF16 rounding boundary, replay the affected dot using the
-// reference panel order. Narrow trailing rows use four interleaved sums.
-inline float refine_expert(float previous, const U16 *x, const Words *w, const uint8_t *scales,
-                           int blocks, bool tail) {
-  unsigned bits = sycl::bit_cast<unsigned>(previous) & 0xffff;
-  // Use a 64-ULP radius for the routed dot products.
-  if (bits < 32768 - 64 || bits > 32768 + 64)
-    return previous;
-  float total = 0.f;
-  Vec<float, 4> sum{};
-  // Split a final 256-element panel into two 128-element halves.
-  int stop = blocks == 8 ? 4 : 6;
-  for (int block = 0; block < blocks; ++block) {
-    Words word = w[block];
-    float scale = e8m0(scales[block]);
-#pragma unroll 1
-    for (int j = 0; j < 4; ++j) {
-      Pairs pairs;
-      unpack<true>(pairs, 0, interleave(word[j]), 0x3f003f00u);
-      auto v = reinterpret_cast<const Vec<U16, 8> *>(x)[4 * block + j];
-#pragma unroll
-      for (int k = 0; k < 8; ++k) {
-        float y = value(U16(pairs[k >> 1] >> (16 * (k & 1)))) * scale;
-        sum[tail ? k & 3 : 0] += value(v[k]) * y;
-      }
-    }
-    if (!tail && block + 1 == stop) {
-      total += sum[0];
-      sum[0] = 0.f;
-      stop += (blocks - stop == 8 ? 4 : 6);
-    }
-  }
-  return tail ? (sum[0] + sum[2]) + (sum[1] + sum[3]) : total + sum[0];
-}
-
 template <bool Gate, int R, int S> class DsvExpert;
 template <bool Gate, int R, int S>
 void dispatch(sycl::queue &q, const U16 *x, const uint8_t *bank, const Route *routes,
@@ -134,15 +99,6 @@ void dispatch(sycl::queue &q, const U16 *x, const uint8_t *bank, const Route *ro
           for (int r = 0; r < R; ++r)
             if (r < t.count) {
               int pos = t.first + r, id = ids[pos];
-              if constexpr (S == 1) {
-#pragma unroll
-                for (int p = 0; p < P; ++p) {
-                  int index = (Gate ? 2 * p : 1) * plane + col * blocks;
-                  acc[p][r] = refine_expert(acc[p][r], x + uint16_t(row[r]) * uint16_t(k),
-                                            reinterpret_cast<const Words *>(ptr) + index,
-                                            scale + index, blocks, r >= t.panel_rows);
-                }
-              }
               if constexpr (Gate) {
                 float g = sycl::fmin(float(BF16(acc[0][r])), 10.f);
                 float u = sycl::clamp(float(BF16(acc[1][r])), -10.f, 10.f);

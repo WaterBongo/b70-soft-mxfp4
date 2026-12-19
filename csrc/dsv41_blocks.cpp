@@ -168,8 +168,7 @@ void eg_unpack(sycl::queue &q, const uint8_t *raw, const uint8_t *scales, U16 *o
                              out[i] = b((float(half) * 256.f) * e8m0(scales[i / 32]));
                            }});
 }
-void eg_gate(sycl::queue &q, U16 *x, const U16 *kv, const U16 *qw, const U16 *kw, int rows, int h,
-             const uint8_t *sqrt_adjust) {
+void eg_gate(sycl::queue &q, U16 *x, const U16 *kv, const U16 *qw, const U16 *kw, int rows, int h) {
   q.parallel_for<DsvEngram>(
       sycl::nd_range<1>(size_t(rows) * 4 * 16, 16), SmallGRF{[=](sycl::nd_item<1> it) {
         int t = it.get_group_linear_id(), r = t / 4, j = t % 4, l = it.get_local_linear_id();
@@ -181,13 +180,12 @@ void eg_gate(sycl::queue &q, U16 *x, const U16 *kv, const U16 *qw, const U16 *kw
             sg, h, [=](int i) { return a(i) * (f(qw[j * h + i]) * f(kw[j * h + i])) * k(i); });
         dot = dot * (xx * kk) / sycl::sqrt(float(h));
         float gate =
-            sig(sycl::copysign(host_sqrt(sycl::fmax(sycl::fabs(dot), 1.e-6f), sqrt_adjust), dot));
+            sig(sycl::copysign(sycl::sqrt(sycl::fmax(sycl::fabs(dot), 1.e-6f)), dot));
         for (int i = l; i < h; i += 16)
           x[t * h + i] = b(a(i) + gate * f(kv[(r * 5 + 4) * h + i]));
       }});
 }
-void route(sycl::queue &q, const float *score, const float *bias, Route *output, int rows,
-           const uint8_t *sqrt_adjust) {
+void route(sycl::queue &q, const float *score, const float *bias, Route *output, int rows) {
   q.parallel_for<DsvRoute>(
       sycl::nd_range<1>(size_t(rows) * 128, 128), SmallGRF{[=](sycl::nd_item<1> it) {
         int row = it.get_group_linear_id(), l = it.get_local_linear_id();
@@ -198,7 +196,7 @@ void route(sycl::queue &q, const float *score, const float *bias, Route *output,
           float v = score[row * 384 + e];
           // Mirror softplus(beta=1, threshold=20) before adding the routing bias.
           float weight = v > 20.f ? v : log1p_pos(exp32(sycl::min(v, 20.f)));
-          raw[j] = host_sqrt(weight, sqrt_adjust);
+          raw[j] = sycl::sqrt(weight);
           adjusted[j] = raw[j] + bias[e];
         }
         auto g = it.get_group();

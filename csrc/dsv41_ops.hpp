@@ -6,7 +6,7 @@ struct Mix {
   const float *matrix, *base, *scale;
 };
 struct Tile {
-  int slot, first, count, panel_rows;
+  int slot, first, count;
 };
 struct Route {
   int expert;
@@ -21,10 +21,8 @@ void collapse(sycl::queue &, const U16 *, const float *, U16 *, int rows, int h)
 void residual(sycl::queue &, const U16 *, const U16 *, const float *, U16 *, int rows, int h);
 void embed(sycl::queue &, const int *, const U16 *, U16 *, float *, int rows, int h);
 void eg_unpack(sycl::queue &, const uint8_t *, const uint8_t *, U16 *, int count);
-void eg_gate(sycl::queue &, U16 *, const U16 *, const U16 *, const U16 *, int rows, int h,
-             const uint8_t *sqrt_adjust);
-void route(sycl::queue &, const float *, const float *, Route *, int rows,
-           const uint8_t *sqrt_adjust);
+void eg_gate(sycl::queue &, U16 *, const U16 *, const U16 *, const U16 *, int rows, int h);
+void route(sycl::queue &, const float *, const float *, Route *, int rows);
 void shared_silu(sycl::queue &, U16 *, const U16 *, int count);
 void routed(sycl::queue &, const U16 *, const uint8_t *, const Route *, const Tile *, const int *,
             U16 *, U16 *, int num_tiles, int pairs, int h, int inter, bool decode);
