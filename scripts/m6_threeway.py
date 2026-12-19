@@ -115,9 +115,9 @@ def analyze(a):
     for i in range(4):
         d = load(a.cpu / f"ieee{i}/oracle.pt")
         require(torch.equal(d["ids"], prompts[i]), "CPU mismatch")
-        for key in scores:
+        for key, records in scores.items():
             logits = d["logits"] if key == "cpu_ieee" else captures[key][i]
-            scores[key].append(v2.score(logits, truth[i]))
+            records.append(v2.score(logits, truth[i]))
         receipt.append(
             dict(
                 window=i,

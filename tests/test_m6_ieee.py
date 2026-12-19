@@ -3,6 +3,7 @@
 import ast
 import inspect
 import textwrap
+
 import torch
 
 from verifier.m6_ieee import IEEEReference, rsqrt32, sqrt32
