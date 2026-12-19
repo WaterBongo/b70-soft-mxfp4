@@ -23,3 +23,19 @@ def test_bank_bounds(tmp_path):
     (tmp_path / "memory.current").write_text(str(59 << 30))
     with pytest.raises(ValueError):
         slots()
+
+
+def test_inherited_memory_limit(tmp_path):
+    mem, group = tmp_path / "meminfo", tmp_path / "membership"
+    mem.write_text("MemTotal: 128000000 kB\nMemAvailable: 120000000 kB\n")
+    group.write_text("0::/user.slice/session.scope\n")
+    parent = tmp_path / "user.slice"
+    leaf = parent / "session.scope"
+    leaf.mkdir(parents=True)
+    (leaf / "memory.max").write_text("max\n")
+    (parent / "memory.max").write_text(str(64 << 30))
+    (parent / "memory.current").write_text(str(28 << 30))
+    slots = _host_slots(
+        5120, 2304, None, meminfo=mem, cgroup=tmp_path, membership=group
+    )
+    assert slots == (28 << 30) // 18808832

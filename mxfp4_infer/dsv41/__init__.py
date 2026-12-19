@@ -127,7 +127,13 @@ def _inventory(root, c):
 
 
 def _host_slots(
-    h, inter, requested, *, meminfo="/proc/meminfo", cgroup="/sys/fs/cgroup"
+    h,
+    inter,
+    requested,
+    *,
+    meminfo="/proc/meminfo",
+    cgroup="/sys/fs/cgroup",
+    membership="/proc/self/cgroup",
 ):
     """Size the direct I/O bank from available memory, including cgroup v2."""
     values = {}
@@ -137,14 +143,16 @@ def _host_slots(
             values[name] = int(fields.split()[0]) * 1024
     total, available = values["MemTotal"], values["MemAvailable"]
     root = Path(cgroup)
-    for node in (
-        root,
-        *[
-            root / line[3:].lstrip("/")
-            for line in Path("/proc/self/cgroup").read_text().splitlines()
-            if line.startswith("0::/")
-        ],
-    ):
+    # An unlimited leaf may live under a constrained session or slice.
+    nodes = [root]
+    for line in Path(membership).read_text().splitlines():
+        if line.startswith("0::/"):
+            for part in Path(line[4:]).parts:
+                if part == "..":
+                    break
+                nodes.append(nodes[-1] / part)
+            break
+    for node in nodes:
         try:
             limit = (node / "memory.max").read_text().strip()
             if limit != "max":
