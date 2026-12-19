@@ -1,0 +1,196 @@
+{
+  "tiers": [
+    {
+      "tier": 0,
+      "counters": [
+        349,
+        0,
+        0,
+        0,
+        0,
+        672,
+        5672960,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": [
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999949,
+          "rel_l2": 1.0072506420521805e-07,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999958,
+          "rel_l2": 9.27053094462232e-08,
+          "passed": true
+        }
+      ],
+      "fingerprint": "9d3543f29b85a89801b73d120f855f60bb99f7c6782e3c1c8e3dd8814e503030",
+      "passed": true
+    },
+    {
+      "tier": 1,
+      "counters": [
+        0,
+        349,
+        0,
+        0,
+        18226176,
+        672,
+        5672960,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": [
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999949,
+          "rel_l2": 1.0072506420521805e-07,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999958,
+          "rel_l2": 9.27053094462232e-08,
+          "passed": true
+        }
+      ],
+      "fingerprint": "9d3543f29b85a89801b73d120f855f60bb99f7c6782e3c1c8e3dd8814e503030",
+      "passed": true
+    },
+    {
+      "tier": 2,
+      "counters": [
+        0,
+        0,
+        349,
+        21098496,
+        18226176,
+        672,
+        5672960,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": [
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999949,
+          "rel_l2": 1.0072506420521805e-07,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999958,
+          "rel_l2": 9.27053094462232e-08,
+          "passed": true
+        }
+      ],
+      "fingerprint": "9d3543f29b85a89801b73d120f855f60bb99f7c6782e3c1c8e3dd8814e503030",
+      "passed": true
+    }
+  ],
+  "identical": true,
+  "seed": 1405323957,
+  "passed": true,
+  "trace": {
+    "launches": 1557,
+    "distinct": 41,
+    "compiled": 43,
+    "grf": 128,
+    "spill": 0,
+    "unseen": [
+      "_ZTSN3dsv7DsvTop1ILb0EEE",
+      "_ZTSN3dsv7DsvTop1ILb1EEE"
+    ],
+    "passed": false
+  },
+  "trace_sha256": "3ee07be12234c39faf3b7fcc8480d57d1895d18e82c7e63f840f1cdb021cb795",
+  "mode": "mini",
+  "hashes": {
+    "M6_V2_VERIFIER.sha256": "5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38",
+    "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+    "binaries.digest": "bb76d6979868f0be1e24638a4babf038bd95e7e52faecd153be85c1dd6a04b6e",
+    "igc": "162c032d0ef0729238dbc1ae2261bf4b4be74cb396432273b50609d21b1a632c",
+    "inventory": "cc9775d7694dc7c99f759ba370fbb0bf46b87c000421ea9748339fca5dd817c2"
+  }
+}

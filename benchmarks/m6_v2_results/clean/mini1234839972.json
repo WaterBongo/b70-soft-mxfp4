@@ -1,0 +1,186 @@
+{
+  "tiers": [
+    {
+      "tier": 0,
+      "counters": [
+        341,
+        0,
+        0,
+        0,
+        0,
+        672,
+        5636096,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": [
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999949,
+          "rel_l2": 1.019095837809449e-07,
+          "passed": true
+        },
+        {
+          "cosine": 0.999999999999996,
+          "rel_l2": 8.890157357941623e-08,
+          "passed": true
+        }
+      ],
+      "fingerprint": "98a9d26fbf21598d7ef894ebedc7c83ca36cbd006c2f4cd56627374b3b3b9460",
+      "passed": true
+    },
+    {
+      "tier": 1,
+      "counters": [
+        0,
+        341,
+        0,
+        0,
+        17808384,
+        672,
+        5636096,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": [
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999949,
+          "rel_l2": 1.019095837809449e-07,
+          "passed": true
+        },
+        {
+          "cosine": 0.999999999999996,
+          "rel_l2": 8.890157357941623e-08,
+          "passed": true
+        }
+      ],
+      "fingerprint": "98a9d26fbf21598d7ef894ebedc7c83ca36cbd006c2f4cd56627374b3b3b9460",
+      "passed": true
+    },
+    {
+      "tier": 2,
+      "counters": [
+        0,
+        0,
+        341,
+        20586496,
+        17808384,
+        672,
+        5636096,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": [
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999949,
+          "rel_l2": 1.019095837809449e-07,
+          "passed": true
+        },
+        {
+          "cosine": 0.999999999999996,
+          "rel_l2": 8.890157357941623e-08,
+          "passed": true
+        }
+      ],
+      "fingerprint": "98a9d26fbf21598d7ef894ebedc7c83ca36cbd006c2f4cd56627374b3b3b9460",
+      "passed": true
+    }
+  ],
+  "identical": true,
+  "seed": 1234839972,
+  "passed": true,
+  "trace": {
+    "launches": 1647,
+    "distinct": 39,
+    "compiled": 39,
+    "grf": 128,
+    "spill": 0,
+    "unseen": [],
+    "passed": true
+  },
+  "mode": "mini",
+  "hybrid": false
+}

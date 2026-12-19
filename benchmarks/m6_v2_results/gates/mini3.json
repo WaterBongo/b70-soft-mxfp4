@@ -1,0 +1,196 @@
+{
+  "tiers": [
+    {
+      "tier": 0,
+      "counters": [
+        341,
+        0,
+        0,
+        0,
+        0,
+        672,
+        5664768,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": [
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999246406,
+          "rel_l2": 1.663791130439916e-05,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999948,
+          "rel_l2": 1.0182779431251352e-07,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999949,
+          "rel_l2": 1.0224164670989643e-07,
+          "passed": true
+        }
+      ],
+      "fingerprint": "d776f11d09fcc5dd40d0b09b769551fb6073a1defe7d4c6cbde3b654f4f01927",
+      "passed": true
+    },
+    {
+      "tier": 1,
+      "counters": [
+        0,
+        341,
+        0,
+        0,
+        17808384,
+        672,
+        5664768,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": [
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999246406,
+          "rel_l2": 1.663791130439916e-05,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999948,
+          "rel_l2": 1.0182779431251352e-07,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999949,
+          "rel_l2": 1.0224164670989643e-07,
+          "passed": true
+        }
+      ],
+      "fingerprint": "d776f11d09fcc5dd40d0b09b769551fb6073a1defe7d4c6cbde3b654f4f01927",
+      "passed": true
+    },
+    {
+      "tier": 2,
+      "counters": [
+        0,
+        0,
+        341,
+        20656128,
+        17808384,
+        672,
+        5664768,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": [
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999246406,
+          "rel_l2": 1.663791130439916e-05,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999948,
+          "rel_l2": 1.0182779431251352e-07,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999949,
+          "rel_l2": 1.0224164670989643e-07,
+          "passed": true
+        }
+      ],
+      "fingerprint": "d776f11d09fcc5dd40d0b09b769551fb6073a1defe7d4c6cbde3b654f4f01927",
+      "passed": true
+    }
+  ],
+  "identical": true,
+  "seed": 1867136665,
+  "passed": true,
+  "trace": {
+    "launches": 1557,
+    "distinct": 41,
+    "compiled": 43,
+    "grf": 128,
+    "spill": 0,
+    "unseen": [
+      "_ZTSN3dsv7DsvTop1ILb0EEE",
+      "_ZTSN3dsv7DsvTop1ILb1EEE"
+    ],
+    "passed": false
+  },
+  "trace_sha256": "e815d85f0fedef2133b9fe4eb53e6269d8e3d7477aaed569bb51d127e5197e06",
+  "mode": "mini",
+  "hashes": {
+    "M6_V2_VERIFIER.sha256": "5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38",
+    "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+    "binaries.digest": "bb76d6979868f0be1e24638a4babf038bd95e7e52faecd153be85c1dd6a04b6e",
+    "igc": "162c032d0ef0729238dbc1ae2261bf4b4be74cb396432273b50609d21b1a632c",
+    "inventory": "cc9775d7694dc7c99f759ba370fbb0bf46b87c000421ea9748339fca5dd817c2"
+  }
+}

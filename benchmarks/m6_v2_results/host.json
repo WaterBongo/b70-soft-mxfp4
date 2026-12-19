@@ -1,0 +1,179 @@
+{
+  "hashes": {
+    "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+    "binaries.digest": "bb76d6979868f0be1e24638a4babf038bd95e7e52faecd153be85c1dd6a04b6e",
+    "M6_V2_VERIFIER.sha256": "5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38"
+  },
+  "cold_pages": 0,
+  "idle": 0.9991813347210916,
+  "turns": [
+    {
+      "turn": "cold",
+      "before": {
+        "Size": 111668035584,
+        "Rss": 103449296896,
+        "AnonHugePages": 103448313856,
+        "Swap": 0
+      },
+      "after": {
+        "Size": 111668035584,
+        "Rss": 110145503232,
+        "AnonHugePages": 110144520192,
+        "Swap": 0
+      },
+      "elapsed_ns": 3521735143,
+      "usage": {
+        "ru_minflt": 3200,
+        "ru_majflt": 0,
+        "ru_utime": 8.025865000000003,
+        "ru_stime": 1.3103890000000007,
+        "ru_nvcsw": 49767,
+        "ru_nivcsw": 337
+      },
+      "decode": {
+        "tier0": 4836,
+        "tier1": 2488,
+        "tier2": 356,
+        "expert_read_bytes": 6695944192,
+        "expert_h2d_bytes": 53469020160,
+        "engram_rows": 1536,
+        "engram_read_bytes": 12959744,
+        "process_read_bytes": 6708903936,
+        "nvme_read_bytes": 6708903936,
+        "tier_fractions": [
+          0.6296875,
+          0.32395833333333335,
+          0.04635416666666667
+        ]
+      },
+      "ids": [
+        18844,
+        75,
+        1204,
+        1166,
+        515,
+        8733,
+        295,
+        270,
+        223,
+        792,
+        23,
+        31085,
+        58853,
+        294,
+        270,
+        28551,
+        59059,
+        3429,
+        1946,
+        52493,
+        58703,
+        1537,
+        778,
+        515,
+        7451,
+        509,
+        270,
+        74024,
+        30650,
+        295,
+        78779,
+        305,
+        270
+      ],
+      "mem": {
+        "VmHWM": 112341069824,
+        "VmRSS": 112341069824,
+        "VmSwap": 0,
+        "system": 0,
+        "gtt": 489070592,
+        "vram0": 31430094848,
+        "stolen": 0
+      }
+    },
+    {
+      "turn": "retained",
+      "before": {
+        "Size": 111668035584,
+        "Rss": 110145503232,
+        "AnonHugePages": 110144520192,
+        "Swap": 0
+      },
+      "after": {
+        "Size": 111668035584,
+        "Rss": 110145503232,
+        "AnonHugePages": 110144520192,
+        "Swap": 0
+      },
+      "elapsed_ns": 2591024465,
+      "usage": {
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_utime": 7.164830000000002,
+        "ru_stime": 0.7672100000000004,
+        "ru_nvcsw": 35803,
+        "ru_nivcsw": 159
+      },
+      "decode": {
+        "tier0": 5399,
+        "tier1": 2281,
+        "tier2": 0,
+        "expert_read_bytes": 0,
+        "expert_h2d_bytes": 42884259840,
+        "engram_rows": 1536,
+        "engram_read_bytes": 12959744,
+        "process_read_bytes": 12959744,
+        "nvme_read_bytes": 12959744,
+        "tier_fractions": [
+          0.7029947916666667,
+          0.2970052083333333,
+          0.0
+        ]
+      },
+      "ids": [
+        18844,
+        75,
+        1204,
+        1166,
+        515,
+        8733,
+        295,
+        270,
+        223,
+        792,
+        23,
+        31085,
+        58853,
+        294,
+        270,
+        28551,
+        59059,
+        3429,
+        1946,
+        52493,
+        58703,
+        1537,
+        778,
+        515,
+        7451,
+        509,
+        270,
+        74024,
+        30650,
+        295,
+        78779,
+        305,
+        270
+      ],
+      "mem": {
+        "VmHWM": 112341069824,
+        "VmRSS": 112341069824,
+        "VmSwap": 0,
+        "system": 0,
+        "gtt": 489070592,
+        "vram0": 31430094848,
+        "stolen": 0
+      }
+    }
+  ]
+}
