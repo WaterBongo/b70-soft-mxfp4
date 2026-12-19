@@ -35,6 +35,8 @@ def instrument(filename, source):
         wrap(r"routed\(q,[^;]+;", "routed_moe", "entries.size() * h * inter * 51 / 32")
         wrap(r"head\(q,[^;]+;", "lm_head", "size_t(vocab) * h * 2")
         wrap(r"bank->ready_warm\(\);", "wait_warm")
+        if "bank->ready_prefix" in source:
+            wrap(r"bank->ready_prefix\([^;]+;", "wait_warm")
         wrap(r"bank->ready_cold\(\);", "wait_cold")
         wrap(r"q\.memcpy\(out\.mutable_data\(\),[^;]+;", "result_readback")
         if "greedy_token(" in source:
@@ -58,9 +60,11 @@ def instrument(filename, source):
     elif filename == "store":
         wrap(r"(?<!\.)ring\.read\(batch\);", "expert_read", "batch.size()")
         wrap(r"p\.ring\.read\(batch\);", "engram_read", "batch.size()")
-        wrap(r"pack\.run\([^;]+;", "pack", "part.size() * stride")
+        segmented = "const size_t bytes = stride / segments" in source
+        width = "bytes" if segmented else "stride"
+        wrap(r"pack\.run\([^;]+;", "pack", f"part.size() * {width}")
         wrap(r"copy\.wait\(\);", "bcs_wait")
-        wrap(r"copy\.put\([^;]+;", "bcs_put", "stride")
+        wrap(r"copy\.put\([^;]+;", "bcs_put", width)
     elif filename == "direct":
         source, n = re.subn(
             r"int sent = enter\(count, 0\);",

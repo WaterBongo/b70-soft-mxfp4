@@ -63,6 +63,8 @@ extern "C" void test_qdq(const uint16_t *x, uint16_t *y, int n) {
         ct.c_int,
     ]
     lib.dsv41_cpu_expert.restype = None
+    lib.dsv41_cpu_striped_expert.argtypes = lib.dsv41_cpu_expert.argtypes
+    lib.dsv41_cpu_striped_expert.restype = None
     with pytest.MonkeyPatch.context() as patch:
         patch.syspath_prepend(str(ROOT))
         yield lib
@@ -102,6 +104,14 @@ def check_expert(cpu, ref, layer, idx, x, coeff):
     weights, scales = bundle("weight"), bundle("scale")
     h, i = ref.cfg["hidden_size"], ref.cfg["moe_intermediate_size"]
     expected = ref._expert(prefix, x, coeff)
+    # Store retains a SIMD16 stripe per K block in the host bank too.
+    # Test both asymmetric projections without relying on the C++ packer.
+    striped = torch.cat(
+        [
+            plane.view(-1, 16, k // 32, 16).transpose(1, 2).reshape(-1)
+            for plane, k in zip(weights.chunk(3), (h, i, h), strict=True)
+        ]
+    )
     previous = None
     for threads in (1, 4, 12):
         buf = torch.full((h + 2,), 17, dtype=torch.bfloat16)
@@ -120,6 +130,18 @@ def check_expert(cpu, ref, layer, idx, x, coeff):
         if previous is not None:
             assert torch.equal(y.view(torch.int16), previous.view(torch.int16))
         previous = y
+        cached = torch.full_like(buf, 17)
+        cpu.dsv41_cpu_striped_expert(
+            striped.data_ptr(),
+            scales.data_ptr(),
+            x.data_ptr(),
+            coeff.item(),
+            cached[1:-1].data_ptr(),
+            h,
+            i,
+            threads,
+        )
+        assert torch.equal(cached.view(torch.int16), buf.view(torch.int16))
     assert torch.isfinite(y).all()
     if not torch.count_nonzero(expected):
         assert not torch.count_nonzero(y)

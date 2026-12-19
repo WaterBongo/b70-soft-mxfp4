@@ -73,7 +73,7 @@ int main(int argc, char **argv) try {
   rejects({-1});
   rejects({e});
   rejects({0, 0});
-  std::vector<uint8_t> ref(stride), copy(stride);
+  std::vector<uint8_t> ref(stride), copy(stride), first(stride);
   auto wave = [&](int l, int n, bool cpu = false) {
     std::vector<int> ids(e);
     std::iota(ids.begin(), ids.end(), 0);
@@ -81,6 +81,14 @@ int main(int argc, char **argv) try {
     ids.resize(n);
     auto start = std::chrono::steady_clock::now();
     auto plan = s.begin(l, ids, prime, cpu);
+    // Consume the leading copy while the worker continues the rest of a
+    // decode wave. Validate this snapshot independently after the wave.
+    bool prefix = n <= 6 && plan.warm.size() > 1;
+    if (prefix) {
+      s.ready_prefix(1);
+      q.memcpy(first.data(), s.device() + plan.warm.front().slot * stride, stride).wait_and_throw();
+      s.ready_prefix(plan.warm.size());
+    }
     s.ready_warm();
     s.ready_cold();
     double ms =
@@ -97,28 +105,35 @@ int main(int argc, char **argv) try {
         auto &meta = experts.at(l * e + t.expert);
         check(pread(fds[meta[0]], ref.data(), w, meta[1]) == ssize_t(w));
         check(pread(fds[meta[0]], ref.data() + w, a, meta[2]) == ssize_t(a));
-        if (t.slot >= 0) {
-          q.memcpy(copy.data(), s.device() + t.slot * stride, stride).wait_and_throw();
-          // Map each logical 32-value weight group back to its slot in
-          // the interleaved SIMD16 device tile and compare every byte.
+        // Independently validate both physical copies against raw weights.
+        // A hot device expert may have lost its host copy through eviction.
+        auto validate = [&](const uint8_t *packed) {
           size_t plane = w / 3;
           for (int p = 0; p < 3; ++p) {
             size_t columns = p == 1 ? h : i;
             size_t blocks = plane / (columns * 16);
             for (size_t c = 0; c < columns; ++c)
               for (size_t k = 0; k < blocks; ++k) {
-                size_t packed = (c / 16 * blocks + k) * 16 + c % 16;
+                size_t tile = (c / 16 * blocks + k) * 16 + c % 16;
                 check(!std::memcmp(ref.data() + p * plane + (c * blocks + k) * 16,
-                                   copy.data() + p * plane + packed * 16, 16));
+                                   packed + p * plane + tile * 16, 16));
               }
           }
-          check(!std::memcmp(ref.data() + w, copy.data() + w, a));
+          check(!std::memcmp(ref.data() + w, packed + w, a));
+        };
+        if (t.slot >= 0) {
+          q.memcpy(copy.data(), s.device() + t.slot * stride, stride).wait_and_throw();
+          validate(copy.data());
         } else {
-          check(cpu);
-          auto x = s.host(l, t.expert);
-          check(!std::memcmp(x.weights, ref.data(), w));
-          check(!std::memcmp(x.scales, ref.data() + w, a));
+          check(cpu && list == &plan.cold);
         }
+        if (list != &plan.hot) {
+          auto x = s.host(l, t.expert);
+          check(x.scales == x.weights + w);
+          validate(x.weights);
+        }
+        if (prefix && t.expert == plan.warm.front().expert)
+          check(!std::memcmp(first.data(), copy.data(), stride));
       }
     }
     std::sort(seen.begin(), seen.end());

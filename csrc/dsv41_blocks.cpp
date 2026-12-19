@@ -17,6 +17,25 @@ inline float sum4(sycl::sub_group sg, float v, int delta) {
          sycl::select_from_group(sg, v, base + 2 * delta) +
          sycl::select_from_group(sg, v, base + 3 * delta);
 }
+
+// The first four lanes consume consecutive groups of four values
+// in source order. Both supported 4*h widths are divisible by 256.
+inline float hc_tail(sycl::sub_group sg, const U16 *x, const float *w, int k) {
+  float acc = 0.f;
+  for (int i = 0; i < k; i += 256) {
+#pragma unroll
+    for (int t = 0; t < 256; t += 16) {
+      int idx = i + t + sg.get_local_linear_id();
+      float products = f(x[idx]) * w[idx];
+      acc += products;
+      acc += sycl::permute_group_by_xor(sg, products, 4);
+      acc += sycl::permute_group_by_xor(sg, products, 8);
+      acc += sycl::permute_group_by_xor(sg, products, 12);
+    }
+  }
+  return acc;
+}
+
 class DsvRmsDecode;
 class DsvMixDecode;
 
@@ -121,16 +140,15 @@ void hc(sycl::queue &q, const U16 *x, const Mix &m, float *mix, float *next, int
               return;
             }
             const float *w = fn + j * k;
-            // Preserve the four independent tail accumulators in the
-            // same order used for multiple tokens. Unroll for load overlap.
             if (j >= 16) {
-              if (lane < 4) {
-                float acc = 0.f;
-#pragma unroll 32
-                for (int i = lane; i < k; i += 4)
-                  acc += f(x[i]) * w[i];
-                scratch[lane] = acc;
+              auto sg = it.get_sub_group();
+              if (sg.get_group_linear_id() == 0) {
+                float acc = hc_tail(sg, x, w, k);
+                if (lane < 4)
+                  scratch[lane] = acc;
               }
+              // Keep the horizontal fold explicit. A shuffle reduction
+              // can become adjacent pairs rather than the required 0+2, 1+3.
               sycl::group_barrier(it.get_group());
               if (!lane)
                 mix[j] = (scratch[0] + scratch[2]) + (scratch[1] + scratch[3]);

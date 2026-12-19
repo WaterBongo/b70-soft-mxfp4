@@ -53,6 +53,16 @@ def batches(rows, name):
     }
 
 
+# The warm path can transfer quarter-experts. No ordinary decode copy
+# approaches that size. Check the classification against all submitted
+# bytes, PTI engine ordinals and independent store counters below.
+EXPERT_BYTES = 3 * 5120 * 2304 * 17 // 32
+
+
+def expert_dma(r):
+    return r.kind == "M" and r.size in (EXPERT_BYTES, EXPERT_BYTES // 4)
+
+
 def breakdown(rows, lo, hi, n):
     """Sweep timed events in the common PTI clock. No overlap is counted twice."""
     edge = [(lo, "rest", 1), (hi, "rest", -1)]
@@ -61,9 +71,7 @@ def breakdown(rows, lo, hi, n):
         if r.kind == "K":
             label = "ccs"
         elif r.kind == "M":
-            label = (
-                "expert_bcs" if r.size >= 3 * 5120 * 2304 * 17 // 32 else "other_copy"
-            )
+            label = "expert_bcs" if expert_dma(r) else "other_copy"
         elif r.name in ("engram_read", "expert_read"):
             label = "direct_io"
         elif r.name == "pack":
@@ -192,7 +200,7 @@ def summarize(folder, peak=608):
         if r.kind == "M":
             groups = z["memory_copy_bytes_by_engine"]
             groups[r.engine] = groups.get(r.engine, 0) + r.size
-    dma = [r for r in rows if r.kind == "M" and r.size >= 3 * 5120 * 2304 * 17 // 32]
+    dma = [r for r in rows if expert_dma(r)]
     z["expert_DMA_bytes"] = sum(r.size for r in dma)
     z["expert_DMA_engines"] = sorted({r.engine for r in dma})
     z["expert_DMA_copies"] = len(dma)

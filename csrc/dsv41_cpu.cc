@@ -55,6 +55,7 @@ inline float e8m0(uint8_t u) {
 
 // Four rows share each activation fetch. Pairs are multiplied by DPBF16PS,
 // then the group scale is folded into the accumulation in FP32.
+template <bool Striped>
 inline void dot4(const uint8_t *w, const uint8_t *s, const uint16_t *x, int k, float *result) {
   alignas(32) static constexpr uint16_t codes[16] = {0x0000, 0x3f00, 0x3f80, 0x3fc0, 0x4000, 0x4040,
                                                      0x4080, 0x40c0, 0x8000, 0xbf00, 0xbf80, 0xbfc0,
@@ -68,7 +69,8 @@ inline void dot4(const uint8_t *w, const uint8_t *s, const uint16_t *x, int k, f
 #pragma GCC unroll 4
     for (int row = 0; row < 4; ++row) {
       const int block = row * groups + b;
-      const auto weights = unpack(w + block * 16, lut);
+      const int code = Striped ? 16 * b + row : block;
+      const auto weights = unpack(w + code * 16, lut);
       const auto pair = _mm512_dpbf16_ps(_mm512_setzero_ps(), a, weights);
       acc[row] = _mm512_fmadd_ps(pair, _mm512_set1_ps(e8m0(s[block])), acc[row]);
     }
@@ -77,10 +79,17 @@ inline void dot4(const uint8_t *w, const uint8_t *s, const uint16_t *x, int k, f
     result[row] = expand(bf16(_mm512_reduce_add_ps(acc[row])));
 }
 
-} // namespace
+// Four adjacent rows never cross a 16-row stripe. For packed weights,
+// position the pointer at the first lane and advance 16 lanes per K block.
+template <bool Striped> inline size_t row_start(int row, int k) {
+  if constexpr (Striped)
+    return size_t(row & ~15) * k / 2 + (row & 15) * 16;
+  return size_t(row) * k / 2;
+}
 
-extern "C" void dsv41_cpu_expert(const uint8_t *weights, const uint8_t *scales, const uint16_t *x,
-                                 float coeff, uint16_t *out, int hidden, int inter, int threads) {
+template <bool Striped>
+void expert(const uint8_t *weights, const uint8_t *scales, const uint16_t *x, float coeff,
+            uint16_t *out, int hidden, int inter, int threads) {
   if (!weights || !scales || !x || !out || hidden <= 0 || inter <= 0 || hidden % 32 || inter % 32 ||
       threads < 1)
     throw std::invalid_argument("invalid CPU expert arguments");
@@ -98,9 +107,10 @@ extern "C" void dsv41_cpu_expert(const uint8_t *weights, const uint8_t *scales, 
       for (int i = start; i < start + 32; i += 4) {
         const size_t offset = size_t(i) * hidden;
         float gate[4], up[4];
-        dot4(weights + offset / 2, scales + offset / 32, input.data(), hidden, gate);
-        dot4(weights + 2 * bytes + offset / 2, scales + 2 * groups + offset / 32, input.data(),
-             hidden, up);
+        auto *codes = weights + row_start<Striped>(i, hidden);
+        dot4<Striped>(codes, scales + offset / 32, input.data(), hidden, gate);
+        dot4<Striped>(codes + 2 * bytes, scales + 2 * groups + offset / 32, input.data(),
+                      hidden, up);
         for (int j = 0; j < 4; ++j) {
           const float g = std::min(10.f, gate[j]);
           const float u = std::clamp(up[j], -10.f, 10.f);
@@ -113,9 +123,22 @@ extern "C" void dsv41_cpu_expert(const uint8_t *weights, const uint8_t *scales, 
     for (int i = 0; i < hidden; i += 4) {
       const size_t offset = size_t(i) * inter;
       float value[4];
-      dot4(weights + bytes + offset / 2, scales + groups + offset / 32, mid.data(), inter, value);
+      dot4<Striped>(weights + bytes + row_start<Striped>(i, inter), scales + groups + offset / 32,
+                    mid.data(), inter, value);
       for (int j = 0; j < 4; ++j)
         out[i + j] = bf16(value[j]);
     }
   }
+}
+} // namespace
+
+extern "C" void dsv41_cpu_expert(const uint8_t *weights, const uint8_t *scales, const uint16_t *x,
+                                 float coeff, uint16_t *out, int hidden, int inter, int threads) {
+  expert<false>(weights, scales, x, coeff, out, hidden, inter, threads);
+}
+
+extern "C" void dsv41_cpu_striped_expert(const uint8_t *weights, const uint8_t *scales,
+                                         const uint16_t *x, float coeff, uint16_t *out,
+                                         int hidden, int inter, int threads) {
+  expert<true>(weights, scales, x, coeff, out, hidden, inter, threads);
 }

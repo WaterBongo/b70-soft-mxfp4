@@ -8,6 +8,7 @@
 #include <pybind11/stl.h>
 #include <algorithm>
 #include <array>
+#include <span>
 #include <fstream>
 #include <stdexcept>
 #include <map>
@@ -75,7 +76,9 @@ class Decoder {
   // Embeddings are only gathered once per token. Keep the table on
   // the host and spend the recovered device memory on hot experts.
   vector<U16> embedding, gathered;
-  std::array<Schedule, 3> work;
+  // The source of an asynchronous descriptor copy must stay alive until
+  // the next router readback. One hot and one cold wave plus six warm slots.
+  std::array<Schedule, 8> work;
   std::array<vector<int>, 384> buckets;
   const U16 *bf(const string &name) const { return static_cast<const U16 *>(params.at(name).data); }
   const float *fp(const string &name) const {
@@ -198,10 +201,10 @@ class Decoder {
     linear(q, eg_x, l.eg, eg_y, rows);
     eg_gate(q, x, eg_y, l.egq, l.egk, rows, h);
   }
-  void launch(int tier, const vector<Entry> &entries, bool decode) {
+  void launch(int wave, std::span<const Entry> entries, bool decode) {
     if (entries.empty())
       return;
-    auto &[tasks, ids] = work[tier];
+    auto &[tasks, ids] = work[wave];
     tasks.clear();
     ids.clear();
     int tile = decode ? 1 : 8;
@@ -241,19 +244,29 @@ class Decoder {
     shared_silu(q, sg, su, rows * inter);
     linear(q, sg, l.w2, shared, rows);
     launch(0, plan.hot, decode);
+    // BCS publishes each completed warm slot while it uploads the next.
+    // Keep prefill grouped. All contributions land at their route index,
+    // and combine still accumulates in ascending expert order.
+    std::span<const Entry> warm(plan.warm);
+    size_t wave = 2;
+    while (decode && warm.size() > 1) {
+      bank->ready_prefix(wave - 1);
+      launch(wave++, warm.first(1), true);
+      warm = warm.subspan(1);
+    }
     bank->ready_warm();
-    launch(1, plan.warm, decode);
+    launch(wave, warm, decode);
     bank->ready_cold();
     if (cpu) {
       for (auto [e, slot] : plan.cold) {
         auto view = bank->host(i, e);
         int id = buckets[e][0];
-        dsv41_cpu_expert(view.weights, view.scales, cpu_x.data(), choices[id].coeff,
-                         cpu_y.data() + id * h, h, inter, 8);
+        dsv41_cpu_striped_expert(view.weights, view.scales, cpu_x.data(), choices[id].coeff,
+                                 cpu_y.data() + id * h, h, inter, 8);
         q.memcpy(down + id * h, cpu_y.data() + id * h, 2 * h);
       }
     } else
-      launch(2, plan.cold, decode);
+      launch(1, plan.cold, decode);
     combine(q, down, shared, routes, delta, rows, h);
     for (int e : unique)
       buckets[e].clear();

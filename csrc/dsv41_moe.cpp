@@ -1,4 +1,4 @@
-// Host tiers retain the raw checkpoint. Device weights use a SIMD16 tile.
+// Host and device share SIMD16 weight tiles after the first checkpoint read.
 #include "dsv41_ops.hpp"
 #include "dpas.hpp"
 #include "dsv41_math.hpp"

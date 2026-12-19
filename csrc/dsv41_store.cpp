@@ -2,6 +2,9 @@
 #include "dsv41_direct.hpp"
 
 #include <array>
+#if defined(__x86_64__) && !defined(__SYCL_DEVICE_ONLY__)
+#include <immintrin.h>
+#endif
 #include <cstdlib>
 #include <cstring>
 #include <condition_variable>
@@ -58,45 +61,107 @@ struct Arena {
   }
 };
 
-// One core cannot pack unaligned source planes at PCIe Gen 5 rates.
-// Parallelize by contiguous stripes, not slots, including single misses.
-// The DMA worker participates and publishes each completed window.
+// Direct reads land in the host slot at file-aligned displacements. On
+// ingest, use the pinned window as scratch for one in-place permutation.
+// The scales follow the packed weights in RAM, so every subsequent warm hit
+// is a contiguous copy. Slot count, aligned extents and ring depth stay fixed.
+struct Stage {
+  uint8_t *slot;
+  const uint8_t *raw_scales;
+};
+
+// Warm DMA windows are aligned and immediately consumed by the copy
+// engine, never reread by this worker. Bypass cache write allocation on
+// full lines and publish the streaming stores before the worker barrier.
+#if defined(__x86_64__) && !defined(__SYCL_DEVICE_ONLY__)
+__attribute__((target("avx2")))
+void stream_to_dma(uint8_t *dst, const uint8_t *src, size_t bytes) {
+  for (size_t j = 0; j < bytes; j += 64) {
+    if (j + 2048 < bytes)
+      __builtin_prefetch(src + j + 2048);
+    auto a = _mm256_loadu_si256(reinterpret_cast<const __m256i *>(src + j));
+    auto b = _mm256_loadu_si256(reinterpret_cast<const __m256i *>(src + j + 32));
+    _mm256_stream_si256(reinterpret_cast<__m256i *>(dst + j), a);
+    _mm256_stream_si256(reinterpret_cast<__m256i *>(dst + j + 32), b);
+  }
+  _mm_sfence();
+}
+#endif
+
+void copy_to_dma(uint8_t *dst, const uint8_t *src, size_t bytes) {
+#if defined(__x86_64__) && !defined(__SYCL_DEVICE_ONLY__)
+  if (__builtin_cpu_supports("avx2") && bytes >= 65536 &&
+      ((reinterpret_cast<uintptr_t>(dst) | bytes) & 63) == 0) {
+    stream_to_dma(dst, src, bytes);
+    return;
+  }
+#endif
+  std::memcpy(dst, src, bytes);
+}
+
 class Pack {
-  static constexpr int threads = 8;
+public:
+  enum Op { Stripe, Warm };
+
+private:
+  static constexpr int threads = 12;
   std::barrier<> barrier_{threads};
   std::array<std::thread, threads - 1> workers_;
-  std::span<const HostExpert> src_;
-  uint8_t *dst_ = nullptr;
-  size_t weights_ = 0, scales_ = 0;
-  size_t hidden_, intermediate_;
-  void stripe(size_t n) {
-    for (size_t i = 0; i < src_.size(); ++i) {
-      auto *out = dst_ + i * (weights_ + scales_);
-      // Emit one contiguous SIMD16 stripe per DPAS K block. Assign
-      // whole groups of 16 adjacent channels to individual workers.
-      size_t plane = scales_ / 3;
-      for (int p = 0; p < 3; ++p) {
-        size_t blocks = (p == 1 ? intermediate_ : hidden_) / 32;
-        size_t groups = plane / (16 * blocks);
-        size_t start = groups * n / threads;
-        size_t end = groups * (n + 1) / threads;
-        for (size_t g = start; g < end; ++g) {
-          size_t row = p * plane + g * blocks * 16;
-          auto *src = src_[i].weights + row * 16;
-          auto *dst = out + row * 16;
-          for (size_t k = 0; k < blocks; ++k) {
+  std::span<const Stage> slots_;
+  uint8_t *window_ = nullptr;
+  size_t offset_ = 0, bytes_ = 0;
+  size_t hidden_, intermediate_, weights_, scales_;
+  Op op_ = Stripe;
+
+  void stripe(size_t n, const Stage &src, uint8_t *out) const {
+    if (!n) {
+      // File displacements differ, so these regions may overlap. Neither
+      // spans any weight bytes. Assign the move to just one worker.
+      std::memmove(src.slot + weights_, src.raw_scales, scales_);
+      std::memcpy(out + weights_, src.slot + weights_, scales_);
+      return;
+    }
+    // The copy thread moves the scales while the other workers
+    // transform weights. Neither operation touches the other's bytes.
+    --n;
+    // Assign whole groups of 16 adjacent channels to individual workers.
+    size_t plane = scales_ / 3;
+    for (int p = 0; p < 3; ++p) {
+      size_t blocks = (p == 1 ? intermediate_ : hidden_) / 32;
+      size_t groups = plane / (16 * blocks);
+      size_t start = groups * n / (threads - 1);
+      size_t end = groups * (n + 1) / (threads - 1);
+      for (size_t g = start; g < end; ++g) {
+        size_t row = p * plane + g * blocks * 16;
+        auto *w = src.slot + row * 16;
+        auto *dst = out + row * 16;
+        for (size_t k = 0; k < blocks; ++k) {
 #pragma unroll
-            for (int col = 0; col < 16; ++col)
-              std::memcpy(dst + (k * 16 + col) * 16, src + (col * blocks + k) * 16, 16);
-          }
+          for (int col = 0; col < 16; ++col)
+            std::memcpy(dst + (k * 16 + col) * 16, w + (col * blocks + k) * 16, 16);
         }
+        // Each worker owns both the input and output of this complete
+        // 16-channel group. Retain its packed bytes while still cache-hot.
+        std::memcpy(w, dst, blocks * 16 * 16);
       }
-      size_t s = scales_ / threads;
-      std::memcpy(out + weights_ + n * s, src_[i].scales + n * s, s);
+    }
+  }
+
+  void stage(size_t n) const {
+    for (size_t i = 0; i < slots_.size(); ++i) {
+      auto *buf = window_ + i * (weights_ + scales_);
+      const auto &slot = slots_[i];
+      if (op_ == Stripe) {
+        stripe(n, slot, buf);
+      } else {
+        size_t first = offset_ + bytes_ * n / threads;
+        size_t count = bytes_ * (n + 1) / threads - bytes_ * n / threads;
+        copy_to_dma(buf + first, slot.slot + first, count);
+      }
     }
   }
   void halt() {
-    dst_ = nullptr;
+    window_ = nullptr;
     for (auto &t : workers_)
       if (!t.joinable())
         barrier_.arrive_and_drop();
@@ -107,15 +172,17 @@ class Pack {
   }
 
 public:
-  Pack(int h, int inter) : hidden_(h), intermediate_(inter) {
+  Pack(int h, int inter)
+      : hidden_(h), intermediate_(inter), weights_(3ull * h * inter / 2),
+        scales_(3ull * h * inter / 32) {
     try {
       for (size_t i = 0; i < workers_.size(); ++i)
         workers_[i] = std::thread([this, i] {
           for (;;) {
             barrier_.arrive_and_wait();
-            if (!dst_)
+            if (!window_)
               return;
-            stripe(i + 1);
+            stage(i + 1);
             barrier_.arrive_and_wait();
           }
         });
@@ -125,13 +192,14 @@ public:
     }
   }
   ~Pack() { halt(); }
-  void run(uint8_t *dst, std::span<const HostExpert> src, size_t weights, size_t scales) {
-    dst_ = dst;
-    src_ = src;
-    weights_ = weights;
-    scales_ = scales;
+  void run(Op op, uint8_t *window, std::span<const Stage> slots, size_t offset, size_t bytes) {
+    op_ = op;
+    window_ = window;
+    slots_ = slots;
+    offset_ = offset;
+    bytes_ = bytes;
     barrier_.arrive_and_wait();
-    stripe(0);
+    stage(0);
     barrier_.arrive_and_wait();
   }
 };
@@ -270,7 +338,7 @@ struct Store::Impl {
   std::mutex mutex;
   std::condition_variable signal;
   bool reading = false, copying = false, stop = false, warm_ready = false;
-  size_t fetched = 0;
+  size_t fetched = 0, warm_prefix = 0;
   std::exception_ptr failure;
   std::thread io_worker, dma_worker;
 
@@ -310,7 +378,7 @@ struct Store::Impl {
         return;
       try {
         lock.unlock();
-        transfer(warm);
+        transfer(warm, false);
         lock.lock();
         warm_ready = true;
         signal.notify_all();
@@ -323,8 +391,7 @@ struct Store::Impl {
             break;
           auto part = std::span<const Job>(cold).subspan(sent, fetched - sent);
           lock.unlock();
-          if (part.front().dst >= 0)
-            transfer(part);
+          transfer(part, true);
           lock.lock();
           sent += part.size();
         }
@@ -404,11 +471,9 @@ struct Store::Impl {
     require(layer >= 0 && layer < layers && id >= 0 && id < count, "invalid expert id");
     return layer * count + id;
   }
-  HostExpert view(int key, int slot) const {
+  uint8_t *slot_data(int key, int slot) const {
     require(slot >= 0 && ram.owner.at(slot) == key, "expert absent in host bank");
-    auto &x = experts[key];
-    auto *base = host->data + hsize * slot;
-    return {base + x.w % io::page, base + wspace + x.s % io::page};
+    return host->data + hsize * slot;
   }
   void fetch(std::span<const Job> jobs) {
     auto &batch = expert_batch;
@@ -421,26 +486,53 @@ struct Store::Impl {
     }
     ring.read(batch);
   }
-  void transfer(std::span<const Job> jobs) {
+  void transfer(std::span<const Job> jobs, bool ingest) {
     if (jobs.empty())
       return;
     const size_t stride = weights + scales;
-    std::array<HostExpert, group> views;
-    // During decode each miss is an independent contiguous DMA.
-    // Stage the next expert while BCS uploads the previous window.
-    const size_t chunk = jobs.size() <= 6 ? 1 : group;
+    std::array<Stage, group> views;
+    const bool decode = jobs.size() <= 6;
+    const size_t chunk = decode ? 1 : group;
+    // Start BCS on a fraction of the first warm expert. Only warm storage
+    // has the final linear layout. Keep the rest of the wave in whole slots.
+    constexpr size_t first_chunks = 4;
+    size_t segments = !ingest && decode && stride >= (4u << 20) ? first_chunks : 1;
+    size_t completed = 0;
     bool second = false;
     while (!jobs.empty()) {
       auto part = jobs.first(std::min(chunk, jobs.size()));
+      auto slots = std::span<Stage>(views).first(part.size());
       uint8_t *buf = pinned->data + second * group * stride;
-      for (size_t i = 0; i < part.size(); ++i)
-        views[i] = view(part[i].key, part[i].src);
-      pack.run(buf, std::span<const HostExpert>(views).first(part.size()), weights, scales);
-      copy.wait(); // Previous window may have been uploading concurrently.
-      for (size_t i = 0; i < part.size(); ++i)
-        copy.put(device->data + part[i].dst * stride, buf + i * stride, stride);
-      counters[4] += part.size() * stride;
+      for (size_t i = 0; i < part.size(); ++i) {
+        auto *base = slot_data(part[i].key, part[i].src);
+        auto &x = experts[part[i].key];
+        slots[i] = {base + x.w % io::page, base + wspace + x.s % io::page};
+      }
+      const size_t bytes = stride / segments;
+      const bool upload = part.front().dst >= 0;
+      // Disjoint slices stay valid until the next whole-window wait.
+      for (size_t seg = 0; seg < segments; ++seg) {
+        const size_t offset = seg * bytes;
+        pack.run(ingest ? Pack::Stripe : Pack::Warm, buf, slots, offset, bytes);
+        if (completed && seg == 0)
+          copy.wait();
+        if (upload)
+          for (size_t i = 0; i < part.size(); ++i)
+            copy.put(device->data + part[i].dst * stride + offset, buf + i * stride + offset, bytes);
+      }
+      if (upload)
+        counters[4] += part.size() * stride;
+      if (!ingest && decode && completed) {
+        // Publish the previous window only after enqueuing the next one.
+        {
+          std::lock_guard lock(mutex);
+          warm_prefix = completed;
+        }
+        signal.notify_all();
+      }
+      completed += part.size();
       jobs = jobs.subspan(part.size());
+      segments = 1;
       second = !second;
     }
     copy.wait();
@@ -469,8 +561,7 @@ void Store::prime(int tier) {
       jobs.push_back({k, p.ram.allocate(k, p.live), tier ? -1 : p.vram.allocate(k, p.live)});
     }
     p.fetch(jobs);
-    if (!tier)
-      p.transfer(jobs);
+    p.transfer(jobs, true);
   }
 }
 
@@ -512,10 +603,19 @@ Plan Store::begin(int layer, const std::vector<int> &ids, int force, bool cpu_co
     p.reading = !p.cold.empty();
     p.copying = p.reading || !p.warm.empty();
     p.warm_ready = p.warm.empty();
-    p.fetched = 0;
+    p.fetched = p.warm_prefix = 0;
   }
   p.signal.notify_all();
   return plan;
+}
+
+void Store::ready_prefix(size_t n) {
+  auto &p = *p_;
+  require(p.phase == 1 && n <= p.warm.size(), "invalid warm prefix");
+  std::unique_lock lock(p.mutex);
+  p.signal.wait(lock, [&] { return p.warm_prefix >= n || p.warm_ready || p.failure; });
+  if (p.failure)
+    std::rethrow_exception(p.failure);
 }
 
 void Store::ready_warm() {
@@ -541,7 +641,8 @@ void Store::ready_cold() {
 HostExpert Store::host(int layer, int expert) const {
   auto &p = *p_;
   int k = p.key(layer, expert);
-  return p.view(k, p.ram.slot[k]);
+  auto *base = p.slot_data(k, p.ram.slot[k]) + p.experts[k].w % io::page;
+  return {base, base + p.weights};
 }
 
 void Store::engram(int layer, const std::vector<int64_t> &rows, uint8_t *q, uint8_t *scales) {
