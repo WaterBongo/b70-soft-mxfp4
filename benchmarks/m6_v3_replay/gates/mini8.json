@@ -1,0 +1,198 @@
+{
+  "tiers": [
+    {
+      "tier": 0,
+      "counters": [
+        347,
+        0,
+        0,
+        0,
+        0,
+        672,
+        5697536,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": [
+        {
+          "cosine": 1.0,
+          "rel_l2": 7.850871112958961e-10,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999949,
+          "rel_l2": 1.0095659423727753e-07,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999959,
+          "rel_l2": 9.088884523271948e-08,
+          "passed": true
+        }
+      ],
+      "fingerprint": "8f215f47391fb2067caed7c781c4a21e4c82bb01002b5cf29bb6217659260f81",
+      "passed": true
+    },
+    {
+      "tier": 1,
+      "counters": [
+        0,
+        347,
+        0,
+        0,
+        18121728,
+        672,
+        5697536,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": [
+        {
+          "cosine": 1.0,
+          "rel_l2": 7.850871112958961e-10,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999949,
+          "rel_l2": 1.0095659423727753e-07,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999959,
+          "rel_l2": 9.088884523271948e-08,
+          "passed": true
+        }
+      ],
+      "fingerprint": "8f215f47391fb2067caed7c781c4a21e4c82bb01002b5cf29bb6217659260f81",
+      "passed": true
+    },
+    {
+      "tier": 2,
+      "counters": [
+        0,
+        0,
+        347,
+        20930560,
+        18121728,
+        672,
+        5697536,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "checks": [
+        {
+          "cosine": 1.0,
+          "rel_l2": 7.850871112958961e-10,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999949,
+          "rel_l2": 1.0095659423727753e-07,
+          "passed": true
+        },
+        {
+          "cosine": 0.9999999999999959,
+          "rel_l2": 9.088884523271948e-08,
+          "passed": true
+        }
+      ],
+      "fingerprint": "8f215f47391fb2067caed7c781c4a21e4c82bb01002b5cf29bb6217659260f81",
+      "passed": true
+    }
+  ],
+  "identical": true,
+  "seed": 1256982313,
+  "passed": true,
+  "trace": {
+    "launches": 1632,
+    "distinct": 41,
+    "compiled": 43,
+    "grf": 128,
+    "spill": 0,
+    "unseen": [
+      "_ZTSN3dsv7DsvTop1ILb0EEE",
+      "_ZTSN3dsv7DsvTop1ILb1EEE"
+    ],
+    "passed": false
+  },
+  "trace_sha256": "eb1751d94adaf16114432b895500c47d82a7fe6fdea97ed434690a7f862b893f",
+  "mode": "mini",
+  "hashes": {
+    "M6_V2_VERIFIER.sha256": "5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38",
+    "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+    "binaries.digest": "269689a109c06815e5f62b3a8eddb59c19537d56a5e3cb23c8417c60c37f2f5f",
+    "igc": "162c032d0ef0729238dbc1ae2261bf4b4be74cb396432273b50609d21b1a632c",
+    "inventory": "cc9775d7694dc7c99f759ba370fbb0bf46b87c000421ea9748339fca5dd817c2",
+    "M6_V3_VERIFIER.sha256": "c92225525e4f4946ffc81c27852e68426ebb11b1951afb07e87a9380c9f0caa1",
+    "asm": "e586f17121dd713f344f89f4efead294b7c858b51c49a6ff6c30e9dc9c0c462f"
+  }
+}

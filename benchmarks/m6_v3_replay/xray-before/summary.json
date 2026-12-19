@@ -1,0 +1,718 @@
+{
+  "steps": 32,
+  "p": 128,
+  "peak_GB_s": 608,
+  "wall_ms": {
+    "n": 32,
+    "min": 100.821736,
+    "max": 252.310375,
+    "mean": 134.23766634375,
+    "median": 129.2007235,
+    "p95": 183.9271
+  },
+  "pti": true,
+  "host_ms": {
+    "argmax_readback": 2.416249125,
+    "bcs_put": 1.66127471875,
+    "bcs_wait": 22.304856875,
+    "engram_read": 0.91745796875,
+    "expert_read": 42.6032006875,
+    "io_submit": 27.90207359375,
+    "layer": 131.7002855,
+    "lm_head": 0.01052990625,
+    "pack": 38.16460190625,
+    "plan": 0.132354,
+    "routed_moe": 1.69231175,
+    "router_readback": 29.29759203125,
+    "shared_moe": 2.289095125,
+    "wait_cold": 39.36617084375,
+    "wait_warm": 49.7471719375,
+    "wkv": 0.201658375,
+    "wo_a": 0.3716224375,
+    "wo_b": 0.36984609375,
+    "wq_a": 0.4102213125,
+    "wq_b": 0.37401675
+  },
+  "cpu": {
+    "utime": 9.187625,
+    "stime": 1.7796369999999992,
+    "minflt": 136744,
+    "majflt": 0,
+    "nvcsw": 51332,
+    "nivcsw": 394
+  },
+  "memory": {
+    "VmHWM": 112430157824,
+    "VmRSS": 112383774720,
+    "VmSwap": 0,
+    "system": 0,
+    "gtt": 476487680,
+    "vram0": 31430819840,
+    "stolen": 0
+  },
+  "pages": {
+    "resident_after_setup": 2409861,
+    "resident_after_prefill": 2409861,
+    "resident_after_decode": 2332936
+  },
+  "decode": {
+    "tier0": 4836,
+    "tier1": 2488,
+    "tier2": 356,
+    "expert_read_bytes": 6695944192,
+    "expert_h2d_bytes": 53469020160,
+    "engram_rows": 1536,
+    "engram_read_bytes": 12959744,
+    "process_read_bytes": 6708903936,
+    "nvme_read_bytes": 6708903936,
+    "tier_fractions": [
+      0.6296875,
+      0.32395833333333335,
+      0.04635416666666667
+    ]
+  },
+  "perf": "Error:\nNo supported events found.\nAccess to performance monitoring and observability operations is limited.\nConsider adjusting /proc/sys/kernel/perf_event_paranoid setting to open\naccess to performance monitoring and observability operations for processes\nwithout CAP_PERFMON, CAP_SYS_PTRACE or CAP_SYS_ADMIN Linux capability.\nMore information can be found at 'Perf events and tool security' document:\nhttps://www.kernel.org/doc/html/latest/admin-guide/perf-security.html\nperf_event_paranoid setting is 4:\n  -1: Allow use of (almost) all events by all users\n      Ignore mlock limit after perf_event_mlock_kb without CAP_IPC_LOCK\n>= 0: Disallow raw and ftrace function tracepoint access\n>= 1: Disallow CPU event access\n>= 2: Disallow kernel profiling\nTo make the adjusted perf_event_paranoid setting permanent preserve it\nin /etc/sysctl.conf (e.g. kernel.perf_event_paranoid = <setting>)\n",
+  "prefill_io": {
+    "expert_read": {
+      "batch_us": {
+        "n": 475,
+        "min": 2916.608,
+        "max": 39391.741,
+        "mean": 31011.330206315786,
+        "median": 31704.285,
+        "p95": 34479.951
+      },
+      "queued": {
+        "19": 1,
+        "38": 3,
+        "57": 2,
+        "76": 4,
+        "95": 6,
+        "114": 2,
+        "133": 3,
+        "152": 2,
+        "171": 5,
+        "190": 6,
+        "209": 5,
+        "228": 436
+      }
+    },
+    "engram_read": {
+      "batch_us": {
+        "n": 48,
+        "min": 441.404,
+        "max": 1451.904,
+        "mean": 1086.3137291666667,
+        "median": 1268.8935000000001,
+        "p95": 1441.799
+      },
+      "queued": {
+        "256": 48
+      }
+    },
+    "io_submit": {
+      "batch_us": {
+        "n": 523,
+        "min": 179.811,
+        "max": 19345.683,
+        "mean": 13854.962908221796,
+        "median": 15773.9,
+        "p95": 16978.613
+      },
+      "queued": {
+        "19": 1,
+        "38": 3,
+        "57": 2,
+        "76": 4,
+        "95": 6,
+        "114": 2,
+        "133": 3,
+        "152": 2,
+        "171": 5,
+        "190": 6,
+        "209": 5,
+        "228": 436,
+        "256": 48
+      }
+    }
+  },
+  "decode_io": {
+    "expert_read": {
+      "batch_us": {
+        "n": 313,
+        "min": 2628.304,
+        "max": 22718.998,
+        "mean": 4355.598792332268,
+        "median": 3050.209,
+        "p95": 9554.664
+      },
+      "queued": {
+        "19": 273,
+        "38": 37,
+        "57": 3
+      }
+    },
+    "engram_read": {
+      "batch_us": {
+        "n": 64,
+        "min": 361.094,
+        "max": 1595.41,
+        "mean": 458.728984375,
+        "median": 437.493,
+        "p95": 531.709
+      },
+      "queued": {
+        "48": 64
+      }
+    },
+    "io_submit": {
+      "batch_us": {
+        "n": 377,
+        "min": 71.848,
+        "max": 22239.227,
+        "mean": 2368.3457692307693,
+        "median": 1320.807,
+        "p95": 7908.077
+      },
+      "queued": {
+        "19": 273,
+        "38": 37,
+        "48": 64,
+        "57": 3
+      }
+    }
+  },
+  "timeline": {
+    "busy_ms": {
+      "other_copy": 0.283524625,
+      "ccs": 41.1238433125,
+      "main_wait": 120.8271839375,
+      "packing": 38.16460190625,
+      "expert_bcs": 35.51606875,
+      "direct_io": 43.52065865625
+    },
+    "exclusive_ms": {
+      "rest": 2.14967996875,
+      "other_copy": 0.283524625,
+      "ccs": 41.1238433125,
+      "main_wait": 9.11463690625,
+      "packing": 11.9808851875,
+      "expert_bcs": 35.466466125,
+      "direct_io": 34.11863021875
+    },
+    "overlap_ms": {
+      "ccs+main_wait": 32.20256759375,
+      "other_copy+main_wait": 0.142558125,
+      "ccs+packing": 7.08450925,
+      "packing+main_wait": 35.0020095,
+      "expert_bcs+main_wait": 35.5068415,
+      "expert_bcs+packing": 15.6994245,
+      "ccs+direct_io": 2.751208625,
+      "direct_io+packing": 8.13099565625,
+      "direct_io+main_wait": 41.317930375,
+      "expert_bcs+direct_io": 6.6060483125,
+      "other_copy+direct_io": 0.044962625,
+      "other_copy+packing": 0.086020625,
+      "ccs+expert_bcs": 0.049602625
+    }
+  },
+  "kernel_count": 53759,
+  "kernel_count_by_engine": {
+    "0": 53759
+  },
+  "memory_copy_bytes_by_engine": {
+    "0": 917632,
+    "1": 53469020160
+  },
+  "kernels": {
+    "dsv::(anonymous namespace)::DsvLinear<(dsv::(anonymous namespace)::Type)0, 1, 8>": {
+      "duration_us": {
+        "n": 10304,
+        "min": 12.291,
+        "max": 286.562,
+        "mean": 41.67096205357143,
+        "median": 29.27,
+        "p95": 76.25
+      },
+      "ms_per_step": 13.41804978125
+    },
+    "dsv::(anonymous namespace)::DsvMixDecode": {
+      "duration_us": {
+        "n": 2560,
+        "min": 128.854,
+        "max": 250.937,
+        "mean": 133.274201171875,
+        "median": 132.604,
+        "p95": 133.541
+      },
+      "ms_per_step": 10.66193609375
+    },
+    "dsv::(anonymous namespace)::DsvExpert<true, 1, 8>": {
+      "duration_us": {
+        "n": 2629,
+        "min": 25.625,
+        "max": 265.208,
+        "mean": 75.06429250665651,
+        "median": 71.145,
+        "p95": 139.375
+      },
+      "ms_per_step": 6.16700078125
+    },
+    "dsv::(anonymous namespace)::DsvExpert<false, 1, 4>": {
+      "duration_us": {
+        "n": 2629,
+        "min": 12.5,
+        "max": 127.395,
+        "mean": 36.61068923545074,
+        "median": 34.27,
+        "p95": 66.354
+      },
+      "ms_per_step": 3.0077969374999998
+    },
+    "dsv::(anonymous namespace)::DsvLinear<(dsv::(anonymous namespace)::Type)2, 1, 1>": {
+      "duration_us": {
+        "n": 32,
+        "min": 2266.25,
+        "max": 2277.187,
+        "mean": 2269.50478125,
+        "median": 2269.27,
+        "p95": 2273.229
+      },
+      "ms_per_step": 2.26950478125
+    },
+    "dsv::(anonymous namespace)::DsvSparse": {
+      "duration_us": {
+        "n": 1280,
+        "min": 19.791,
+        "max": 82.083,
+        "mean": 48.7549640625,
+        "median": 57.604,
+        "p95": 67.187
+      },
+      "ms_per_step": 1.9501985625
+    },
+    "dsv::(anonymous namespace)::DsvRmsDecode": {
+      "duration_us": {
+        "n": 5312,
+        "min": 1.979,
+        "max": 20.208,
+        "mean": 7.02527202560241,
+        "median": 5.104,
+        "p95": 10.312
+      },
+      "ms_per_step": 1.1661951562500001
+    },
+    "dsv::(anonymous namespace)::DsvSink": {
+      "duration_us": {
+        "n": 2560,
+        "min": 7.916,
+        "max": 19.687,
+        "mean": 8.2564140625,
+        "median": 8.229,
+        "p95": 8.437
+      },
+      "ms_per_step": 0.6605131249999999
+    },
+    "dsv::(anonymous namespace)::DsvRoute": {
+      "duration_us": {
+        "n": 1280,
+        "min": 7.604,
+        "max": 18.541,
+        "mean": 8.17754609375,
+        "median": 8.125,
+        "p95": 8.333
+      },
+      "ms_per_step": 0.32710184375
+    },
+    "dsv::(anonymous namespace)::DsvLinear<(dsv::(anonymous namespace)::Type)3, 1, 16>": {
+      "duration_us": {
+        "n": 1280,
+        "min": 7.708,
+        "max": 10.833,
+        "mean": 8.13063515625,
+        "median": 7.916,
+        "p95": 10.416
+      },
+      "ms_per_step": 0.32522540625
+    },
+    "dsv::(anonymous namespace)::DsvAct": {
+      "duration_us": {
+        "n": 10373,
+        "min": 0.52,
+        "max": 3.437,
+        "mean": 0.7613901474983129,
+        "median": 0.729,
+        "p95": 1.25
+      },
+      "ms_per_step": 0.246809375
+    },
+    "dsv::(anonymous namespace)::DsvPairProjection<1, 8>": {
+      "duration_us": {
+        "n": 96,
+        "min": 74.27,
+        "max": 85.729,
+        "mean": 76.32438541666666,
+        "median": 76.145,
+        "p95": 78.541
+      },
+      "ms_per_step": 0.22897315624999998
+    },
+    "dsv::(anonymous namespace)::DsvEngram": {
+      "duration_us": {
+        "n": 64,
+        "min": 110.104,
+        "max": 262.812,
+        "mean": 113.606328125,
+        "median": 111.19749999999999,
+        "p95": 112.5
+      },
+      "ms_per_step": 0.22721265625
+    },
+    "dsv::(anonymous namespace)::DsvResidual": {
+      "duration_us": {
+        "n": 2560,
+        "min": 0.833,
+        "max": 2.916,
+        "mean": 1.0767003906250001,
+        "median": 0.937,
+        "p95": 1.458
+      },
+      "ms_per_step": 0.08613603125000001
+    },
+    "dsv::(anonymous namespace)::DsvCollapse": {
+      "duration_us": {
+        "n": 2592,
+        "min": 0.625,
+        "max": 3.229,
+        "mean": 0.9847912808641976,
+        "median": 0.833,
+        "p95": 1.562
+      },
+      "ms_per_step": 0.07976809375
+    },
+    "dsv::(anonymous namespace)::DsvCombine": {
+      "duration_us": {
+        "n": 1280,
+        "min": 1.145,
+        "max": 3.854,
+        "mean": 1.75332890625,
+        "median": 1.77,
+        "p95": 2.083
+      },
+      "ms_per_step": 0.07013315625
+    },
+    "dsv::(anonymous namespace)::DsvRotate<(dsv::(anonymous namespace)::Kind)0>": {
+      "duration_us": {
+        "n": 1280,
+        "min": 0.833,
+        "max": 2.708,
+        "mean": 1.2021531250000002,
+        "median": 1.25,
+        "p95": 1.354
+      },
+      "ms_per_step": 0.048086125
+    },
+    "dsv::(anonymous namespace)::DsvRotate<(dsv::(anonymous namespace)::Kind)1>": {
+      "duration_us": {
+        "n": 1280,
+        "min": 0.937,
+        "max": 2.708,
+        "mean": 1.0595421875,
+        "median": 1.041,
+        "p95": 1.145
+      },
+      "ms_per_step": 0.0423816875
+    },
+    "dsv::(anonymous namespace)::DsvRotate<(dsv::(anonymous namespace)::Kind)4>": {
+      "duration_us": {
+        "n": 1280,
+        "min": 0.833,
+        "max": 2.291,
+        "mean": 0.9276734375,
+        "median": 0.937,
+        "p95": 1.041
+      },
+      "ms_per_step": 0.0371069375
+    },
+    "dsv::(anonymous namespace)::DsvSilu": {
+      "duration_us": {
+        "n": 1280,
+        "min": 0.729,
+        "max": 2.291,
+        "mean": 0.87290390625,
+        "median": 0.833,
+        "p95": 0.937
+      },
+      "ms_per_step": 0.034916156250000004
+    },
+    "dsv::(anonymous namespace)::DsvWindowSave": {
+      "duration_us": {
+        "n": 1280,
+        "min": 0.729,
+        "max": 1.666,
+        "mean": 0.81488828125,
+        "median": 0.833,
+        "p95": 0.937
+      },
+      "ms_per_step": 0.032595531250000004
+    },
+    "dsv::(anonymous namespace)::DsvLinear<(dsv::(anonymous namespace)::Type)1, 1, 8>": {
+      "duration_us": {
+        "n": 112,
+        "min": 2.083,
+        "max": 12.291,
+        "mean": 5.251696428571428,
+        "median": 2.604,
+        "p95": 12.187
+      },
+      "ms_per_step": 0.0183809375
+    },
+    "dsv::(anonymous namespace)::DsvPairPooling": {
+      "duration_us": {
+        "n": 96,
+        "min": 0.833,
+        "max": 2.187,
+        "mean": 1.1910208333333334,
+        "median": 1.25,
+        "p95": 1.562
+      },
+      "ms_per_step": 0.0035730625000000003
+    },
+    "dsv::(anonymous namespace)::DsvRotate<(dsv::(anonymous namespace)::Kind)2>": {
+      "duration_us": {
+        "n": 80,
+        "min": 1.145,
+        "max": 1.77,
+        "mean": 1.3682625,
+        "median": 1.354,
+        "p95": 1.666
+      },
+      "ms_per_step": 0.00342065625
+    },
+    "dsv::(anonymous namespace)::DsvRotate<(dsv::(anonymous namespace)::Kind)3>": {
+      "duration_us": {
+        "n": 80,
+        "min": 1.145,
+        "max": 1.77,
+        "mean": 1.3461750000000001,
+        "median": 1.354,
+        "p95": 1.666
+      },
+      "ms_per_step": 0.0033654375
+    },
+    "dsv::(anonymous namespace)::DsvTable": {
+      "duration_us": {
+        "n": 64,
+        "min": 1.041,
+        "max": 2.812,
+        "mean": 1.35209375,
+        "median": 1.354,
+        "p95": 1.562
+      },
+      "ms_per_step": 0.0027041875
+    },
+    "dsv::DsvTop1<false>": {
+      "duration_us": {
+        "n": 32,
+        "min": 2.5,
+        "max": 2.812,
+        "mean": 2.59425,
+        "median": 2.604,
+        "p95": 2.812
+      },
+      "ms_per_step": 0.00259425
+    },
+    "dsv::DsvTop1<true>": {
+      "duration_us": {
+        "n": 32,
+        "min": 1.041,
+        "max": 1.145,
+        "mean": 1.1255,
+        "median": 1.145,
+        "p95": 1.145
+      },
+      "ms_per_step": 0.0011255
+    },
+    "dsv::(anonymous namespace)::DsvEmbed": {
+      "duration_us": {
+        "n": 32,
+        "min": 0.729,
+        "max": 3.229,
+        "mean": 1.03790625,
+        "median": 1.041,
+        "p95": 1.354
+      },
+      "ms_per_step": 0.00103790625
+    }
+  },
+  "main_wait_including_engram_ms": 121.74464190625,
+  "other_main_wall_ms": 12.493024437499997,
+  "main_enqueue_ms": 5.71930175,
+  "main_enqueue_excludes": "non-matrix ops, routing, layer setup, metadata transfers, host prediction",
+  "greedy": true,
+  "expert_host_submit_bytes": 53469020160,
+  "copy_histogram": {
+    "ordinal 0: 10240 B": 32,
+    "ordinal 0: 48 B": 1714,
+    "ordinal 0: 72 B": 167,
+    "ordinal 0: 24 B": 637,
+    "ordinal 0: 6144 B": 64,
+    "ordinal 0: 192 B": 64,
+    "ordinal 0: 60 B": 376,
+    "ordinal 0: 20 B": 376,
+    "ordinal 0: 12 B": 1182,
+    "ordinal 0: 4 B": 744,
+    "ordinal 0: 8 B": 470,
+    "ordinal 0: 16 B": 434,
+    "ordinal 0: 36 B": 470,
+    "ordinal 1: 18800640 B": 2844
+  },
+  "expert_DMA_bytes": 53469020160,
+  "expert_DMA_engines": [
+    1
+  ],
+  "expert_DMA_copies": 2844,
+  "expert_DMA_GB_s": 47.04650426717062,
+  "sysfs_decode": {
+    "act_freq": {
+      "n": 164,
+      "min": 1150,
+      "max": 2800,
+      "mean": 2781.0975609756097,
+      "median": 2800.0,
+      "p95": 2800
+    },
+    "cur_freq": {
+      "n": 164,
+      "min": 1150,
+      "max": 2800,
+      "mean": 2780.993902439024,
+      "median": 2800.0,
+      "p95": 2800
+    },
+    "rp0_freq": {
+      "n": 164,
+      "min": 2800,
+      "max": 2800,
+      "mean": 2800.0,
+      "median": 2800.0,
+      "p95": 2800
+    },
+    "throttle/status": {
+      "n": 164,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0
+    },
+    "gtt": {
+      "n": 164,
+      "min": 476487680,
+      "max": 476487680,
+      "mean": 476487680.0,
+      "median": 476487680.0,
+      "p95": 476487680
+    },
+    "vram0": {
+      "n": 164,
+      "min": 31430619136,
+      "max": 31430819840,
+      "mean": 31430716815.609756,
+      "median": 31430754304.0,
+      "p95": 31430819840
+    },
+    "VmSwap": {
+      "n": 164,
+      "min": 0,
+      "max": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0
+    }
+  },
+  "peak_vram": 31430819840,
+  "ops": {
+    "wq_a": {
+      "scopes": 1280,
+      "bytes": 8396800000,
+      "matrix_ns": 19010510,
+      "op_ns": 20189329,
+      "matrix_GB_s": 441.6925164027688,
+      "matrix_pct": 72.6467954609817,
+      "op_GB_s": 415.90287621743147,
+      "op_ms_per_step": 0.63091653125
+    },
+    "wkv": {
+      "scopes": 1280,
+      "bytes": 3358720000,
+      "matrix_ns": 16460186,
+      "op_ns": 16460186,
+      "matrix_GB_s": 204.0511571375925,
+      "matrix_pct": 33.56104558184087,
+      "op_GB_s": 204.0511571375925,
+      "op_ms_per_step": 0.5143808125
+    },
+    "wq_b": {
+      "scopes": 1280,
+      "bytes": 53739520000,
+      "matrix_ns": 94377913,
+      "op_ns": 95158020,
+      "matrix_GB_s": 569.4078020140157,
+      "matrix_pct": 93.65259901546311,
+      "op_GB_s": 564.7397875659876,
+      "op_ms_per_step": 2.973688125
+    },
+    "wo_a": {
+      "scopes": 1280,
+      "bytes": 42991616000,
+      "matrix_ns": 80264269,
+      "op_ns": 81720605,
+      "matrix_GB_s": 535.6258337069014,
+      "matrix_pct": 88.09635422810878,
+      "op_GB_s": 526.0804909606335,
+      "op_ms_per_step": 2.55376890625
+    },
+    "wo_b": {
+      "scopes": 1280,
+      "bytes": 53739520000,
+      "matrix_ns": 97484353,
+      "op_ns": 98370889,
+      "matrix_GB_s": 551.2630319247234,
+      "matrix_pct": 90.66826182972423,
+      "op_GB_s": 546.2949511414906,
+      "op_ms_per_step": 3.07409028125
+    },
+    "shared_moe": {
+      "scopes": 1280,
+      "bytes": 45342720000,
+      "matrix_ns": 104193303,
+      "op_ns": 107020295,
+      "matrix_GB_s": 435.1788329428428,
+      "matrix_pct": 71.57546594454651,
+      "op_GB_s": 423.68337706413536,
+      "op_ms_per_step": 3.34438421875
+    },
+    "routed_moe": {
+      "scopes": 2629,
+      "bytes": 144388915200,
+      "matrix_ns": 293593527,
+      "op_ns": 295419048,
+      "matrix_GB_s": 491.79870099792765,
+      "matrix_pct": 80.88794424308021,
+      "op_GB_s": 488.759665896696,
+      "op_ms_per_step": 9.23184525
+    },
+    "lm_head": {
+      "scopes": 32,
+      "bytes": 42362470400,
+      "matrix_ns": 72624153,
+      "op_ns": 72624153,
+      "matrix_GB_s": 583.3110425398007,
+      "matrix_pct": 95.93931620720406,
+      "op_GB_s": 583.3110425398007,
+      "op_ms_per_step": 2.26950478125
+    }
+  },
+  "complete": true
+}

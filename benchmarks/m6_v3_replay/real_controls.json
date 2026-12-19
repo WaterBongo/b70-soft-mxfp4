@@ -1,0 +1,116 @@
+{
+  "_hc": [
+    {
+      "layer": 0,
+      "bf16_sha256": "a3dfaa009fc51d514e983aad63857b36270a9d110a2d58695b9fdde022518871",
+      "pre_sha256": "c0a595ebee7002f5c6aa3ac1ec09ee188750fd156800a9b3c6c0a9972703688b",
+      "routes_sha256": "4065edb2294150d7dfd355fcd2fe6b40dfb9c4eb443dee0580d84abc57d3bdb4",
+      "matches_original_routes": true,
+      "gpu": {
+        "elements": 3816,
+        "pre": 73,
+        "tokens": []
+      },
+      "ieee": {
+        "elements": 0,
+        "pre": 0,
+        "tokens": []
+      }
+    },
+    {
+      "layer": 1,
+      "bf16_sha256": "6ea74519471768266b7ae725ba9a66baaf6dc356f95845e9a6e2d73c6187ada2",
+      "pre_sha256": "a2e7fd1f7ec8840d1a8389a2fd7aef7cba433ea46abae36130efe6d6ffe0aeff",
+      "routes_sha256": "7419c3311ba74a0f78197958f3e812e0234a56420377c53d93ea251065cf8324",
+      "matches_original_routes": false,
+      "gpu": {
+        "elements": 895004,
+        "pre": 412,
+        "tokens": [
+          67
+        ]
+      },
+      "ieee": {
+        "elements": 5500,
+        "pre": 18,
+        "tokens": []
+      }
+    }
+  ],
+  "_rms": [
+    {
+      "layer": 0,
+      "bf16_sha256": "f5eb4729054753f4f40647df73ff304c03d03067666936e52b6e0b1169fb88a7",
+      "pre_sha256": "7b27790fa3e2ba2f5d337cdc605db00394a640c1fb5cc3e278a01d5a63d06f8b",
+      "routes_sha256": "4065edb2294150d7dfd355fcd2fe6b40dfb9c4eb443dee0580d84abc57d3bdb4",
+      "matches_original_routes": true,
+      "gpu": {
+        "elements": 3,
+        "pre": 0,
+        "tokens": []
+      },
+      "ieee": {
+        "elements": 3813,
+        "pre": 73,
+        "tokens": []
+      }
+    },
+    {
+      "layer": 1,
+      "bf16_sha256": "ad6cc43d2feaa75ea380e63ffc3e5e371a542e1f21a4c46bd77c90afb3de20c0",
+      "pre_sha256": "422e7601c8c589796aa6801e557f179576c08474dbbe412ec7bc612775728474",
+      "routes_sha256": "b02ca36699e12d48959c0534188618ec1eb87d1e01bfa16f08c16464f715ecb8",
+      "matches_original_routes": true,
+      "gpu": {
+        "elements": 1906,
+        "pre": 8,
+        "tokens": []
+      },
+      "ieee": {
+        "elements": 894876,
+        "pre": 404,
+        "tokens": [
+          67
+        ]
+      }
+    }
+  ],
+  "_engram": [
+    {
+      "layer": 0,
+      "bf16_sha256": "f5eb4729054753f4f40647df73ff304c03d03067666936e52b6e0b1169fb88a7",
+      "pre_sha256": "7b27790fa3e2ba2f5d337cdc605db00394a640c1fb5cc3e278a01d5a63d06f8b",
+      "routes_sha256": "4065edb2294150d7dfd355fcd2fe6b40dfb9c4eb443dee0580d84abc57d3bdb4",
+      "matches_original_routes": true,
+      "gpu": {
+        "elements": 3,
+        "pre": 0,
+        "tokens": []
+      },
+      "ieee": {
+        "elements": 3813,
+        "pre": 73,
+        "tokens": []
+      }
+    },
+    {
+      "layer": 1,
+      "bf16_sha256": "596270eb82503ba92ced4e88d0212dc23f73f25eebb2ae639e999609dac5f21c",
+      "pre_sha256": "2210a24be8947115dbd3ea15024fcd8fa99df8a17c3f83a7a8d3cb081e97133c",
+      "routes_sha256": "b02ca36699e12d48959c0534188618ec1eb87d1e01bfa16f08c16464f715ecb8",
+      "matches_original_routes": true,
+      "gpu": {
+        "elements": 8091,
+        "pre": 19,
+        "tokens": []
+      },
+      "ieee": {
+        "elements": 896097,
+        "pre": 404,
+        "tokens": [
+          67
+        ]
+      }
+    }
+  ]
+}

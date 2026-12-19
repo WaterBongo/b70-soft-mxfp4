@@ -1,0 +1,40 @@
+{
+  "seed": 1256982313,
+  "expected": [
+    505,
+    295,
+    371,
+    165,
+    261
+  ],
+  "observed": [
+    505,
+    295,
+    371,
+    165,
+    261
+  ],
+  "passed": true,
+  "trace": {
+    "launches": 2432,
+    "distinct": 42,
+    "compiled": 43,
+    "grf": 128,
+    "spill": 0,
+    "unseen": [
+      "_ZTSN3dsv12_GLOBAL__N_19DsvLinearILNS0_4TypeE2ELi8ELi1EEE"
+    ],
+    "passed": false
+  },
+  "trace_sha256": "35910c47bd8919bb6e61894c3516b4e64ffb3e15b499b5d1d4d75911a404d503",
+  "mode": "greedy",
+  "hashes": {
+    "M6_V2_VERIFIER.sha256": "5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38",
+    "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+    "binaries.digest": "269689a109c06815e5f62b3a8eddb59c19537d56a5e3cb23c8417c60c37f2f5f",
+    "igc": "162c032d0ef0729238dbc1ae2261bf4b4be74cb396432273b50609d21b1a632c",
+    "inventory": "cc9775d7694dc7c99f759ba370fbb0bf46b87c000421ea9748339fca5dd817c2",
+    "M6_V3_VERIFIER.sha256": "c92225525e4f4946ffc81c27852e68426ebb11b1951afb07e87a9380c9f0caa1",
+    "asm": "e586f17121dd713f344f89f4efead294b7c858b51c49a6ff6c30e9dc9c0c462f"
+  }
+}

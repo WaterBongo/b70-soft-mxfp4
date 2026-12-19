@@ -1,8 +1,36 @@
 # DeepSeek-V4.1-Flash on one Arc Pro B70
 
-**M6 remains unverified.** On branch `feat/deepseek-v41-flash`, production commit `889a5c5` preserves the requested `37f8f4e` FP32 logits. Those logits miss the IEEE CPU quality gate, even though the GPU and CPU agree on every P128 top-1 prediction. No release tag was created.
+**M6 remains unverified.** The repeat on `feat/deepseek-v41-flash` reproduced the 40-layer quality failure and found a second blocker in fresh seed `1896557589`. Both `37f8f4e` and the optimized `889a5c5` binary reproduce this seed's exact fingerprint across their matched replays. The [locked repeat](m6_v3_replay/gates/summary.json) passed 7/8 mini seeds, 6/6 dependency-complete real layers, 5/5 argmax checks and 43/43 kernel coverage at 128 GRF and 0 B spills. The original P128 SHA-256 and all 129 matched-history vocabulary rows remain unchanged. No tag was created.
 
-## Generation
+**The first route change depends on HC normalization.** The B70 computes a rounded square root followed by rounded division. A standalone device probe matched that sequence on every tested input. It differed from the single-rounded CPU reciprocal root on 685 of 2,560 real inputs. Changing only HC reciprocal-root rounding in the CPU control reproduced the first real expert change and the failed mini metrics. The mini failure occurred with zero expert changes. See the [root analysis and exact replay commands](m6_dsv41_audit.md).
+
+## Independent generation repeat
+
+[Another 18 trials](m6_v3_replay/trials/summary.json) repeated the original protocol with the same engine digest and archived PR #200 comparator. Each cold number is the median of two trials. Warm is one repeat with the expert cache retained. Rates are tokens/s. Every matched mode and trial reproduced the original token IDs, including the hybrid differences between cold and warm. Peak sampled VRAM was 29.272 GiB with zero process swap.
+
+| Prompt | Mode | Cold TTFT s | tg64 | tg128 | vs PR tg128 | Warm TTFT s | tg64 | tg128 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 128 | GPU only | 16.322 | 8.920 | 9.160 | +56.5% | 5.939 | 11.545 | 11.038 |
+| 128 | Hybrid | 16.372 | 9.082 | 9.560 | +63.3% | 6.142 | 11.900 | 10.994 |
+| 512 | GPU only | 26.365 | 6.046 | 7.257 | +48.6% | 13.704 | 10.382 | 10.678 |
+| 512 | Hybrid | 26.371 | 6.114 | 7.209 | +47.6% | 13.640 | 9.955 | 10.104 |
+| 2048 | GPU only | 44.562 | 5.010 | 6.168 | +32.6% | 31.486 | 9.257 | 9.399 |
+| 2048 | Hybrid | 44.604 | 5.156 | 6.296 | +35.4% | 31.336 | 9.265 | 9.726 |
+
+### Both rounds together
+
+Four cold measurements and two warm measurements per length and mode. The table uses the median of individual cold samples and the mean of both warm samples. The V2 comparison is the archived `37f8f4e` baseline. Lower TTFT is better. Disk service times varied between runs, so small differences should be treated cautiously.
+
+| Prompt | Mode | Cold tg128 | vs V2 | Warm tg128 | vs V2 | Cold TTFT s | vs V2 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 128 | GPU only | 8.943 | +3.8% | 11.007 | +10.7% | 16.31 | +5.2% |
+| 128 | Hybrid | 9.153 | -2.9% | 11.008 | +6.7% | 16.29 | +4.9% |
+| 512 | GPU only | 7.248 | +3.8% | 10.686 | +10.0% | 26.76 | +4.7% |
+| 512 | Hybrid | 7.189 | -3.3% | 10.061 | +6.6% | 26.83 | +5.2% |
+| 2048 | GPU only | 6.172 | +1.4% | 9.418 | +9.5% | 44.66 | +1.5% |
+| 2048 | Hybrid | 6.307 | -4.7% | 9.716 | +6.7% | 44.70 | +1.9% |
+
+## First generation round
 
 GPU-only cold tg128 changed by -0.5%, +3.7%, +1.4% versus `37f8f4e` at P128, P512 and P2048. Warm changes were +10.4%, +10.1%, +9.7%. Cold TTFT changed by +5.2%, +6.2%, +2.5%, where lower is better. Hybrid cold tg128 fell by 5.6%, 3.4% and 4.7% versus V2. Against the archived xe-serve PR #200 patch, cold GPU-only rates changed by +46.4%, +48.3%, +32.7%.
 
@@ -61,9 +89,9 @@ All 18 runs reproduced the corresponding V2 token IDs. GPU-only predictions were
 
 The four windows score 128 targets each. Only the first has a default CPU comparison. All four have independent IEEE CPU results. The locked P128 comparison gave 0.99194246 mean cosine and −1.75749% PPL drift. The gates require 0.999 and at most 0.1% in either direction. The 512-target result also misses 0.1%. Swapping only the CPU reciprocal-root rounding reproduces both layer-1 expert changes between CPU implementations. The measured boundaries have nonzero gaps. This evidence does not support a GEMM tie exception or a wider tolerance.
 
-All eight mini seeds, all six dependency-complete blocks and five GPU argmax checks passed. All 43 entries ran at 128 GRF with zero register spills. The 23 K loops have zero `mul acc0` and `macl` instructions. The complete entries have 247 and 215, respectively.
+The first full run passed all eight seeds. Its repeat passed seven. Both passed all six dependency-complete blocks and five argmax checks. All 43 entries ran at 128 GRF with zero register spills. The 23 K loops have zero `mul acc0` and `macl` instructions. The complete entries have 247 and 215, respectively.
 
-## Where the time went
+## Where the time went\n\nThe independent 32-step repeat measured 10.662 → 5.580 ms for HC and 0.050 → 3.688 ms for DMA/compute overlap. CPU staging measured 38.165 → 38.319 ms. The original four profiles follow.
 
 | Metric | 37f8f4e A | 37f8f4e B | 889a5c5 A | 889a5c5 B |
 | --- | ---: | ---: | ---: | ---: |

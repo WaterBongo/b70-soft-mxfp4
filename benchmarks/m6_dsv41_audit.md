@@ -1,6 +1,46 @@
 # DeepSeek-V4.1-Flash on B70 · M6 V3 audit
 
-**Verification failed at the 40-layer CPU comparison.** The locked [suite](m6_v3_results/gates/summary.json) ran against production commit `889a5c5`. All local checks passed. The required GPU logits already fail the independent CPU thresholds at `37f8f4e`. Keeping those logits fixes their loss and cosine on these inputs. The branch remains untagged.
+**Release blocked by two V3 checks.** The [initial run](m6_v3_results/gates/summary.json) failed the P128 CPU comparison. The [independent repeat](m6_v3_replay/gates/summary.json) reproduced that failure and failed fresh mini seed `1896557589`. Both runs used exactly the same `889a5c5` engine and V3 lock. All five new seeds were kept. The branch remains untagged.
+
+## What the repeat isolated
+
+The required `37f8f4e` logits fix the P128 loss and cosine on these inputs. Both full CPU comparisons returned identical metrics, expert-replacement counts and four-window hashes. At P128 the GPU differs from the IEEE CPU by −1.75749% PPL with 0.99194246 mean cosine. The 512-target result is −0.54394%. Lower loss on this text does not meet either two-sided tolerance.
+
+### Direct device check
+
+A [standalone SYCL probe](m6_v3_replay/device/result.json) used the production flags, `sycl::sqrt` and `dsv::inv_sqrt` from `dsv41_reduce.hpp`. Callbacks supplied the CPU replay's FP32 inputs and returned the B70's outputs to that replay through the layer-1 gate. Matrix reductions and the rest of the forward pass stayed on the CPU. These inputs therefore describe the controlled replay, not a dump of native GPU activations. A separate [IGC inventory](m6_v3_replay/device/isa.csv) and Level Zero trace covered both probe kernels, 19 launches, 128 GRF and zero spills. These launches are excluded from the 43-kernel production count.
+
+| Input and operation | Values | B70 vs default CPU | B70 vs single rounding | B70 vs precise FP32 sequence |
+| --- | ---: | ---: | ---: | ---: |
+| Seed 0 square root | 1,024 | 207 | 0 | 0 |
+| Seed 0 reciprocal root | 1,024 | 0 | 244 | 0 |
+| P128 square root, 3 calls | 98,816 | 17,434 | 0 | 0 |
+| P128 reciprocal root, 14 calls | 2,560 | 0 | 685 | 0 |
+
+The counts are unequal FP32 results. Every mismatch was one ULP. The production reciprocal expression first rounds the FP32 square root, then divides one by that value in FP32. The V3 reference instead rounds just once after division in FP64. Hardware matched the two-operation sequence everywhere tested. The CPU replay using B70 roots matched the native GPU's two expert sets at all 128 rows and differed in three layer-0 BF16 elements.
+
+[One-site controls](m6_v3_replay/real_controls.json) kept square roots precise and changed only one class of reciprocal roots from two roundings to one. Each control recomputed both full blocks from the same embeddings.
+
+| Single-rounded site | Layer-0 BF16 differences vs IEEE | Layer-0 pre-mix differences vs IEEE | Layer-1 route changes vs GPU | Layer-1 route changes vs IEEE |
+| --- | ---: | ---: | --- | --- |
+| HC | 0 | 0 | Token 67 | None |
+| RMSNorm | 3,813 | 73 | None | Token 67 |
+| Engram | 3,813 | 73 | None | Token 67 |
+
+Only the HC switch reproduced the IEEE layer-0 tensors and the first expert change. It left 5,500 BF16 differences at layer 1 relative to the fully single-rounded reference. This establishes a cause of the early split without attributing every subsequent error to it. The GPU's precise division and square root do not implement a single-rounded reciprocal root.
+
+### Fresh seed 1896557589
+
+The [failed fixture](m6_v3_replay/gates/mini7.json) failed again on a [direct retest](m6_v3_replay/retest.json). Every tier produced the same fingerprint, `092339af3eb8d05aba98837fb878b5c597ea5f2b104eba5174119e113adf19da`. Standalone replays of [37f8f4e](m6_v3_replay/seed-base.json) and [the optimized engine](m6_v3_replay/seed-final.json) matched that fingerprint and every locked metric, including the append.
+
+| Check | Cosine | Relative L2 | Result |
+| --- | ---: | ---: | --- |
+| Layer 4 | 0.99971178 | 0.02456222 | Fail |
+| Prefill logits | 0.99971777 | 0.02353918 | Fail |
+| Appended logits | 0.99895917 | 0.04561358 | Fail |
+
+With only HC using single-rounded reciprocal roots, the CPU-to-GPU residual difference counts were 0, 6, 32, 3,168 and 3,891 BF16 elements. The first six were at token 9 in layer 1. Using single rounding only in RMSNorm or only in Engram kept every residual element equal to the GPU. Expert sets were unchanged on this seed. CPU index selections and compressed KV values also stayed identical between the two root policies. The failure needs no expert or attention tie. The alternative controls explain the difference and have no role in the release decision.
+
 
 ## How the oracle was chosen
 
@@ -52,7 +92,7 @@ The [new GPU replay](m6_v3_results/gates/cpu_ppl.json) reproduced all four previ
 
 V3 lock `c92225525e4f4946ffc81c27852e68426ebb11b1951afb07e87a9380c9f0caa1` was committed at `adcd5a9` after exploratory builds and the three-way baseline comparison, before selecting and validating the final production candidate. The V3 lock includes the new oracle, runner and prior manifests. All [nine earlier manifest hashes](m6_v3_results/locks), [their listed files](m6_v3_results/manifest-check.log) and [eight tag refs](m6_v3_results/tags) were verified. The original V1 and V2 verifiers and CPU reference remain frozen. A repository Ruff check flags unused or unsorted imports and dict constructor style in the locked V3 CPU capture and reference files. The unlocked Python changes passed Ruff.
 
-Each mini seed must meet cosine ≥ 0.999 and relative L2 ≤ 0.01, including the append, with identical fingerprints for VRAM, host and direct I/O.
+The first run used three fixed and five fresh seeds. Each mini seed must meet cosine ≥ 0.999 and relative L2 ≤ 0.01, including the append, with identical fingerprints for VRAM, host and direct I/O.
 
 | Seed | Source | Lowest cosine | Largest relative L2 | Identical tiers |
 | --- | ---: | ---: | ---: | ---: |
@@ -64,6 +104,19 @@ Each mini seed must meet cosine ≥ 0.999 and relative L2 ≤ 0.01, including th
 | 1539045222 | fresh | 0.99999999999981 | 7.60505e-07 | 3/3 |
 | 1319735999 | fresh | 1.00000000000000 | 1.00325e-07 | 3/3 |
 | 215385175 | fresh | 1.00000000000000 | 9.95707e-08 | 3/3 |
+
+The [repeat suite](m6_v3_replay/gates/summary.json) drew five more distinct seeds. The repeated real-layer and four-window quality receipts matched the first run exactly. The repeated [five argmax comparisons](m6_v3_replay/gates/greedy.json) passed. Its [trace](m6_v3_replay/gates/coverage.json) again recorded 24,431 launches across 43/43 production kernels at 128 GRF and 0 B spills. The [matched decode](m6_v3_replay/decode.json) had no changed rows.
+
+| Seed | Source | Min cosine | Max relative L2 | Identical tiers | Repeat |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1234839972 | fixed | 1.00000000000 | 1.019096e-07 | 3/3 | Pass |
+| 1470735240 | fixed | 1.00000000000 | 1.056137e-07 | 3/3 | Pass |
+| 1867136665 | fixed | 1.00000000000 | 1.022416e-07 | 3/3 | Pass |
+| 1016876184 | fresh | 1.00000000000 | 1.023619e-07 | 3/3 | Pass |
+| 350754689 | fresh | 0.99999999795 | 5.870624e-05 | 3/3 | Pass |
+| 1962592675 | fresh | 1.00000000000 | 1.050367e-07 | 3/3 | Pass |
+| 1896557589 | fresh | 0.99895917008 | 0.04561358 | 3/3 | **Fail** |
+| 1256982313 | fresh | 1.00000000000 | 1.009566e-07 | 3/3 | Pass |
 
 The [real-layer tests](m6_v3_results/gates/layers.json) replay each block on its own GPU input and pre-mix at eight tokens. They check both outputs at cosine ≥ 0.9999 and relative L2 ≤ 0.001 plus exact route sets. Layer 14 provides compressed KV, layer 20 supplies eight rows and layer 36 supplies the selection reused at 39. These tests isolate block errors from accumulated trajectory changes.
 
@@ -189,6 +242,38 @@ The [retained-cache control](m6_v3_results/host.json) repeated the same history 
 
 Xe sysfs and DRM fdinfo are sampled at roughly 25 ms during profiling. VRAM stayed below the 29.5 GiB budget. Sampled GTT and VRAM show no sustained migration cycle. Short events can escape sampling.
 
+## Independent profile repeat
+
+The [before](m6_v3_replay/xray-before/summary.json) and [after](m6_v3_replay/xray-after/summary.json) PTI replicas used the same source hashes and chosen tokens as the initial profiles. Times are per step unless marked p95. Faults cover all 32 steps. Active durations overlap. The disk-read difference is large enough that the wall-time change cannot be attributed to the code alone.
+
+| Fresh 32-step profile | 37f8f4e | 889a5c5 |
+| --- | ---: | ---: |
+| Wall ms | 134.238 | 114.076 |
+| CCS ms | 41.124 | 36.361 |
+| HC inside CCS ms | 10.662 | 5.580 |
+| Expert BCS ms | 35.516 | 31.539 |
+| BCS ∩ CCS ms | 0.050 | 3.688 |
+| Host staging ms | 38.165 | 38.319 |
+| Of which warm ms | 33.824 | 33.165 |
+| Of which cold ms | 4.341 | 5.154 |
+| Main-thread warm wait ms | 49.747 | 38.362 |
+| Direct I/O ms | 43.521 | 34.060 |
+| Expert batch p95 ms | 9.555 | 5.712 |
+| wq_a GB/s | 441.7 | 442.7 |
+| wkv GB/s | 204.1 | 204.7 |
+| shared_moe GB/s | 435.2 | 436.7 |
+| routed_moe GB/s | 491.8 | 475.2 |
+| lm_head GB/s | 583.3 | 583.4 |
+| Process user + system ms | 342.727 | 455.983 |
+| Minor faults | 136744 | 9692 |
+| Major faults | 0 | 0 |
+| Actual clock, mean MHz | 2781.1 | 2785.7 |
+| Minimum MHz | 1150 | 1700 |
+| Throttle flag, maximum | 0 | 0 |
+| VRAM peak GiB | 29.2722 | 29.2724 |
+| GTT maximum MiB | 454.414 | 454.414 |
+| Maximum swap bytes | 0 | 0 |
+
 ## Reproduce on b70
 
 Run in Bash on `b70` in the local worktree with the existing checkpoint, tokenizer, test.txt and PR #200 archive in `~/b70-integration/dsv41-real`. The comparison uses the V2 engine from a separate source tree. The build commands show how to regenerate it. The original measurement used the preserved V2 binary with the hash in `initial.digest`. GPU jobs acquire `/tmp/b70-mxfp4-gpu.lock` internally. Keep the manual lock around the CPU-only checkpoint readers. Use new output paths for each suite.
@@ -276,9 +361,37 @@ sha256sum -c --quiet verifier/M6_V3_VERIFIER.sha256
 sha256sum -c --quiet "$proof/locks"
 git show-ref --tags | cmp - "$proof/tags"
 echo "V3 suite status $status"
-test "$status" -eq 0
+if (( status )); then echo "Suite failed. Retaining the failed receipts."; fi
 ```
 
-The last command must fail on this build. It preserves the numerical failure after collecting the timings. For an exact single-seed replay use `bash scripts/run_m6_v3.sh mini --seed 215385175 --out "$out/replay.json"`. The full suite always draws five new seeds. The four CPU jobs can also run sequentially. The two stock and M6 window files used for the diagnostic came from the digest-checked V2 archive. The commands above regenerate them from the archived stock harness and the optimized engine. All four M6 hashes were checked independently by V3.
+The full suite exits 1 on this build. The block retains that status in `$status` while collecting the remaining measurements. For an exact single-seed replay use `bash scripts/run_m6_v3.sh mini --seed 215385175 --out "$out/replay.json"`. The full suite always draws five new seeds. The four CPU jobs can also run sequentially. The two stock and M6 window files used for the diagnostic came from the digest-checked V2 archive. The commands above regenerate them from the archived stock harness and the optimized engine. All four M6 hashes were checked independently by V3.
+
+## Reproduce the independent checks
+
+Use the same Bash session and paths created above. The repeat used the original stored captures and the unchanged production binary. On a new machine the preceding commands regenerate them. The isolated root probe is the only additional AOT build. Run its tracer only for that process.
+
+```bash
+repeat_dir=$(mktemp -d "$PWD/build/m6/v3-repeat.XXXXXXXX")
+sha256sum --quiet -c benchmarks/m6_v3_replay/evidence.digest
+sha256sum --quiet -c verifier/M6_V3_VERIFIER.sha256
+ZE_ENABLE_TRACING_LAYER=1 python scripts/m6_device_roots.py \
+  --gpu "$out/gpu0/oracle.pt" --out "$repeat_dir/device"
+python scripts/isa_m6.py "$repeat_dir/device/igc" > "$repeat_dir/device/isa.csv"
+python scripts/m6_root_sites.py --ieee "$out/ieee0/oracle.pt" \
+  --gpu "$out/gpu0/oracle.pt" --out "$repeat_dir/real_controls.json"
+mini_status=0
+bash scripts/run_m6_v3.sh mini --seed 1896557589 \
+  --out "$repeat_dir/retest.json" || mini_status=$?
+cat "$repeat_dir/retest.json"
+for side in base final; do
+  src=$PWD
+  if [[ $side == base ]]; then src="$out/base"; fi
+  python scripts/m6_seed_controls.py --source "$src" --seed 1896557589 \
+    --receipt "$repeat_dir/retest.json" --out "$repeat_dir/seed-$side.json"
+done
+echo "Isolated seed status $mini_status"
+```
+
+The standalone seed diagnostic compares every recorded layer, pre-mix, route and logit digest against the locked mini fingerprint and checks all seven accuracy metrics. The retest is expected to return 1. The 18 additional generation trials used the same `bench_m6_v2.py` command above with a new output directory. The reference, diagnostics and runs all used eight CPU math threads. The original 8/8 fixture run and the new 7/8 result are both retained.
 
 The review ZIP includes the patch series, original raw trace files, AOT assembly, PTI timelines, iostat, sysfs, timing logs and the checksums needed for offline inspection. Model weights, tensors and shared libraries stay on b70.

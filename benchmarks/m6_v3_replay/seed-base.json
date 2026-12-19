@@ -1,0 +1,861 @@
+{
+  "extension": "c31ea28ae0e84bf35efb4a6ace7fea1b2283c89544d423ee99ac7b97317dd544",
+  "seed": 1896557589,
+  "gt_idle": 0.9712343720368156,
+  "policies": {
+    "two_roundings": {
+      "layers": [
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        }
+      ],
+      "prefill": {
+        "cosine": 0.9999999999999953,
+        "rel_l2": 9.683200739498941e-08,
+        "passed": true
+      },
+      "append": {
+        "cosine": 0.9999999999999946,
+        "rel_l2": 1.0475239106230265e-07,
+        "passed": true
+      },
+      "prefix_index_vs_two_roundings": {
+        "1": {
+          "selected": 0,
+          "kv": 0
+        },
+        "3": {
+          "selected": 0,
+          "kv": 0
+        },
+        "4": {
+          "selected": 0,
+          "kv": 0
+        }
+      },
+      "full_index_vs_two_roundings": {
+        "1": {
+          "selected": 0,
+          "kv": 0
+        },
+        "3": {
+          "selected": 0,
+          "kv": 0
+        },
+        "4": {
+          "selected": 0,
+          "kv": 0
+        }
+      },
+      "append_route_changes_vs_two_roundings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "append_route_diffs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "within_thresholds": true
+    },
+    "default": {
+      "layers": [
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        }
+      ],
+      "prefill": {
+        "cosine": 0.9999999999999953,
+        "rel_l2": 9.683200739498941e-08,
+        "passed": true
+      },
+      "append": {
+        "cosine": 0.9999999999999946,
+        "rel_l2": 1.0475239106230265e-07,
+        "passed": true
+      },
+      "prefix_index_vs_two_roundings": {
+        "1": {
+          "selected": 0,
+          "kv": 0
+        },
+        "3": {
+          "selected": 0,
+          "kv": 0
+        },
+        "4": {
+          "selected": 0,
+          "kv": 0
+        }
+      },
+      "full_index_vs_two_roundings": {
+        "1": {
+          "selected": 0,
+          "kv": 0
+        },
+        "3": {
+          "selected": 0,
+          "kv": 0
+        },
+        "4": {
+          "selected": 0,
+          "kv": 0
+        }
+      },
+      "append_route_changes_vs_two_roundings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "append_route_diffs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "within_thresholds": true
+    },
+    "sqrt_only": {
+      "layers": [
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        }
+      ],
+      "prefill": {
+        "cosine": 0.9999999999999953,
+        "rel_l2": 9.683200739498941e-08,
+        "passed": true
+      },
+      "append": {
+        "cosine": 0.9999999999999946,
+        "rel_l2": 1.0475239106230265e-07,
+        "passed": true
+      },
+      "prefix_index_vs_two_roundings": {
+        "1": {
+          "selected": 0,
+          "kv": 0
+        },
+        "3": {
+          "selected": 0,
+          "kv": 0
+        },
+        "4": {
+          "selected": 0,
+          "kv": 0
+        }
+      },
+      "full_index_vs_two_roundings": {
+        "1": {
+          "selected": 0,
+          "kv": 0
+        },
+        "3": {
+          "selected": 0,
+          "kv": 0
+        },
+        "4": {
+          "selected": 0,
+          "kv": 0
+        }
+      },
+      "append_route_changes_vs_two_roundings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "append_route_diffs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "within_thresholds": true
+    },
+    "rsqrt_only": {
+      "layers": [
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 6,
+          "affected_rows": {
+            "9": 6
+          },
+          "route_changes": {},
+          "cosine": 0.9999999919321346,
+          "rel_l2": 0.00015640642761210747,
+          "passed": true
+        },
+        {
+          "differing_bf16": 32,
+          "affected_rows": {
+            "9": 32
+          },
+          "route_changes": {},
+          "cosine": 0.9999999881536191,
+          "rel_l2": 0.00015964017884706388,
+          "passed": true
+        },
+        {
+          "differing_bf16": 3168,
+          "affected_rows": {
+            "9": 661,
+            "10": 782,
+            "11": 898,
+            "12": 827
+          },
+          "route_changes": {},
+          "cosine": 0.9999618542448173,
+          "rel_l2": 0.009018604842238164,
+          "passed": true
+        },
+        {
+          "differing_bf16": 3891,
+          "affected_rows": {
+            "9": 979,
+            "10": 963,
+            "11": 949,
+            "12": 1000
+          },
+          "route_changes": {},
+          "cosine": 0.9997117810431456,
+          "rel_l2": 0.024562216546065385,
+          "passed": false
+        }
+      ],
+      "prefill": {
+        "cosine": 0.9997177665282008,
+        "rel_l2": 0.023539178807067396,
+        "passed": false
+      },
+      "append": {
+        "cosine": 0.998959170081614,
+        "rel_l2": 0.0456135839008522,
+        "passed": false
+      },
+      "prefix_index_vs_two_roundings": {
+        "1": {
+          "selected": 0,
+          "kv": 0
+        },
+        "3": {
+          "selected": 0,
+          "kv": 0
+        },
+        "4": {
+          "selected": 0,
+          "kv": 0
+        }
+      },
+      "full_index_vs_two_roundings": {
+        "1": {
+          "selected": 0,
+          "kv": 0
+        },
+        "3": {
+          "selected": 0,
+          "kv": 0
+        },
+        "4": {
+          "selected": 0,
+          "kv": 0
+        }
+      },
+      "append_route_changes_vs_two_roundings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "append_route_diffs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "within_thresholds": false
+    },
+    "ieee": {
+      "layers": [
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 6,
+          "affected_rows": {
+            "9": 6
+          },
+          "route_changes": {},
+          "cosine": 0.9999999919321346,
+          "rel_l2": 0.00015640642761210747,
+          "passed": true
+        },
+        {
+          "differing_bf16": 32,
+          "affected_rows": {
+            "9": 32
+          },
+          "route_changes": {},
+          "cosine": 0.9999999881536191,
+          "rel_l2": 0.00015964017884706388,
+          "passed": true
+        },
+        {
+          "differing_bf16": 3168,
+          "affected_rows": {
+            "9": 661,
+            "10": 782,
+            "11": 898,
+            "12": 827
+          },
+          "route_changes": {},
+          "cosine": 0.9999618542448173,
+          "rel_l2": 0.009018604842238164,
+          "passed": true
+        },
+        {
+          "differing_bf16": 3891,
+          "affected_rows": {
+            "9": 979,
+            "10": 963,
+            "11": 949,
+            "12": 1000
+          },
+          "route_changes": {},
+          "cosine": 0.9997117810431456,
+          "rel_l2": 0.024562216546065385,
+          "passed": false
+        }
+      ],
+      "prefill": {
+        "cosine": 0.9997177665282008,
+        "rel_l2": 0.023539178807067396,
+        "passed": false
+      },
+      "append": {
+        "cosine": 0.998959170081614,
+        "rel_l2": 0.0456135839008522,
+        "passed": false
+      },
+      "prefix_index_vs_two_roundings": {
+        "1": {
+          "selected": 0,
+          "kv": 0
+        },
+        "3": {
+          "selected": 0,
+          "kv": 0
+        },
+        "4": {
+          "selected": 0,
+          "kv": 0
+        }
+      },
+      "full_index_vs_two_roundings": {
+        "1": {
+          "selected": 0,
+          "kv": 0
+        },
+        "3": {
+          "selected": 0,
+          "kv": 0
+        },
+        "4": {
+          "selected": 0,
+          "kv": 0
+        }
+      },
+      "append_route_changes_vs_two_roundings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "append_route_diffs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "within_thresholds": false
+    },
+    "single_engram": {
+      "layers": [
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        }
+      ],
+      "prefill": {
+        "cosine": 0.9999999999999953,
+        "rel_l2": 9.683200739498941e-08,
+        "passed": true
+      },
+      "append": {
+        "cosine": 0.9999999999999946,
+        "rel_l2": 1.0475239106230265e-07,
+        "passed": true
+      },
+      "prefix_index_vs_two_roundings": {
+        "1": {
+          "selected": 0,
+          "kv": 0
+        },
+        "3": {
+          "selected": 0,
+          "kv": 0
+        },
+        "4": {
+          "selected": 0,
+          "kv": 0
+        }
+      },
+      "full_index_vs_two_roundings": {
+        "1": {
+          "selected": 0,
+          "kv": 0
+        },
+        "3": {
+          "selected": 0,
+          "kv": 0
+        },
+        "4": {
+          "selected": 0,
+          "kv": 0
+        }
+      },
+      "append_route_changes_vs_two_roundings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "append_route_diffs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "within_thresholds": true
+    },
+    "single_rms": {
+      "layers": [
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        }
+      ],
+      "prefill": {
+        "cosine": 0.9999999999999953,
+        "rel_l2": 9.683200739498941e-08,
+        "passed": true
+      },
+      "append": {
+        "cosine": 0.9999999999999946,
+        "rel_l2": 1.0475239106230265e-07,
+        "passed": true
+      },
+      "prefix_index_vs_two_roundings": {
+        "1": {
+          "selected": 0,
+          "kv": 0
+        },
+        "3": {
+          "selected": 0,
+          "kv": 0
+        },
+        "4": {
+          "selected": 0,
+          "kv": 0
+        }
+      },
+      "full_index_vs_two_roundings": {
+        "1": {
+          "selected": 0,
+          "kv": 0
+        },
+        "3": {
+          "selected": 0,
+          "kv": 0
+        },
+        "4": {
+          "selected": 0,
+          "kv": 0
+        }
+      },
+      "append_route_changes_vs_two_roundings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "append_route_diffs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "within_thresholds": true
+    },
+    "single_hc": {
+      "layers": [
+        {
+          "differing_bf16": 0,
+          "affected_rows": {},
+          "route_changes": {},
+          "cosine": 1.0,
+          "rel_l2": 0.0,
+          "passed": true
+        },
+        {
+          "differing_bf16": 6,
+          "affected_rows": {
+            "9": 6
+          },
+          "route_changes": {},
+          "cosine": 0.9999999919321346,
+          "rel_l2": 0.00015640642761210747,
+          "passed": true
+        },
+        {
+          "differing_bf16": 32,
+          "affected_rows": {
+            "9": 32
+          },
+          "route_changes": {},
+          "cosine": 0.9999999881536191,
+          "rel_l2": 0.00015964017884706388,
+          "passed": true
+        },
+        {
+          "differing_bf16": 3168,
+          "affected_rows": {
+            "9": 661,
+            "10": 782,
+            "11": 898,
+            "12": 827
+          },
+          "route_changes": {},
+          "cosine": 0.9999618542448173,
+          "rel_l2": 0.009018604842238164,
+          "passed": true
+        },
+        {
+          "differing_bf16": 3891,
+          "affected_rows": {
+            "9": 979,
+            "10": 963,
+            "11": 949,
+            "12": 1000
+          },
+          "route_changes": {},
+          "cosine": 0.9997117810431456,
+          "rel_l2": 0.024562216546065385,
+          "passed": false
+        }
+      ],
+      "prefill": {
+        "cosine": 0.9997177665282008,
+        "rel_l2": 0.023539178807067396,
+        "passed": false
+      },
+      "append": {
+        "cosine": 0.998959170081614,
+        "rel_l2": 0.0456135839008522,
+        "passed": false
+      },
+      "prefix_index_vs_two_roundings": {
+        "1": {
+          "selected": 0,
+          "kv": 0
+        },
+        "3": {
+          "selected": 0,
+          "kv": 0
+        },
+        "4": {
+          "selected": 0,
+          "kv": 0
+        }
+      },
+      "full_index_vs_two_roundings": {
+        "1": {
+          "selected": 0,
+          "kv": 0
+        },
+        "3": {
+          "selected": 0,
+          "kv": 0
+        },
+        "4": {
+          "selected": 0,
+          "kv": 0
+        }
+      },
+      "append_route_changes_vs_two_roundings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "append_route_diffs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "within_thresholds": false
+    }
+  },
+  "fingerprint": "092339af3eb8d05aba98837fb878b5c597ea5f2b104eba5174119e113adf19da",
+  "signature": [
+    "09865b12e896a4d6e4dce79b735fee650a41fde03b230267cb3e516e8fe37680",
+    "9bf6a943ff7569491e1dabe48bf7d61f429a275f58dc3fae2e9d9682c0482112",
+    "3de07d5eb7a6f835135f27b7d58301efec2f2674354176d9be986fb172ce06b0",
+    "637659bc8a48b17f1d4035557edfdcf36f03e845842712f6660780c3c7deb22e",
+    "cba38dbcbef8b826becd9b3f5b32d16f45954bcb8f0b76a2e140878b3696afa8",
+    "2dbac4d589750e5339204fa6d963c4e09f717c40a88a1d567c342ccb11a9111a",
+    "9ab5c9a1b9ecb49b3c25223701570ae02a494037e7143eae1232b36cddb85b5c",
+    "4911ecc49a0bbbcbd2ecf0c5576e39e16209d3f0952f618671e8fd9ce81f33f0",
+    "3687a264e1e8b28bf03dc30e733739383d307b7a1e6274a04f1dea9ed16141a3",
+    "a1a99291ca85e79cceeb93b09a5f707037c70e93c261896b71fafe062c0383fd",
+    "6e7b7eb874fd225fd20ae7ab2086a70b99167fd4844a28fab2000aa823aa0a41",
+    "330fb9b940ceb41d79ebbc605b20bf4ae7dde958e7933befdf7a2e00e7db098f",
+    "0fe35f0d377184c67404ded1be72e35ee94f3cc0c6da7871fc33c1f63a39e6ef",
+    "431b2f2d5877df2794467af2c34bac31cf1bcd91b9b55cdccbdb508a08cc02f2",
+    "be2a9a6446b709543a1c3f273c9820d711eeab15938da92714e5b9eb3aa972ce",
+    "a60931b9fdf403d26755eef81e5d0f5540d8a5a2f58145d1d7f44f249e428646",
+    "99d06a334f866d4023b673b87b7d4b84037b95199f33b6b46d107100d51a4619",
+    "778b0a878354078c94641ef2048ced99670fda1a8f70cc621a8a497880bfcb38",
+    "f40498dba1d832853166241759fd876ef6f52872ce8a5d74c6995cf7fbb9821f",
+    "e0858e4f34526970b6c19922ddca64402f74ea4df37207fc74ab3fb96c4d048c",
+    "48697f136c9e9298e8698045b61f6d15adc1692a1ef000977b2d7a1a01353674",
+    "a468cb63f7ff96ddb3090d791c87fe4740bdcffccf5751a85811912a0a881046",
+    "79806154761e073fff4a08df97f3a316e8f62acef51ab1338298c35a7078f857",
+    "01a78606eaafc203310d5c31a473c5f3961b6cc30cd7b029f78380164872c0b3",
+    "0bc74ee4d39b964db9dd6537e4a255be022412b165bc26698023cccf1b08f436",
+    "5723827747680973cc711df9a75d0d85b054dfe17c6213ebb957415ee123b9b0",
+    "17fce7b0dc55d3bb7854fa09981ea52566c704cf2a11f4387337ff1da543b516",
+    "558115b644aecc2f33a8d58071aa62992c377590d04b70c78beec75cb73240b3",
+    "5d34f57fd8b1ceb146f50c669f7233aa663b539ba137897658f47f3f5e8b5211",
+    "32e58c34f421da4dfac6e57a02e29d25982c8d8d97db93d0cc382a55f4a19123",
+    "5fd3f4b12b91e56fad89fe56d73fbe00b8b59af0c8957d2edfe73e648a98e026",
+    "9a2443fcd2e866c4c02a47fb365cf98d2e58e18e4fbe338c387ff6bec3f788ab"
+  ],
+  "mini_sha256": "d7f987a3654dcbdcaa5d295ca1b79e5a67b7f547fd78887c581f53ddaf68598e"
+}
