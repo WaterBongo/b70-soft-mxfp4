@@ -1,0 +1,39 @@
+{
+  "out": "/home/gato/b70-mxfp4-wt/m6-dsv41/build/m6/v3/trials",
+  "model": "/home/gato/b70-mxfp4/models/DeepSeek-V4.1-Flash",
+  "baseline": "/home/gato/b70-integration/dsv41-real",
+  "p": [
+    128,
+    512,
+    2048
+  ],
+  "mode": [
+    "gpu",
+    "hybrid"
+  ],
+  "repeats": 2,
+  "warm": 1,
+  "warm_once": true,
+  "readback": false,
+  "matched": false,
+  "hashes": {
+    "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+    "binaries.digest": "269689a109c06815e5f62b3a8eddb59c19537d56a5e3cb23c8417c60c37f2f5f",
+    "M6_V2_VERIFIER.sha256": "5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38"
+  },
+  "argv": [
+    "scripts/bench_m6_v2.py",
+    "--out",
+    "/home/gato/b70-mxfp4-wt/m6-dsv41/build/m6/v3/trials",
+    "--mode",
+    "gpu",
+    "hybrid",
+    "--repeats",
+    "2",
+    "--warm",
+    "1",
+    "--warm-once"
+  ],
+  "script": "8703df7528f9f102889bd9f1a0849b0d010f3996186a08e5e3ca713dbe578e2a",
+  "omp_threads": "8"
+}

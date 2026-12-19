@@ -1,0 +1,331 @@
+{
+  "logits_sha256": {
+    "default": "53c47dd77066b1d1b1e2b183e66bb7147dd501b54e5920973bc583c0c72937c7",
+    "ieee": "2bda6b8d4977a603ae959bb21d1046626a7c43fbcae1c8c57aff83233a3ae2d3",
+    "gpu": "919ea746859f758af664a60a064614dca53938e83dfc195c4261724bd13b3cf5"
+  },
+  "threads": 8,
+  "first_set_changes": {
+    "default_to_ieee": {
+      "layer": 1,
+      "token": 66,
+      "lost": [
+        362
+      ],
+      "gained": [
+        83
+      ],
+      "tokens_changed_this_layer": [
+        66,
+        67
+      ],
+      "changed_rows_all_layers": 1351
+    },
+    "gpu_to_ieee": {
+      "layer": 1,
+      "token": 67,
+      "lost": [
+        322
+      ],
+      "gained": [
+        51
+      ],
+      "tokens_changed_this_layer": [
+        67
+      ],
+      "changed_rows_all_layers": 1404
+    },
+    "gpu_to_default": {
+      "layer": 1,
+      "token": 66,
+      "lost": [
+        83
+      ],
+      "gained": [
+        362
+      ],
+      "tokens_changed_this_layer": [
+        66
+      ],
+      "changed_rows_all_layers": 1347
+    }
+  },
+  "boundaries": [
+    {
+      "layer": 1,
+      "token": 66,
+      "gpu_top6": [
+        113,
+        120,
+        225,
+        268,
+        6,
+        83
+      ],
+      "default": {
+        "as_captured": {
+          "top7": [
+            113,
+            120,
+            225,
+            268,
+            6,
+            362,
+            83
+          ],
+          "score_6": 9.756643295288086,
+          "score_7": 9.756572723388672,
+          "gap": 7.05718994140625e-05,
+          "fp32_steps": 74,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "83": 9.756572723388672,
+            "362": 9.756643295288086
+          }
+        },
+        "swap_only_gate_sqrt": {
+          "top7": [
+            113,
+            120,
+            225,
+            268,
+            6,
+            362,
+            83
+          ],
+          "score_6": 9.756643295288086,
+          "score_7": 9.756572723388672,
+          "gap": 7.05718994140625e-05,
+          "fp32_steps": 74,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "83": 9.756572723388672,
+            "362": 9.756643295288086
+          }
+        },
+        "fp64_gate_dot_to_fp32": {
+          "top7": [
+            113,
+            120,
+            225,
+            268,
+            6,
+            362,
+            83
+          ],
+          "score_6": 9.756643295288086,
+          "score_7": 9.756572723388672,
+          "gap": 7.05718994140625e-05,
+          "fp32_steps": 74,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "83": 9.756572723388672,
+            "362": 9.756643295288086
+          }
+        }
+      },
+      "ieee": {
+        "as_captured": {
+          "top7": [
+            113,
+            120,
+            225,
+            268,
+            6,
+            83,
+            362
+          ],
+          "score_6": 9.757660865783691,
+          "score_7": 9.757140159606934,
+          "gap": 0.0005207061767578125,
+          "fp32_steps": 546,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "83": 9.757660865783691,
+            "362": 9.757140159606934
+          }
+        },
+        "swap_only_gate_sqrt": {
+          "top7": [
+            113,
+            120,
+            225,
+            268,
+            6,
+            83,
+            362
+          ],
+          "score_6": 9.757660865783691,
+          "score_7": 9.757140159606934,
+          "gap": 0.0005207061767578125,
+          "fp32_steps": 546,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "83": 9.757660865783691,
+            "362": 9.757140159606934
+          }
+        },
+        "fp64_gate_dot_to_fp32": {
+          "top7": [
+            113,
+            120,
+            225,
+            268,
+            6,
+            83,
+            362
+          ],
+          "score_6": 9.757660865783691,
+          "score_7": 9.757140159606934,
+          "gap": 0.0005207061767578125,
+          "fp32_steps": 546,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "83": 9.757660865783691,
+            "362": 9.757140159606934
+          }
+        }
+      },
+      "different_cpu_router_inputs": 3692,
+      "router_input_width": 5120
+    },
+    {
+      "layer": 1,
+      "token": 67,
+      "gpu_top6": [
+        225,
+        68,
+        224,
+        78,
+        355,
+        322
+      ],
+      "default": {
+        "as_captured": {
+          "top7": [
+            225,
+            68,
+            224,
+            78,
+            355,
+            322,
+            51
+          ],
+          "score_6": 9.836586952209473,
+          "score_7": 9.836006164550781,
+          "gap": 0.0005807876586914062,
+          "fp32_steps": 609,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "51": 9.836006164550781,
+            "322": 9.836586952209473
+          }
+        },
+        "swap_only_gate_sqrt": {
+          "top7": [
+            225,
+            68,
+            224,
+            78,
+            355,
+            322,
+            51
+          ],
+          "score_6": 9.836586952209473,
+          "score_7": 9.836006164550781,
+          "gap": 0.0005807876586914062,
+          "fp32_steps": 609,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "51": 9.836006164550781,
+            "322": 9.836586952209473
+          }
+        },
+        "fp64_gate_dot_to_fp32": {
+          "top7": [
+            225,
+            68,
+            224,
+            78,
+            355,
+            322,
+            51
+          ],
+          "score_6": 9.836586952209473,
+          "score_7": 9.836006164550781,
+          "gap": 0.0005807876586914062,
+          "fp32_steps": 609,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "51": 9.836006164550781,
+            "322": 9.836586952209473
+          }
+        }
+      },
+      "ieee": {
+        "as_captured": {
+          "top7": [
+            225,
+            68,
+            224,
+            78,
+            355,
+            51,
+            322
+          ],
+          "score_6": 9.835917472839355,
+          "score_7": 9.835517883300781,
+          "gap": 0.00039958953857421875,
+          "fp32_steps": 419,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "51": 9.835917472839355,
+            "322": 9.835517883300781
+          }
+        },
+        "swap_only_gate_sqrt": {
+          "top7": [
+            225,
+            68,
+            224,
+            78,
+            355,
+            51,
+            322
+          ],
+          "score_6": 9.835917472839355,
+          "score_7": 9.835517883300781,
+          "gap": 0.00039958953857421875,
+          "fp32_steps": 419,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "51": 9.835917472839355,
+            "322": 9.835517883300781
+          }
+        },
+        "fp64_gate_dot_to_fp32": {
+          "top7": [
+            225,
+            68,
+            224,
+            78,
+            355,
+            51,
+            322
+          ],
+          "score_6": 9.835917472839355,
+          "score_7": 9.835517883300781,
+          "gap": 0.00039958953857421875,
+          "fp32_steps": 419,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "51": 9.835917472839355,
+            "322": 9.835517883300781
+          }
+        }
+      },
+      "different_cpu_router_inputs": 3621,
+      "router_input_width": 5120
+    }
+  ]
+}

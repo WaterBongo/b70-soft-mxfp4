@@ -1,201 +1,284 @@
-# M6 v2 correctness and hardware audit
+# DeepSeek-V4.1-Flash on B70 · M6 V3 audit
 
-**Do not tag.** The [locked suite](m6_v2_results/gates/summary.json) exited 1 on the `cpu_ppl` gate. M6 and the CPU picked the same token at all 128 positions. The full distributions still differed enough to fail both thresholds. [Performance and quality report](m6_dsv41_report.md)
+**Verification failed at the 40-layer CPU comparison.** The locked [suite](m6_v3_results/gates/summary.json) ran against production commit `889a5c5`. All local checks passed. The required GPU logits already fail the independent CPU thresholds at `37f8f4e`. Keeping those logits fixes their loss and cosine on these inputs. The branch remains untagged.
 
-The tested local commit is `04d02b5` on `feat/deepseek-v41-flash`. The starting commit was `5019a49`. The new verifier and runner were locked in `ebc5ce5` before performance tuning. Its manifest SHA-256 is `5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38`. The eight pre-existing lock files and all eight tag references were compared to the initial snapshots. The historical [M6 parity analysis](m6_parity_report.md) documents the earlier implementation. The prior report and audit are available with `git show 5019a49:benchmarks/m6_dsv41_report.md` and `git show 5019a49:benchmarks/m6_dsv41_audit.md`.
+## How the oracle was chosen
 
-## Gate ledger
+All three captures used the same BOS, 127 corpus tokens, 128 next-token targets, checkpoint, tokenizer and 40 blocks. [Input hashes and layer changes](m6_v3_results/three.json) cover every comparison. The frozen CPU capture was checked by V2 against its reference hashes. The GPU and CPU captures use layer and token indices starting at zero. The new CPU subclass changes only six tensor-root sites in four methods. An AST comparison checks that the rest of each method is unchanged. The GPU capture predates these speed edits.
 
-| Gate | Required | Observed | Result |
-|---|---|---|---|
-| Mini | 8 seeds, cosine ≥0.999, relative L2 ≤0.01, identical tier fingerprints | 8/8, including 5 fresh | Pass |
-| Matched-input real blocks | Residual and pre-mix cosine ≥0.9999, relative L2 ≤0.001 | 6/6, 0 changed routes | Pass |
-| CPU PPL on P128 | Absolute relative drift ≤0.1% | -0.357718% | **Fail** |
-| CPU logits | Mean cosine ≥0.999 | 0.990674632 | **Fail** |
-| Device greedy selection | Same predictions as host on fixture | 5/5 | Pass |
-| Level Zero and IGC | Every compiled entry reached, 128 GRF, 0 B spills | 18,794 launches, 43/43, 128 GRF, 0 B | Pass |
+| A vs B | PPL A | PPL B | Δ vs B | Cosine | Relative L2 | Top-1 Δ / 128 | First layer / token(s) | Expert replacements |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| m6_gpu vs cpu_ieee | 1.71252021 | 1.74315605 | -1.75749% | 0.991942460 | 0.123362762 | 0 | 1 / 67 | 1499 |
+| cpu_default vs cpu_ieee | 1.71866820 | 1.74315605 | -1.40480% | 0.992683382 | 0.118081329 | 0 | 1 / 66, 67 | 1457 |
+| m6_gpu vs cpu_default | 1.71252021 | 1.71866820 | -0.35772% | 0.990674632 | 0.129428848 | 0 | 1 / 66 | 1448 |
 
-`mini` compares five residuals, prefill logits and append logits to the independent reference. For each seed it also requires identical fingerprints across forced VRAM, RAM and NVMe. The locked runner drew five new seeds before starting the first job. All seeds are included.
+Cosine averages per-token vocabulary cosines. Relative L2 uses B as the reference. The last column counts selected expert IDs lost from B across all layers and tokens, ignoring permutations. All three predict 119/128 targets correctly. Equal top-1 predictions leave the other 129,279 logits unconstrained.
 
-| Seed | Min cosine | Max relative L2 | 3 tiers |
-| --- | ---: | ---: | ---: |
-| 1234839972 | 1.00000000000 | 1.0191e-07 | identical |
-| 1470735240 | 1.00000000000 | 1.05614e-07 | identical |
-| 1867136665 | 0.99999999992 | 1.66379e-05 | identical |
-| 295822252 (fresh) | 1.00000000000 | 1.00655e-07 | identical |
-| 169305587 (fresh) | 1.00000000000 | 1.03639e-07 | identical |
-| 1481367115 (fresh) | 1.00000000000 | 1.02777e-07 | identical |
-| 1405323957 (fresh) | 1.00000000000 | 1.00725e-07 | identical |
-| 1926117474 (fresh) | 1.00000000000 | 1.03281e-07 | identical |
+### Separate the two root operations
 
-The [real checks](m6_v2_results/gates/layers.json) isolated each block at M=8 with its incoming GPU residual and pre-mix. Layer 14 publishes four compressed rows, layer 20 replaces them with eight and layer 36 produces the selection consumed by 39. The original verifier remains intact. This test checks local fidelity. The P128 pass below carries errors across all 40 layers.
+On PyTorch 2.16.0+xpu with eight CPU threads, `torch.rand(1024, generator=torch.Generator().manual_seed(0))` differed from the FP64-then-FP32 calculation on 207 square roots and 244 reciprocal roots. The maximum difference was one FP32 step. The two-operation calculation also differed from the single-rounded reciprocal on 244 inputs. The exact count depends on the sampled values.
 
-| Layer | KV rows | Cosine | Relative L2 | Pre-mix cosine | Pre-mix relative L2 | Route differences |
+The GPU uses `1.f / sycl::sqrt(x)` with precise division and square root. A rounded square root followed by rounded division can differ from rounding the reciprocal root once. The IEEE CPU policy uses `x.double().sqrt().float()` and `(1.0 / x.double().sqrt()).float()`. No GPU library emulation, midpoint fallback or reference-specific correction was introduced.
+
+Each [CPU ablation](m6_v3_results/root_split.json) starts at the embeddings and stops at the layer-1 router. The two endpoints reproduce the saved layer-0 residual and pre-mix hashes and both ordered route tensors. Columns give layer-0 differing BF16 elements and layer-1 changed token indices relative to each capture. The last two columns are the sixth-to-seventh selection margins in representable FP32 steps.
+
+| CPU replay | BF16 vs default | Tokens | BF16 vs IEEE | Tokens | BF16 vs GPU | Tokens | Gap 66 | Gap 67 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| default | 0 | none | 3813 | 66, 67 | 3 | 66 | 74 | 609 |
+| sqrt_only | 0 | 66 | 3813 | 67 | 3 | none | 22 | 1097 |
+| rsqrt_only | 3813 | 66, 67 | 0 | none | 3816 | 67 | 114 | 300 |
+| two_roundings | 0 | 66 | 3813 | 67 | 3 | none | 22 | 1097 |
+| ieee | 3813 | 66, 67 | 0 | none | 3816 | 67 | 546 | 419 |
+
+Changing only the reciprocal root reproduces the 3,813 differences and both route changes relative to the default CPU. Rounding the root before FP32 division reproduces the GPU's first two route sets with three BF16 differences still present at layer 0. This isolates the early sensitivity. It does not assign every later difference to a single instruction.
+
+At layer 1, CPU default to IEEE swaps expert 362 for 83 at token 66 and 322 for 51 at token 67. GPU to IEEE swaps 322 for 51 only at 67. In the [fixed-input gate controls](m6_v3_results/router.json), changing only the gate square root or evaluating its dot products in FP64 and rounding to FP32 leaves the selected sets unchanged. The default and IEEE CPU router inputs already differ in 3,692 and 3,621 of 5,120 channels at those rows. Neither CPU replay has a sixth/seventh tie at either row. The GPU capture records selected IDs only, so it cannot establish the GPU score margin. A GEMM-order-only explanation lacks support.
+
+### End-to-end decision
+
+| Target offset | CPU default | CPU IEEE | M6 GPU | xe stock | M6 vs IEEE | M6 vs stock | Correct IEEE / M6 / stock |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 1.7186682 | 1.7431561 | 1.7125202 | 1.7543496 | -1.7575% | -2.3843% | 119 / 119 / 116 |
+| 72231 | — | 9.7276108 | 9.8130966 | 9.8716053 | +0.8788% | -0.5927% | 73 / 69 / 72 |
+| 144462 | — | 10.2413508 | 10.4634227 | 10.5992298 | +2.1684% | -1.2813% | 76 / 78 / 77 |
+| 216693 | — | 11.8004328 | 11.4026850 | 12.0760831 | -3.3706% | -5.5763% | 59 / 65 / 61 |
+| **All 512** | — | 6.7282080 | 6.6916107 | 6.8616108 | -0.5439% | -2.4776% | 327 / 331 / 326 |
+
+The four disjoint windows each have their own BOS. Combined PPL is the exponential of pooled mean negative log likelihood over 512 targets. Together the four CPU replays took 354 s wall time in parallel, with individual durations of 345.7 / 338.0 / 343.3 / 351.4 s. These short samples do not estimate full-corpus quality.
+
+The [new GPU replay](m6_v3_results/gates/cpu_ppl.json) reproduced all four previous FP32 hashes. Its 1.75749% absolute PPL difference at P128 exceeds both the required 0.1% and the 1.40480% CPU-to-CPU observation. Its cosine is also lower than the CPU pair's. One observation provides no general tolerance for a routed model. The 512-target difference of 0.54394% would fail the same threshold. Lower loss than stock on four windows cannot establish numerical equivalence. V3 therefore retains the original two-sided 0.1% P128 bound and 0.999 mean cosine. Neither the seeds nor the gate were changed after scoring the optimized build.
+
+## Locked checks
+
+V3 lock `c92225525e4f4946ffc81c27852e68426ebb11b1951afb07e87a9380c9f0caa1` was committed at `adcd5a9` after exploratory builds and the three-way baseline comparison, before selecting and validating the final production candidate. The V3 lock includes the new oracle, runner and prior manifests. All [nine earlier manifest hashes](m6_v3_results/locks), [their listed files](m6_v3_results/manifest-check.log) and [eight tag refs](m6_v3_results/tags) were verified. The original V1 and V2 verifiers and CPU reference remain frozen. A repository Ruff check flags unused or unsorted imports and dict constructor style in the locked V3 CPU capture and reference files. The unlocked Python changes passed Ruff.
+
+Each mini seed must meet cosine ≥ 0.999 and relative L2 ≤ 0.01, including the append, with identical fingerprints for VRAM, host and direct I/O.
+
+| Seed | Source | Lowest cosine | Largest relative L2 | Identical tiers |
+| --- | ---: | ---: | ---: | ---: |
+| 1234839972 | fixed | 0.99999999999999 | 1.0191e-07 | 3/3 |
+| 1470735240 | fixed | 0.99999999999999 | 1.05614e-07 | 3/3 |
+| 1867136665 | fixed | 0.99999999999999 | 1.02242e-07 | 3/3 |
+| 866511123 | fresh | 0.99999999999999 | 1.1484e-07 | 3/3 |
+| 1969546411 | fresh | 1.00000000000000 | 1.00733e-07 | 3/3 |
+| 1539045222 | fresh | 0.99999999999981 | 7.60505e-07 | 3/3 |
+| 1319735999 | fresh | 1.00000000000000 | 1.00325e-07 | 3/3 |
+| 215385175 | fresh | 1.00000000000000 | 9.95707e-08 | 3/3 |
+
+The [real-layer tests](m6_v3_results/gates/layers.json) replay each block on its own GPU input and pre-mix at eight tokens. They check both outputs at cosine ≥ 0.9999 and relative L2 ≤ 0.001 plus exact route sets. Layer 14 provides compressed KV, layer 20 supplies eight rows and layer 36 supplies the selection reused at 39. These tests isolate block errors from accumulated trajectory changes.
+
+| Layer | KV rows | Cosine | Relative L2 | Pre-mix cosine | Pre-mix L2 | Route Δ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0 | 0 | 1.00000000000 | 0 | 1.00000000000 | 0 | 0 |
-| 1 | 0 | 0.99999999772 | 8.816662e-05 | 1.00000000000 | 8.852864e-08 | 0 |
-| 14 | 4 | 1.00000000000 | 0 | 1.00000000000 | 0 | 0 |
-| 20 | 8 | 1.00000000000 | 0 | 1.00000000000 | 0 | 0 |
-| 36 | 8 | 1.00000000000 | 0 | 1.00000000000 | 0 | 0 |
-| 39 | 8 | 1.00000000000 | 0 | 1.00000000000 | 0 | 0 |
+| 0 | 0 | 0.99999999999 | 9.712193e-07 | 1.00000000000 | 6.403057e-08 | 0 |
+| 1 | 0 | 0.99999989346 | 0.0001005481 | 1.00000000000 | 9.33025e-08 | 0 |
+| 14 | 4 | 1.00000000000 | 2.553298e-08 | 1.00000000000 | 1.72702e-08 | 0 |
+| 20 | 8 | 1.00000000000 | 0 | 1.00000000000 | 1.923545e-08 | 0 |
+| 36 | 8 | 1.00000000000 | 0 | 1.00000000000 | 5.927239e-08 | 0 |
+| 39 | 8 | 1.00000000000 | 0 | 1.00000000000 | 1.445183e-09 | 0 |
 
-## Why the release is blocked
-
-The [40-layer CPU capture](m6_v2_results/cpu.json) took 268.96 s with eight threads. The runner verified its IDs and hashes of all residuals, pre-mix tensors, routes and FP32 logits against independent replays. It also checked the model inventory metadata, tokenizer, corpus, input and next-token hashes. The existing 48-shard checkpoint was reused. There was no new full checkpoint hash scan.
-
-1. Immediately after removing the host square-root lookup and all adaptive FP8 and FP4 midpoint recomputation, the original eight fixtures passed, worst relative L2 1.664e-5. The six dependency-complete probes passed. [Initial coverage](m6_v2_results/clean/coverage.json) reached 39/39 at 128 GRF and 0 B spills across 19,395 launches. The [initial P128 logits](m6_v2_results/clean/oracle.json), two successive V2 builds and the first window of the larger check all had identical FP32 SHA-256 `919ea746859f758af664a60a064614dca53938e83dfc195c4261724bd13b3cf5`. The regression predates the speed changes.
-2. The cleaned code keeps FP32 attention normalization before the value sum, full precision index scores, compensated log1p, thresholded softplus, HC and projection panel boundaries. `sycl::sqrt` uses `-foffload-fp32-prec-sqrt` and `-cl-fp32-correctly-rounded-divide-sqrt`. No host correction lookup or selective dot-product replay remains.
-3. The first full-prefix split is three BF16 residual elements at layer 0, relative L2 2.375e-6. Layer 1 has 664,388 differences, one changed expert at token index 66. A separate uniform ordered-FMA diagnostic removed the layer 0 split. The same expert still changed at layer 1 and logit cosine was 0.990693 with two changed top choices. That diagnostic was rejected. [Diagnostic replay](m6_v2_results/fma/oracle.json)
-4. An [isolated Engram calculation](m6_v2_results/eg-control.json) held the CPU layer 0 input, projected keys, values and similarities fixed. Computing the root in double and rounding to FP32 differed from the CPU tensor square root by one ULP at 78/512 values. This changed 38 BF16 outputs in 20 rows. The original path reproduced the reference output exactly. This explains one source of drift. Other differences include dot-product reduction order. No single cause is established for the entire PPL change.
-5. End-to-end logit relative L2 reached 12.943%. On P128 both engines chose the true next token 119/128 times. The [full vocabulary score](m6_v2_results/gates/cpu_ppl.json) uses FP64 log-sum-exp on 128 × 129,280 finite FP32 values. Lower PPL still fails a two-sided gate. The independent stock comparison cannot override the CPU result.
-
-## Hardware and storage validation
-
-The [coverage union](m6_v2_results/gates/coverage.json) covers the eight mini traces, real layers, CPU comparison and the greedy check. Individual runs can have unseen entries. Every trace is bound to the same binary digest and its own saved SHA-256. The raw and normalized IGC inventories agree. [Native ISA scan](m6_v2_results/final-build/isa.csv) found 100 backward spans, including 23 dot-product loops with zero integer `mul acc0` and `macl`. That statement applies to those loops. Timings use the uninstrumented build with the same digest.
-
-17 engine and verifier tests and 3 timeline tests passed. The [storage check](m6_v2_results/store.log) passed all four fixture configurations and a real checkpoint run, including byte checks against the new 16-channel layout, tier eviction and Engram gathers. The real probe read two waves of 384 experts in 1.032 s and 1.044 s and served six warm hits in 5.799 ms. Its small 384/768-slot cache is separate from generation measurements.
+- [Argmax](m6_v3_results/gates/greedy.json) matched all five host predictions, IDs 420, 112, 10, 145, 264.
+- [Level Zero trace union](m6_v3_results/gates/coverage.json) covered 43/43 entries in 24,431 launches, every entry at 128 GRF with 0 B spills. The [ISA inventory](m6_v3_results/final-build/isa.csv) counted 0 `mul acc0` and 0 `macl` in all 23 identified K loops. Across whole entries the counts were 247 and 215. The historical K-loop rule excludes surrounding address and control code. A literal whole-binary zero requirement also fails.
+- [27 tests](m6_v3_results/tests-all.log) and the [real storage and fixture checks](m6_v3_results/store-final.log) passed. They cover striped bytes, early readiness, tier eviction, Engram gathering and the opt-in CPU reader.
+- [Original](m6_v3_results/base-decode.json) and [optimized](m6_v3_results/final-build/decode.json) GPU-only engines matched all 128 prefill rows, SHA-256 `919ea746859f758af664a60a064614dca53938e83dfc195c4261724bd13b3cf5`. A second digest `b5ac7ea36b79a3f92236ce78d227d225343b5bad2bc5d329ac8b0b1c922689d0` covers the last prefill row plus 128 full-vocabulary decode rows on the same archived continuation. There were zero changed rows. This is a comparison with M6 at `37f8f4e`, independent of stock predictions.
 
 ## Five hardware measurements
 
-The [before](m6_v2_results/xray-before/summary.json) and [after](m6_v2_results/xray-after/summary.json) captures use dedicated, instrumented replicas of the post-cleanup code (`a4a1277`) and `04d02b5` respectively. The baseline replica also retained three lines of obsolete comments in `dsv41_engine.cpp`. The executable source matched. Intel PTI 1.2 timed 32 decode steps after the same cold P128 prompt. Every step consumed the archived stock ID. Both profiles selected all 33 stock IDs on this prefix. Changes include cache capacity as well as kernel and scheduling changes. These timings include instrumentation. Use the separate untraced trials for throughput.
+### 1. Compute, copying and waits
 
-### 1. Compute, DMA and wait time
+Two independent 32-step PTI 1.2 replays per build used isolated profiling replicas, a P128 prefill and the same archived continuation. The four [base A](m6_v3_results/xray-before/summary.json), [base B](m6_v3_results/xray-repeat/summary.json), [final A](m6_v3_results/xray-after/summary.json) and [final B](m6_v3_results/xray-retake/summary.json) traces selected the same IDs. Each counted 4,836 VRAM, 2,488 host and 356 disk expert hits. Host submission logs, PTI ordinal 1 and the store all report 53,469,020,160 H2D bytes per replay. Times below are milliseconds per step. Overlapping rows are not additive.
 
-PTI reported 57,586 then 53,759 kernels on ordinal 0. The 2,904 and 2,844 expert copies on ordinal 1 each transferred 18,800,640 B. The byte totals match host submissions and engine counters exactly. Device / host expert slots increased from 1,088 / 5,700 to 1,158 / 5,937. These cache changes reduced decode NVMe expert misses from 371 to 356. Active transfer bandwidth went from 55.34 to 47.04 GB/s.
-
-| ms per step | Busy before | Busy after | Exclusive before | Exclusive after |
+| Metric | 37f8f4e A | 37f8f4e B | 889a5c5 A | 889a5c5 B |
 | --- | ---: | ---: | ---: | ---: |
-| Compute (CCS) | 80.960 | 40.995 | 80.960 | 40.995 |
-| Expert DMA (BCS) | 30.829 | 35.518 | 26.502 | 35.417 |
-| Other GPU copies | 0.293 | 0.283 | 0.293 | 0.283 |
-| Direct I/O including submission | 38.431 | 39.440 | 24.569 | 30.302 |
-| CPU staging | 35.050 | 38.025 | 16.101 | 11.839 |
-| Main thread synchronization | 142.068 | 116.695 | 8.551 | 9.051 |
-| Remaining wall time | — | — | 1.570 | 2.129 |
-| Total wall time | — | — | 158.545 | 130.017 |
+| Wall | 162.652 | 126.832 | 126.451 | 128.761 |
+| CCS kernels | 41.078 | 40.985 | 36.344 | 36.391 |
+| HC inside CCS | 10.644 | 10.620 | 5.573 | 5.591 |
+| Expert BCS | 37.364 | 36.622 | 30.542 | 31.351 |
+| BCS ∩ CCS | 0.246 | 0.121 | 3.367 | 3.526 |
+| Overlapped share of BCS | 0.66% | 0.33% | 11.02% | 11.25% |
+| Other GPU copies | 0.287 | 0.282 | 0.399 | 0.393 |
+| Direct I/O | 73.625 | 35.414 | 43.985 | 47.691 |
+| CPU staging | 33.341 | 38.821 | 40.685 | 39.024 |
+| Host hits inside staging | 29.950 | 34.942 | 34.645 | 33.690 |
+| Disk fills inside staging | 3.390 | 3.878 | 6.040 | 5.334 |
+| Main-thread waits | 146.255 | 113.686 | 109.811 | 112.227 |
 
-Busy times are unions and overlap across rows. Exclusive times assign each interval to the first active row in table order. This convention allocates overlaps without establishing causality. A ring read includes syscall and completion time. The copy worker alternates two pinned windows. DMA overlapped CPU packing for 0 → 16.081 ms per step, but overlapped CCS for only 4.327 → 0.101 ms. Almost the entire DMA cost remains visible after tuning. Router readback and separate warm/cold waits still constrain overlap.
+The first seven rows below allocate each interval once in table order. The remaining rows are nested, inclusive waits and submission times. The main wait includes GPU execution. The baseline's first direct-read span makes a simple wall-time ratio misleading. The original V2 run measured 0.101 ms overlap and 38.0 ms staging. The two new baseline runs use the original sources recompiled for the same profiler. Use free generation in the [speed report](m6_dsv41_report.md) for throughput.
 
-### 2. Useful matrix bandwidth
+| Metric | 37f8f4e A | 37f8f4e B | 889a5c5 A | 889a5c5 B |
+| --- | ---: | ---: | ---: | ---: |
+| ccs | 41.078 | 40.985 | 36.344 | 36.391 |
+| expert_bcs | 37.118 | 36.500 | 27.174 | 27.826 |
+| other_copy | 0.287 | 0.282 | 0.398 | 0.392 |
+| direct_io | 63.953 | 26.241 | 35.774 | 39.295 |
+| packing | 8.705 | 12.043 | 14.746 | 13.044 |
+| main_wait | 9.217 | 8.767 | 10.116 | 9.983 |
+| rest | 2.294 | 2.014 | 1.899 | 1.830 |
+| bcs_wait (inclusive) | 24.392 | 23.062 | 15.417 | 15.673 |
+| router_readback (inclusive) | 29.366 | 29.329 | 24.022 | 24.165 |
+| wait_warm (inclusive) | 47.780 | 51.138 | 41.419 | 41.479 |
+| wait_cold (inclusive) | 66.694 | 30.806 | 41.956 | 44.172 |
+| argmax_readback (inclusive) | 2.416 | 2.412 | 2.414 | 2.411 |
+| io_submit (inclusive) | 65.684 | 18.564 | 28.471 | 30.457 |
 
-| Operator | GB/s before | GB/s after | % peak before | % peak after | ms before | ms after |
+In V2 the DMA thread transformed every cache hit and waited for the whole transfer wave before publishing it. The main queue already launched shared and VRAM experts first. In V3 the first warm slot starts moving after one quarter is staged. The copy thread enqueues the next slot before publishing the preceding completed slot. Each wave has its own descriptor storage through the next router fence. Separate pinned windows allow CPU staging during DMA. The expert sum retains its original order. Cold misses still wait for direct I/O and the next layer's expert choices depend on this layer's output.
+
+Each cache fill writes one striped weight layout and contiguous scales at the original slot displacement. The cold CPU path reads the same stripes. No duplicate weight bank is retained. Warm staging copies contiguous bytes, with streaming stores for aligned large ranges on AVX2 and a portable memcpy fallback. The team grew from eight to twelve CPU workers including the DMA thread. This also affects staging time and CPU use. At ingest it handles scales while the other eleven stripe disjoint tiles. The bank remains 103.999 GiB with two 215.16 MiB pinned windows. The new path removes repeated permutations but still reads and writes 1.462 GB of warm weights per step and synchronizes the copy workers. The [split timing](m6_v3_results/xray-after/staging.json) maps each layer's trailing full slots to its direct reads, 17 weight requests and two scale requests per expert. It reassembles quarter slots, reconciles both tier counts and accounts for every nanosecond of staging. Host hits averaged 32.45 → 34.17 ms per step and cold fills 3.63 → 5.69 ms. These are worker spans that can overlap DMA. The main thread's warm wait fell from 49.46 to 41.45 ms. The redesign reduces the visible wait while increasing the copy workers' time.
+
+The last eight HC outputs formerly used four active lanes and strided loads. The new SIMD16 loop fetches adjacent products, then uses XOR shuffles to feed four ordered chains. An experimental shuffle-only horizontal sum compiled to adjacent pairs, changing 11 of 128 greedy choices in matched decode even though prefill matched. The [isolated HC test](m6_v3_results/hc-controls.json) caught a one-ULP output change. The accepted code stores four partials in local memory and explicitly computes `(0+2)+(1+3)`. The prefill and other HC rows retain their arithmetic.
+
+### 2. Logical matrix bandwidth
+
+| Operator | Base A GB/s | Base B GB/s | Final A GB/s | Final B GB/s | Final mean / 608 | Op ms base → final |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| wq_a | 443.6 | 443.3 | 73.0% | 72.9% | 0.629 | 0.628 |
-| wq_b | 569.8 | 569.9 | 93.7% | 93.7% | 2.971 | 2.971 |
-| wkv | 204.2 | 205.2 | 33.6% | 33.7% | 0.541 | 0.512 |
-| wo_a | 536.1 | 536.1 | 88.2% | 88.2% | 2.553 | 2.552 |
-| wo_b | 551.6 | 551.8 | 90.7% | 90.8% | 3.071 | 3.070 |
-| shared_moe | 436.9 | 434.6 | 71.9% | 71.5% | 3.358 | 3.348 |
-| routed_moe | 108.7 | 493.8 | 17.9% | 81.2% | 41.576 | 9.195 |
-| lm_head | 583.4 | 583.6 | 96.0% | 96.0% | 2.269 | 2.268 |
+| wq_a | 441.7 | 443.6 | 442.9 | 442.5 | 72.8% | 0.629 → 0.629 |
+| wq_b | 569.9 | 569.6 | 569.3 | 569.1 | 93.6% | 2.972 → 2.974 |
+| wkv | 203.8 | 204.4 | 204.7 | 203.6 | 33.6% | 0.514 → 0.514 |
+| wo_a | 535.6 | 535.7 | 536.0 | 535.8 | 88.1% | 2.553 → 2.553 |
+| wo_b | 551.5 | 551.8 | 551.6 | 551.5 | 90.7% | 3.072 → 3.073 |
+| shared_moe | 435.8 | 436.9 | 434.9 | 436.5 | 71.7% | 3.335 → 3.340 |
+| routed_moe | 493.0 | 493.9 | 475.6 | 475.1 | 78.2% | 9.201 → 9.575 |
+| lm_head | 582.9 | 583.4 | 582.9 | 583.4 | 95.9% | 2.270 → 2.270 |
 
-GB/s divides logical packed weights plus scales by PTI matrix-kernel duration. Percentages use 608 GB/s. Scope milliseconds include the other GPU kernels enqueued inside the operator. These are useful byte rates, without physical DRAM counters. Every matrix scope matched its expected kernel appends. The major change was striping expert data by 16 output channels while staging, preserving the checkpoint format and original scale order. Ordered RMS and HC decode kernels cut 6.273 → 1.162 and 13.013 → 10.608 ms per step respectively.
-
-`wq_a`, `wkv` and shared MoE remain below 80%. Reusing quantized inputs removes redundant launches. In the [matched-history controls](m6_v2_results/controls.json), the cleaned engine using full host readback (1) reached 6.384 tok/s. The ordered candidate (7) reached 8.453 tok/s with all 129 choices unchanged. A candidate with deeper splitting and different HC panels gave 9.007 tok/s on the P128 control but changed eight of 129 predictions from the cleaned path. A second reordered candidate changed twelve. Both were rejected. These combined tests do not isolate the effect of splitting alone.
+Rates divide logical weight and scale bytes by PTI matrix duration. Scope time also includes other kernels in the operator. No physical DRAM counter was used. Smaller projections and the shared expert remain below peak. Per-expert launches trade some routed bandwidth for earlier overlap. The projection kernels, shared expert and their reduction orders stayed unchanged.
 
 ### 3. Direct I/O
 
-| Batch | Count before | Count after | p50 ms before | p50 ms after | p95 ms before | p95 ms after |
+| Metric | 37f8f4e A | 37f8f4e B | 889a5c5 A | 889a5c5 B |
+| --- | ---: | ---: | ---: | ---: |
+| prefill expert | 32.345 / 39.187 | 31.388 / 34.519 | 33.136 / 36.354 | 33.801 / 36.636 |
+| prefill engram | 1.260 / 1.434 | 1.263 / 1.443 | 1.262 / 1.449 | 1.271 / 1.438 |
+| decode expert | 4.142 / 22.660 | 2.877 / 5.888 | 3.100 / 8.909 | 3.050 / 6.508 |
+| decode engram | 0.429 / 0.511 | 0.428 / 0.531 | 0.432 / 0.514 | 0.422 / 0.521 |
+| Peak GB/s and avg. queue depth | 6.74 / 886.35 | 6.87 / 824.89 | 6.59 / 852.75 | 6.53 / 876.01 |
+
+Entries are median / p95 batch latency in milliseconds, except the final row which gives separate device-wide maxima from one-second `iostat -xz` samples spanning setup, prefill and decode. At decode, the histogram of submitted io_uring entries per expert batch was 273 × 19 requests, 37 × 38 requests, 3 × 57 requests. Engram used 64 × 48 requests. These are submission counts at separate dependency points. Device queue depth is measured separately by iostat. Each run showed no net increase in resident checkpoint pages from setup to decode end. That endpoint comparison does not rule out transient page residency.
+
+### 4. Host and faults
+
+| Metric | 37f8f4e A | 37f8f4e B | 889a5c5 A | 889a5c5 B |
+| --- | ---: | ---: | ---: | ---: |
+| CPU user ms/step | 260.784 | 298.170 | 424.410 | 412.955 |
+| CPU system ms/step | 91.837 | 43.938 | 58.790 | 62.248 |
+| Main waits incl. Engram ms/step | 147.115 | 114.585 | 110.710 | 113.115 |
+| Other main-thread ms/step | 15.537 | 12.247 | 15.741 | 15.647 |
+| Matrix submission ms/step | 5.339 | 5.736 | 7.790 | 7.779 |
+| Minor faults | 263219 | 35313 | 130310 | 112156 |
+| Major faults | 1 | 0 | 6 | 0 |
+| Voluntary context switches | 49502 | 51838 | 141117 | 141998 |
+
+CPU time sums all workers. Per-process hardware events were unavailable under `perf_event_paranoid=4`. The outer perf runs measured elapsed, user and system time. Decode uses getrusage and host timestamps. The traces contain faults during first touch, including major faults in some runs. Their precise attribution is unavailable.
+
+| Uninstrumented replay | Disk experts | Minor faults | Major faults | Bank RSS Δ GiB | Huge pages Δ GiB | Process swap B |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| prefill expert | 475 | 475 | 32.320 | 31.549 | 35.938 | 34.520 |
-| prefill engram | 48 | 48 | 1.259 | 1.267 | 1.448 | 1.462 |
-| decode expert | 319 | 313 | 3.035 | 2.832 | 6.923 | 10.346 |
-| decode engram | 64 | 64 | 0.430 | 0.444 | 0.536 | 0.524 |
-
-One expert spans 19 direct-read SQEs. The decode batch histograms (batches × SQEs) were 275×19, 39×38, 4×57, 1×114 before and 273×19, 37×38, 3×57 after. Each profile also had 64 Engram batches of 48 SQEs. Prefill reached 228 expert SQEs and 256 Engram SQEs per submission. The submit histograms equal the sum of both read histograms, with 383 and 377 decode submissions. Requests are batched by ready wave. Engram and expert reads depend on different stages and go in separate batches. Most decode waves have a single cold expert.
-
-Kernel queue depth differs from submitted SQEs. System-wide `iostat -y -xz 1`, including setup and prefill, saw maximum one-second read rate and maximum `aqu-sz` of 5.666 GB/s and 709.16 before, then 6.922 GB/s and 828.03 after. These maxima can occur at different times. Peak queue occupancy on the SSD itself is unknown.
-
-`mincore` saw zero model pages before each cold launch. The dense setup populated 2,409,861 pages in both captures. Counts were unchanged after prefill and fell to 2,394,727 and 2,405,160 after decode. The final process read exactly 6,708,903,936 bytes, equal to the aligned expert and Engram volumes. No sampled checkpoint page-cache growth occurred during inference.
-
-### 4. Host CPU and faults
-
-| Host scope, ms per step unless noted | Before | After |
-| --- | ---: | ---: |
-| Read back routing choices | 52.793 | 29.152 |
-| Wait for warm staging | 53.986 | 49.901 |
-| Wait for cold staging | 32.336 | 35.229 |
-| Synchronous Engram I/O | 0.902 | 0.927 |
-| Build residency plan | 0.118 | 0.137 |
-| Ring submission across workers | 15.586 | 20.619 |
-| Final result / argmax readback | 2.953 | 2.414 |
-| Main waits incl. Engram | 142.970 | 117.622 |
-| Other main-thread time | 15.575 | 12.394 |
-| Of that, matrix scope enqueue | 8.467 | 5.721 |
-| Process user CPU | 303.316 | 288.366 |
-| Process system CPU | 57.072 | 48.437 |
-| Minor faults in 32 steps | 15407 | 43363 |
-| Major faults in 32 steps | 6 | 0 |
-
-Waits include queued GPU work. Ring submission overlaps the main thread. Process CPU time sums threads. The matrix enqueue row omits routing, metadata, non-matrix kernels, layer setup and host prediction. Linux `perf_event_paranoid=4` denied the per-process task-clock, fault, instruction and cycle counters. `perf stat` duration/user/system events succeeded for the whole final profiling command (30.420/39.438/15.182 s including setup and reduction). The decode-only CPU and fault rows use `getrusage`. We did not change system permissions.
-
-A separate [production process](m6_v2_results/host.json) ran the same 32 forced inputs twice with no PTI or Level Zero tracer. The first pass matched the profiled choices. Cold and retained wall time in this control averaged 110.05 and 80.97 ms per step. Profiling and run-to-run variation limit direct comparison. `smaps` snapshots bracketed each decode in the large anonymous expert mapping.
-
-| Replay | Cold experts | Minor faults | Major faults | Bank RSS change GiB | Huge-page change GiB | Process swap B |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| cold | 356 | 3200 | 0 | 6.236 | 6.236 | 0 |
+| cold | 356 | 188450 | 0 | 6.235 | 5.527 | 0 |
 | retained | 0 | 0 | 0 | 0.000 | 0.000 | 0 |
 
-The first pass grew the bank by 3,193 two-MiB huge pages, close to the 3,200 minor faults. The retained pass touched no new bank pages and recorded zero faults. Fault counts cover the entire process and do not identify each faulting address. These measurements cannot certify zero unexpected faults or derive a per-lock CPU cycle count.
+The [retained-cache control](m6_v3_results/host.json) repeated the same history in the production engine. It measured zero decode faults. This finding applies to that retained pass only.
 
-### 5. Clocks and residency
+### 5. Clock and residency
 
-| Metric | Before | After |
-| --- | ---: | ---: |
-| Clock samples | 195 | 160 |
-| Actual MHz, min / median / max | 2000 / 2800 / 2800 | 2300 / 2800 / 2800 |
-| Mean MHz | 2792.8 | 2795.0 |
-| Maximum throttle flag | 0 | 0 |
-| Peak process VRAM GiB | 29.2794 | 29.2722 |
-| GTT range MiB | 454.414 / 454.414 | 454.414 / 454.414 |
-| Peak process swap B | 0 | 0 |
+| Metric | 37f8f4e A | 37f8f4e B | 889a5c5 A | 889a5c5 B |
+| --- | ---: | ---: | ---: | ---: |
+| Clock samples | 199 | 155 | 154 | 158 |
+| MHz min / median / max | 1800 / 2800 / 2800 | 2500 / 2800 / 2800 | 2450 / 2800 / 2800 | 2100 / 2800 / 2800 |
+| Mean MHz | 2789.9 | 2798.1 | 2797.7 | 2788.0 |
+| Peak throttle flag | 0 | 0 | 0 | 0 |
+| Peak process VRAM GiB | 29.2722 | 29.2722 | 29.2724 | 29.2724 |
+| GTT range MiB | 454.414 / 454.414 | 454.414 / 454.414 | 454.414 / 454.414 | 454.414 / 454.414 |
+| Peak process swap B | 0 | 0 | 0 | 0 |
 
-The Xe driver exposed frequencies through `tile0/gt0/freq0`. Process DRM fdinfo and sysfs were sampled about every 25 ms. No sustained VRAM-to-GTT migration or throttling was visible at that resolution. Short events may be missed. Scored trials used a separate 1.5 s process monitor plus a final sample and RSS high-water mark. GTT is a separate residency measurement and can overlap RSS.
+Xe sysfs and DRM fdinfo are sampled at roughly 25 ms during profiling. VRAM stayed below the 29.5 GiB budget. Sampled GTT and VRAM show no sustained migration cycle. Short events can escape sampling.
 
-## Reproduction on b70
+## Reproduce on b70
 
-Use the existing local DeepSeek-V4.1-Flash checkpoint, WikiText-2 test file, oneAPI environment, PyTorch virtual environment and the archived PR #200 object files, pinned logits and protocol in `~/b70-integration/dsv41-real`. The scripts use the B70 host's card0 audit checks. Runners take `/tmp/b70-mxfp4-gpu.lock` and check idleness internally. Do not wrap them in a second lock. Use a fresh directory. The verifier returns 1 after persisting a numerical failure. The suite status is preserved separately so the remaining measurements can still run.
+Run in Bash on `b70` in the local worktree with the existing checkpoint, tokenizer, test.txt and PR #200 archive in `~/b70-integration/dsv41-real`. The comparison uses the V2 engine from a separate source tree. The build commands show how to regenerate it. The original measurement used the preserved V2 binary with the hash in `initial.digest`. GPU jobs acquire `/tmp/b70-mxfp4-gpu.lock` internally. Keep the manual lock around the CPU-only checkpoint readers. Use new output paths for each suite.
 
 ```bash
-ssh b70
 cd ~/b70-mxfp4-wt/m6-dsv41
 source env.sh
+set -eo pipefail
 export OMP_NUM_THREADS=8 OMP_WAIT_POLICY=PASSIVE PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$PWD
 unset ZE_ENABLE_TRACING_LAYER
 mkdir -p build/m6
-out=$(mktemp -d "$PWD/build/m6/recheck.XXXXXXXX")
+out=$(mktemp -d "$PWD/build/m6/recheck-v3.XXXXXXXX")
 model="$HOME/b70-mxfp4/models/DeepSeek-V4.1-Flash"
-sha256sum -c --quiet verifier/M6_V2_VERIFIER.sha256
-sha256sum -c --quiet verifier/M6_VERIFIER.sha256
-sha256sum -c --quiet benchmarks/m6_v2_results/original.locks
-git show-ref --tags | cmp - benchmarks/m6_v2_results/original.tags
+proof=benchmarks/m6_v3_results
+sha256sum -c --quiet "$proof/evidence.digest"
+sha256sum -c --quiet "$proof/locks"
+git show-ref --tags | cmp - "$proof/tags"
+git diff --exit-code 37f8f4e -- 'verifier/*.sha256' ':!verifier/M6_V3_VERIFIER.sha256'
+git diff --exit-code adcd5a9 -- verifier scripts/run_m6_v3.sh
+sha256sum -c --quiet verifier/M6_V3_VERIFIER.sha256
+(
+  exec 9>/tmp/b70-mxfp4-gpu.lock
+  flock 9
+  root=$PWD
+  for f in verifier/*.sha256; do
+    if [[ $f == verifier/M3_MODEL.sha256 ]]; then
+      (cd "$HOME/b70-mxfp4/models/Qwen3-30B-A3B-Instruct-2507-MXFP4-Mixed-CT-AutoRound" && sha256sum -c --quiet "$root/$f")
+    else
+      sha256sum -c --quiet "$f"
+    fi
+  done
+)
 bash scripts/build_m6.sh
-python scripts/isa_m6.py --check >"$out/isa.csv"
-python -m pytest -q tests/test_dsv41*.py tests/test_m6_v2.py scripts/m6_xray_test.py
-python scripts/check_m6_oracle.py --prepare --reference "$out/cpu"
-status=0
-bash scripts/run_m6_v2.sh suite --cpu "$out/cpu" --out "$out/gates" || status=$?
-test -s "$out/gates/summary.json" && cat "$out/gates/summary.json"
-bash scripts/run_m6_v2.sh coverage --traces "$out/gates/"*.json.trace --out "$out/union.json"
+python scripts/isa_m6.py --check > "$out/isa.csv"
+python -m pytest -q tests/test_dsv41*.py tests/test_m6*.py scripts/m6_xray_test.py
 bash scripts/check_m6_store.sh "$model"
+
+mkdir "$out/base"
+git archive 37f8f4e | tar xf - -C "$out/base"
+(cd "$out/base" && export PYTHONPATH=$PWD && bash scripts/build_m6.sh)
+python scripts/m6_compare_decode.py --source "$out/base" --capture "$out/gpu0" \
+  --out "$out/base-decode.json"
+python scripts/m6_compare_decode.py --compare "$out/base-decode.json" --out "$out/final-decode.json"
+python scripts/check_m6_oracle.py --prepare --reference "$out/default"
+(
+  exec 9>/tmp/b70-mxfp4-gpu.lock
+  flock 9
+  pids=()
+  for i in 0 1 2 3; do
+    python -u scripts/m6_ieee_capture.py --window "$i" --out "$out/ieee$i" > "$out/ieee$i.log" &
+    pids+=("$!")
+  done
+  for pid in "${pids[@]}"; do wait "$pid"; done
+)
 python scripts/m6_windows.py stock --out "$out/windows"
 python scripts/m6_windows.py m6 --out "$out/windows"
-python scripts/m6_windows.py score --cpu "$out/cpu" --out "$out/windows"
-
-mkdir "$out/clean"
-git archive a4a1277 csrc mxfp4_infer | tar xf - -C "$out/clean"
-python scripts/m6_xray_build.py --source "$out/clean" --build "$out/build-before"
-python scripts/m6_xray.py --build "$out/build-before" --out "$out/before" --steps 32
-python scripts/m6_xray_build.py --build "$out/build-after"
-perf stat -x, -o "$out/perf-after.csv" -e duration_time,user_time,system_time -- \
-  python scripts/m6_xray.py --build "$out/build-after" --out "$out/after" --steps 32 --greedy
+python scripts/m6_windows.py score --cpu "$out/default" --out "$out/windows"
+(
+  exec 9>/tmp/b70-mxfp4-gpu.lock
+  flock 9
+  python scripts/m6_threeway.py --default "$out/default" --gpu "$out/gpu0" \
+    --cpu "$out" --windows "$out/windows" --out "$out/three.json"
+  for probe in router_margin root_split; do
+    python "scripts/m6_$probe.py" --default "$out/default/oracle.pt" \
+      --ieee "$out/ieee0/oracle.pt" --gpu "$out/gpu0/oracle.pt" --out "$out/$probe.json"
+  done
+)
+status=0
+bash scripts/run_m6_v3.sh suite --cpu "$out" --out "$out/gates" || status=$?
+cat "$out/gates/summary.json"
+python scripts/m6_xray_build.py --source "$out/base" --build "$out/prof-base"
+python scripts/m6_xray_build.py --build "$out/prof-final"
+for side in base final; do
+  for repeat in 1 2; do
+    perf stat -x, -o "$out/$side-$repeat.csv" -e duration_time,user_time,system_time -- \
+      python scripts/m6_xray.py --build "$out/prof-$side" \
+        --out "$out/$side-$repeat" --steps 32 --greedy
+    python scripts/m6_staging_report.py "$out/$side-$repeat" > "$out/$side-$repeat/staging.json"
+  done
+done
 python scripts/m6_host_probe.py --out "$out/host.json"
 python scripts/bench_m6_v2.py --out "$out/trials" --mode gpu hybrid --repeats 2 --warm 1 --warm-once
-python scripts/bench_m6_v2.py --out "$out/matched" --mode gpu --matched --repeats 1 --warm 0
 sha256sum -c --quiet build/m6/binaries.digest
-sha256sum -c --quiet verifier/M6_V2_VERIFIER.sha256
-git diff --exit-code 5019a49 -- 'verifier/*.sha256' ':!verifier/M6_V2_VERIFIER.sha256'
-echo "Locked suite exit $status"
+sha256sum -c --quiet verifier/M6_V3_VERIFIER.sha256
+sha256sum -c --quiet "$proof/locks"
+git show-ref --tags | cmp - "$proof/tags"
+echo "V3 suite status $status"
+test "$status" -eq 0
 ```
 
-To replay an individual fixture, use `bash scripts/run_m6_v2.sh mini --seed 295822252 --out "$out/seed.json"`. A suite always draws five new seeds. The recorded suite used the saved reference after validating tensor hashes. The prepare command shows how to regenerate it. Profile reproduction requires Intel PTI 1.2, `iostat` and `perf`. Do not include tracing in scored runs. Verify the compact evidence from the repository root with `sha256sum -c --quiet benchmarks/m6_v2_results/evidence.digest`. The companion local review archive also retains raw Level Zero traces, PTI timelines, DRM samples, compiler dumps and the patch series.
+The last command must fail on this build. It preserves the numerical failure after collecting the timings. For an exact single-seed replay use `bash scripts/run_m6_v3.sh mini --seed 215385175 --out "$out/replay.json"`. The full suite always draws five new seeds. The four CPU jobs can also run sequentially. The two stock and M6 window files used for the diagnostic came from the digest-checked V2 archive. The commands above regenerate them from the archived stock harness and the optimized engine. All four M6 hashes were checked independently by V3.
+
+The review ZIP includes the patch series, original raw trace files, AOT assembly, PTI timelines, iostat, sysfs, timing logs and the checksums needed for offline inspection. Model weights, tensors and shared libraries stay on b70.

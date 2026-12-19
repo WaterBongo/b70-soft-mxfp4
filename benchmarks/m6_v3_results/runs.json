@@ -1,0 +1,1250 @@
+{
+  "trials/p128-0-gpu": {
+    "mode": "gpu",
+    "p": 128,
+    "repeat": 0,
+    "gt_idle": 0.9973825729023071,
+    "load_s": 8.484214008989511,
+    "stats": {
+      "tier0": 0,
+      "tier1": 0,
+      "tier2": 0,
+      "expert_read_bytes": 0,
+      "expert_h2d_bytes": 0,
+      "engram_rows": 0,
+      "engram_read_bytes": 0,
+      "host_pool_bytes": 111668035584,
+      "store_device_bytes": 21771141120,
+      "pinned_window_bytes": 451215360,
+      "arena_bytes": 9239078844,
+      "attention_bytes": 244989952,
+      "process_read_bytes": 9870815232,
+      "nvme_read_bytes": 24040205394944
+    },
+    "hashes": {
+      "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+      "binaries.digest": "269689a109c06815e5f62b3a8eddb59c19537d56a5e3cb23c8417c60c37f2f5f",
+      "M6_V2_VERIFIER.sha256": "5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38"
+    },
+    "peak_bytes": {
+      "VmHWM": 113853284352,
+      "VmRSS": 113853284352,
+      "VmSwap": 0,
+      "system": 0,
+      "gtt": 480681984,
+      "vram0": 31430098944,
+      "stolen": 0
+    },
+    "final_pages": 0,
+    "cold": {
+      "ttft_s": 16.323016015,
+      "tg32": 8.730135030613594,
+      "tg64": 7.531389613057726,
+      "tg128": 8.360831308437751,
+      "prefill": {
+        "tier0": 0,
+        "tier1": 0,
+        "tier2": 5500,
+        "expert_read_bytes": 103448576000,
+        "expert_h2d_bytes": 103403520000,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51945472,
+        "process_read_bytes": 103500521472,
+        "nvme_read_bytes": 103500521472,
+        "tier_fractions": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "decode": {
+        "tier0": 20347,
+        "tier1": 8762,
+        "tier2": 1611,
+        "expert_read_bytes": 30301028352,
+        "expert_h2d_bytes": 195019038720,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51884032,
+        "process_read_bytes": 30352912384,
+        "nvme_read_bytes": 30356701184,
+        "tier_fractions": [
+          0.6623372395833333,
+          0.28522135416666666,
+          0.05244140625
+        ]
+      },
+      "ndiff_xe": 90,
+      "ndiff_cold": 0,
+      "ndiff_vs_v2": 0,
+      "output_ids_sha256": "07f860de31747de823b6df24b8a60e2b457d811267f37340f270e92a51fb16c1",
+      "prior_ids_sha256": "07f860de31747de823b6df24b8a60e2b457d811267f37340f270e92a51fb16c1",
+      "full_record_sha256": "74b0e8d0daa6710dda16ff6a93bd8ceb4e7bc817b6c04467c25f56002a994183"
+    },
+    "warm1": {
+      "ttft_s": 5.916254192,
+      "tg32": 11.767083001838518,
+      "tg64": 11.520739226850003,
+      "tg128": 10.9754324333262,
+      "prefill": {
+        "tier0": 737,
+        "tier1": 2797,
+        "tier2": 1966,
+        "expert_read_bytes": 36978163712,
+        "expert_h2d_bytes": 89547448320,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51945472,
+        "process_read_bytes": 37030109184,
+        "nvme_read_bytes": 37030109184,
+        "tier_fractions": [
+          0.134,
+          0.5085454545454545,
+          0.35745454545454547
+        ]
+      },
+      "decode": {
+        "tier0": 20774,
+        "tier1": 8958,
+        "tier2": 988,
+        "expert_read_bytes": 18583126016,
+        "expert_h2d_bytes": 186991165440,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51884032,
+        "process_read_bytes": 18635010048,
+        "nvme_read_bytes": 18647232512,
+        "tier_fractions": [
+          0.6762369791666667,
+          0.2916015625,
+          0.03216145833333333
+        ]
+      },
+      "ndiff_xe": 90,
+      "ndiff_cold": 0,
+      "ndiff_vs_v2": 0,
+      "output_ids_sha256": "07f860de31747de823b6df24b8a60e2b457d811267f37340f270e92a51fb16c1",
+      "prior_ids_sha256": "07f860de31747de823b6df24b8a60e2b457d811267f37340f270e92a51fb16c1",
+      "full_record_sha256": "ed7153ea79fd020790dde585ef10bd503e452ac45f7127e04bb3c8a799cccba7"
+    }
+  },
+  "trials/p128-0-hybrid": {
+    "mode": "hybrid",
+    "p": 128,
+    "repeat": 0,
+    "gt_idle": 0.9972730446458653,
+    "load_s": 8.489872082020156,
+    "stats": {
+      "tier0": 0,
+      "tier1": 0,
+      "tier2": 0,
+      "expert_read_bytes": 0,
+      "expert_h2d_bytes": 0,
+      "engram_rows": 0,
+      "engram_read_bytes": 0,
+      "host_pool_bytes": 111668035584,
+      "store_device_bytes": 21771141120,
+      "pinned_window_bytes": 451215360,
+      "arena_bytes": 9239078844,
+      "attention_bytes": 244989952,
+      "process_read_bytes": 9876725760,
+      "nvme_read_bytes": 24239616685056
+    },
+    "hashes": {
+      "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+      "binaries.digest": "269689a109c06815e5f62b3a8eddb59c19537d56a5e3cb23c8417c60c37f2f5f",
+      "M6_V2_VERIFIER.sha256": "5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38"
+    },
+    "peak_bytes": {
+      "VmHWM": 113853255680,
+      "VmRSS": 113853255680,
+      "VmSwap": 0,
+      "system": 0,
+      "gtt": 486973440,
+      "vram0": 31430103040,
+      "stolen": 0
+    },
+    "final_pages": 0,
+    "cold": {
+      "ttft_s": 16.138688784,
+      "tg32": 8.84274659219724,
+      "tg64": 7.897762341063795,
+      "tg128": 8.854002659345214,
+      "prefill": {
+        "tier0": 0,
+        "tier1": 0,
+        "tier2": 5500,
+        "expert_read_bytes": 103448576000,
+        "expert_h2d_bytes": 103403520000,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51945472,
+        "process_read_bytes": 103500521472,
+        "nvme_read_bytes": 103521325056,
+        "tier_fractions": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "decode": {
+        "tier0": 20693,
+        "tier1": 8570,
+        "tier2": 1457,
+        "expert_read_bytes": 27404468224,
+        "expert_h2d_bytes": 161121484800,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51875840,
+        "process_read_bytes": 27456344064,
+        "nvme_read_bytes": 27487899648,
+        "tier_fractions": [
+          0.6736002604166667,
+          0.2789713541666667,
+          0.04742838541666667
+        ]
+      },
+      "ndiff_xe": 89,
+      "ndiff_cold": 0,
+      "ndiff_vs_v2": 0,
+      "output_ids_sha256": "fcec1f0d56de8aa72b2442819572e143f5b34cfc1a0847e9f6649ffc80b9dec7",
+      "prior_ids_sha256": "fcec1f0d56de8aa72b2442819572e143f5b34cfc1a0847e9f6649ffc80b9dec7",
+      "full_record_sha256": "1fbd65d611be12af1fe0e81aa20b2b1e7eb34cbebf7354877347c09bb571970e"
+    },
+    "warm1": {
+      "ttft_s": 6.13521878,
+      "tg32": 12.1830737780545,
+      "tg64": 11.875634847084596,
+      "tg128": 11.02142236077158,
+      "prefill": {
+        "tier0": 756,
+        "tier1": 2705,
+        "tier2": 2039,
+        "expert_read_bytes": 38351208448,
+        "expert_h2d_bytes": 89190236160,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51945472,
+        "process_read_bytes": 38403153920,
+        "nvme_read_bytes": 38403153920,
+        "tier_fractions": [
+          0.13745454545454547,
+          0.4918181818181818,
+          0.37072727272727274
+        ]
+      },
+      "decode": {
+        "tier0": 21228,
+        "tier1": 8418,
+        "tier2": 1074,
+        "expert_read_bytes": 20200685568,
+        "expert_h2d_bytes": 158263787520,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51920896,
+        "process_read_bytes": 20252606464,
+        "nvme_read_bytes": 20262092800,
+        "tier_fractions": [
+          0.691015625,
+          0.2740234375,
+          0.0349609375
+        ]
+      },
+      "ndiff_xe": 92,
+      "ndiff_cold": 57,
+      "ndiff_vs_v2": 0,
+      "output_ids_sha256": "d025dc138d8289a8c1f6f33204fbff0ec1875744b04291fa2185c43759579b4e",
+      "prior_ids_sha256": "d025dc138d8289a8c1f6f33204fbff0ec1875744b04291fa2185c43759579b4e",
+      "full_record_sha256": "0a17521a89dd494f3c8ce493a626d23015b89eb6a258632aab381e1fdb212889"
+    }
+  },
+  "trials/p128-1-gpu": {
+    "mode": "gpu",
+    "p": 128,
+    "repeat": 1,
+    "gt_idle": 1,
+    "load_s": 8.503172009979608,
+    "stats": {
+      "tier0": 0,
+      "tier1": 0,
+      "tier2": 0,
+      "expert_read_bytes": 0,
+      "expert_h2d_bytes": 0,
+      "engram_rows": 0,
+      "engram_read_bytes": 0,
+      "host_pool_bytes": 111668035584,
+      "store_device_bytes": 21771141120,
+      "pinned_window_bytes": 451215360,
+      "arena_bytes": 9239078844,
+      "attention_bytes": 244989952,
+      "process_read_bytes": 9870790656,
+      "nvme_read_bytes": 24580059374592
+    },
+    "hashes": {
+      "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+      "binaries.digest": "269689a109c06815e5f62b3a8eddb59c19537d56a5e3cb23c8417c60c37f2f5f",
+      "M6_V2_VERIFIER.sha256": "5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38"
+    },
+    "peak_bytes": {
+      "VmHWM": 113853390848,
+      "VmRSS": 113853390848,
+      "VmSwap": 0,
+      "system": 0,
+      "gtt": 486973440,
+      "vram0": 31430090752,
+      "stolen": 0
+    },
+    "final_pages": 0,
+    "cold": {
+      "ttft_s": 16.306659528,
+      "tg32": 9.456470652057432,
+      "tg64": 8.260830634481673,
+      "tg128": 8.784979748825219,
+      "prefill": {
+        "tier0": 0,
+        "tier1": 0,
+        "tier2": 5500,
+        "expert_read_bytes": 103448576000,
+        "expert_h2d_bytes": 103403520000,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51945472,
+        "process_read_bytes": 103500521472,
+        "nvme_read_bytes": 103500521472,
+        "tier_fractions": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "decode": {
+        "tier0": 20347,
+        "tier1": 8762,
+        "tier2": 1611,
+        "expert_read_bytes": 30301028352,
+        "expert_h2d_bytes": 195019038720,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51884032,
+        "process_read_bytes": 30352912384,
+        "nvme_read_bytes": 30353817600,
+        "tier_fractions": [
+          0.6623372395833333,
+          0.28522135416666666,
+          0.05244140625
+        ]
+      },
+      "ndiff_xe": 90,
+      "ndiff_cold": 0,
+      "ndiff_vs_v2": 0,
+      "output_ids_sha256": "07f860de31747de823b6df24b8a60e2b457d811267f37340f270e92a51fb16c1",
+      "prior_ids_sha256": "07f860de31747de823b6df24b8a60e2b457d811267f37340f270e92a51fb16c1",
+      "full_record_sha256": "65547ce375532ca803347eff46869803670088b4a993f4f0d69f8353cee67af6"
+    }
+  },
+  "trials/p128-1-hybrid": {
+    "mode": "hybrid",
+    "p": 128,
+    "repeat": 1,
+    "gt_idle": 0.9978667285815586,
+    "load_s": 8.50344942000811,
+    "stats": {
+      "tier0": 0,
+      "tier1": 0,
+      "tier2": 0,
+      "expert_read_bytes": 0,
+      "expert_h2d_bytes": 0,
+      "engram_rows": 0,
+      "engram_read_bytes": 0,
+      "host_pool_bytes": 111668035584,
+      "store_device_bytes": 21771141120,
+      "pinned_window_bytes": 451215360,
+      "arena_bytes": 9239078844,
+      "attention_bytes": 244989952,
+      "process_read_bytes": 9902030848,
+      "nvme_read_bytes": 24439228576768
+    },
+    "hashes": {
+      "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+      "binaries.digest": "269689a109c06815e5f62b3a8eddb59c19537d56a5e3cb23c8417c60c37f2f5f",
+      "M6_V2_VERIFIER.sha256": "5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38"
+    },
+    "peak_bytes": {
+      "VmHWM": 113854382080,
+      "VmRSS": 113854382080,
+      "VmSwap": 0,
+      "system": 0,
+      "gtt": 489070592,
+      "vram0": 31430107136,
+      "stolen": 0
+    },
+    "final_pages": 0,
+    "cold": {
+      "ttft_s": 16.235735063,
+      "tg32": 9.576859900772526,
+      "tg64": 8.057107225017786,
+      "tg128": 8.945499281525418,
+      "prefill": {
+        "tier0": 0,
+        "tier1": 0,
+        "tier2": 5500,
+        "expert_read_bytes": 103448576000,
+        "expert_h2d_bytes": 103403520000,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51945472,
+        "process_read_bytes": 103500521472,
+        "nvme_read_bytes": 103501553664,
+        "tier_fractions": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "decode": {
+        "tier0": 20693,
+        "tier1": 8570,
+        "tier2": 1457,
+        "expert_read_bytes": 27404468224,
+        "expert_h2d_bytes": 161121484800,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51875840,
+        "process_read_bytes": 27456344064,
+        "nvme_read_bytes": 27458453504,
+        "tier_fractions": [
+          0.6736002604166667,
+          0.2789713541666667,
+          0.04742838541666667
+        ]
+      },
+      "ndiff_xe": 89,
+      "ndiff_cold": 0,
+      "ndiff_vs_v2": 0,
+      "output_ids_sha256": "fcec1f0d56de8aa72b2442819572e143f5b34cfc1a0847e9f6649ffc80b9dec7",
+      "prior_ids_sha256": "fcec1f0d56de8aa72b2442819572e143f5b34cfc1a0847e9f6649ffc80b9dec7",
+      "full_record_sha256": "4245575ee8cb2521e577001c260c384d054a2f40a0c00f583c1008c34f1602ba"
+    }
+  },
+  "trials/p2048-0-gpu": {
+    "mode": "gpu",
+    "p": 2048,
+    "repeat": 0,
+    "gt_idle": 0.9978816648730565,
+    "load_s": 8.491718450008193,
+    "stats": {
+      "tier0": 0,
+      "tier1": 0,
+      "tier2": 0,
+      "expert_read_bytes": 0,
+      "expert_h2d_bytes": 0,
+      "engram_rows": 0,
+      "engram_read_bytes": 0,
+      "host_pool_bytes": 111668035584,
+      "store_device_bytes": 21771141120,
+      "pinned_window_bytes": 451215360,
+      "arena_bytes": 9239078844,
+      "attention_bytes": 244989952,
+      "process_read_bytes": 9937506304,
+      "nvme_read_bytes": 25831873078272
+    },
+    "hashes": {
+      "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+      "binaries.digest": "269689a109c06815e5f62b3a8eddb59c19537d56a5e3cb23c8417c60c37f2f5f",
+      "M6_V2_VERIFIER.sha256": "5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38"
+    },
+    "peak_bytes": {
+      "VmHWM": 113852547072,
+      "VmRSS": 113852547072,
+      "VmSwap": 0,
+      "system": 0,
+      "gtt": 489070592,
+      "vram0": 31430107136,
+      "stolen": 0
+    },
+    "final_pages": 0,
+    "cold": {
+      "ttft_s": 45.476287718,
+      "tg32": 4.197216721212631,
+      "tg64": 5.010173521355532,
+      "tg128": 6.169684548896799,
+      "prefill": {
+        "tier0": 0,
+        "tier1": 0,
+        "tier2": 12402,
+        "expert_read_bytes": 233267134464,
+        "expert_h2d_bytes": 233165537280,
+        "engram_rows": 98304,
+        "engram_read_bytes": 830935040,
+        "process_read_bytes": 234098069504,
+        "nvme_read_bytes": 234101829632,
+        "tier_fractions": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "decode": {
+        "tier0": 19828,
+        "tier1": 7136,
+        "tier2": 3756,
+        "expert_read_bytes": 70645972992,
+        "expert_h2d_bytes": 204776570880,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51949568,
+        "process_read_bytes": 70697922560,
+        "nvme_read_bytes": 70697922560,
+        "tier_fractions": [
+          0.6454427083333333,
+          0.23229166666666667,
+          0.122265625
+        ]
+      },
+      "ndiff_xe": 0,
+      "ndiff_cold": 0,
+      "ndiff_vs_v2": 0,
+      "output_ids_sha256": "ea6ba8bf5c63d83bfe6db4082b095da4afbdcab284e5509788d9480c54c38a14",
+      "prior_ids_sha256": "ea6ba8bf5c63d83bfe6db4082b095da4afbdcab284e5509788d9480c54c38a14",
+      "full_record_sha256": "27e04cd53a56df399c87e3cdd97984ce0708fa0f3265fc1d3e0b32ede41a8b61"
+    },
+    "warm1": {
+      "ttft_s": 31.50136277,
+      "tg32": 9.238096933670946,
+      "tg64": 9.332105082879123,
+      "tg128": 9.437121385049313,
+      "prefill": {
+        "tier0": 772,
+        "tier1": 3265,
+        "tier2": 8365,
+        "expert_read_bytes": 157335879680,
+        "expert_h2d_bytes": 218651443200,
+        "engram_rows": 98304,
+        "engram_read_bytes": 830935040,
+        "process_read_bytes": 158166814720,
+        "nvme_read_bytes": 158168023040,
+        "tier_fractions": [
+          0.062248024512175454,
+          0.26326398967908404,
+          0.6744879858087405
+        ]
+      },
+      "decode": {
+        "tier0": 20065,
+        "tier1": 9294,
+        "tier2": 1361,
+        "expert_read_bytes": 25598820352,
+        "expert_h2d_bytes": 200320819200,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51949568,
+        "process_read_bytes": 25650769920,
+        "nvme_read_bytes": 25650839552,
+        "tier_fractions": [
+          0.6531575520833334,
+          0.3025390625,
+          0.04430338541666667
+        ]
+      },
+      "ndiff_xe": 0,
+      "ndiff_cold": 0,
+      "ndiff_vs_v2": 0,
+      "output_ids_sha256": "ea6ba8bf5c63d83bfe6db4082b095da4afbdcab284e5509788d9480c54c38a14",
+      "prior_ids_sha256": "ea6ba8bf5c63d83bfe6db4082b095da4afbdcab284e5509788d9480c54c38a14",
+      "full_record_sha256": "77d88f1fff59ecf5f2e7e80961cd950aa67711bec3f7a1089b9916cfe83ac819"
+    }
+  },
+  "trials/p2048-0-hybrid": {
+    "mode": "hybrid",
+    "p": 2048,
+    "repeat": 0,
+    "gt_idle": 0.997933825943933,
+    "load_s": 8.503329817991471,
+    "stats": {
+      "tier0": 0,
+      "tier1": 0,
+      "tier2": 0,
+      "expert_read_bytes": 0,
+      "expert_h2d_bytes": 0,
+      "engram_rows": 0,
+      "engram_read_bytes": 0,
+      "host_pool_bytes": 111668035584,
+      "store_device_bytes": 21771141120,
+      "pinned_window_bytes": 451215360,
+      "arena_bytes": 9239078844,
+      "attention_bytes": 244989952,
+      "process_read_bytes": 9870790656,
+      "nvme_read_bytes": 26330362491904
+    },
+    "hashes": {
+      "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+      "binaries.digest": "269689a109c06815e5f62b3a8eddb59c19537d56a5e3cb23c8417c60c37f2f5f",
+      "M6_V2_VERIFIER.sha256": "5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38"
+    },
+    "peak_bytes": {
+      "VmHWM": 113852784640,
+      "VmRSS": 113852784640,
+      "VmSwap": 0,
+      "system": 0,
+      "gtt": 482779136,
+      "vram0": 31430094848,
+      "stolen": 0
+    },
+    "final_pages": 0,
+    "cold": {
+      "ttft_s": 44.692566985,
+      "tg32": 4.337903309951718,
+      "tg64": 5.185623070960979,
+      "tg128": 6.29433717459861,
+      "prefill": {
+        "tier0": 0,
+        "tier1": 0,
+        "tier2": 12402,
+        "expert_read_bytes": 233267134464,
+        "expert_h2d_bytes": 233165537280,
+        "engram_rows": 98304,
+        "engram_read_bytes": 830935040,
+        "process_read_bytes": 234098069504,
+        "nvme_read_bytes": 234099392512,
+        "tier_fractions": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "decode": {
+        "tier0": 19446,
+        "tier1": 7581,
+        "tier2": 3693,
+        "expert_read_bytes": 69461016576,
+        "expert_h2d_bytes": 142527651840,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51949568,
+        "process_read_bytes": 69512966144,
+        "nvme_read_bytes": 69513056256,
+        "tier_fractions": [
+          0.6330078125,
+          0.24677734375,
+          0.12021484375
+        ]
+      },
+      "ndiff_xe": 102,
+      "ndiff_cold": 0,
+      "ndiff_vs_v2": 0,
+      "output_ids_sha256": "0c4f44d38de0a09caee49f2060762f196f4f4a79165f57b2f9e6b9ab1e3f102a",
+      "prior_ids_sha256": "0c4f44d38de0a09caee49f2060762f196f4f4a79165f57b2f9e6b9ab1e3f102a",
+      "full_record_sha256": "0321e8cd38d4c5949187f16fade011c0d62c9700f8fef8e0c1d87926c9330d70"
+    },
+    "warm1": {
+      "ttft_s": 31.332591522,
+      "tg32": 9.046102419548689,
+      "tg64": 9.276556222381828,
+      "tg128": 9.70637195873566,
+      "prefill": {
+        "tier0": 772,
+        "tier1": 3316,
+        "tier2": 8314,
+        "expert_read_bytes": 156376629248,
+        "expert_h2d_bytes": 218651443200,
+        "engram_rows": 98304,
+        "engram_read_bytes": 830935040,
+        "process_read_bytes": 157207564288,
+        "nvme_read_bytes": 157221847040,
+        "tier_fractions": [
+          0.062248024512175454,
+          0.2673762296403806,
+          0.670375745847444
+        ]
+      },
+      "decode": {
+        "tier0": 20152,
+        "tier1": 9270,
+        "tier2": 1298,
+        "expert_read_bytes": 24413863936,
+        "expert_h2d_bytes": 174281932800,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51949568,
+        "process_read_bytes": 24465813504,
+        "nvme_read_bytes": 24465850368,
+        "tier_fractions": [
+          0.6559895833333333,
+          0.3017578125,
+          0.042252604166666666
+        ]
+      },
+      "ndiff_xe": 0,
+      "ndiff_cold": 102,
+      "ndiff_vs_v2": 0,
+      "output_ids_sha256": "ea6ba8bf5c63d83bfe6db4082b095da4afbdcab284e5509788d9480c54c38a14",
+      "prior_ids_sha256": "ea6ba8bf5c63d83bfe6db4082b095da4afbdcab284e5509788d9480c54c38a14",
+      "full_record_sha256": "0862d628f671f1981c081ce21b9cccebedb799797e24fcf686b068f68ed2ce36"
+    }
+  },
+  "trials/p2048-1-gpu": {
+    "mode": "gpu",
+    "p": 2048,
+    "repeat": 1,
+    "gt_idle": 1,
+    "load_s": 8.48024476802675,
+    "stats": {
+      "tier0": 0,
+      "tier1": 0,
+      "tier2": 0,
+      "expert_read_bytes": 0,
+      "expert_h2d_bytes": 0,
+      "engram_rows": 0,
+      "engram_read_bytes": 0,
+      "host_pool_bytes": 111668035584,
+      "store_device_bytes": 21771141120,
+      "pinned_window_bytes": 451215360,
+      "arena_bytes": 9239078844,
+      "attention_bytes": 244989952,
+      "process_read_bytes": 9870790656,
+      "nvme_read_bytes": 27139018351616
+    },
+    "hashes": {
+      "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+      "binaries.digest": "269689a109c06815e5f62b3a8eddb59c19537d56a5e3cb23c8417c60c37f2f5f",
+      "M6_V2_VERIFIER.sha256": "5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38"
+    },
+    "peak_bytes": {
+      "VmHWM": 113852067840,
+      "VmRSS": 113852067840,
+      "VmSwap": 0,
+      "system": 0,
+      "gtt": 480681984,
+      "vram0": 31430107136,
+      "stolen": 0
+    },
+    "final_pages": 0,
+    "cold": {
+      "ttft_s": 44.706257108,
+      "tg32": 4.182253180941882,
+      "tg64": 5.003128002140394,
+      "tg128": 6.174000998149681,
+      "prefill": {
+        "tier0": 0,
+        "tier1": 0,
+        "tier2": 12402,
+        "expert_read_bytes": 233267134464,
+        "expert_h2d_bytes": 233165537280,
+        "engram_rows": 98304,
+        "engram_read_bytes": 830935040,
+        "process_read_bytes": 234098069504,
+        "nvme_read_bytes": 234098978816,
+        "tier_fractions": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "decode": {
+        "tier0": 19828,
+        "tier1": 7136,
+        "tier2": 3756,
+        "expert_read_bytes": 70645972992,
+        "expert_h2d_bytes": 204776570880,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51949568,
+        "process_read_bytes": 70697922560,
+        "nvme_read_bytes": 70697922560,
+        "tier_fractions": [
+          0.6454427083333333,
+          0.23229166666666667,
+          0.122265625
+        ]
+      },
+      "ndiff_xe": 0,
+      "ndiff_cold": 0,
+      "ndiff_vs_v2": 0,
+      "output_ids_sha256": "ea6ba8bf5c63d83bfe6db4082b095da4afbdcab284e5509788d9480c54c38a14",
+      "prior_ids_sha256": "ea6ba8bf5c63d83bfe6db4082b095da4afbdcab284e5509788d9480c54c38a14",
+      "full_record_sha256": "8b3017d7ad0c2740b612e5d4cfc6e545617619899f5c849b0e144defd658efcf"
+    }
+  },
+  "trials/p2048-1-hybrid": {
+    "mode": "hybrid",
+    "p": 2048,
+    "repeat": 1,
+    "gt_idle": 1,
+    "load_s": 4.925773234019289,
+    "stats": {
+      "tier0": 0,
+      "tier1": 0,
+      "tier2": 0,
+      "expert_read_bytes": 0,
+      "expert_h2d_bytes": 0,
+      "engram_rows": 0,
+      "engram_read_bytes": 0,
+      "host_pool_bytes": 111668035584,
+      "store_device_bytes": 21771141120,
+      "pinned_window_bytes": 451215360,
+      "arena_bytes": 9239078844,
+      "attention_bytes": 244989952,
+      "process_read_bytes": 9870790656,
+      "nvme_read_bytes": 26825535783936
+    },
+    "hashes": {
+      "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+      "binaries.digest": "269689a109c06815e5f62b3a8eddb59c19537d56a5e3cb23c8417c60c37f2f5f",
+      "M6_V2_VERIFIER.sha256": "5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38"
+    },
+    "peak_bytes": {
+      "VmHWM": 113853378560,
+      "VmRSS": 113853378560,
+      "VmSwap": 0,
+      "system": 0,
+      "gtt": 476487680,
+      "vram0": 31430103040,
+      "stolen": 0
+    },
+    "final_pages": 0,
+    "cold": {
+      "ttft_s": 44.799969306,
+      "tg32": 4.344924534545492,
+      "tg64": 5.195589369916403,
+      "tg128": 6.321632077124419,
+      "prefill": {
+        "tier0": 0,
+        "tier1": 0,
+        "tier2": 12402,
+        "expert_read_bytes": 233267134464,
+        "expert_h2d_bytes": 233165537280,
+        "engram_rows": 98304,
+        "engram_read_bytes": 830935040,
+        "process_read_bytes": 234098069504,
+        "nvme_read_bytes": 234098810880,
+        "tier_fractions": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "decode": {
+        "tier0": 19446,
+        "tier1": 7581,
+        "tier2": 3693,
+        "expert_read_bytes": 69461016576,
+        "expert_h2d_bytes": 142527651840,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51949568,
+        "process_read_bytes": 69512966144,
+        "nvme_read_bytes": 69512966144,
+        "tier_fractions": [
+          0.6330078125,
+          0.24677734375,
+          0.12021484375
+        ]
+      },
+      "ndiff_xe": 102,
+      "ndiff_cold": 0,
+      "ndiff_vs_v2": 0,
+      "output_ids_sha256": "0c4f44d38de0a09caee49f2060762f196f4f4a79165f57b2f9e6b9ab1e3f102a",
+      "prior_ids_sha256": "0c4f44d38de0a09caee49f2060762f196f4f4a79165f57b2f9e6b9ab1e3f102a",
+      "full_record_sha256": "b883411b8c673206606ace7ce93727fabf841c2826e21713ea28ee0863c2494f"
+    }
+  },
+  "trials/p512-0-gpu": {
+    "mode": "gpu",
+    "p": 512,
+    "repeat": 0,
+    "gt_idle": 0.9979749969996943,
+    "load_s": 8.532576072990196,
+    "stats": {
+      "tier0": 0,
+      "tier1": 0,
+      "tier2": 0,
+      "expert_read_bytes": 0,
+      "expert_h2d_bytes": 0,
+      "engram_rows": 0,
+      "engram_read_bytes": 0,
+      "host_pool_bytes": 111668035584,
+      "store_device_bytes": 21771141120,
+      "pinned_window_bytes": 451215360,
+      "arena_bytes": 9239078844,
+      "attention_bytes": 244989952,
+      "process_read_bytes": 9870790656,
+      "nvme_read_bytes": 25057073632256
+    },
+    "hashes": {
+      "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+      "binaries.digest": "269689a109c06815e5f62b3a8eddb59c19537d56a5e3cb23c8417c60c37f2f5f",
+      "M6_V2_VERIFIER.sha256": "5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38"
+    },
+    "peak_bytes": {
+      "VmHWM": 113853317120,
+      "VmRSS": 113853317120,
+      "VmSwap": 0,
+      "system": 0,
+      "gtt": 478584832,
+      "vram0": 31430098944,
+      "stolen": 0
+    },
+    "final_pages": 0,
+    "cold": {
+      "ttft_s": 27.172488182,
+      "tg32": 4.970694678476378,
+      "tg64": 6.008478739158004,
+      "tg128": 7.235722028212233,
+      "prefill": {
+        "tier0": 0,
+        "tier1": 0,
+        "tier2": 8607,
+        "expert_read_bytes": 161887617024,
+        "expert_h2d_bytes": 161817108480,
+        "engram_rows": 24576,
+        "engram_read_bytes": 207818752,
+        "process_read_bytes": 162095435776,
+        "nvme_read_bytes": 162098765824,
+        "tier_fractions": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "decode": {
+        "tier0": 19815,
+        "tier1": 8121,
+        "tier2": 2784,
+        "expert_read_bytes": 52363788288,
+        "expert_h2d_bytes": 205020979200,
+        "engram_rows": 6144,
+        "engram_read_bytes": 52002816,
+        "process_read_bytes": 52415791104,
+        "nvme_read_bytes": 52415791104,
+        "tier_fractions": [
+          0.64501953125,
+          0.26435546875,
+          0.090625
+        ]
+      },
+      "ndiff_xe": 116,
+      "ndiff_cold": 0,
+      "ndiff_vs_v2": 0,
+      "output_ids_sha256": "561cc2296de00736391544b42c4c40efc183bf97e968c131098c6cfca71c06fc",
+      "prior_ids_sha256": "561cc2296de00736391544b42c4c40efc183bf97e968c131098c6cfca71c06fc",
+      "full_record_sha256": "66372684be0c7d0e588aaea51a1ca82a318a669c9497c9b4097b5157fd0efa2a"
+    },
+    "warm1": {
+      "ttft_s": 13.6304923,
+      "tg32": 10.539209503449191,
+      "tg64": 10.437847522649319,
+      "tg128": 10.692885689207138,
+      "prefill": {
+        "tier0": 767,
+        "tier1": 3419,
+        "tier2": 4421,
+        "expert_read_bytes": 83153846272,
+        "expert_h2d_bytes": 147397017600,
+        "engram_rows": 24576,
+        "engram_read_bytes": 207818752,
+        "process_read_bytes": 83361665024,
+        "nvme_read_bytes": 83361665024,
+        "tier_fractions": [
+          0.08911351225746486,
+          0.39723480887649587,
+          0.5136516788660392
+        ]
+      },
+      "decode": {
+        "tier0": 20307,
+        "tier1": 9506,
+        "tier2": 907,
+        "expert_read_bytes": 17059610624,
+        "expert_h2d_bytes": 195771064320,
+        "engram_rows": 6144,
+        "engram_read_bytes": 52002816,
+        "process_read_bytes": 17111613440,
+        "nvme_read_bytes": 17111613440,
+        "tier_fractions": [
+          0.66103515625,
+          0.3094401041666667,
+          0.029524739583333334
+        ]
+      },
+      "ndiff_xe": 116,
+      "ndiff_cold": 0,
+      "ndiff_vs_v2": 0,
+      "output_ids_sha256": "561cc2296de00736391544b42c4c40efc183bf97e968c131098c6cfca71c06fc",
+      "prior_ids_sha256": "561cc2296de00736391544b42c4c40efc183bf97e968c131098c6cfca71c06fc",
+      "full_record_sha256": "d947e136dc94c244dd8f244c6016e066af9fe159eb5426205c6af257de40ca64"
+    }
+  },
+  "trials/p512-0-hybrid": {
+    "mode": "hybrid",
+    "p": 512,
+    "repeat": 0,
+    "gt_idle": 0.9973974430519809,
+    "load_s": 8.472888716001762,
+    "stats": {
+      "tier0": 0,
+      "tier1": 0,
+      "tier2": 0,
+      "expert_read_bytes": 0,
+      "expert_h2d_bytes": 0,
+      "engram_rows": 0,
+      "engram_read_bytes": 0,
+      "host_pool_bytes": 111668035584,
+      "store_device_bytes": 21771141120,
+      "pinned_window_bytes": 451215360,
+      "arena_bytes": 9239078844,
+      "attention_bytes": 244989952,
+      "process_read_bytes": 9937506304,
+      "nvme_read_bytes": 24723851219968
+    },
+    "hashes": {
+      "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+      "binaries.digest": "269689a109c06815e5f62b3a8eddb59c19537d56a5e3cb23c8417c60c37f2f5f",
+      "M6_V2_VERIFIER.sha256": "5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38"
+    },
+    "peak_bytes": {
+      "VmHWM": 113852547072,
+      "VmRSS": 113852547072,
+      "VmSwap": 0,
+      "system": 0,
+      "gtt": 480681984,
+      "vram0": 31430107136,
+      "stolen": 0
+    },
+    "final_pages": 0,
+    "cold": {
+      "ttft_s": 27.141855819,
+      "tg32": 5.073755410552682,
+      "tg64": 6.016179264081499,
+      "tg128": 7.13931264464391,
+      "prefill": {
+        "tier0": 0,
+        "tier1": 0,
+        "tier2": 8607,
+        "expert_read_bytes": 161887617024,
+        "expert_h2d_bytes": 161817108480,
+        "engram_rows": 24576,
+        "engram_read_bytes": 207818752,
+        "process_read_bytes": 162095435776,
+        "nvme_read_bytes": 162095443968,
+        "tier_fractions": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "decode": {
+        "tier0": 19459,
+        "tier1": 8418,
+        "tier2": 2843,
+        "expert_read_bytes": 53473509376,
+        "expert_h2d_bytes": 158263787520,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51974144,
+        "process_read_bytes": 53525483520,
+        "nvme_read_bytes": 53528227840,
+        "tier_fractions": [
+          0.6334309895833333,
+          0.2740234375,
+          0.09254557291666667
+        ]
+      },
+      "ndiff_xe": 119,
+      "ndiff_cold": 0,
+      "ndiff_vs_v2": 0,
+      "output_ids_sha256": "f06a4ad1c584f00fed1398e545278cbf83edd9c574add03a10bb938fc9dfef3e",
+      "prior_ids_sha256": "f06a4ad1c584f00fed1398e545278cbf83edd9c574add03a10bb938fc9dfef3e",
+      "full_record_sha256": "b07d6e2b182443a14181f7ce699bf79f71a8f426a5e3eb646f4840555efdc2ab"
+    },
+    "warm1": {
+      "ttft_s": 13.696591085,
+      "tg32": 10.234607812540794,
+      "tg64": 9.932165967949008,
+      "tg128": 10.017436723667256,
+      "prefill": {
+        "tier0": 768,
+        "tier1": 3419,
+        "tier2": 4420,
+        "expert_read_bytes": 83135037440,
+        "expert_h2d_bytes": 147378216960,
+        "engram_rows": 24576,
+        "engram_read_bytes": 207818752,
+        "process_read_bytes": 83342856192,
+        "nvme_read_bytes": 83343085568,
+        "tier_fractions": [
+          0.08922969675845242,
+          0.39723480887649587,
+          0.5135354943650517
+        ]
+      },
+      "decode": {
+        "tier0": 20281,
+        "tier1": 9226,
+        "tier2": 1213,
+        "expert_read_bytes": 22815113216,
+        "expert_h2d_bytes": 173454704640,
+        "engram_rows": 6144,
+        "engram_read_bytes": 52002816,
+        "process_read_bytes": 22867116032,
+        "nvme_read_bytes": 22867116032,
+        "tier_fractions": [
+          0.6601888020833333,
+          0.30032552083333336,
+          0.03948567708333333
+        ]
+      },
+      "ndiff_xe": 116,
+      "ndiff_cold": 92,
+      "ndiff_vs_v2": 0,
+      "output_ids_sha256": "561cc2296de00736391544b42c4c40efc183bf97e968c131098c6cfca71c06fc",
+      "prior_ids_sha256": "561cc2296de00736391544b42c4c40efc183bf97e968c131098c6cfca71c06fc",
+      "full_record_sha256": "f132ef63ff48e4aaf2ae44a3b870ef1be1fb6d3a7855117fdb96adf4490920d6"
+    }
+  },
+  "trials/p512-1-gpu": {
+    "mode": "gpu",
+    "p": 512,
+    "repeat": 1,
+    "gt_idle": 1,
+    "load_s": 4.874899807997281,
+    "stats": {
+      "tier0": 0,
+      "tier1": 0,
+      "tier2": 0,
+      "expert_read_bytes": 0,
+      "expert_h2d_bytes": 0,
+      "engram_rows": 0,
+      "engram_read_bytes": 0,
+      "host_pool_bytes": 111668035584,
+      "store_device_bytes": 21771141120,
+      "pinned_window_bytes": 451215360,
+      "arena_bytes": 9239078844,
+      "attention_bytes": 244989952,
+      "process_read_bytes": 9870790656,
+      "nvme_read_bytes": 25381932258304
+    },
+    "hashes": {
+      "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+      "binaries.digest": "269689a109c06815e5f62b3a8eddb59c19537d56a5e3cb23c8417c60c37f2f5f",
+      "M6_V2_VERIFIER.sha256": "5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38"
+    },
+    "peak_bytes": {
+      "VmHWM": 113853407232,
+      "VmRSS": 113853407232,
+      "VmSwap": 0,
+      "system": 0,
+      "gtt": 476487680,
+      "vram0": 31430103040,
+      "stolen": 0
+    },
+    "final_pages": 0,
+    "cold": {
+      "ttft_s": 27.112414463,
+      "tg32": 5.0055867322233425,
+      "tg64": 6.027606806670202,
+      "tg128": 7.245625877373015,
+      "prefill": {
+        "tier0": 0,
+        "tier1": 0,
+        "tier2": 8607,
+        "expert_read_bytes": 161887617024,
+        "expert_h2d_bytes": 161817108480,
+        "engram_rows": 24576,
+        "engram_read_bytes": 207818752,
+        "process_read_bytes": 162095435776,
+        "nvme_read_bytes": 162095435776,
+        "tier_fractions": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "decode": {
+        "tier0": 19815,
+        "tier1": 8121,
+        "tier2": 2784,
+        "expert_read_bytes": 52363788288,
+        "expert_h2d_bytes": 205020979200,
+        "engram_rows": 6144,
+        "engram_read_bytes": 52002816,
+        "process_read_bytes": 52415791104,
+        "nvme_read_bytes": 52415791104,
+        "tier_fractions": [
+          0.64501953125,
+          0.26435546875,
+          0.090625
+        ]
+      },
+      "ndiff_xe": 116,
+      "ndiff_cold": 0,
+      "ndiff_vs_v2": 0,
+      "output_ids_sha256": "561cc2296de00736391544b42c4c40efc183bf97e968c131098c6cfca71c06fc",
+      "prior_ids_sha256": "561cc2296de00736391544b42c4c40efc183bf97e968c131098c6cfca71c06fc",
+      "full_record_sha256": "30e720c2362e00755cb4b461c4ceceaa4d6125733db2a67d33db63730ab00221"
+    }
+  },
+  "trials/p512-1-hybrid": {
+    "mode": "hybrid",
+    "p": 512,
+    "repeat": 1,
+    "gt_idle": 1,
+    "load_s": 4.914926597994054,
+    "stats": {
+      "tier0": 0,
+      "tier1": 0,
+      "tier2": 0,
+      "expert_read_bytes": 0,
+      "expert_h2d_bytes": 0,
+      "engram_rows": 0,
+      "engram_read_bytes": 0,
+      "host_pool_bytes": 111668035584,
+      "store_device_bytes": 21771141120,
+      "pinned_window_bytes": 451215360,
+      "arena_bytes": 9239078844,
+      "attention_bytes": 244989952,
+      "process_read_bytes": 9870790656,
+      "nvme_read_bytes": 25606314275840
+    },
+    "hashes": {
+      "M6_VERIFIER.sha256": "4f24c45b7ba63dda61da8e85573a4b5e9b5880e8b28304faea1ad5d0fee0f4c4",
+      "binaries.digest": "269689a109c06815e5f62b3a8eddb59c19537d56a5e3cb23c8417c60c37f2f5f",
+      "M6_V2_VERIFIER.sha256": "5f7a1814e4dcf7b24f92a1a7212ee1e2f7afdd0ea0b7193dc5952f7fee148f38"
+    },
+    "peak_bytes": {
+      "VmHWM": 113854386176,
+      "VmRSS": 113854386176,
+      "VmSwap": 0,
+      "system": 0,
+      "gtt": 476487680,
+      "vram0": 31430107136,
+      "stolen": 0
+    },
+    "final_pages": 0,
+    "cold": {
+      "ttft_s": 27.233003788,
+      "tg32": 5.111838233784516,
+      "tg64": 6.104963790954189,
+      "tg128": 7.229171342872152,
+      "prefill": {
+        "tier0": 0,
+        "tier1": 0,
+        "tier2": 8607,
+        "expert_read_bytes": 161887617024,
+        "expert_h2d_bytes": 161817108480,
+        "engram_rows": 24576,
+        "engram_read_bytes": 207818752,
+        "process_read_bytes": 162095435776,
+        "nvme_read_bytes": 162095812608,
+        "tier_fractions": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "decode": {
+        "tier0": 19459,
+        "tier1": 8418,
+        "tier2": 2843,
+        "expert_read_bytes": 53473509376,
+        "expert_h2d_bytes": 158263787520,
+        "engram_rows": 6144,
+        "engram_read_bytes": 51974144,
+        "process_read_bytes": 53525483520,
+        "nvme_read_bytes": 53525483520,
+        "tier_fractions": [
+          0.6334309895833333,
+          0.2740234375,
+          0.09254557291666667
+        ]
+      },
+      "ndiff_xe": 119,
+      "ndiff_cold": 0,
+      "ndiff_vs_v2": 0,
+      "output_ids_sha256": "f06a4ad1c584f00fed1398e545278cbf83edd9c574add03a10bb938fc9dfef3e",
+      "prior_ids_sha256": "f06a4ad1c584f00fed1398e545278cbf83edd9c574add03a10bb938fc9dfef3e",
+      "full_record_sha256": "1af63d32562279feda4b0fc015393d9dbacc3e49bd3113fe3f0214171973ac52"
+    }
+  }
+}

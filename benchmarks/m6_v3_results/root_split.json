@@ -1,0 +1,926 @@
+{
+  "prompt_sha256": "c5325a222d44f6a17dd964b6ad0a93bebf8677738250baaec89fbdff67020c5c",
+  "threads": 8,
+  "torch": "2.16.0+xpu",
+  "endpoint_sha256": {
+    "default": {
+      "logits": "53c47dd77066b1d1b1e2b183e66bb7147dd501b54e5920973bc583c0c72937c7",
+      "layer0": "f5eb4729054753f4f40647df73ff304c03d03067666936e52b6e0b1169fb88a7",
+      "pre0": "7b27790fa3e2ba2f5d337cdc605db00394a640c1fb5cc3e278a01d5a63d06f8b",
+      "routes0": "4065edb2294150d7dfd355fcd2fe6b40dfb9c4eb443dee0580d84abc57d3bdb4",
+      "routes1": "1f68327db63764dcd5ab3fe88ce022ce9853a2ba546480b0b7b8c67a32fa9995"
+    },
+    "ieee": {
+      "logits": "2bda6b8d4977a603ae959bb21d1046626a7c43fbcae1c8c57aff83233a3ae2d3",
+      "layer0": "a3dfaa009fc51d514e983aad63857b36270a9d110a2d58695b9fdde022518871",
+      "pre0": "c0a595ebee7002f5c6aa3ac1ec09ee188750fd156800a9b3c6c0a9972703688b",
+      "routes0": "4065edb2294150d7dfd355fcd2fe6b40dfb9c4eb443dee0580d84abc57d3bdb4",
+      "routes1": "7419c3311ba74a0f78197958f3e812e0234a56420377c53d93ea251065cf8324"
+    },
+    "gpu": {
+      "logits": "919ea746859f758af664a60a064614dca53938e83dfc195c4261724bd13b3cf5",
+      "layer0": "e647d5c257ee15c9a461cf9ed89935e9f11b0794ecd9ad0d1868f48e0293fe96",
+      "pre0": "7b27790fa3e2ba2f5d337cdc605db00394a640c1fb5cc3e278a01d5a63d06f8b",
+      "routes0": "4065edb2294150d7dfd355fcd2fe6b40dfb9c4eb443dee0580d84abc57d3bdb4",
+      "routes1": "b02ca36699e12d48959c0534188618ec1eb87d1e01bfa16f08c16464f715ecb8"
+    }
+  },
+  "runs": {
+    "default": {
+      "sqrt": "sqrt",
+      "rsqrt": "rsqrt",
+      "sha256": {
+        "layer0": "f5eb4729054753f4f40647df73ff304c03d03067666936e52b6e0b1169fb88a7",
+        "pre0": "7b27790fa3e2ba2f5d337cdc605db00394a640c1fb5cc3e278a01d5a63d06f8b",
+        "routes0": "4065edb2294150d7dfd355fcd2fe6b40dfb9c4eb443dee0580d84abc57d3bdb4",
+        "routes1": "1f68327db63764dcd5ab3fe88ce022ce9853a2ba546480b0b7b8c67a32fa9995"
+      },
+      "vs": {
+        "default": {
+          "layer0_bf16_differences": 0,
+          "layer0_differences_by_token": {},
+          "layer0_rel_l2": 0.0,
+          "pre0_fp32_differences": 0,
+          "routes0": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          },
+          "routes1": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          }
+        },
+        "ieee": {
+          "layer0_bf16_differences": 3813,
+          "layer0_differences_by_token": {
+            "1": 1,
+            "6": 1,
+            "7": 1,
+            "10": 1,
+            "13": 1,
+            "14": 1,
+            "17": 3,
+            "21": 4,
+            "23": 2,
+            "24": 12,
+            "28": 3,
+            "32": 66,
+            "37": 3,
+            "38": 14,
+            "39": 4,
+            "42": 4,
+            "43": 3,
+            "45": 1,
+            "46": 1,
+            "50": 15,
+            "51": 3,
+            "54": 1,
+            "55": 1244,
+            "59": 1,
+            "61": 3,
+            "67": 2,
+            "73": 2,
+            "74": 8,
+            "75": 9,
+            "78": 3,
+            "80": 2,
+            "93": 4,
+            "99": 1,
+            "100": 3,
+            "102": 3,
+            "104": 192,
+            "110": 1,
+            "111": 1,
+            "113": 2186,
+            "117": 2,
+            "118": 1
+          },
+          "layer0_rel_l2": 3.0339298067968465e-05,
+          "pre0_fp32_differences": 73,
+          "routes0": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          },
+          "routes1": {
+            "changed_tokens": 2,
+            "endpoint_to_run": {
+              "66": {
+                "lost": [
+                  83
+                ],
+                "gained": [
+                  362
+                ]
+              },
+              "67": {
+                "lost": [
+                  51
+                ],
+                "gained": [
+                  322
+                ]
+              }
+            }
+          }
+        },
+        "gpu": {
+          "layer0_bf16_differences": 3,
+          "layer0_differences_by_token": {
+            "47": 3
+          },
+          "layer0_rel_l2": 2.375180760788355e-06,
+          "pre0_fp32_differences": 0,
+          "routes0": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          },
+          "routes1": {
+            "changed_tokens": 1,
+            "endpoint_to_run": {
+              "66": {
+                "lost": [
+                  83
+                ],
+                "gained": [
+                  362
+                ]
+              }
+            }
+          }
+        }
+      },
+      "layer1_boundaries": {
+        "66": {
+          "top7": [
+            113,
+            120,
+            225,
+            268,
+            6,
+            362,
+            83
+          ],
+          "score_6": 9.756643295288086,
+          "score_7": 9.756572723388672,
+          "gap": 7.05718994140625e-05,
+          "fp32_steps": 74,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "83": 9.756572723388672,
+            "362": 9.756643295288086
+          }
+        },
+        "67": {
+          "top7": [
+            225,
+            68,
+            224,
+            78,
+            355,
+            322,
+            51
+          ],
+          "score_6": 9.836586952209473,
+          "score_7": 9.836006164550781,
+          "gap": 0.0005807876586914062,
+          "fp32_steps": 609,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "51": 9.836006164550781,
+            "322": 9.836586952209473
+          }
+        }
+      }
+    },
+    "sqrt_only": {
+      "sqrt": "sqrt32",
+      "rsqrt": "rsqrt",
+      "sha256": {
+        "layer0": "f5eb4729054753f4f40647df73ff304c03d03067666936e52b6e0b1169fb88a7",
+        "pre0": "7b27790fa3e2ba2f5d337cdc605db00394a640c1fb5cc3e278a01d5a63d06f8b",
+        "routes0": "4065edb2294150d7dfd355fcd2fe6b40dfb9c4eb443dee0580d84abc57d3bdb4",
+        "routes1": "b02ca36699e12d48959c0534188618ec1eb87d1e01bfa16f08c16464f715ecb8"
+      },
+      "vs": {
+        "default": {
+          "layer0_bf16_differences": 0,
+          "layer0_differences_by_token": {},
+          "layer0_rel_l2": 0.0,
+          "pre0_fp32_differences": 0,
+          "routes0": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          },
+          "routes1": {
+            "changed_tokens": 1,
+            "endpoint_to_run": {
+              "66": {
+                "lost": [
+                  362
+                ],
+                "gained": [
+                  83
+                ]
+              }
+            }
+          }
+        },
+        "ieee": {
+          "layer0_bf16_differences": 3813,
+          "layer0_differences_by_token": {
+            "1": 1,
+            "6": 1,
+            "7": 1,
+            "10": 1,
+            "13": 1,
+            "14": 1,
+            "17": 3,
+            "21": 4,
+            "23": 2,
+            "24": 12,
+            "28": 3,
+            "32": 66,
+            "37": 3,
+            "38": 14,
+            "39": 4,
+            "42": 4,
+            "43": 3,
+            "45": 1,
+            "46": 1,
+            "50": 15,
+            "51": 3,
+            "54": 1,
+            "55": 1244,
+            "59": 1,
+            "61": 3,
+            "67": 2,
+            "73": 2,
+            "74": 8,
+            "75": 9,
+            "78": 3,
+            "80": 2,
+            "93": 4,
+            "99": 1,
+            "100": 3,
+            "102": 3,
+            "104": 192,
+            "110": 1,
+            "111": 1,
+            "113": 2186,
+            "117": 2,
+            "118": 1
+          },
+          "layer0_rel_l2": 3.0339298067968465e-05,
+          "pre0_fp32_differences": 73,
+          "routes0": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          },
+          "routes1": {
+            "changed_tokens": 1,
+            "endpoint_to_run": {
+              "67": {
+                "lost": [
+                  51
+                ],
+                "gained": [
+                  322
+                ]
+              }
+            }
+          }
+        },
+        "gpu": {
+          "layer0_bf16_differences": 3,
+          "layer0_differences_by_token": {
+            "47": 3
+          },
+          "layer0_rel_l2": 2.375180760788355e-06,
+          "pre0_fp32_differences": 0,
+          "routes0": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          },
+          "routes1": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          }
+        }
+      },
+      "layer1_boundaries": {
+        "66": {
+          "top7": [
+            113,
+            120,
+            225,
+            268,
+            6,
+            83,
+            362
+          ],
+          "score_6": 9.756654739379883,
+          "score_7": 9.756633758544922,
+          "gap": 2.09808349609375e-05,
+          "fp32_steps": 22,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "83": 9.756654739379883,
+            "362": 9.756633758544922
+          }
+        },
+        "67": {
+          "top7": [
+            225,
+            68,
+            224,
+            78,
+            355,
+            322,
+            51
+          ],
+          "score_6": 9.83708381652832,
+          "score_7": 9.836037635803223,
+          "gap": 0.0010461807250976562,
+          "fp32_steps": 1097,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "51": 9.836037635803223,
+            "322": 9.83708381652832
+          }
+        }
+      }
+    },
+    "rsqrt_only": {
+      "sqrt": "sqrt",
+      "rsqrt": "rsqrt32",
+      "sha256": {
+        "layer0": "a3dfaa009fc51d514e983aad63857b36270a9d110a2d58695b9fdde022518871",
+        "pre0": "c0a595ebee7002f5c6aa3ac1ec09ee188750fd156800a9b3c6c0a9972703688b",
+        "routes0": "4065edb2294150d7dfd355fcd2fe6b40dfb9c4eb443dee0580d84abc57d3bdb4",
+        "routes1": "7419c3311ba74a0f78197958f3e812e0234a56420377c53d93ea251065cf8324"
+      },
+      "vs": {
+        "default": {
+          "layer0_bf16_differences": 3813,
+          "layer0_differences_by_token": {
+            "1": 1,
+            "6": 1,
+            "7": 1,
+            "10": 1,
+            "13": 1,
+            "14": 1,
+            "17": 3,
+            "21": 4,
+            "23": 2,
+            "24": 12,
+            "28": 3,
+            "32": 66,
+            "37": 3,
+            "38": 14,
+            "39": 4,
+            "42": 4,
+            "43": 3,
+            "45": 1,
+            "46": 1,
+            "50": 15,
+            "51": 3,
+            "54": 1,
+            "55": 1244,
+            "59": 1,
+            "61": 3,
+            "67": 2,
+            "73": 2,
+            "74": 8,
+            "75": 9,
+            "78": 3,
+            "80": 2,
+            "93": 4,
+            "99": 1,
+            "100": 3,
+            "102": 3,
+            "104": 192,
+            "110": 1,
+            "111": 1,
+            "113": 2186,
+            "117": 2,
+            "118": 1
+          },
+          "layer0_rel_l2": 3.033929825604139e-05,
+          "pre0_fp32_differences": 73,
+          "routes0": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          },
+          "routes1": {
+            "changed_tokens": 2,
+            "endpoint_to_run": {
+              "66": {
+                "lost": [
+                  362
+                ],
+                "gained": [
+                  83
+                ]
+              },
+              "67": {
+                "lost": [
+                  322
+                ],
+                "gained": [
+                  51
+                ]
+              }
+            }
+          }
+        },
+        "ieee": {
+          "layer0_bf16_differences": 0,
+          "layer0_differences_by_token": {},
+          "layer0_rel_l2": 0.0,
+          "pre0_fp32_differences": 0,
+          "routes0": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          },
+          "routes1": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          }
+        },
+        "gpu": {
+          "layer0_bf16_differences": 3816,
+          "layer0_differences_by_token": {
+            "1": 1,
+            "6": 1,
+            "7": 1,
+            "10": 1,
+            "13": 1,
+            "14": 1,
+            "17": 3,
+            "21": 4,
+            "23": 2,
+            "24": 12,
+            "28": 3,
+            "32": 66,
+            "37": 3,
+            "38": 14,
+            "39": 4,
+            "42": 4,
+            "43": 3,
+            "45": 1,
+            "46": 1,
+            "47": 3,
+            "50": 15,
+            "51": 3,
+            "54": 1,
+            "55": 1244,
+            "59": 1,
+            "61": 3,
+            "67": 2,
+            "73": 2,
+            "74": 8,
+            "75": 9,
+            "78": 3,
+            "80": 2,
+            "93": 4,
+            "99": 1,
+            "100": 3,
+            "102": 3,
+            "104": 192,
+            "110": 1,
+            "111": 1,
+            "113": 2186,
+            "117": 2,
+            "118": 1
+          },
+          "layer0_rel_l2": 3.0432129430759018e-05,
+          "pre0_fp32_differences": 73,
+          "routes0": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          },
+          "routes1": {
+            "changed_tokens": 1,
+            "endpoint_to_run": {
+              "67": {
+                "lost": [
+                  322
+                ],
+                "gained": [
+                  51
+                ]
+              }
+            }
+          }
+        }
+      },
+      "layer1_boundaries": {
+        "66": {
+          "top7": [
+            113,
+            120,
+            225,
+            268,
+            6,
+            83,
+            362
+          ],
+          "score_6": 9.757492065429688,
+          "score_7": 9.757383346557617,
+          "gap": 0.0001087188720703125,
+          "fp32_steps": 114,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "83": 9.757492065429688,
+            "362": 9.757383346557617
+          }
+        },
+        "67": {
+          "top7": [
+            225,
+            68,
+            224,
+            78,
+            355,
+            51,
+            322
+          ],
+          "score_6": 9.835732460021973,
+          "score_7": 9.83544635772705,
+          "gap": 0.000286102294921875,
+          "fp32_steps": 300,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "51": 9.835732460021973,
+            "322": 9.83544635772705
+          }
+        }
+      }
+    },
+    "two_roundings": {
+      "sqrt": "sqrt32",
+      "rsqrt": "two_roundings",
+      "sha256": {
+        "layer0": "f5eb4729054753f4f40647df73ff304c03d03067666936e52b6e0b1169fb88a7",
+        "pre0": "7b27790fa3e2ba2f5d337cdc605db00394a640c1fb5cc3e278a01d5a63d06f8b",
+        "routes0": "4065edb2294150d7dfd355fcd2fe6b40dfb9c4eb443dee0580d84abc57d3bdb4",
+        "routes1": "b02ca36699e12d48959c0534188618ec1eb87d1e01bfa16f08c16464f715ecb8"
+      },
+      "vs": {
+        "default": {
+          "layer0_bf16_differences": 0,
+          "layer0_differences_by_token": {},
+          "layer0_rel_l2": 0.0,
+          "pre0_fp32_differences": 0,
+          "routes0": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          },
+          "routes1": {
+            "changed_tokens": 1,
+            "endpoint_to_run": {
+              "66": {
+                "lost": [
+                  362
+                ],
+                "gained": [
+                  83
+                ]
+              }
+            }
+          }
+        },
+        "ieee": {
+          "layer0_bf16_differences": 3813,
+          "layer0_differences_by_token": {
+            "1": 1,
+            "6": 1,
+            "7": 1,
+            "10": 1,
+            "13": 1,
+            "14": 1,
+            "17": 3,
+            "21": 4,
+            "23": 2,
+            "24": 12,
+            "28": 3,
+            "32": 66,
+            "37": 3,
+            "38": 14,
+            "39": 4,
+            "42": 4,
+            "43": 3,
+            "45": 1,
+            "46": 1,
+            "50": 15,
+            "51": 3,
+            "54": 1,
+            "55": 1244,
+            "59": 1,
+            "61": 3,
+            "67": 2,
+            "73": 2,
+            "74": 8,
+            "75": 9,
+            "78": 3,
+            "80": 2,
+            "93": 4,
+            "99": 1,
+            "100": 3,
+            "102": 3,
+            "104": 192,
+            "110": 1,
+            "111": 1,
+            "113": 2186,
+            "117": 2,
+            "118": 1
+          },
+          "layer0_rel_l2": 3.0339298067968465e-05,
+          "pre0_fp32_differences": 73,
+          "routes0": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          },
+          "routes1": {
+            "changed_tokens": 1,
+            "endpoint_to_run": {
+              "67": {
+                "lost": [
+                  51
+                ],
+                "gained": [
+                  322
+                ]
+              }
+            }
+          }
+        },
+        "gpu": {
+          "layer0_bf16_differences": 3,
+          "layer0_differences_by_token": {
+            "47": 3
+          },
+          "layer0_rel_l2": 2.375180760788355e-06,
+          "pre0_fp32_differences": 0,
+          "routes0": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          },
+          "routes1": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          }
+        }
+      },
+      "layer1_boundaries": {
+        "66": {
+          "top7": [
+            113,
+            120,
+            225,
+            268,
+            6,
+            83,
+            362
+          ],
+          "score_6": 9.756654739379883,
+          "score_7": 9.756633758544922,
+          "gap": 2.09808349609375e-05,
+          "fp32_steps": 22,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "83": 9.756654739379883,
+            "362": 9.756633758544922
+          }
+        },
+        "67": {
+          "top7": [
+            225,
+            68,
+            224,
+            78,
+            355,
+            322,
+            51
+          ],
+          "score_6": 9.83708381652832,
+          "score_7": 9.836037635803223,
+          "gap": 0.0010461807250976562,
+          "fp32_steps": 1097,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "51": 9.836037635803223,
+            "322": 9.83708381652832
+          }
+        }
+      }
+    },
+    "ieee": {
+      "sqrt": "sqrt32",
+      "rsqrt": "rsqrt32",
+      "sha256": {
+        "layer0": "a3dfaa009fc51d514e983aad63857b36270a9d110a2d58695b9fdde022518871",
+        "pre0": "c0a595ebee7002f5c6aa3ac1ec09ee188750fd156800a9b3c6c0a9972703688b",
+        "routes0": "4065edb2294150d7dfd355fcd2fe6b40dfb9c4eb443dee0580d84abc57d3bdb4",
+        "routes1": "7419c3311ba74a0f78197958f3e812e0234a56420377c53d93ea251065cf8324"
+      },
+      "vs": {
+        "default": {
+          "layer0_bf16_differences": 3813,
+          "layer0_differences_by_token": {
+            "1": 1,
+            "6": 1,
+            "7": 1,
+            "10": 1,
+            "13": 1,
+            "14": 1,
+            "17": 3,
+            "21": 4,
+            "23": 2,
+            "24": 12,
+            "28": 3,
+            "32": 66,
+            "37": 3,
+            "38": 14,
+            "39": 4,
+            "42": 4,
+            "43": 3,
+            "45": 1,
+            "46": 1,
+            "50": 15,
+            "51": 3,
+            "54": 1,
+            "55": 1244,
+            "59": 1,
+            "61": 3,
+            "67": 2,
+            "73": 2,
+            "74": 8,
+            "75": 9,
+            "78": 3,
+            "80": 2,
+            "93": 4,
+            "99": 1,
+            "100": 3,
+            "102": 3,
+            "104": 192,
+            "110": 1,
+            "111": 1,
+            "113": 2186,
+            "117": 2,
+            "118": 1
+          },
+          "layer0_rel_l2": 3.033929825604139e-05,
+          "pre0_fp32_differences": 73,
+          "routes0": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          },
+          "routes1": {
+            "changed_tokens": 2,
+            "endpoint_to_run": {
+              "66": {
+                "lost": [
+                  362
+                ],
+                "gained": [
+                  83
+                ]
+              },
+              "67": {
+                "lost": [
+                  322
+                ],
+                "gained": [
+                  51
+                ]
+              }
+            }
+          }
+        },
+        "ieee": {
+          "layer0_bf16_differences": 0,
+          "layer0_differences_by_token": {},
+          "layer0_rel_l2": 0.0,
+          "pre0_fp32_differences": 0,
+          "routes0": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          },
+          "routes1": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          }
+        },
+        "gpu": {
+          "layer0_bf16_differences": 3816,
+          "layer0_differences_by_token": {
+            "1": 1,
+            "6": 1,
+            "7": 1,
+            "10": 1,
+            "13": 1,
+            "14": 1,
+            "17": 3,
+            "21": 4,
+            "23": 2,
+            "24": 12,
+            "28": 3,
+            "32": 66,
+            "37": 3,
+            "38": 14,
+            "39": 4,
+            "42": 4,
+            "43": 3,
+            "45": 1,
+            "46": 1,
+            "47": 3,
+            "50": 15,
+            "51": 3,
+            "54": 1,
+            "55": 1244,
+            "59": 1,
+            "61": 3,
+            "67": 2,
+            "73": 2,
+            "74": 8,
+            "75": 9,
+            "78": 3,
+            "80": 2,
+            "93": 4,
+            "99": 1,
+            "100": 3,
+            "102": 3,
+            "104": 192,
+            "110": 1,
+            "111": 1,
+            "113": 2186,
+            "117": 2,
+            "118": 1
+          },
+          "layer0_rel_l2": 3.0432129430759018e-05,
+          "pre0_fp32_differences": 73,
+          "routes0": {
+            "changed_tokens": 0,
+            "endpoint_to_run": {}
+          },
+          "routes1": {
+            "changed_tokens": 1,
+            "endpoint_to_run": {
+              "67": {
+                "lost": [
+                  322
+                ],
+                "gained": [
+                  51
+                ]
+              }
+            }
+          }
+        }
+      },
+      "layer1_boundaries": {
+        "66": {
+          "top7": [
+            113,
+            120,
+            225,
+            268,
+            6,
+            83,
+            362
+          ],
+          "score_6": 9.757660865783691,
+          "score_7": 9.757140159606934,
+          "gap": 0.0005207061767578125,
+          "fp32_steps": 546,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "83": 9.757660865783691,
+            "362": 9.757140159606934
+          }
+        },
+        "67": {
+          "top7": [
+            225,
+            68,
+            224,
+            78,
+            355,
+            51,
+            322
+          ],
+          "score_6": 9.835917472839355,
+          "score_7": 9.835517883300781,
+          "gap": 0.00039958953857421875,
+          "fp32_steps": 419,
+          "exact_tie": false,
+          "changed_expert_scores": {
+            "51": 9.835917472839355,
+            "322": 9.835517883300781
+          }
+        }
+      }
+    }
+  }
+}

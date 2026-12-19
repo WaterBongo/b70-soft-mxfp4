@@ -1,0 +1,34 @@
+GT0 idle residency before run 99.8%
+running mini seed 1234839972
+/home/gato/b70-mxfp4-wt/m6-dsv41/build/m6/v3/gates/mini1.json PASS
+GT0 idle residency before run 99.8%
+running mini seed 1470735240
+/home/gato/b70-mxfp4-wt/m6-dsv41/build/m6/v3/gates/mini2.json PASS
+GT0 idle residency before run 99.8%
+running mini seed 1867136665
+/home/gato/b70-mxfp4-wt/m6-dsv41/build/m6/v3/gates/mini3.json PASS
+GT0 idle residency before run 99.8%
+running mini seed 866511123
+/home/gato/b70-mxfp4-wt/m6-dsv41/build/m6/v3/gates/mini4.json PASS
+GT0 idle residency before run 99.8%
+running mini seed 1969546411
+/home/gato/b70-mxfp4-wt/m6-dsv41/build/m6/v3/gates/mini5.json PASS
+GT0 idle residency before run 99.9%
+running mini seed 1539045222
+/home/gato/b70-mxfp4-wt/m6-dsv41/build/m6/v3/gates/mini6.json PASS
+GT0 idle residency before run 99.9%
+running mini seed 1319735999
+/home/gato/b70-mxfp4-wt/m6-dsv41/build/m6/v3/gates/mini7.json PASS
+GT0 idle residency before run 100.0%
+running mini seed 215385175
+/home/gato/b70-mxfp4-wt/m6-dsv41/build/m6/v3/gates/mini8.json PASS
+GT0 idle residency before run 99.8%
+running layers seed 231078032
+/home/gato/b70-mxfp4-wt/m6-dsv41/build/m6/v3/gates/layers.json PASS
+GT0 idle residency before run 100.0%
+running cpu_ppl seed 848492130
+/home/gato/b70-mxfp4-wt/m6-dsv41/build/m6/v3/gates/cpu_ppl.json FAIL
+GT0 idle residency before run 100.0%
+running greedy seed 215385175
+/home/gato/b70-mxfp4-wt/m6-dsv41/build/m6/v3/gates/greedy.json PASS
+/home/gato/b70-mxfp4-wt/m6-dsv41/build/m6/v3/gates/summary.json FAIL

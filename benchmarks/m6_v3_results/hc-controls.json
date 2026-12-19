@@ -1,0 +1,206 @@
+{
+  "horizontal shuffle": {
+    "kernel": {
+      "kernel": "_ZTSN3dsv12_GLOBAL__N_112DsvMixDecodeE",
+      "grf": "128",
+      "simd": "16",
+      "loops": "7",
+      "flag_moves": "0",
+      "file": "OCL_asm828e79bfd3b16967_simd16_entry_0003.asm",
+      "sha256": "e231d422018f9f0086f112c4c5fbc1ea8413ad5b038ff58d4692b454d38eab02",
+      "scope": "entry",
+      "start": "0",
+      "end": "1133",
+      "length": "1133",
+      "dpas": "0",
+      "mad_fp": "40",
+      "asr32": "0",
+      "stream": "0",
+      "mul_acc": "4",
+      "macl": "3",
+      "goto": "30",
+      "jmpi": "28",
+      "sync": "52"
+    },
+    "synthetic": [
+      {
+        "row": 16,
+        "gpu": "-0x1.a833b4p+8",
+        "ordered_host": "-0x1.a833b4p+8"
+      },
+      {
+        "row": 17,
+        "gpu": "0x1.0b8f8p+0",
+        "ordered_host": "0x1.0b8f8p+0"
+      },
+      {
+        "row": 18,
+        "gpu": "-0x1.366ad4p+8",
+        "ordered_host": "-0x1.366ad4p+8"
+      },
+      {
+        "row": 19,
+        "gpu": "-0x1.16722p+7",
+        "ordered_host": "-0x1.16722p+7"
+      },
+      {
+        "row": 20,
+        "gpu": "0x1.b94f96p+4",
+        "ordered_host": "0x1.b94f98p+4"
+      },
+      {
+        "row": 21,
+        "gpu": "0x1.10b308p+7",
+        "ordered_host": "0x1.10b308p+7"
+      },
+      {
+        "row": 22,
+        "gpu": "0x1.5a7a88p+6",
+        "ordered_host": "0x1.5a7a88p+6"
+      },
+      {
+        "row": 23,
+        "gpu": "-0x1.440cb8p+7",
+        "ordered_host": "-0x1.440cb8p+7"
+      }
+    ],
+    "changed_logits": 128,
+    "changed_choices": 11
+  },
+  "baseline HC": {
+    "kernel": {
+      "kernel": "_ZTSN3dsv12_GLOBAL__N_112DsvMixDecodeE",
+      "grf": "128",
+      "simd": "16",
+      "loops": "6",
+      "flag_moves": "0",
+      "file": "OCL_asm30cbf8616ad19cf4_simd16_entry_0003.asm",
+      "sha256": "46d753051ce2ddaa36fab697c76ad9c8abd8313425a6c740b1d6cd9ca04e7b5b",
+      "scope": "entry",
+      "start": "0",
+      "end": "1069",
+      "length": "1069",
+      "dpas": "0",
+      "mad_fp": "40",
+      "asr32": "0",
+      "stream": "0",
+      "mul_acc": "4",
+      "macl": "3",
+      "goto": "36",
+      "jmpi": "25",
+      "sync": "114"
+    },
+    "synthetic": [
+      {
+        "row": 16,
+        "gpu": "-0x1.a833b4p+8",
+        "ordered_host": "-0x1.a833b4p+8"
+      },
+      {
+        "row": 17,
+        "gpu": "0x1.0b8f8p+0",
+        "ordered_host": "0x1.0b8f8p+0"
+      },
+      {
+        "row": 18,
+        "gpu": "-0x1.366ad4p+8",
+        "ordered_host": "-0x1.366ad4p+8"
+      },
+      {
+        "row": 19,
+        "gpu": "-0x1.16722p+7",
+        "ordered_host": "-0x1.16722p+7"
+      },
+      {
+        "row": 20,
+        "gpu": "0x1.b94f98p+4",
+        "ordered_host": "0x1.b94f98p+4"
+      },
+      {
+        "row": 21,
+        "gpu": "0x1.10b308p+7",
+        "ordered_host": "0x1.10b308p+7"
+      },
+      {
+        "row": 22,
+        "gpu": "0x1.5a7a88p+6",
+        "ordered_host": "0x1.5a7a88p+6"
+      },
+      {
+        "row": 23,
+        "gpu": "-0x1.440cb8p+7",
+        "ordered_host": "-0x1.440cb8p+7"
+      }
+    ],
+    "changed_logits": 0,
+    "changed_choices": 0
+  },
+  "ordered SLM fold": {
+    "kernel": {
+      "kernel": "_ZTSN3dsv12_GLOBAL__N_112DsvMixDecodeE",
+      "grf": "128",
+      "simd": "16",
+      "loops": "7",
+      "flag_moves": "0",
+      "file": "OCL_asmb807f765e5f291e6_simd16_entry_0003.asm",
+      "sha256": "0d21d9b0111051e01825d2d8b7346c700904312d95730bc9d82c607e02d2ef65",
+      "scope": "entry",
+      "start": "0",
+      "end": "1175",
+      "length": "1175",
+      "dpas": "0",
+      "mad_fp": "40",
+      "asr32": "0",
+      "stream": "0",
+      "mul_acc": "4",
+      "macl": "3",
+      "goto": "30",
+      "jmpi": "29",
+      "sync": "87"
+    },
+    "synthetic": [
+      {
+        "row": 16,
+        "gpu": "-0x1.a833b4p+8",
+        "ordered_host": "-0x1.a833b4p+8"
+      },
+      {
+        "row": 17,
+        "gpu": "0x1.0b8f8p+0",
+        "ordered_host": "0x1.0b8f8p+0"
+      },
+      {
+        "row": 18,
+        "gpu": "-0x1.366ad4p+8",
+        "ordered_host": "-0x1.366ad4p+8"
+      },
+      {
+        "row": 19,
+        "gpu": "-0x1.16722p+7",
+        "ordered_host": "-0x1.16722p+7"
+      },
+      {
+        "row": 20,
+        "gpu": "0x1.b94f98p+4",
+        "ordered_host": "0x1.b94f98p+4"
+      },
+      {
+        "row": 21,
+        "gpu": "0x1.10b308p+7",
+        "ordered_host": "0x1.10b308p+7"
+      },
+      {
+        "row": 22,
+        "gpu": "0x1.5a7a88p+6",
+        "ordered_host": "0x1.5a7a88p+6"
+      },
+      {
+        "row": 23,
+        "gpu": "-0x1.440cb8p+7",
+        "ordered_host": "-0x1.440cb8p+7"
+      }
+    ],
+    "changed_logits": 0,
+    "changed_choices": 0
+  }
+}
