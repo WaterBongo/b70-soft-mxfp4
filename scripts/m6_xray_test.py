@@ -43,3 +43,36 @@ def test_pair_by_append_even_if_kernels_execute_later():
 def test_stats_for_even_step_count():
     z = stats([100, 111, 87, 99])
     assert z["median"] == 99.5 and z["p95"] == 111
+
+
+def test_stage_warm_prefix_and_cold_suffix():
+    from m6_staging_report import EXPERT_BYTES, partition
+
+    rows = [
+        Row("H", 0, 20, 0, 0, 0, "layer"),
+        Row("H", 1, 8, 0, 19, 0, "expert_read"),
+        Row("H", 2, 4, 0, EXPERT_BYTES // 4, 0, "pack"),
+        Row("H", 6, 9, 0, 3 * EXPERT_BYTES // 4, 0, "pack"),
+        Row("H", 9, 15, 0, EXPERT_BYTES, 0, "pack"),
+        Row("H", 20, 30, 0, 1, 0, "layer"),
+        Row("H", 23, 27, 0, EXPERT_BYTES, 0, "pack"),
+    ]
+    counters = {"tier1": 2, "tier2": 1, "expert_h2d_bytes": 3 * EXPERT_BYTES}
+    times = partition(rows, 1, counters)
+    assert times["warm"]["ms_per_step"] == 9e-6
+    assert times["cold"]["ms_per_step"] == 6e-6
+
+
+def test_staging_rejects_partial_or_misclassified_slots():
+    import pytest
+    from m6_staging_report import EXPERT_BYTES, partition
+
+    layer = Row("H", 0, 12, 0, 0, 0, "layer")
+    pack = Row("H", 2, 5, 0, EXPERT_BYTES, 0, "pack")
+    counters = {"tier1": 0, "tier2": 1, "expert_h2d_bytes": EXPERT_BYTES}
+    with pytest.raises(ValueError, match="partial slot"):
+        partition([layer, pack._replace(size=EXPERT_BYTES - 1)], 1, counters)
+    with pytest.raises(ValueError, match="warm count"):
+        partition([layer, pack], 1, counters)
+    with pytest.raises(ValueError, match="orphan event"):
+        partition([layer, pack._replace(end=15)], 1, counters)
